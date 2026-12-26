@@ -947,6 +947,8 @@ function zAtakuSpelniony(d) {
   const m = game.messages.get(d.zAtaku.wiadomosc);
   const karta = m && kartaZWiadomosci(m);
   const c = karta?.atak?.cele[d.zAtaku.cel];
+  // Cel podmieniony na karcie (czat/poprawki-karty.mjs): efekt po obronie starego celu już nie działa.
+  if (c && d.zAtaku.obronca && c.aktor !== d.zAtaku.obronca) return false;
   return warunekZAtaku(d.zAtaku.warunek, c ? wynikCelu(karta, c) : null);
 }
 
@@ -1026,7 +1028,7 @@ async function nalozSamo(message) {
     if (czekaNaOdskok(obszarowy, c.aktor)) continue;
     for (const { id } of wynikCelu(karta, c)?.stany ?? []) {
       if (c.zastosowano?.[id] || cofnietoSamo(message, `bron|${cel}|${id}`)) continue;
-      if (pierwszaProba(`${message.id}|bron|${cel}|${id}`)) {
+      if (pierwszaProba(`${message.id}|bron|${cel}|${c.aktor}|${id}`)) {
         await wKolejceZastosowan(() => zadajZKarty({ wiadomosc: message.id, cel, stan: id, samo: true }, game.user.id));
       }
     }

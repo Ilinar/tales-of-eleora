@@ -177,6 +177,7 @@ Hooks.once("init", () => {
     `systems/${SYSTEM_ID}/templates/item/nakladany.hbs`,
     `systems/${SYSTEM_ID}/templates/item/poczatek.hbs`,
     `systems/${SYSTEM_ID}/templates/item/stany.hbs`,
+    `systems/${SYSTEM_ID}/templates/item/wymagania.hbs`,
     `systems/${SYSTEM_ID}/templates/czat/cechy-broni.hbs`
   ]);
 

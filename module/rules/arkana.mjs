@@ -286,6 +286,15 @@ export function trudnoscSlowa({ trudnosc = 0, poziom = 0 } = {}, wzmocnienia = 0
 /** Trudność bez Wzmocnień (do okna testu i kart). */
 export const trudnoscPodstawowa = ({ trudnosc = 0, poziom = 0 } = {}) => n(trudnosc) || n(poziom);
 
+/**
+ * Kości w teście Alokacji za Wzmocnienia Pocisku w tej formule (treść słowa Pocisk). Słowo poznajemy po nazwie, więc
+ * działa też kopia, która jest na karcie postaci od dawna. Nieudane słowo i tak działa, więc jego Wzmocnienia się liczą.
+ * @param {{nazwa: string, wzmocnienia?: number}[]} kroki  wcześniejsze słowa trwającej formuły
+ */
+export function kosciPocisku(kroki = []) {
+  return kroki.filter(k => normalizuj(k.nazwa) === "pocisk").reduce((s, k) => s + Math.max(0, n(k.wzmocnienia)), 0) * MAGIA.arkana.kosciPocisku;
+}
+
 /** Obrażenia rzucającego po nieudanym słowie: za każdy brakujący sukces MAGIA.arkana.obrazeniaZaBrak. */
 export function obrazeniaZaPorazke(sukcesy, trudnosc, zaBrak = MAGIA.arkana.obrazeniaZaBrak) {
   return Math.max(0, n(trudnosc) - n(sukcesy)) * n(zaBrak);

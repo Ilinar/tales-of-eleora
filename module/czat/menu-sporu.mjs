@@ -1,5 +1,5 @@
 /**
- * Menu prawego przycisku na kartach czatu: Kość Heroizmu i test sporny.
+ * Menu prawego przycisku na kartach czatu: Kość Heroizmu, test sporny i poprawki karty (czat/poprawki-karty.mjs).
  *
  * Test sporny z dwóch gotowych rzutów (wzór WFRP4e): prawy przycisk na teście albo ataku → „Rozpocznij test sporny”,
  * potem na rzucie przeciwnika → „Broń się tym testem”. Wynik pokazuje karta pierwszego rzutu, tak samo jak przy celu
@@ -11,6 +11,7 @@ import { listaNakladania } from "../rules/efekty-czasowe.mjs";
 import { zuzywaRozproszenie } from "../rules/linia.mjs";
 import { stanObroncy, zuzyjOdsloniecie, zuzyjRozproszenie, trafieniaMigawki } from "../walka/atak.mjs";
 import { kartaZWiadomosci, ocenKarte, uzyjHeroizmu, wKolejceKart, zapiszKarte } from "./karty.mjs";
+import { zarejestrujPoprawkiKart, zmienCelNaWskazany, zmienWynikRecznie } from "./poprawki-karty.mjs";
 import { wykonaj, zarejestruj } from "./socket.mjs";
 
 const KLASA = "eleora-spor-start";
@@ -157,6 +158,7 @@ function dopiszPrzeciwnika(karta, message, aktor, odpowiedz) {
 
 export function zarejestrujMenuSporu() {
   zarejestruj("polaczTesty", dane => wKolejceKart(() => polaczTesty(dane)));
+  zarejestrujPoprawkiKart();
 
   Hooks.on("getChatMessageContextOptions", (app, pozycje) => {
     const wiadomosc = li => game.messages.get(li.dataset.messageId);
@@ -190,6 +192,20 @@ export function zarejestrujMenuSporu() {
         return !!aktor?.isOwner && !karta.trybProg && (aktor.system.heroizm?.lzy ?? 0) > 0;
       },
       onClick: (event, li) => uzyjHeroizmu(wiadomosc(li), { lza: true }).catch(zglosBlad)
+    }, {
+      label: "EL.Recznie.menu", icon: "fa-solid fa-pen",
+      visible: li => {
+        const karta = widocznaKarta(wiadomosc(li));
+        return !!karta && !karta.trybProg && wlasciciel(karta);
+      },
+      onClick: (event, li) => zmienWynikRecznie(wiadomosc(li)).catch(zglosBlad)
+    }, {
+      label: "EL.ZmianaCelu.menu", icon: "fa-solid fa-crosshairs",
+      visible: li => {
+        const karta = widocznaKarta(wiadomosc(li));
+        return !!karta && celeKarty(karta).length > 0 && wlasciciel(karta);
+      },
+      onClick: (event, li) => zmienCelNaWskazany(wiadomosc(li)).catch(zglosBlad)
     }, {
       label: "EL.Spor.rozpocznij", icon: "fa-solid fa-khanda",
       visible: li => !rozpoczeta() && moznaRozpoczacSpor(widocznaKarta(wiadomosc(li))),

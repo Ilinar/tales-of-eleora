@@ -84,7 +84,7 @@
       <label>{{localize "EL.Cecha.rodzaj"}} <select name="system.rodzaj">{{selectOptions opcjeCech selected=s.rodzaj}}</select></label>
       <label>{{localize "EL.Atut.koszt"}} <input type="number" name="system.koszt" value="{{s.koszt}}"></label>
       {{#if (eq s.rodzaj "akcja")}}<label data-tooltip="EL.Cecha.kosztAkcjiOpis">{{localize "EL.Cecha.kosztAkcji"}} <input type="text" name="system.kosztAkcji" value="{{s.kosztAkcji}}" placeholder="{{localize 'EL.Cecha.kosztAkcjiWzor'}}"></label>{{/if}}
-      <label class="pelny">{{localize "EL.Atut.wymagania"}} <input type="text" name="system.wymagania" value="{{s.wymagania}}"></label>
+      {{> "systems/tales-of-eleora/templates/item/wymagania.hbs"}}
       <label class="pelny" data-tooltip="EL.Atut.skryptOpis">{{localize "EL.Atut.skrypt"}} <select name="system.skrypt">{{selectOptions opcjeSkryptow selected=s.skrypt}}</select></label>
       <label class="pelny" data-tooltip="EL.Atut.warunekOpis">{{localize "EL.Atut.warunek"}} <input type="text" name="system.warunek" value="{{s.warunek}}" placeholder="{{localize 'EL.Atut.sytuacjaDomyslna'}}"></label>
       {{#unless naPostaci}}
@@ -137,7 +137,7 @@
       <label data-tooltip="EL.Arkana.sporOpis">{{localize "EL.Arkana.spor"}} <select name="system.spor">{{selectOptions opcjeSporuSlowa selected=s.spor}}</select></label>
       <label data-tooltip="EL.Arkana.odchylenieOpis"><input type="checkbox" name="system.odchylenie" {{checked s.odchylenie}}> {{localize "EL.Arkana.odchylenieNazwa"}}</label>
       <label data-tooltip="EL.Arkana.pozaFormulaOpis"><input type="checkbox" name="system.pozaFormula" {{checked s.pozaFormula}}> {{localize "EL.Arkana.pozaFormula"}}</label>
-      <label class="pelny">{{localize "EL.Atut.wymagania"}} <input type="text" name="system.wymagania" value="{{s.wymagania}}"></label>
+      {{> "systems/tales-of-eleora/templates/item/wymagania.hbs"}}
     </div>
     {{/if}}
 
@@ -146,7 +146,7 @@
       <label class="pelny" data-tooltip="EL.Arkana.budowaOpis">{{localize "EL.Arkana.budowa"}} <input type="text" name="system.budowa" value="{{s.budowa}}" placeholder="Intencja > Projekcja > Alokacja"></label>
       <label data-tooltip="EL.Arkana.wyzwalaOpis">{{localize "EL.Arkana.wyzwala"}} <select name="system.wyzwala">{{selectOptions opcjeWyzwala selected=s.wyzwala}}</select></label>
       <label data-tooltip="EL.Arkana.przerwanieOpis"><input type="checkbox" name="system.przerwanie" {{checked s.przerwanie}}> {{localize "EL.Arkana.przerwanie"}}</label>
-      <label class="pelny">{{localize "EL.Atut.wymagania"}} <input type="text" name="system.wymagania" value="{{s.wymagania}}"></label>
+      {{> "systems/tales-of-eleora/templates/item/wymagania.hbs"}}
     </div>
     {{#if s.bledyBudowy.length}}<p class="uwaga">{{#each s.bledyBudowy}}{{this}} {{/each}}</p>{{/if}}
     {{#if miejscaFormuly.length}}<ol class="miejsca-formuly">{{#each miejscaFormuly}}<li><span class="miejsce">{{this}}</span></li>{{/each}}</ol>{{/if}}
@@ -158,7 +158,7 @@
       <label>{{localize "EL.Arkana.rodzajZaklecia"}} <select name="system.rodzajZaklecia">{{selectOptions opcjeRodzajowZaklec selected=s.rodzajZaklecia}}</select></label>
       <label>{{localize "EL.Zaklecie.poziom"}} <input type="number" name="system.poziom" value="{{s.poziom}}" min="0"></label>
       <label data-tooltip="EL.Wiara.trudnoscOpis">{{localize "EL.Test.trudnosc"}} <input type="number" name="system.trudnosc" value="{{s.trudnosc}}" min="0"></label>
-      <label class="pelny">{{localize "EL.Atut.wymagania"}} <input type="text" name="system.wymagania" value="{{s.wymagania}}"></label>
+      {{> "systems/tales-of-eleora/templates/item/wymagania.hbs"}}
     </div>
     {{/if}}
 
@@ -181,7 +181,7 @@
       <label data-tooltip="EL.Emocje.wymaganaMocOpis">{{localize "EL.Emocje.wymaganaMoc"}}: {{localize etykieta}} <input type="number" name="system.wymaganaMoc.{{klucz}}" value="{{wartosc}}" min="0"></label>
       {{/each}}
       {{/if}}
-      <label class="pelny">{{localize "EL.Atut.wymagania"}} <input type="text" name="system.wymagania" value="{{s.wymagania}}"></label>
+      {{> "systems/tales-of-eleora/templates/item/wymagania.hbs"}}
     </div>
     {{/if}}
 
@@ -193,7 +193,7 @@
       <label data-tooltip="{{../opis}}">{{localize ../etykieta}}: {{localize etykieta}} <input type="number" name="system.{{../pole}}.{{klucz}}" value="{{wartosc}}" min="0"></label>
       {{/each}}
       {{/each}}
-      <label class="pelny">{{localize "EL.Atut.wymagania"}} <input type="text" name="system.wymagania" value="{{s.wymagania}}"></label>
+      {{> "systems/tales-of-eleora/templates/item/wymagania.hbs"}}
     </div>
     {{/if}}
 
@@ -262,7 +262,7 @@
 
     {{#if typ_archetyp}}
     <div class="siatka-pol">
-      <label class="pelny">{{localize "EL.Atut.wymagania"}} <input type="text" name="system.wymagania" value="{{s.wymagania}}"></label>
+      {{> "systems/tales-of-eleora/templates/item/wymagania.hbs"}}
     </div>
     {{/if}}
 
@@ -272,7 +272,7 @@
         {{else}}<input type="text" name="system.archetyp" value="{{s.archetyp}}">{{/if}}</label>
       <label>{{localize "EL.Arkusz.poziom"}} <input type="number" name="system.poziom" value="{{s.poziom}}" min="1" max="10"></label>
       {{#if opcjeDrog}}<label>{{localize "EL.Archetyp.droga"}} <select name="system.droga">{{selectOptions opcjeDrog selected=s.droga}}</select></label>{{/if}}
-      <label class="pelny">{{localize "EL.Atut.wymagania"}} <input type="text" name="system.wymagania" value="{{s.wymagania}}"></label>
+      {{> "systems/tales-of-eleora/templates/item/wymagania.hbs"}}
     </div>
     {{/if}}
 

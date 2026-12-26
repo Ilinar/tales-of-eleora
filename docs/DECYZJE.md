@@ -59,10 +59,23 @@ Gdy decyzja się zmienia, przepisz ją tutaj na nowo. Starej wersji nie zostawia
 - Odpoczynek: każdy sukces testu Krzepy zdejmuje 1 punkt Zatrucia i leczy 1 obrażenie Fizyczne. Sukcesy najpierw
   zmniejszają pole „Wyleczone magicznie”, a te nie leczą już obrażeń Fizycznych.
 
+- **Reakcja podczas walki** jest widoczna na żetonie (tarcza w rogu) i na liście walki. MG widzi ją zawsze. Graczom pokazuje ją
+  ustawienie świata „Gracze widzą reakcje wszystkich”, domyślnie włączone. Liczbę Akcji przeciwnika gracz widzi tylko wtedy,
+  gdy może obejrzeć jego kartę.
+- **Bieg** zużywa Akcję po rzucie, z karty i z listy akcji. Zamknięcie okna niczego nie zabiera.
+- **Wynik rzutu wpisany ręcznie** (liczba kości i sukcesów): może to zrobić MG i właściciel rzutu, prawym przyciskiem na
+  karcie. Karta pokazuje wynik sprzed zmiany. Zadanych obrażeń i rzuconego zaklęcia zmiana nie cofa.
+- **Zły cel** podmienia się na tej samej karcie, bez nowego rzutu. Nie można tego zrobić po zadaniu obrażeń ani po „Nałóż”:
+  najpierw trzeba to cofnąć. Reakcji zużytej przez poprzedni cel system nie oddaje.
+- **Zaskoczony cel** ma na karcie ataku napis „Zaskoczony” od razu po rzucie.
+- **Numery przeciwników** zależą od nazw żetonów na scenie, więc trzy wilki to Wilk (1), Wilk (2) i Wilk (3). Żetonów, które już
+  stoją na scenie, system nie przemianowuje.
+
 ## Karta i lista akcji
 
 - Zakładki jak na Roll20: Postać, Bitwa, Archetyp, Ekwipunek, Doświadczenie i „Wszystko”.
 - Umiejętności to stałe pola na karcie, a nie przedmioty.
+- Na liczbie Akcji i Reakcji lewy klik odejmuje, a prawy dodaje, tak jak w WFRP4e.
 - **Lista akcji i reakcji** liczy się na bieżąco z tego, co postać ma na karcie. Niczego nie zapisuje. Kliknięcie wysyła
   opis na czat i zużywa Akcję albo Reakcję. Podstawowe akcje są osobną grupą, którą autor zmienia w `content/akcje/`.
 - Receptur nie ma na liście akcji, bo to przepisy.
@@ -89,6 +102,9 @@ Gdy decyzja się zmienia, przepisz ją tutaj na nowo. Starej wersji nie zostawia
 - Każdy wariant to osobny atut, np. „Tatuaż Mazari: Żaba”. Grupa wariantów poza Szkołami Fechtunku ma też pusty atut,
   który po dodaniu pyta o wariant.
 - Tatuaż Skorpiona zostaje pod nazwą ze strony, więc pusty atut „Tatuaż Mazari” go nie pokazuje.
+- Atut, który pozwala rzucać inną umiejętnością (Taniec Ostrzy, Szkoła Dębu), zastępuje w oknie zwykły atrybut i umiejętność.
+  Odznaczenie jego pozycji przywraca zwykły rzut.
+- Nazwy w wymaganiach, które mają swój wpis (atut, archetyp, typ, plemię, stan), są odnośnikami do opisu.
 - Premia zależna od sytuacji to pozycja do zaznaczenia w oknie rzutu. Sam zaznacza się tylko warunek, który system zna.
 
 ## Magia

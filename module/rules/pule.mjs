@@ -4,9 +4,48 @@
  */
 import { STANY } from "../config.mjs";
 
+/**
+ * Zamiana umiejętności z atutu (Taniec Ostrzy) w wierszach okna. Pozycja atutu (`zastepuje`: klucz zamiany) to sam
+ * przełącznik bez kości. Zaznaczona wyłącza zwykły atrybut i umiejętność (`zastepowany`) i włącza swoje wiersze
+ * (`tylkoPrzy`: ten sam klucz), odznaczona odwrotnie. Wyłączone wiersze dostają `ukryty`: okno ich nie pokazuje.
+ */
+export function rozstrzygnijZamiany(wiersze) {
+  const wlaczone = new Set(wiersze.filter(w => w.zastepuje && w.aktywne !== false).map(w => w.zastepuje));
+  return wiersze.map(w => (w.tylkoPrzy ? !wlaczone.has(w.tylkoPrzy) : w.zastepowany && wlaczone.size > 0)
+    ? { ...w, aktywne: false, ukryty: true } : w);
+}
+
+/**
+ * Pozycja zamiany umiejętności (rules/atuty.mjs → zamianyUmiejetnosciZAtutow, `wartosc`: różnica całej puli) rozpisana na
+ * wiersze okna: przełącznik, nowy atrybut, nowa umiejętność z Bonusem i reszta różnicy (modyfikator grupy, kości z atutów).
+ * @param {object} z            pozycja zamiany
+ * @param {object} o
+ * @param {string} o.klucz      klucz zamiany, inny dla każdej pozycji
+ * @param {{etykieta: string, wartosc: number}} o.atrybut
+ * @param {{etykieta: string, wartosc: number}} o.umiejetnosc
+ * @param {{etykieta: string, wartosc: number}} o.bonus
+ * @param {number} o.zwykla     zwykły atrybut + umiejętność + Bonus, które zamiana wyłącza
+ * @param {string} o.reszta     napis reszty różnicy
+ */
+export function rozpiszZamiane(z, { klucz, atrybut, umiejetnosc, bonus, zwykla, reszta }) {
+  const ile = z.wartosc - (atrybut.wartosc + umiejetnosc.wartosc + bonus.wartosc - zwykla);
+  const wiersz = x => ({ ...x, tylkoPrzy: klucz, bezWarunku: true });
+  return [{ ...z, wartosc: 0, bezLiczby: true, zastepuje: klucz }, wiersz(atrybut), wiersz(umiejetnosc),
+    ...(bonus.wartosc ? [wiersz(bonus)] : []), ...(ile ? [wiersz({ etykieta: reszta, wartosc: ile })] : [])];
+}
+
+/** Wiersze zamian przeniesione zaraz za zwykły atrybut i umiejętność, żeby okno pokazywało je w tym samym miejscu. */
+export function zamianyNaPoczatek(wiersze) {
+  const zamiany = wiersze.filter(w => w.zastepuje || w.tylkoPrzy);
+  if (!zamiany.length) return wiersze;
+  const reszta = wiersze.filter(w => !w.zastepuje && !w.tylkoPrzy);
+  const i = reszta.findLastIndex(w => w.zastepowany) + 1;
+  return [...reszta.slice(0, i), ...zamiany, ...reszta.slice(i)];
+}
+
 /** Suma aktywnych źródeł, nigdy poniżej 0. */
 export function sumaPuli(zrodla) {
-  return Math.max(0, zrodla.filter(z => z.aktywne !== false).reduce((s, z) => s + (Number(z.wartosc) || 0), 0));
+  return Math.max(0, rozstrzygnijZamiany(zrodla).filter(z => z.aktywne !== false).reduce((s, z) => s + (Number(z.wartosc) || 0), 0));
 }
 
 /**

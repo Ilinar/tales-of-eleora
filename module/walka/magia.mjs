@@ -230,7 +230,7 @@ zarejestrujPorazke("proste", async (aktor, message, p, { przed, po }) => {
  * do sukcesu, też zmniejsza obrażenia.
  */
 zarejestrujPorazke("brak", async (aktor, message, p, { przed, po }) => {
-  if (przed.zdany || po.sukcesy === przed.sukcesy) return null;
+  if ((przed.zdany && po.zdany) || po.sukcesy === przed.sukcesy) return null;
   const ink = aktor.system.magia.inkantacja;
   if (ink?.kroki?.some(k => k.wiadomosc === message.id)) await aktor.update({ "system.magia.inkantacja.kroki": krokPoKosci(ink.kroki, message, po) });
   return wykonajUMG("zmienBrak", { test: message.id, sukcesy: po.sukcesy, trudnosc: po.trudnosc });
@@ -422,14 +422,18 @@ async function zmienBrak({ test, sukcesy, trudnosc }, nadawca) {
   const p = porazkaMagii(karta);
   if (!p || !autorWiarygodny(karta, p.aktor) || !uprawniony(nadawca, p.aktor) || !wykonawcaMoze(p.aktor)) return;
   const message = game.messages.get(p.karta);
-  const dane = message?.getFlag(SYSTEM_ID, "skutekMagii");
+  // `skutekUzupelniony`: skutek zdjęty, gdy braku już nie było. Wraca, gdy ręczna zmiana znów obniży wynik.
+  const dane = message?.getFlag(SYSTEM_ID, "skutekMagii") ?? message?.getFlag(SYSTEM_ID, "skutekUzupelniony");
   const aktor = await fromUuid(p.aktor);
   if (!aktor || dane?.aktor !== p.aktor || !dane.obrazenia || !wiadomoscDoZapisu(message)) return;
   for (const w of wpisyZastosowan(message)) await cofnijZastosowanie({ wiadomosc: message.id, klucz: w.klucz }, w.kto);
   const wynik = { sukcesy: Number(sukcesy) || 0, trudnosc: Number(trudnosc) || 0 };
   const wartosc = skutekNieudanej("arkana", Math.max(0, wynik.trudnosc - wynik.sukcesy)).obrazenia ?? 0;
   if (wartosc) await message.setFlag(SYSTEM_ID, "skutekMagii", { ...dane, obrazenia: { ...dane.obrazenia, wartosc } });
-  else await message.unsetFlag(SYSTEM_ID, "skutekMagii");
+  else {
+    await message.setFlag(SYSTEM_ID, "skutekUzupelniony", dane);
+    await message.unsetFlag(SYSTEM_ID, "skutekMagii");
+  }
   await message.update({ content: trescInfo(trescBraku(aktor, p.nazwa, wartosc, wartosc ? undefined : "EL.Magia.brakUzupelniony")) });
   const odchylenie = game.messages.get(p.odchylenie?.wiadomosc);
   if (!odchylenie || odchylenie.speaker?.actor !== aktor.id || !autorWiarygodny(odchylenie, p.aktor) || !wiadomoscDoZapisu(odchylenie)) return;

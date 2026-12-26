@@ -24,7 +24,8 @@ export function policzSukcesy(wyniki, prog = PROG_SUKCESU) {
 export function ocenTest({ wyniki, trudnosc = 0, dodatkowe = 0, prog = PROG_SUKCESU, krytycznySukces = true, porazkaWsparcia = false }) {
   const zKosci = policzSukcesy(wyniki, prog);
   const dod = Number(dodatkowe) || 0;
-  const sukcesy = zKosci + dod;
+  // Ujemne `dodatkowe` ma tylko wynik wpisany ręcznie; mniej niż 0 sukcesów nie bywa.
+  const sukcesy = Math.max(0, zKosci + dod);
   const t = Math.max(0, Number(trudnosc) || 0);
   return {
     kosci: wyniki.length,
@@ -38,4 +39,31 @@ export function ocenTest({ wyniki, trudnosc = 0, dodatkowe = 0, prog = PROG_SUKC
     krytycznaPorazka: sukcesy === 0,
     krytycznySukces: krytycznySukces && wyniki.length > 0 && zKosci === wyniki.length
   };
+}
+
+/**
+ * Zmiana liczby kości rzuconej puli (wynik wpisany ręcznie). Mniej kości: znikają ostatnie. Więcej: dochodzą `nowe`,
+ * wstawione przed kośćmi z Celowania, które muszą zostać na końcu puli (rules/celowanie.mjs → wynikiWobecCelu).
+ * @param {number[]} wyniki
+ * @param {number} kosci            ile kości ma być
+ * @param {number[]} [nowe]         wyniki dorzuconych kości
+ * @param {number} [zCelowania=0]   ile ostatnich kości pochodzi z Celowania
+ * @returns {{wyniki: number[], zCelowania: number}}
+ */
+export function zmienLiczbeKosci(wyniki, kosci, nowe = [], zCelowania = 0) {
+  const ile = Math.max(0, Math.floor(Number(kosci) || 0));
+  if (ile <= wyniki.length) return { wyniki: wyniki.slice(0, ile), zCelowania: Math.max(0, zCelowania - (wyniki.length - ile)) };
+  const koniec = wyniki.length - zCelowania;
+  return { wyniki: [...wyniki.slice(0, koniec), ...nowe.slice(0, ile - wyniki.length), ...wyniki.slice(koniec)], zCelowania };
+}
+
+/**
+ * Od którego wyniku liczyć skutki poprawionej Inkantacji: od najlepszego, jaki ta karta już miała.
+ * @returns {{od: object, najlepsza: object, lepszy: boolean}}  `lepszy`: nowy wynik jest lepszy od wszystkich poprzednich
+ */
+export function doDokonczenia(najlepsza, przed, po) {
+  const skrot = ({ sukcesy, trudnosc = null, zdany = false }) => ({ sukcesy, trudnosc, zdany: !!zdany });
+  const od = najlepsza && najlepsza.sukcesy > przed.sukcesy ? { ...przed, ...najlepsza } : przed;
+  const lepszy = po.sukcesy > od.sukcesy;
+  return { od, najlepsza: skrot(lepszy ? po : od), lepszy };
 }

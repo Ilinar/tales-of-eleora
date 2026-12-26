@@ -5,6 +5,7 @@
  * sprawdza, czy wynik zmienił się w udany. Akcja i Koncentracja za test są już zapłacone i drugi raz nie schodzą.
  */
 import { SYSTEM_ID } from "../config.mjs";
+import { doDokonczenia } from "../rules/wynik.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { wykonajUMG } from "../czat/socket.mjs";
 
@@ -48,7 +49,9 @@ export const stanPrzedZerwaniem = aktor => {
 };
 
 /**
- * Kość zmieniła wynik testu.
+ * Kość albo ręczna zmiana (czat/poprawki-karty.mjs) zmieniła wynik testu. Karta pamięta najlepszy dotychczasowy wynik
+ * (`najlepsza`), więc wynik obniżony i podniesiony z powrotem nie dolicza skutków drugi raz. Rodzaj „brak” liczy skutek
+ * od nowa z obecnego wyniku, dlatego dostaje go bez zmian.
  * @param {ChatMessage} message  karta testu
  * @param {object} przed  ocena karty przed wydaniem kości (czat/karty.mjs → ocenKarte)
  * @param {object} po     ocena po wydaniu
@@ -57,7 +60,10 @@ export async function dokonczMagie(message, przed, po) {
   const p = porazkaMagii(message);
   const aktor = p ? await fromUuid(p.aktor ?? "") : null;
   if (!aktor?.isOwner) return null;
-  return rodzaje[p.rodzaj]?.(aktor, message, p, { przed, po }) ?? null;
+  if (p.rodzaj === "brak") return rodzaje.brak?.(aktor, message, p, { przed, po }) ?? null;
+  const { od, najlepsza, lepszy } = doDokonczenia(p.najlepsza, przed, po);
+  await zapamietajPorazke(message, { ...p, najlepsza });
+  return lepszy ? rodzaje[p.rodzaj]?.(aktor, message, { ...p, najlepsza }, { przed: od, po }) ?? null : null;
 }
 
 /**

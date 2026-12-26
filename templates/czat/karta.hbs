@@ -35,6 +35,7 @@
     </div>
     {{/each}}
     {{#if kosciDodatkowe}}<div class="dodatkowe">{{localize "EL.Karta.heroizmUzyty" kosci=kosciDodatkowe sukcesy=karta.dodatkowe slowo=heroizmSlowo}}</div>{{/if}}
+    {{#if recznieOpis}}<div class="dodatkowe">{{recznieOpis}}</div>{{/if}}
   </div>
   {{#if okazjePorazki}}
   <p class="okazja-porazki">{{localize "EL.Karta.okazjaPorazki" przeciwnicy=okazjePorazki.nazwy}}</p>
@@ -110,6 +111,7 @@
       <div class="cel-naglowek">
         <img src="{{img}}" alt="" {{#if token}}data-akcja="cel" data-token="{{token}}"{{/if}}>
         <strong>{{nazwa}}</strong>
+        {{#if zaskoczony}}<span class="znacznik zaskoczony" data-tooltip="EL.Karta.zaskoczonyOpis">{{localize "EL.Karta.zaskoczony"}}</span>{{/if}}
         {{#if obrona}}<span class="obrona-info">{{reakcjaNazwa}}: {{obrona.sukcesy}}</span>{{/if}}
       </div>
       {{#if przekierowanyOd}}<p class="bez-obrazen">{{localize "EL.Karta.przekierowanyOd" nazwa=przekierowanyOd}}</p>{{/if}}
@@ -142,7 +144,7 @@
           <ul class="obrazenia">
             {{#each obrazeniaOpis}}
             <li>{{#if zrodloNazwa}}{{zrodloNazwa}}: {{/if}}<strong>{{wynik}} {{nazwa}}</strong>
-              <span class="rozbicie">({{bazoweOpis}}{{#if zNadwyzki}} + {{zNadwyzki}} {{localize "EL.Karta.zaPrzebicie"}}{{/if}}{{#if dodatekAtutu}} + {{dodatekAtutu}} {{localize "EL.Karta.atut"}}{{/if}}{{#if redukcjaPancerza}} − {{redukcjaPancerza}} {{localize redukcjaNazwa}}{{/if}}{{#if penetracjaUzyta}}, {{localize "EL.Karta.przebicieUzyte" ile=penetracjaUzyta}}{{/if}}{{#if odpornoscZmniejszona}}, {{localize "EL.Karta.odpornoscZmniejszona" ile=odpornoscZmniejszona}}{{/if}}{{#if redukcjaAtutu}} − {{redukcjaAtutu}} {{localize "EL.Karta.atut"}}{{/if}}{{#if konwersja}}, {{localize "EL.Karta.konwersja"}}{{/if}})</span></li>
+              <span class="rozbicie">({{bazoweOpis}}{{#if zZaskoczenia}} + 1 {{localize "EL.Karta.zaZaskoczenie"}}{{/if}}{{#if zNadwyzki}} + {{zNadwyzki}} {{localize "EL.Karta.zaPrzebicie"}}{{/if}}{{#if dodatekAtutu}} + {{dodatekAtutu}} {{localize "EL.Karta.atut"}}{{/if}}{{#if redukcjaPancerza}} − {{redukcjaPancerza}} {{localize redukcjaNazwa}}{{/if}}{{#if penetracjaUzyta}}, {{localize "EL.Karta.przebicieUzyte" ile=penetracjaUzyta}}{{/if}}{{#if odpornoscZmniejszona}}, {{localize "EL.Karta.odpornoscZmniejszona" ile=odpornoscZmniejszona}}{{/if}}{{#if redukcjaAtutu}} − {{redukcjaAtutu}} {{localize "EL.Karta.atut"}}{{/if}}{{#if konwersja}}, {{localize "EL.Karta.konwersja"}}{{/if}})</span></li>
             {{/each}}
           </ul>
           <div class="przyciski" data-wlasciciel="{{aktor}}">

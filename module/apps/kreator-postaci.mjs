@@ -6,7 +6,7 @@
 import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, RODZAJE_CECH } from "../config.mjs";
 import { kosztArchetypu, kosztAtrybutu, kosztUmiejetnosci, poziomyStartowe, grupaCechy, zmianyKosztu, pdZaPowtorzona } from "../rules/rozwoj.mjs";
 import { sumyAtutow, uwagiTworzenia, niewydanePd, dopiszNiewydane, brakiPoziomow } from "../rules/tworzenie.mjs";
-import { znaneDoWymagan, sprawdzaczWymagan, opisBrakuPoziomu } from "../postac/wymagania.mjs";
+import { znaneDoWymagan, sprawdzaczWymagan, opisBrakuPoziomu, odnosnikiWymagan } from "../postac/wymagania.mjs";
 import { archetypyPostaci, listaWyboru, listaPoczatku, dodajZListy, opisUmiejetnosci, zapytajOPoczatekStanu, dokonczWyborPlemienia, bezRzeczyStanu,
   powtorzoneNaPostaci, rozstrzygnijPowtorzonaStartowa } from "../postac/rozwoj.mjs";
 import { czekajaceWybory, znacznikPoczatku } from "../rules/plemie.mjs";
@@ -226,8 +226,9 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
     const lista = await this.#lista("atuty", () => listaWyboru("atuty", "cecha", ["rodzaj", "koszt", "wymagania", "warianty"]));
     // Niespełnione wymagania: czerwona ikona z podpowiedzią, bez blokady (rules/wymagania.mjs).
     const niespelnione = await sprawdzaczWymagan(this.document);
+    const odnosniki = await odnosnikiWymagan();
     const opisz = (system, reszta) => ({
-      ...reszta, koszt: Math.abs(system.koszt ?? 0), wymagania: system.wymagania, rodzaj: L(RODZAJE_CECH[system.rodzaj] ?? RODZAJE_CECH.pozytywna),
+      ...reszta, koszt: Math.abs(system.koszt ?? 0), wymagania: odnosniki(system.wymagania), rodzaj: L(RODZAJE_CECH[system.rodzaj] ?? RODZAJE_CECH.pozytywna),
       niespelnione: system.wymagania ? niespelnione(system.wymagania) : ""
     });
     // Cechy od plemienia nic nie kosztują i są w kroku „Plemię”.

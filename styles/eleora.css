@@ -199,6 +199,8 @@
 .eleora .lista-przedmiotow li.nieaktywny { opacity: 0.5; }
 .eleora .lista-przedmiotow img { width: 24px; height: 24px; border: none; }
 .eleora .lista-przedmiotow .nazwa { flex: 1; cursor: pointer; }
+/* Wymagania z odnośnikami do opisów: bez ramki przycisku, żeby czytały się jak zdanie. */
+.eleora .wymagania a.content-link { padding: 0; border: 0; background: none; text-decoration: underline; color: var(--el-akcent); }
 .eleora .lista-przedmiotow .info { font-size: 0.8em; color: var(--el-szary); }
 
 /* Zwierzęcy Towarzysze (zakładka Archetyp): pod bestią koszt więzi i ostrzeżenia o prawach i umiejętności Zwierzęta. */
@@ -345,6 +347,7 @@
 .eleora-karta .wynik .liczba { font-size: 1.6em; font-weight: bold; }
 .eleora-karta .znacznik { display: inline-block; padding: 0 0.4rem; border-radius: 3px; color: var(--el-na-akcencie); font-family: var(--el-naglowki); font-size: 0.75em; font-weight: 700; letter-spacing: 0.03em; margin-left: 0.3rem; }
 .eleora-karta .znacznik.zdany { background: var(--el-sukces); }
+.eleora-karta .znacznik.zaskoczony { background: var(--el-uwaga); margin-left: 0; }
 .eleora-karta .znacznik.oblany { background: var(--el-porazka); }
 .eleora-karta .przebicie { margin-left: 0.4rem; font-weight: bold; }
 .eleora-karta .kryt { font-weight: bold; margin-top: 0.2rem; }

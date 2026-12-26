@@ -58,7 +58,7 @@ skrypty:
 
 Możesz używać Okrzyków wymagających Blefu za pomocą Zastraszania i na odwrót.
 
-*W Foundry: okno Okrzyku opartego na Blefie ma pozycję „Rozdwojony Język” z różnicą kości między Zastraszaniem a Blefem, a okno Okrzyku opartego na Zastraszaniu odwrotnie. Zaznacz ją, gdy druga umiejętność daje więcej kości. W zwykłych testach Blefu i Zastraszania tej pozycji nie ma.*
+*W Foundry: okno Okrzyku opartego na Blefie ma pozycję „Rozdwojony Język”, która zastępuje Blef Zastraszaniem. W oknie Okrzyku opartego na Zastraszaniu działa odwrotnie. Zaznacz ją, gdy druga umiejętność daje więcej kości. W zwykłych testach Blefu i Zastraszania tej pozycji nie ma.*
 
 ## Poziom 2 – Zamęt
 

@@ -76,6 +76,13 @@ function wierszeKaryHartu(spor, test) {
   }));
 }
 
+/** Czy cel nr `i` podmieniono, gdy okno odpowiedzi było otwarte (czat/poprawki-karty.mjs); wtedy ostrzeżenie. */
+function celPodmieniony(message, i, karta) {
+  if (kartaZWiadomosci(message)?.spor?.cele[i]?.aktor === karta.spor.cele[i].aktor) return false;
+  ui.notifications.warn(game.i18n.localize("EL.ZmianaCelu.juzInny"));
+  return true;
+}
+
 /**
  * Właściciel celu odpowiada na test sporny z karty `message` (cel nr `i`).
  */
@@ -91,8 +98,8 @@ export async function odpowiedzNaSpor(message, i, { szybki = false } = {}) {
     wiersze: [...wierszeTestu(aktor, test), ...wierszeKaryHartu(karta.spor, test)], szybki, trudnosc: false,
     dodatki: { test, odpowiedz: { wiadomosc: message.id, cel: i, spor: true } }
   });
-  if (!wynik) return;
-  await zmienKarte(message, { typ: "spor", cel: i, sukcesy: wynik.ocena.sukcesy, wiadomosc: wynik.message.id });
+  if (!wynik || celPodmieniony(message, i, karta)) return;
+  await zmienKarte(message, { typ: "spor", cel: i, aktor: karta.spor.cele[i].aktor, sukcesy: wynik.ocena.sukcesy, wiadomosc: wynik.message.id });
 }
 
 /**
@@ -108,10 +115,10 @@ export async function bronSieWSporze(message, i, reakcja, { szybki = false } = {
     podtytul: game.i18n.format("EL.Spor.odpowiedzNa", { nazwa: karta.tytul }),
     odpowiedz: { wiadomosc: message.id, cel: i, spor: true }, szybki, atak: false, zZaskoczenia: !!karta.zZaskoczenia
   });
-  if (!obrona) return;
+  if (!obrona || celPodmieniony(message, i, karta)) return;
   // Bez rzutu (brak obrony, stały próg) też trzeba coś wpisać: inaczej Kość Heroizmu z porzuconego rzutu zmieniłaby wynik.
   await zmienKarte(message, {
-    typ: "spor", cel: i, sukcesy: obrona.sukcesy, wiadomosc: obrona.wiadomosc ?? "bezRzutu",
+    typ: "spor", cel: i, aktor: karta.spor.cele[i].aktor, sukcesy: obrona.sukcesy, wiadomosc: obrona.wiadomosc ?? "bezRzutu",
     test: game.i18n.localize(`EL.Reakcja.${obrona.reakcja}`)
   });
 }

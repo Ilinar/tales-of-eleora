@@ -90,8 +90,8 @@
     <details data-id="atuty-{{klucz}}"><summary>{{localize "EL.Kreator.doWyboru"}} ({{lista.length}})</summary>
       <ul class="lista-przedmiotow">
         {{#each lista}}
-        <li><img src="{{img}}" alt=""><span class="nazwa" data-action="opis" data-uuid="{{uuid}}" data-tooltip="EL.Rozwoj.wybierz.opis">{{nazwa}}{{#if swiat}} ({{localize "EL.Rozwoj.wybierz.swiat"}}){{/if}}
-          {{#if wymagania}}<span class="info">{{localize "EL.Kreator.wymaga"}}: {{wymagania}}</span>{{/if}}</span>
+        <li><img src="{{img}}" alt=""><span class="nazwa" data-action="opis" data-uuid="{{uuid}}" data-tooltip="EL.Rozwoj.wybierz.opis">{{nazwa}}{{#if swiat}} ({{localize "EL.Rozwoj.wybierz.swiat"}}){{/if}}</span>
+          {{#if wymagania}}<span class="info wymagania">{{localize "EL.Kreator.wymaga"}}: {{{wymagania}}}</span>{{/if}}
           {{#if niespelnione}}<i class="fa-solid fa-triangle-exclamation ostrzezenie-wymagan" data-tooltip="{{niespelnione}}" aria-label="{{niespelnione}}"></i>{{/if}}
           <span class="info">{{rodzaj}} · {{#if kosztTekst}}{{kosztTekst}}{{else}}{{#if ../negatywne}}+{{/if}}{{koszt}} PD{{/if}}</span>
           <button type="button" data-action="dodajAtut" data-uuid="{{uuid}}">{{localize "EL.Dodaj"}}</button></li>

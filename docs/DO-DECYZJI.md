@@ -238,7 +238,7 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Zamknięcie** system rozpoznaje po nazwie słowa. Inna możliwość: osobne pole w pliku słowa. Zmiana:
   `czyZamkniecie` w `module/rules/arkana.mjs`.
 - **Darmowe Wzmocnienia z innych słów** (Na Siebie, Wzmocnienie, Powtórzenie i podobne) gracz dopisuje sam w polu
-  „Ile razy”, a Pocisk dodaje kości w polu „Dodatkowe kości”; mówią o tym dopiski „W Foundry” w plikach słów. Inna
+  „Ile razy”; mówią o tym dopiski „W Foundry” w plikach słów. Kości za Wzmocnienia Pocisku system liczy sam. Inna
   możliwość: system liczy je sam. Zmiana: `module/walka/arkana.mjs`.
 - **Ikony** Słowa Mocy (`icons/svg/sun.svg`) i Formuły (`icons/svg/book.svg`) wybrane bez sprawdzenia w Foundry.
   Zmiana: `IKONY_PRZEDMIOTOW` w `module/config.mjs`.

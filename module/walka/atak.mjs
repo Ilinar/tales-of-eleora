@@ -5,7 +5,7 @@
 import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, RODZAJE_BRONI, MIN_KOSCI_OBRONY, LICZNIKI_ZDARZEN, TRUCIZNA_W_USTACH, KSZTALTY_ZDOLNOSCI, SKRYPTY_ATUTOW } from "../config.mjs";
 import { okrzykiNaPostaci, sojusznicyZOkrzykiem, TU_CIE_MAM_OKRZYKI } from "../rules/okrzyki.mjs";
 import { efektyOkrzykow, twojeOkrzyki } from "./okrzyki.mjs";
-import { sumaPuli } from "../rules/pule.mjs";
+import { sumaPuli, zamianyNaPoczatek } from "../rules/pule.mjs";
 import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { przeprowadzTest, wierszeStanow, modGrupy, wierszeZamianyAtrybutu, wierszeZamianyUmiejetnosci } from "./testy.mjs";
 import { kartaZWiadomosci, zmienKarte, ocenKarte, wynikCelu } from "../czat/karty.mjs";
@@ -18,7 +18,7 @@ import { PREMIA_WIECEJ_PROCHU } from "../rules/rzut.mjs";
 import { premiaPierwszegoTrafienia, trafieniaTysiacaCiec, trafieniaOd, kluczTury, kluczRundy, zdarzenieUzycia, zPamieci } from "../rules/pamiec.mjs";
 import { wierszePuliZAtutow, celePuliAtaku, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow, progZacieciaPoAtutach, wierszeStanowZAtutow, wierszeCelowaniaZAtutow,
   wierszeObronyZCelowania, puleAtrybutow, zamianyObrony, zamianyZaslony, puleIPoziomy, premiaSzermierczej, premiaPoteznegoAtaku,
-  poteznyAtakNaTure, wlaczWarunki, celeZamachu, premiaDrugiegoCelu, limitCelowAtaku, osobnyTestNaCel, efektyAtaku, karaCiemnosci, premieStatystyk } from "../rules/atuty.mjs";
+  poteznyAtakNaTure, wlaczWarunki, celeZamachu, premiaDrugiegoCelu, limitCelowAtaku, osobnyTestNaCel, efektyAtaku, karaCiemnosci, premieStatystyk, jedenZGrupy } from "../rules/atuty.mjs";
 import { sasiedniePola, zaskoczonyWObronie } from "../rules/starcie.mjs";
 import { maRany } from "../rules/rany.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
@@ -188,6 +188,8 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   if (um) {
     w.push({ etykieta: UMIEJETNOSCI[um].etykieta, wartosc: s.umiejetnosci[um].poziom });
     if (s.umiejetnosci[um].bonus) w.push({ etykieta: "EL.Test.bonusUmiejetnosci", wartosc: s.umiejetnosci[um].bonus });
+    // Te wiersze wyłącza zamiana umiejętności z atutu (Taniec Ostrzy).
+    if (!bron.bestia) for (const x of w) x.zastepowany = true;
   }
   // Litania Słusznej Odpowiedzi (skrypt efektu Doksologii): Atak (atrybut i umiejętność) rośnie do Obrony z premią
   // z użytej Zasłony; pozycja zaznaczona, gracz może ją odznaczyć (rules/skrypty.mjs → atakDoObrony).
@@ -418,7 +420,7 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   w.push(...wierszeCelowaniaZAtutow(atuty, { ...atak, oznaczony: p.oznaczenie })
     .map(x => ({ ...x, opis: x.premiaObrazen || x.premiaPenetracji || x.minusOdpornosci || x.wyrwanie ? opisDzialania(x)
       : x.jedenZnacznik ? L("EL.Walka.opisJednegoZnacznika") : L("EL.Walka.oznaczenie") })));
-  return w;
+  return zamianyNaPoczatek(jedenZGrupy(w));
 }
 
 /**
@@ -465,6 +467,41 @@ function zaznaczoneCele(aktor) {
     flankowanie: (t.actor?.stany?.flankowanie ?? 0) > 0,
     obrona: null, zastosowano: {}
   })).filter(c => c.aktor);
+}
+
+/** Czy cel ataku jest w tej chwili Zaskoczony albo traktowany jak Zaskoczony (napis przy nazwie celu na karcie). */
+function celZaskoczony(cel) {
+  const a = fromUuidSync(cel.aktor ?? "", { strict: false });
+  return !!a?.maStan && (!!cel.zZaskoczenia || zaskoczonyWObronie({ zaskoczenie: a.maStan("zaskoczenie"), oslepienie: a.maStan("oslepienie"),
+    niesasiedni: !!cel.niesasiedni, rozproszenie: a.maStan("rozproszenie") }));
+}
+
+/** Trzecie Oko (Strzyga) celu: nazwa źródła przycisku testu Hartu atakującego albo "". */
+function trzecieOkoCelu(cel) {
+  const s = (fromUuidSync(cel.aktor ?? "", { strict: false })?.system?.skrypty ?? []).find(x => x.skrypt === "trzecieOko");
+  return s ? s.zrodlo || s.nazwa || "" : "";
+}
+
+/**
+ * Nowy cel gotowej karty ataku w miejsce `stary` (menu czatu „Zmień cel na wskazany”, czat/poprawki-karty.mjs). Pula jest
+ * już rzucona, więc Celowanie, Odsłonięcie i odległość nic w niej nie zmieniają; od nowa liczy się tylko to, od czego
+ * zależy obrona: sąsiedztwo (Oślepienie), Zaskoczenie i Trzecie Oko.
+ * @param {Actor} aktor   atakujący
+ * @param {object} atak   dane ataku z karty
+ * @param {Token} zeton   wskazany żeton
+ */
+export function nowyCelAtaku(aktor, atak, stary, zeton) {
+  const zMapy = zaznaczoneCele(aktor).find(c => c.token === zeton.document.uuid);
+  const nowy = { ...zMapy, odsloniecie: 0, celowaniePrzed: 0 };
+  // Atak z Zaskoczenia: warunek wobec nowego celu. Gdy nie da się go ustalić (np. dała go zdolność), zostaje jak był.
+  if (stary?.zZaskoczenia) {
+    const { zaskoczenie } = polozenieAtaku(aktor, aktor.items.get(atak.itemId) ?? null, atak.bron, [nowy], null, { okazyjny: !!atak.efekty?.okazyjny });
+    nowy.zZaskoczenia = !zaskoczenie?.bez?.has(0);
+  }
+  nowy.zaskoczony = celZaskoczony(nowy);
+  const oko = trzecieOkoCelu(nowy);
+  if (oko) nowy.trzecieOko = oko;
+  return nowy;
 }
 
 /** Skrypty ataku na kilka celów na polach obok atakującego i obok siebie (Cięcie, Zamaszysty Atak). */
@@ -1141,6 +1178,7 @@ async function rzutAtaku(wspolne, cele, { szybki = false, polozenie = null, lini
       // niego (odpowiedzi graczy, gracze 3, docs/ODPOWIEDZI-GRACZY.md; czat/karty.mjs → wynikCelu).
       const kosciCelowania = kosciCelowaniaPuli(wybor.wiersze, wybor.kosci);
       if (kosciCelowania > 0) atak.kosciCelowania = kosciCelowania;
+      for (const c of cele) c.zaskoczony = celZaskoczony(c);
     },
     dodatki: { img: bron.img, ...(zdolnosc?.opis ? { opis: zdolnosc.opis } : {}), ...(zdolnosc?.obszar ? { obszar: zdolnosc.obszar } : {}), nakladanie, atak },
     dodatkoweRzuty: [miejsce]
@@ -1395,9 +1433,8 @@ function okazjeAtaku(aktor, cele, { koszt, okazyjny, zdolnosc = null }) {
   for (const c of cele) {
     c.celowaniePrzed = znajdzWpis(aktor.system.walka?.cele ?? [], c)?.poziom ?? 0;
     // Trzecie Oko (Strzyga): bez Celowania na celu przycisk testu Hartu na karcie ataku (czat/karty.mjs → trzecieOkoZKarty).
-    const oko = c.celowaniePrzed > 0 || !c.aktor ? null
-      : (fromUuidSync(c.aktor, { strict: false })?.system?.skrypty ?? []).find(x => x.skrypt === "trzecieOko");
-    if (oko) c.trzecieOko = oko.zrodlo || oko.nazwa || "";
+    const oko = c.celowaniePrzed > 0 ? "" : trzecieOkoCelu(c);
+    if (oko) c.trzecieOko = oko;
   }
   return okazje;
 }
@@ -1481,6 +1518,7 @@ export async function przekierujAtak(message, i) {
   if (sasiadujaZetony(obronca, t.document.uuid) === false) ui.notifications.warn(game.i18n.format("EL.Uwaga.przekierowanieNieObok", { cel: t.name }));
   const nowy = { token: t.document.uuid, aktor: t.actor.uuid, nazwa: t.name, img: t.document.texture.src,
     niesasiedni: false, odleglosc: null, odsloniecie: 0, obrona: null, zastosowano: {}, przekierowanyOd: cel.nazwa ?? obronca.name };
+  nowy.zaskoczony = celZaskoczony(nowy);
   await zmienKarte(message, { typ: "zastosowano", cel: i, klucz: "przekierowanie" });
   await zmienKarte(message, { typ: "dodajCel", cel: nowy });
   await naCzat(game.i18n.format("EL.Czat.przekierowanie", { nazwa: obronca.name, cel: t.name, zrodlo: cel.obrona.przekierowanie }), { aktor: obronca });
@@ -1659,17 +1697,19 @@ export async function bronSie(message, i, reakcja, { szybki = false } = {}) {
     atakujacy: { token: karta.token ?? "", aktor: karta.aktor }
   });
   if (!obrona) return;
+  // Cel mógł zostać podmieniony, gdy okno obrony było otwarte (czat/poprawki-karty.mjs).
+  if (kartaZWiadomosci(message)?.atak?.cele[i]?.aktor !== cel.aktor) return ui.notifications.warn(game.i18n.localize("EL.ZmianaCelu.juzInny"));
   // Odsłonięcie zdejmuje właściciel celu, bo to on odpowiada na atak.
   await zuzyjOdsloniecie(aktor, cel, i);
   // Rozproszenie zużywa tylko cel ataku; postać na linii strzału zachowuje znacznik.
   if (zuzywaRozproszenie(cel.linia)) await zuzyjRozproszenie(aktor);
-  await zmienKarte(message, { typ: "obrona", cel: i, obrona });
-  await poObronie(aktor, karta, { ...cel, obrona }, obrona.reakcja ?? reakcja, { wiadomosc: message.id, cel: i });
+  await zmienKarte(message, { typ: "obrona", cel: i, aktor: cel.aktor, obrona });
+  await poObronie(aktor, karta, { ...cel, obrona }, obrona.reakcja ?? reakcja, { wiadomosc: message.id, cel: i, obronca: cel.aktor });
 }
 
 /**
  * Skrypty atutów obrońcy po obronie: po udanym Parowaniu (atak chybił) wiadomość z przyciskiem „Nałóż” z efektem
- * atutu na atakującego (Wybicie: −2 kości Obrony do końca rundy). `odnosnik` ({wiadomosc, cel}): karta ataku, z której
+ * atutu na atakującego (Wybicie: −2 kości Obrony do końca rundy). `odnosnik` ({wiadomosc, cel, obronca}): karta ataku, z której
  * przycisk „Nałóż” liczy warunek na bieżąco (walka/efekty-czasowe.mjs). `poZmianie`: wynik odwróciła Kość Heroizmu,
  * więc pomija preparaty działające przy każdym ataku (ich wiadomość już jest).
  */
@@ -1707,6 +1747,6 @@ export async function poZmianieWyniku(message, przed, po) {
     const a = wynikCelu(przed, stary), b = wynikCelu(po, c);
     if (!a || !b || !!a.trafienie === !!b.trafienie) continue;
     const obronca = fromUuidSync(c.aktor, { strict: false });
-    if (obronca) await poObronie(obronca, po, c, c.obrona.reakcja, { wiadomosc: message.id, cel: i }, { poZmianie: true });
+    if (obronca) await poObronie(obronca, po, c, c.obrona.reakcja, { wiadomosc: message.id, cel: i, obronca: c.aktor }, { poZmianie: true });
   }
 }

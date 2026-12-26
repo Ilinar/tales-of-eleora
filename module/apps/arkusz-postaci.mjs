@@ -35,7 +35,7 @@ import { uuidSwiata, dodajTowarzysza, usunTowarzysza, bezWlasnosci, kosztWiezi, 
 import { ARCHETYP_TOWARZYSZY, FORMY_MAGII, KOMPENDIA_DO_WYBORU, WARUNKI_GDY } from "../config.mjs";
 import { zdarzenieUzycia } from "../rules/pamiec.mjs";
 import { brakiPoziomow } from "../rules/tworzenie.mjs";
-import { sprawdzaczWymagan, opisBrakuPoziomu } from "../postac/wymagania.mjs";
+import { sprawdzaczWymagan, opisBrakuPoziomu, odnosnikiWymagan } from "../postac/wymagania.mjs";
 import { PREPARATY_DO_RZUTU } from "../rules/rzut.mjs";
 import { daneObszarow, regionObszaru, zaznaczZetonyObszaru, nalozZObszaru, przedluzObszar, usunObszar, polozZKarty } from "../walka/obszary.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
@@ -263,7 +263,9 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
 
     const plemie = typ("plemie")[0] ?? null;
     const stan = typ("stan")[0] ?? null;
-    const archetypy = archetypyPostaci(aktor).map(w => this.#blokArchetypu(w));
+    const odnosniki = await odnosnikiWymagan();
+    const archetypy = archetypyPostaci(aktor).map(w => ({ ...this.#blokArchetypu(w),
+      archetypWymagania: odnosniki(w.archetyp?.system.wymagania), typWymagania: odnosniki(w.typ?.system.wymagania) }));
     const archetypyKrotko = archetypy.filter(b => b.typ).map(b => `${b.typ.system.archetyp} ${b.poziom} (${b.typ.name})`).join(", ");
 
     // Lista celów Celowania: żeton (jeśli jest) daje aktualną nazwę i Odsłonięcie; „dowolny cel” z celownikiem.
@@ -862,11 +864,13 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     if (!item) return;
     const opis = await foundry.applications.ux.TextEditor.implementation.enrichHTML(item.system.opis ?? "", { relativeTo: item });
     const info = infoPrzedmiotu(item);
+    const wymagania = item.system.wymagania
+      ? `<p><strong>${game.i18n.localize("EL.Atut.wymagania")}:</strong> ${(await odnosnikiWymagan())(item.system.wymagania)}</p>` : "";
     const cechy = item.type === "bron" ? await foundry.applications.handlebars.renderTemplate(
       `systems/${SYSTEM_ID}/templates/czat/cechy-broni.hbs`,
       { cechy: opisaneCechy({ rodzaje: item.system.rodzaje, progStanu: item.system.progStanu, zaciecie: item.system.progZaciecia }) }
     ) : "";
-    await naCzat(`<h3>${foundry.utils.escapeHTML(item.name)}</h3>${info ? `<p><em>${foundry.utils.escapeHTML(info)}</em></p>` : ""}${cechy}${opis}`,
+    await naCzat(`<h3>${foundry.utils.escapeHTML(item.name)}</h3>${info ? `<p><em>${foundry.utils.escapeHTML(info)}</em></p>` : ""}${wymagania}${cechy}${opis}`,
       { aktor: this.document, nakladanie: item.type === "bron" ? null : daneNakladania(this.document, item) });
   }
 

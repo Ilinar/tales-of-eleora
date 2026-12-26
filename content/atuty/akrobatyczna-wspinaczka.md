@@ -12,4 +12,4 @@ efekty:
 ---
 Twoja postać może używać Akrobatyki do wspinaczki.
 
-*W Foundry: okno testu Atletyki ma pozycję „Akrobatyczna Wspinaczka” z różnicą kości między Akrobatyką (ze Zręcznością) a Atletyką (z Siłą). Zaznacz ją, gdy się wspinasz.*
+*W Foundry: okno testu Atletyki ma pozycję „Akrobatyczna Wspinaczka”. Zaznacz ją, gdy się wspinasz: rzucasz wtedy Zręcznością i Akrobatyką zamiast Siłą i Atletyką.*

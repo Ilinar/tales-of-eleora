@@ -112,6 +112,7 @@ go nie stawia. Pozostałe mogą wymagać drobnych poprawek przy pierwszym użyci
 | `285-kaplan` | karta „Wezwania trwają” Kapłana i Zmrożenie, które rośnie najwyżej do 3 | MG, Gracz |
 | `290-obszary-arkana` | obszary Arkanów: kształty jak na stronie, „Nałóż” z położonego obszaru, „System nakłada sam”, Formuły Bryzara i Mokoszy, starsze kopie słów, gracz bez prawa tworzenia obszarów | MG, Gracz |
 | `295-obszary-emanacje` | obszary Dzikiej Magii: rozmiar bez Przesyceń i z jednym (Popiół, Żar, Kurz, Dzikie Cięcie), Pieśń tylko dla sojuszników, „System nakłada sam” przy obrażeniach | MG, Gracz |
+| `300-uwagi-014` | lewy i prawy klik na A i R, Bieg za Akcję, numery żetonów, znak Reakcji i jego ustawienie, wynik wpisany ręcznie, podmiana celu, „Zaskoczony”, Taniec Ostrzy, kości z Pocisku, odnośniki w wymaganiach | MG, Gracz |
 | `297-obszary-ksztalty` | Trójząb, Gwiazda, Błyskawica, Dłoń Bryzara, obszary iluzji, Emanacje z kilku części (Szpony Śmierci, Pęknięcie, Odpady, Moczary), kształty na heksach i bez siatki, pola obszaru w oknie przedmiotu; cały trwa ponad 15 minut, więc uruchamiaj po kilka kroków i na końcu „sprzątanie” | MG, Gracz |
 
 Pomocniki: `lib.mjs` (logowanie, kości, czat), `pom.mjs` (menu prawego przycisku, czekanie na stan), `pomoc-*.mjs`

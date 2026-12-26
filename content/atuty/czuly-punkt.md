@@ -11,4 +11,4 @@ efekty:
 ---
 Możesz walczyć wręcz za pomocą Medycyny.
 
-*W Foundry: okno testu i ataku Walką Wręcz ma pozycję „Czuły Punkt” z różnicą kości między Medycyną (z Intelektem) a Walką Wręcz. Gdy Medycyna daje więcej kości, pozycja jest już zaznaczona.*
+*W Foundry: okno testu i ataku Walką Wręcz ma pozycję „Czuły Punkt”. Gdy jest zaznaczona, rzucasz Intelektem i Medycyną zamiast atrybutem testu i Walką Wręcz. System zaznacza ją sam, gdy Medycyna daje więcej kości. Gdy ją odznaczysz, wróci zwykła pula.*

@@ -629,9 +629,10 @@ export const MAGIA = {
   ofiarowanie: 2,
   // Arkana: obrażenia za każdy brakujący sukces nieudanego Słowa Mocy; skutek Zerwania: 3 nieuniknione Fizyczne.
   // Słowa Żywiołów w jednej formule: bez atutu i z Mieszaniem Żywiołów (okno ostrzega ponad limit); Poza Granice
-  // (Wolni Magowie 10): Poziom niższy o 1 za każde tyle Wzmocnień; Własny Język: tyle sukcesów Kontrczarowania na 1 kość kary.
+  // (Wolni Magowie 10): Poziom niższy o 1 za każde tyle Wzmocnień; Własny Język: tyle sukcesów Kontrczarowania na 1 kość kary;
+  // Pocisk: kości w teście Alokacji za każde jego Wzmocnienie.
   arkana: { obrazeniaZaBrak: 1, zerwanie: { obrazenia: 3, typ: "fizyczne", nieuniknione: true },
-    slowaZywiolow: 1, slowaZywiolowMieszanie: 2, pozaGranice: 4, wlasnyJezyk: 2 },
+    slowaZywiolow: 1, slowaZywiolowMieszanie: 2, pozaGranice: 4, wlasnyJezyk: 2, kosciPocisku: 1 },
   // Wiara: Trudność każdej Doksologii; Świętokradztwo: 1 poziom Zmęczenia.
   wiara: { trudnoscDoksologii: 3, zerwanie: { stan: "zmeczenie", poziom: 1 } },
   // Dzika Magia: ile Przesyceń daje jedno Wzmocnienie (Dzika Emanacja, Dziki Mag 3); ile punktów Mocy zdejmuje jedno

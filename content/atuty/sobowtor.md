@@ -11,4 +11,4 @@ efekty:
 ---
 Gdy naśladujesz konkretną osobę, możesz używać Występów w miejsce testów Blefu.
 
-*W Foundry: okno testu Blefu ma pozycję „Sobowtór” z różnicą kości między Występami (z Intuicją) a Blefem (z Charyzmą). Zaznacz ją, gdy naśladujesz konkretną osobę.*
+*W Foundry: okno testu Blefu ma pozycję „Sobowtór”. Zaznacz ją, gdy naśladujesz konkretną osobę: rzucasz wtedy Intuicją i Występami zamiast Charyzmą i Blefem.*

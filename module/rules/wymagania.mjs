@@ -160,6 +160,67 @@ export function znaneNazwy({ atuty = [], typy = [], archetypy = [], plemiona = [
   };
 }
 
+/**
+ * Wpisy, do których prowadzą nazwy w wymaganiach. Zdolność z poziomu prowadzi do wpisu swojego typu albo archetypu.
+ * @param {object} listy  te same listy co w znaneNazwy; wpisy mają też `uuid`
+ * @returns {Record<string, {nazwa: string, uuid: string}[]>}
+ */
+export function adresyNazw({ atuty = [], typy = [], archetypy = [], plemiona = [], stany = [] } = {}) {
+  const a = l => l.map(x => ({ nazwa: x.nazwa, uuid: x.uuid }));
+  const zPoziomow = l => l.flatMap(x => [...(x.system?.poziomy ?? []), ...(x.system?.drogi ?? []).flatMap(d => d.poziomy ?? [])]
+    .filter(p => p.nazwa).map(p => ({ nazwa: p.nazwa, uuid: x.uuid })));
+  return { plemie: a(plemiona), stan: a(stany), typ: a(typy), archetyp: [...a(archetypy), ...a(typy)],
+    atut: [...a(atuty), ...zPoziomow(typy), ...zPoziomow(archetypy)] };
+}
+
+/** Wpis o tej nazwie: najpierw dokładnie taka, potem (`odmiana`) inna forma tej samej nazwy („Brązowy Mag”: „Brązowi Magowie”). */
+function wpisNazwy(lista, nazwa, odmiana) {
+  const n = normalizuj(nazwa);
+  if (!n) return null;
+  return lista.find(x => normalizuj(x.nazwa) === n) ?? (odmiana ? lista.find(x => podobneNazwy(x.nazwa, nazwa)) : null) ?? null;
+}
+
+const ODSTEPY_WYMAGAN = /(\s*[;,]\s*|\s+(?:lub|albo|bądź)\s+)/i;
+
+/**
+ * Tekst wymagań pocięty na części: nazwy znane systemowi mają `uuid` wpisu, reszta to zwykły tekst. Części złożone razem
+ * dają dokładnie ten sam tekst. Działa też przy zapisie, którego system nie umie sprawdzić („Archetyp – Mag, Czarownik”).
+ * @param {string} tekst
+ * @param {ReturnType<typeof adresyNazw>} adresy
+ * @returns {{tekst: string, uuid?: string}[]}
+ */
+export function czesciWymagan(tekst, adresy) {
+  const czesci = [];
+  let rodzajWczesniej = null;
+  for (const [nr, kawalek] of String(tekst ?? "").split(ODSTEPY_WYMAGAN).entries()) {
+    if (!kawalek) continue;
+    // Nieparzyste części podziału to same łączniki („; ”, „ lub ”).
+    if (nr % 2) {
+      if (kawalek.includes(";")) rodzajWczesniej = null;
+      czesci.push({ tekst: kawalek });
+      continue;
+    }
+    const m = /^((\S+?)(?:\s*[–—:-]\s*|\s+))(.+)$/u.exec(kawalek);
+    const jawny = m ? rodzajSlowa(m[2]) : null;
+    const rodzaj = (jawny ?? rodzajWczesniej ?? "atut").replace("atuty", "atut");
+    if (jawny) rodzajWczesniej = jawny;
+    const poczatek = jawny ? m[1] : "", nazwa = jawny ? m[3] : kawalek;
+    const lista = adresy?.[rodzaj] ?? [];
+    // Cała nazwa, a gdy takiej nie ma, jej początek („Mazari Drogi Skorpiona”, „Specjalizacja w broni Obuchowej i Tarczy”).
+    const konce = [...nazwa.matchAll(/\S+/g)].map(x => x.index + x[0].length).reverse();
+    let wpis = null, dlugosc = 0;
+    for (const [i, koniec] of konce.entries()) {
+      wpis = wpisNazwy(lista, nazwa.slice(0, koniec), i === 0);
+      if (wpis) { dlugosc = nazwa.slice(0, koniec).replace(/[\s–—:-]+$/u, "").length; break; }
+    }
+    if (!wpis) { czesci.push({ tekst: kawalek }); continue; }
+    if (poczatek) czesci.push({ tekst: poczatek });
+    czesci.push({ tekst: nazwa.slice(0, dlugosc), uuid: wpis.uuid });
+    if (dlugosc < nazwa.length) czesci.push({ tekst: nazwa.slice(dlugosc) });
+  }
+  return czesci;
+}
+
 /** Czy system zna nazwę z warunku (bez listy znanych nazw: zawsze tak). */
 function znany(w, znane) {
   if (w.rodzaj === "umiejetnosc") return !!kluczNazwy(w.nazwa, znane?.umiejetnosci ?? []);

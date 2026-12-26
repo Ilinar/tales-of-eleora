@@ -26,8 +26,8 @@
         {{#if archetyp}}<span data-item-id="{{archetyp.id}}"><a data-action="itemUsun" data-tooltip="EL.Archetyp.usunArchetyp"><i class="fa-solid fa-trash-can"></i></a></span>{{/if}}
       </span>
     </header>
-    {{#if archetyp.system.wymagania}}<p class="wskazowka">{{localize "EL.Atut.wymagania"}}: {{archetyp.system.wymagania}}</p>{{/if}}
-    {{#if typ.system.wymagania}}<p class="wskazowka">{{localize "EL.Atut.wymagania"}}: {{typ.system.wymagania}}</p>{{/if}}
+    {{#if archetyp.system.wymagania}}<p class="wskazowka">{{localize "EL.Atut.wymagania"}}: {{{archetypWymagania}}}</p>{{/if}}
+    {{#if typ.system.wymagania}}<p class="wskazowka">{{localize "EL.Atut.wymagania"}}: {{{typWymagania}}}</p>{{/if}}
     <div class="poziomy-kolumny">
       <div class="kolumna-poziomow">
         <h4>{{#if archetyp}}{{archetyp.name}}{{else}}{{localize "EL.Archetyp.archetyp"}}{{/if}}

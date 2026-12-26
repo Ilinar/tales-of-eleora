@@ -1421,7 +1421,8 @@ efekty:
   bojowej zamiast bojowej (Szkoła Dębu: szabla Bronią Ciężką to Siła + Broń Ciężka). Gdy opis atutu podaje wprost inny
   atrybut („Atrybut+Umiejętność”), wpisz go w polu `atrybut`. `rodzajBroni` (np. `palna`) i `nazwaBroni`
   (fragment nazwy, np. `Szabla`) zawężają efekt do ataku taką bronią; przy celu `atak` jedno z nich jest wymagane.
-  W oknie rzutu pojawia się pozycja z różnicą kości i opisem „rzut: Zręczność + Akrobatyka”. System zaznacza ją sam,
+  W oknie rzutu pojawia się pozycja z opisem „rzut: Zręczność + Akrobatyka”. Zaznaczona zastępuje zwykły atrybut
+  i umiejętność nowymi. System zaznacza ją sam,
   gdy daje więcej kości; przy `zawsze: false` gracz zaznacza ją sam, gdy warunek z opisu jest spełniony.
   `wOkrzyku: true`: pozycja jest tylko w oknie Okrzyku, a zwykłe testy tej umiejętności jej nie mają (Prawdziwy Muzyk:
   Występy zamiast Perswazji przy Okrzykach). Nie łączy się z bronią.

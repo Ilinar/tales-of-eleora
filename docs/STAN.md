@@ -8,7 +8,6 @@ Przed większą pracą dopisz tu wiersz, a po jej skończeniu usuń go. Inni zob
 
 | Kto | Co robi | Których plików to dotyczy |
 |---|---|---|
-| Ilinar (Claude) | Uwagi z testów wersji 0.14: akcje i reakcje na karcie, reakcja na żetonie, numery żetonów, poprawianie rzutu i celu na czacie, Taniec Ostrzy, Pocisk, klikalne wymagania | `module/czat/`, `module/walka/`, `module/apps/`, `module/documents/`, `templates/` |
 
 ## Co jest gotowe
 

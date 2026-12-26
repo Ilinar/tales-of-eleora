@@ -148,6 +148,9 @@
       "penetracja": "penetracja Pancerza",
       "przebicieUzyte": "przebicie {ile}",
       "odpornoscZmniejszona": "Odporność mniejsza o {ile}",
+      "zaskoczony": "Zaskoczony",
+      "zaskoczonyOpis": "Bez Uniku i Parowania, +1 obrażenie.",
+      "zaZaskoczenie": "za Zaskoczenie",
       "zaPrzebicie": "za przebicie ponad Pancerz",
       "miejsce": "Miejsce trafienia",
       "zaciecie": "Broń palna się zacięła (za mało sukcesów). Karta doliczyła dodatkowe Przeładowanie.",
@@ -499,6 +502,26 @@
         "5": { "nazwa": "Utrata Nogi", "skutek": "Kalectwo: Utrata Nogi." },
         "6": { "nazwa": "Śmierć", "skutek": "Postać umiera." }
       }
+    },
+    "Recznie": {
+      "menu": "Zmień wynik ręcznie",
+      "tytul": "Zmień wynik ręcznie",
+      "teraz": "{nazwa}. Kości: {kosci}, sukcesy: {sukcesy}.",
+      "kosci": "Liczba kości",
+      "sukcesy": "Liczba sukcesów",
+      "zKosci": "policz z kości",
+      "opis": "Gdy wpiszesz więcej kości, system rzuci brakujące. Gdy wpiszesz mniej, znikną ostatnie. Zostaw puste pole sukcesów, jeśli mają się policzyć z kości. Zadanych już obrażeń i rzuconego już zaklęcia ta zmiana nie cofa.",
+      "zmien": "Zmień wynik",
+      "naKarcie": "Zmieniono ręcznie. Przed zmianą kości: {kosci}, sukcesy: {sukcesy}."
+    },
+    "ZmianaCelu": {
+      "menu": "Zmień cel na wskazany",
+      "tytul": "Zmień cel",
+      "ktory": "Który cel zamienić na wskazany?",
+      "zmien": "Zmień cel",
+      "wskazJeden": "Wskaż klawiszem T jeden żeton, którego nie ma jeszcze na tej karcie.",
+      "juzInny": "Cel tego rzutu zmieniono, zanim obrona się skończyła, więc ta obrona się nie liczy. Zużytą Reakcję dodasz prawym klikiem na liczbie R.",
+      "zastosowano": "Na tym celu użyto już przycisku z karty (np. obrażeń albo stanu). Najpierw cofnij to prawym przyciskiem na napisie."
     },
     "Spor": {
       "hartOpis": "Hart przeciwnika −{ile}, gdy odpowiada Hartem",
@@ -1107,6 +1130,7 @@
     },
     "Arkana": {
       "formuly": "Formuły Arkanów",
+      "wzmocnieniaPocisku": "Wzmocnienia Pocisku",
       "powrotDoZdrowia": "{zrodlo}: Zamknięcie z {ile} Przebiciami leczy tyle punktów życia. Kliknij „Nałóż”.",
       "slowa": "Słowa Mocy",
       "nowaFormula": "Dodaj formułę z listy albo stwórz własną",
@@ -1389,6 +1413,7 @@
     "Atut": {
       "koszt": "Koszt (PD)",
       "wymagania": "Wymagania",
+      "wymaganiaOpisy": "Opisy wymagań",
       "paralizNaStarcie": "{zrodlo}: {nazwa} zaczyna walkę Unieruchomiony z Siłą {sila}.",
       "aktywna": "Atut działa",
       "aktywnaOpis": "Włącz albo wyłącz działanie atutu (efekty) bez usuwania go z karty",
@@ -1936,6 +1961,7 @@
       "wOkrzyku": "tylko w Okrzyku",
       "wOkrzykuOpis": "Zamiana pojawia się tylko w oknie Okrzyku, a nie w zwykłych testach tej umiejętności.",
       "zamianaUmiejetnosciOpis": "rzut: {atrybut} + {umiejetnosc}",
+      "zamianaReszta": "Różnica modyfikatorów i atutów",
       "atakOpis": "Przy jakim ataku działa efekt",
       "atakReakcji": { "brak": "zwykła reakcja", "okazyjny": "Atak Okazyjny", "wrecz": "Atak Wręcz za Reakcję", "dystans": "Atak Dystansowy za Reakcję", "opis": "Atak Okazyjny: przycisk otwiera okno ataku i zużywa Reakcję. Atak Wręcz albo Dystansowy za Reakcję: tak samo, ale atak nie liczy się jako Atak Okazyjny, a okno wyboru broni pokazuje tylko broń tego rodzaju." },
       "atak": { "kazdy": "każdy atak", "bezBroni": "bez broni", "bezBroniBialej": "bez broni białej (pięści, Kły, Szczypce, Łapa)", "wrecz": "wręcz", "dystans": "dystansowy", "okazyjny": "Atak Okazyjny", "celowanie": "zużywa Celowanie" },

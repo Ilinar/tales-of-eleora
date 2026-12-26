@@ -409,7 +409,7 @@ export function licznikiWTrackerze(app, html) {
     // Akcje widzi ten, kto może podejrzeć kartę; Reakcje wszyscy, gdy pozwala ustawienie świata (walka/znak-reakcji.mjs).
     const podglad = !!s?.akcje && c.actor.testUserPermission(game.user, "OBSERVER");
     li.querySelector(".eleora-liczniki")?.remove();
-    if (podglad || (s?.reakcje && widziReakcje())) {
+    if (podglad || (s?.reakcje && !c.token?.isSecret && widziReakcje())) {
       const el = document.createElement("div");
       el.className = "eleora-liczniki";
       const kl = v => (v < 0 ? "przekroczone" : v === 0 ? "zero" : "");

@@ -14,6 +14,7 @@ import { maCzasowy, BEZ_LICZBY, KONIEC_EFEKTU, bezLiczby as efektBezLiczby } fro
 import { scal, zmianaPola } from "../rules/sciezki.mjs";
 import { maPoczatek } from "../rules/poczatek.mjs";
 import { TYPY_RZECZY, nazwyRzeczy, znajdzWKompendiach } from "../postac/rozwoj.mjs";
+import { odnosnikiWymagan } from "../postac/wymagania.mjs";
 import { opcjeTestow } from "../walka/spor.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -201,6 +202,8 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
     const bojowe = Object.fromEntries(UMIEJETNOSCI_BOJOWE.map(k => [k, UMIEJETNOSCI[k]]));
     return Object.assign(ctx, item.type === "cecha" ? this.#poczatek() : {}, {
       item, s: item.system, typ: item.type, edytowalny: this.isEditable,
+      // Pod polem „Wymagania”: te same wymagania z odnośnikami do opisów.
+      wymaganiaOdnosniki: item.system.wymagania ? (await odnosnikiWymagan({ tylkoOdnosniki: true }))(item.system.wymagania) : "",
       [`typ_${item.type}`]: true,
       // Pusty atut i dopisek do nazwy działają przy dodaniu do postaci, więc na postaci ich pola są zbędne.
       naPostaci: item.parent instanceof Actor,

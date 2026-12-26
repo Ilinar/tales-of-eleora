@@ -11,7 +11,7 @@ await krok("obrona przed testem", async () => {
   let k = await rzut(gr, G, um(gr, G, "alchemia")); await li(mg, k.id).waitFor();
   const prz = await li(mg, k.id).locator(".spor button").allInnerTexts(); R.ok("MG: Odpowiedz + 4 przyciski obrony", eq(prz.map(x => x.trim().toLowerCase()), ["odpowiedz", "obrona", "unik", "parowanie", "bez obrony"]), prz);
   R.ok("gracz nie ma przycisków celu", await li(gr, k.id).locator(".spor button:visible").count() === 0);
-  await li(mg, k.id).screenshot({ path: OUT + "71-spor-czeka.png" });
+  await li(mg, k.id).screenshot({ path: OUT + "71-spor-czeka.png" }).catch(() => {});
   await klik(mg, k.id, "[data-akcja=sporObrona][data-reakcja=unik]"); await mg.locator(".eleora-okno-testu button[data-action=ok]").click();
   let o = await az(async () => { const x = await kartaId(mg, k.id); return x.k.spor.cele[0].odpowiedz && x; });
   R.ok("Unik: wynik na karcie, Reakcja −1", /Unik/.test(o.html) && /Wygrywa/i.test(o.html) && (await akt(mg, W)).R === 0, [o.html.slice(0, 300), o.k.spor.cele[0].odpowiedz]);
@@ -19,9 +19,9 @@ await krok("obrona przed testem", async () => {
   // Kość Heroizmu obrońcy zmienia wynik
   const przed = o.k.spor.cele[0].odpowiedz.sukcesy, ob = await karta(mg, W);
   await mg.evaluate(W => canvas.tokens.placeables.find(t => t.name === W).actor.update({ "system.heroizm.wartosc": 1 }), W);
-  await klik(mg, ob.id, "[data-akcja=heroizm]"); const po = await az(async () => { const s = (await kartaId(mg, k.id)).k.spor.cele[0].odpowiedz.sukcesy; return s > przed && s; });
+  await menu(mg, ob.id, "Użyj Kości Heroizmu"); const po = await az(async () => { const s = (await kartaId(mg, k.id)).k.spor.cele[0].odpowiedz.sukcesy; return s > przed && s; });
   R.ok("Kość Heroizmu obrońcy poprawia wynik na karcie testu", po === przed + 3, [przed, po]);
-  await li(mg, k.id).screenshot({ path: OUT + "71-spor-wynik.png" });
+  await li(mg, k.id).screenshot({ path: OUT + "71-spor-wynik.png" }).catch(() => {});
   await mg.evaluate(W => canvas.tokens.placeables.find(t => t.name === W).actor.ustawStan("zaskoczenie", 1), W); await reset();
   k = await rzut(gr, G, um(gr, G, "alchemia")); await li(mg, k.id).waitFor(); await klik(mg, k.id, "[data-akcja=sporObrona][data-reakcja=parowanie]"); await czekaj(900);
   R.ok("Zaskoczony: bez Parowania", !(await kartaId(mg, k.id)).k.spor.cele[0].odpowiedz && (await akt(mg, W)).R === 1 && await mg.locator(".eleora-okno-testu").count() === 0);
@@ -36,16 +36,16 @@ await krok("menu: test z testem", async () => {
   await reset(); await cel(gr); await cel(mg); await kosci(gr, [6, 6, 1]); await kosci(mg, [6, 1, 1]);
   const k1 = await rzut(gr, G, um(gr, G, "atletyka")), k2 = await rzut(mg, W, um(mg, W, "akrobatyka")); await li(gr, k2.id).waitFor(); await li(mg, k1.id).waitFor();
   const p1 = await menu(mg, k1.id, "Rozpocznij test sporny"); R.ok("menu: „Rozpocznij”", p1.includes("Rozpocznij test sporny") && !p1.includes("Broń się tym testem"), p1);
-  R.ok("wiadomość wyróżniona", await li(mg, k1.id).evaluate(e => e.classList.contains("eleora-spor-start"))); await li(mg, k1.id).screenshot({ path: OUT + "71-start.png" });
+  R.ok("wiadomość wyróżniona", await li(mg, k1.id).evaluate(e => e.classList.contains("eleora-spor-start"))); await li(mg, k1.id).screenshot({ path: OUT + "71-start.png" }).catch(() => {});
   const p2 = await menu(mg, k2.id, "Przerwij test sporny"); R.ok("menu drugiego: „Broń się” i „Przerwij”", p2.includes("Broń się tym testem") && p2.includes("Przerwij test sporny"), p2);
   R.ok("przerwanie gasi wyróżnienie", !(await li(mg, k1.id).evaluate(e => e.classList.contains("eleora-spor-start"))));
   // gracz łączy swój rzut z cudzym: wykonuje MG przez gniazdo
   await menu(gr, k1.id, "Rozpocznij test sporny"); await menu(gr, k2.id, "Broń się tym testem");
   const o = await az(async () => { const x = await kartaId(gr, k1.id); return x.k.spor?.cele[0]?.odpowiedz && x; }); const s1 = 2 * 0 + (o?.k.wyniki ?? []).length;
   R.ok("wynik na pierwszej karcie", /Wygrywa T7 Gracz/i.test(o?.html ?? "") && /Akrobatyka/.test(o.html), [o?.html.slice(0, 260), s1]);
-  await gr.evaluate(G => canvas.tokens.placeables.find(t => t.name === G).actor.update({ "system.heroizm.wartosc": 5 }), G); const pz = o.html; await klik(gr, k1.id, "[data-akcja=heroizm]");
+  await gr.evaluate(G => canvas.tokens.placeables.find(t => t.name === G).actor.update({ "system.heroizm.wartosc": 5 }), G); const pz = o.html; await menu(gr, k1.id, "Użyj Kości Heroizmu");
   const h = await az(async () => { const x = (await kartaId(gr, k1.id)).html; return x !== pz && /Heroizm/.test(x) && x; }); R.ok("Kość Heroizmu inicjatora zmienia przewagę", h && h.match(/Przewaga: (\d+)/i)?.[1] !== pz.match(/Przewaga: (\d+)/i)?.[1], [pz.match(/Przewaga: \d+/i)?.[0], h && h.match(/Przewaga: \d+/i)?.[0]]);
-  await li(gr, k1.id).screenshot({ path: OUT + "71-menu-wynik.png" });
+  await li(gr, k1.id).screenshot({ path: OUT + "71-menu-wynik.png" }).catch(() => {});
 });
 await krok("menu: atak z Unikiem", async () => {
   await reset(); await kosci(gr, [6]); await kosci(mg, [6, 1, 1, 1, 1, 1, 1, 1, 1]);
@@ -54,7 +54,7 @@ await krok("menu: atak z Unikiem", async () => {
   const o = await az(async () => { const x = await kartaId(mg, k1.id); return x.k.atak.cele[0]?.obrona && x; });
   R.ok("atak bez celu + Unik: trafienie i obrażenia", /Trafienie/i.test(o?.html ?? "") && /Zadaj obrażenia/i.test(o.html), o?.html.slice(0, 300)); R.ok("Reakcja tylko raz", r0 && (await akt(mg, W)).R === 0);
   const hp = (await akt(mg, W)).hp; await klik(mg, k1.id, "[data-akcja=obrazenia]"); R.ok("obrażenia zadane celowi", await az(async () => (await akt(mg, W)).hp < hp), [hp, (await akt(mg, W)).hp]);
-  await li(mg, k1.id).screenshot({ path: OUT + "71-atak.png" });
+  await li(mg, k1.id).screenshot({ path: OUT + "71-atak.png" }).catch(() => {});
 });
 await krok("Precyzja", async () => {
   await reset(); await mg.evaluate(async G => { const a = game.actors.getName(G); await a.update({ "system.modDomyslne.precyzja": 3, "system.walka.cele": [] }); await a.createEmbeddedDocuments("Item", [{ name: "Próbna szabla", type: "bron", system: { zalozona: true, umiejetnosc: "bronLekka", atrybut: "zrecznosc", obrazenia: 3, reakcje: "Precyzja" } }]); }, G);

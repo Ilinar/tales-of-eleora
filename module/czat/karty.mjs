@@ -4,7 +4,7 @@
  * wiadomości albo, przez socket, aktywny MG.
  */
 import { SYSTEM_ID, CZESCI_CIALA } from "../config.mjs";
-import { ocenTest, odmianaSukcesow } from "../rules/wynik.mjs";
+import { ocenTest, odmianaSukcesow, zmienLiczbeKosci } from "../rules/wynik.mjs";
 import { efektOkrzyku } from "../rules/magia.mjs";
 import { rozstrzygnijAtak, rozstrzygnijSpor } from "../rules/starcie.mjs";
 import { policzObrazenia, stanyZBroni, stanyZAtutow, polaczStany, penetracjaZPrzebic } from "../rules/obrazenia.mjs";
@@ -37,7 +37,8 @@ export function kartaZWiadomosci(message) {
 
 /**
  * Ocena karty: kości testu razem z kośćmi ze Wsparcia; krytyczna porażka wspierającego oblewa test.
- * Sukcesy spoza kości: Heroizm (`dodatkowe`) i automatyczne (`auto`, np. okrzyk).
+ * Sukcesy spoza kości: Heroizm (`dodatkowe`), automatyczne (`auto`, np. okrzyk) i różnica do sukcesów wpisanych ręcznie
+ * (`korekta`; ujemna wyklucza krytyczny sukces).
  * `nrCelu`: karta ataku jednym testem na kilka celów liczy wobec celu 2+ pulę bez kości z Celowania pierwszego celu
  * (`atak.kosciCelowania`, ostatnie kości puli; rules/celowanie.mjs → wynikiWobecCelu).
  */
@@ -45,8 +46,8 @@ export function ocenKarte(karta, nrCelu = 0) {
   const wsparcie = karta.wsparcie ?? [];
   return ocenTest({
     wyniki: [...wynikiWobecCelu(karta.wyniki, karta.atak?.kosciCelowania, nrCelu), ...wsparcie.flatMap(w => w.wyniki)], trudnosc: karta.trudnosc,
-    dodatkowe: (Number(karta.dodatkowe) || 0) + (Number(karta.auto) || 0),
-    prog: karta.prog ?? 4, krytycznySukces: karta.krytycznySukces, porazkaWsparcia: wsparcie.some(w => w.krytyczna)
+    dodatkowe: (Number(karta.dodatkowe) || 0) + (Number(karta.auto) || 0) + (Number(karta.korekta) || 0),
+    prog: karta.prog ?? 4, krytycznySukces: karta.krytycznySukces && !(karta.korekta < 0), porazkaWsparcia: wsparcie.some(w => w.krytyczna)
   });
 }
 
@@ -292,6 +293,7 @@ function kontekst(karta) {
   const prog = karta.prog ?? 4;
   const ctx = {
     karta, ocena,
+    recznieOpis: karta.recznie ? game.i18n.format("EL.Recznie.naKarcie", karta.recznie) : "",
     sukcesySlowo: slowoSukces(ocena.sukcesy), heroizmSlowo: slowoSukces(karta.dodatkowe ?? 0),
     // Podpis wydanych kości: Heroizmu, Brawury i Łez Svara osobno.
     kosciDodatkowe: [karta.heroizm && game.i18n.format("EL.Karta.kosciHeroizmu", { ile: karta.heroizm }),
@@ -348,17 +350,21 @@ function kontekst(karta) {
         const wynik = wynikCelu(karta, cel, ocena);
         // Cel 2+ ataku jednym testem: kości z Celowania pierwszego celu się nie liczą (odpowiedzi graczy, gracze 3).
         const bezKosci = i > 0 && !(cel.linia && karta.atak.efekty?.linia) ? karta.wyniki.length - wynikiWobecCelu(karta.wyniki, karta.atak.kosciCelowania, i).length : 0;
+        // Zaskoczony: po obronie stan z chwili obrony (od niego zależy +1 obrażenie), wcześniej z chwili ataku.
+        const zaskoczony = !cel.linia && !!(cel.obrona ?? cel).zaskoczony;
         return {
-          ...cel, i, wynik,
+          ...cel, i, wynik, zaskoczony,
           bezKosciCelowania: bezKosci ? game.i18n.format("EL.Karta.bezKosciCelowania", { ile: bezKosci, sukcesy: ocenKarte(karta, i).sukcesy }) : "",
           bezParowania: b.bezParowania,
           obszarowy: !!b.obszarowy && !cel.linia,
-          obrazeniaOpis: wynik?.obrazenia?.map(o => ({
+          obrazeniaOpis: wynik?.obrazenia?.map((o, nr) => ({
             ...o,
+            // Pierwsza pozycja trafienia to główne obrażenia: tylko do nich dochodzi +1 za Zaskoczenie (wynikCelu).
+            zZaskoczenia: zaskoczony && wynik.trafienie && nr === 0,
             nazwa: game.i18n.localize(`EL.Obrazenia.${o.typDocelowy}`),
             // Osobna pozycja z atutu (Wyrwanie): podpis przed liczbą.
             zrodloNazwa: o.zrodlo ? game.i18n.localize(`EL.Karta.zrodloObrazen.${o.zrodlo}`) : "",
-            bazoweOpis: o.surowe - (o.zNadwyzki ?? 0) - (o.dodatekAtutu ?? 0),
+            bazoweOpis: o.surowe - (o.zNadwyzki ?? 0) - (o.dodatekAtutu ?? 0) - (zaskoczony && wynik.trafienie && nr === 0 ? 1 : 0),
             redukcjaNazwa: o.typ === "fizyczne" ? "EL.Pancerz.nazwa" : "EL.Odpornosc"
           })),
           stanyOpis: wynik?.stany?.map(s => ({
@@ -434,9 +440,22 @@ const OPERACJE = {
     else if (lza) karta.lzy = (karta.lzy ?? 0) + 1;
     else karta.heroizm = (karta.heroizm ?? 0) + 1;
   },
-  /** Wynik obrony celu. Liczy się pierwsza obrona (druga mogła czekać w otwartym oknie). */
-  obrona(karta, { cel, obrona }) {
-    karta.atak.cele[cel].obrona ??= obrona;
+  /**
+   * Wynik wpisany ręcznie (czat/poprawki-karty.mjs): liczba kości, a gdy podano `sukcesy`, także liczba sukcesów.
+   * Karta pamięta wynik sprzed pierwszej zmiany (`recznie`).
+   */
+  recznie(karta, { kosci, nowe = [], sukcesy = null }) {
+    karta.recznie ??= { kosci: karta.wyniki.length, sukcesy: ocenKarte(karta).sukcesy };
+    const z = zmienLiczbeKosci(karta.wyniki, kosci, nowe, karta.atak?.kosciCelowania ?? 0);
+    karta.wyniki = z.wyniki;
+    if (karta.atak?.kosciCelowania) karta.atak.kosciCelowania = z.zCelowania;
+    karta.korekta = 0;
+    if (sukcesy !== null) karta.korekta = Math.max(0, Number(sukcesy) || 0) - ocenKarte(karta).sukcesy;
+  },
+  /** Wynik obrony celu. Liczy się pierwsza obrona (druga mogła czekać w otwartym oknie), i tylko postaci `aktor`, która nadal jest tym celem. */
+  obrona(karta, { cel, aktor, obrona }) {
+    const c = karta.atak.cele[cel];
+    if (!aktor || c.aktor === aktor) c.obrona ??= obrona;
   },
   /** Heroizm obrońcy dopisany do obrony na karcie ataku. */
   obronaPlus(karta, { cel, sukcesy, z }) {
@@ -450,8 +469,9 @@ const OPERACJE = {
     (karta.wsparcie ??= []).push({ nazwa, sukcesy, wyniki, krytyczna });
   },
   /** Wynik odpowiedzi przeciwnika w teście spornym. `test`: czym odpowiedział, gdy nie testem z karty (np. Unik). */
-  spor(karta, { cel, sukcesy, wiadomosc, test }) {
-    karta.spor.cele[cel].odpowiedz ??= { sukcesy, wiadomosc, test };
+  spor(karta, { cel, aktor, sukcesy, wiadomosc, test }) {
+    const c = karta.spor.cele[cel];
+    if (!aktor || c.aktor === aktor) c.odpowiedz ??= { sukcesy, wiadomosc, test };
   },
   /** Heroizm przeciwnika dopisany do jego odpowiedzi na karcie sporu. */
   sporPlus(karta, { cel, sukcesy, z }) {
@@ -549,12 +569,12 @@ async function zapiszOperacje({ wiadomosc, op }) {
   OPERACJE[op.typ](karta, op);
   const roznica = dopiszDoCiaglego(karta, op);
   await zapiszKarte(message, karta);
-  if (op.typ === "heroizm") await odblokujZaciecie(karta, sukcesyPrzed);
+  if (["heroizm", "recznie"].includes(op.typ)) await poprawZaciecie(karta, sukcesyPrzed);
   if (roznica) await zmienSumeCiaglego(karta, roznica);
 }
 
 /**
- * Próba testu ciągłego, której sukcesy zmieniły się po rzucie (Kość Heroizmu, Wsparcie): karta dopisuje różnicę
+ * Próba testu ciągłego, której sukcesy zmieniły się po rzucie (Kość Heroizmu, Wsparcie, wynik ręczny): karta dopisuje różnicę
  * (rules/ciagly.mjs → doliczPoZmianie). Zwraca, o ile zmienić sumę przedmiotu. Cofnięta próba i próba po „Zacznij od
  * nowa” niczego nie dopisują.
  */
@@ -574,15 +594,19 @@ export async function zmienSumeCiaglego(karta, roznica, { proby = 0 } = {}) {
 }
 
 /**
- * Kość Heroizmu po strzale podniosła sukcesy z poniżej progu zacięcia do progu: ten strzał jednak nie zaciął broni.
- * Tylko karta, która przekroczyła próg (inna karta nie zdejmie zacięcia z późniejszego strzału).
+ * Kość Heroizmu albo wynik ręczny po strzale podniosły sukcesy z poniżej progu zacięcia do progu: ten strzał jednak nie
+ * zaciął broni. Wynik ręczny może też zejść poniżej progu: broń, której nie naładowano od strzału, się zacina. Tylko karta, która przekroczyła próg (inna karta nie zdejmie zacięcia z późniejszego strzału).
  * Działa u właściciela wiadomości albo u MG.
  */
-async function odblokujZaciecie(karta, sukcesyPrzed) {
+async function poprawZaciecie(karta, sukcesyPrzed) {
   const b = karta.atak?.bron;
-  if (!b?.zaciecie || !b.id || sukcesyPrzed >= b.zaciecie || ocenKarte(karta).sukcesy < b.zaciecie) return;
+  if (!b?.zaciecie || !b.id) return;
+  const przed = sukcesyPrzed < b.zaciecie, po = ocenKarte(karta).sukcesy < b.zaciecie;
+  if (przed === po) return;
   const item = (await fromUuid(karta.aktor))?.items.get(b.id);
-  if (item?.isOwner && item.system.zacieta) await item.update({ "system.zacieta": false });
+  if (!item?.isOwner || !!item.system.zacieta === po) return;
+  if (po && (!b.sledziLadowanie || item.system.naladowanie > 0)) return;
+  await item.update({ "system.zacieta": po });
 }
 
 /** Zmień kartę: lokalnie, jeśli użytkownik jest właścicielem wiadomości, inaczej przez MG. */
@@ -1036,31 +1060,42 @@ export async function uzyjHeroizmu(message, { brawura = false, lza = false } = {
   }
   const sukcesy = aktor.system.atrybuty.wola.pula;
   await aktor.update({ [wydatek.pole]: wydatek.wartosc });
+  await zmienWynik(message, { typ: "heroizm", sukcesy, brawura, lza });
+}
+
+/**
+ * Zmień wynik rzutu z tej karty (`op`: `heroizm` albo `recznie`) razem ze wszystkim, co od niego zależy: obroną na karcie
+ * ataku, odpowiedzią w teście spornym i nieudaną Inkantacją. Zadanych już obrażeń nie przelicza.
+ */
+export async function zmienWynik(message, op) {
+  const karta = kartaZWiadomosci(message);
+  const nowa = foundry.utils.deepClone(karta);
+  OPERACJE[op.typ](nowa, op);
+  const [ocenaPrzed, ocenaPo] = [ocenKarte(karta), ocenKarte(nowa)];
+  const sukcesy = ocenaPo.sukcesy - ocenaPrzed.sukcesy;
   // Karta ataku przed zmianą i po niej (liczona tu, bo zapis może iść przez MG): odwrócone trafienie wysyła
   // jeszcze raz wiadomości obrońcy zależne od wyniku (Wybicie, Ropucha).
-  let atakMsg = null, op = null;
-  if (karta.atak) { atakMsg = message; op = { typ: "heroizm", sukcesy, brawura, lza }; }
+  let atakMsg = null, opAtaku = null;
+  if (karta.atak) { atakMsg = message; opAtaku = op; }
   else if (karta.odpowiedz && !karta.odpowiedz.spor) {
     atakMsg = game.messages.get(karta.odpowiedz.wiadomosc) ?? null;
-    op = { typ: "obronaPlus", cel: karta.odpowiedz.cel, sukcesy, z: message.id };
+    opAtaku = { typ: "obronaPlus", cel: karta.odpowiedz.cel, sukcesy, z: message.id };
   }
   const przed = atakMsg && kartaZWiadomosci(atakMsg);
-  await zmienKarte(message, { typ: "heroizm", sukcesy, brawura, lza });
+  await zmienKarte(message, op);
   // Nieudana Inkantacja: dodatkowe sukcesy cofają skutki porażki (walka/heroizm-magii.mjs).
   if (message.getFlag(SYSTEM_ID, "porazkaMagii")) {
-    const po = foundry.utils.deepClone(karta);
-    OPERACJE.heroizm(po, { sukcesy, brawura, lza });
     const { dokonczMagie } = await import("../walka/heroizm-magii.mjs");
-    await dokonczMagie(message, ocenKarte(karta), ocenKarte(po));
+    await dokonczMagie(message, ocenaPrzed, ocenaPo);
   }
-  // Heroizm na karcie obrony podnosi też obronę na karcie ataku.
-  if (karta.odpowiedz) {
+  // Zmiana na karcie obrony zmienia też obronę na karcie ataku.
+  if (karta.odpowiedz && sukcesy) {
     const atak = game.messages.get(karta.odpowiedz.wiadomosc);
     if (atak) await zmienKarte(atak, { typ: karta.odpowiedz.spor ? "sporPlus" : "obronaPlus", cel: karta.odpowiedz.cel, sukcesy, z: message.id });
   }
   if (przed?.atak) {
     const po = foundry.utils.deepClone(przed);
-    OPERACJE[op.typ](po, op);
+    OPERACJE[opAtaku.typ](po, opAtaku);
     const { poZmianieWyniku } = await import("../walka/atak.mjs");
     await poZmianieWyniku(atakMsg, przed, po);
   }

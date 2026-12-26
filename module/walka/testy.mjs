@@ -1,11 +1,11 @@
 /** Testy: umiejętności, atrybutu, Specjalne Rzuty, Odpoczynek. Wspólny przebieg: okno → rzut → karta czatu. */
 import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, STATYSTYKI_TESTU } from "../config.mjs";
-import { zrodlaTestu, zrodlaZeStanow, zakresyTestu } from "../rules/pule.mjs";
+import { zrodlaTestu, zrodlaZeStanow, zakresyTestu, rozpiszZamiane, zamianyNaPoczatek } from "../rules/pule.mjs";
 import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { rzucPula } from "./rzut.mjs";
 import { utworzKarte, ocenKarte } from "../czat/karty.mjs";
 import { wierszePuliZAtutow, zamianyAtrybutu, puleAtrybutow, puleIPoziomy, wierszeHartuZAtutow, karaHartu, zamianyUmiejetnosciZAtutow,
-  wierszeTrudnosciZAtutow, trudnoscPoAtutach, napisTrudnosci, karaCiemnosci, wlaczWarunki } from "../rules/atuty.mjs";
+  wierszeTrudnosciZAtutow, trudnoscPoAtutach, napisTrudnosci, karaCiemnosci, wlaczWarunki, jedenZGrupy } from "../rules/atuty.mjs";
 import { celeSporu, kluczTestu, nazwaTestu, opcjeTestow, testZKlucza } from "./spor.mjs";
 import { testyCiagleNa } from "../rules/ciagly.mjs";
 import { odnowPoOdpoczynku, wierszLzySzczescia, wydajZasob } from "../rules/heroizm.mjs";
@@ -57,7 +57,11 @@ export function wierszeTestu(aktor, { atrybut, umiejetnosc = null, statystyka = 
     globalny: s.modyfikatory.globalny
   });
   wiersze.push(...wierszeStanow(aktor, zakresyTestu(ATRYBUTY[atrybut].grupa, umiejetnosc)));
-  if (umiejetnosc) wiersze.push(...wierszeBonusow(aktor, umiejetnosc));
+  if (umiejetnosc) {
+    // Atrybut, umiejętność i jej Bonus: te wiersze wyłącza zamiana umiejętności z atutu.
+    for (const w of wiersze.slice(0, s.umiejetnosci[umiejetnosc].bonus ? 3 : 2)) w.zastepowany = true;
+    wiersze.push(...wierszeBonusow(aktor, umiejetnosc));
+  }
   // Ciemność utrudnia też wypatrywanie (zasady, „Ciemność”), gdy szukany cel jest w ciemności: do zaznaczenia.
   // Atut może zdjąć albo zmniejszyć karę (Nocny Łowca, Srebrnooki).
   if (umiejetnosc === "percepcja") {
@@ -70,7 +74,7 @@ export function wierszeTestu(aktor, { atrybut, umiejetnosc = null, statystyka = 
     wiersze.push(...wierszeZamianyAtrybutu(s.atuty ?? [], { umiejetnosc, atrybut, pule }));
     wiersze.push(...wierszeZamianyUmiejetnosci(aktor, { umiejetnosc, atrybut }));
   }
-  return wiersze;
+  return zamianyNaPoczatek(jedenZGrupy(wiersze));
 }
 
 /** Kości z atutów w teście (efekty `pula` z podanymi celami), z warunkami, które system sprawdza sam. */
@@ -99,8 +103,9 @@ export function wierszeTestuOkrzykuBestii(aktor) {
 }
 
 /**
- * Inna umiejętność zamiast zwykłej z atutów (efekt „zamianaUmiejetnosci”) jako wiersze okna: różnica puli z opisem
- * „rzut: Zręczność + Akrobatyka”. Pula liczy atrybut, umiejętność z bonusem, modyfikator grupy, kości z atutów dla
+ * Inna umiejętność zamiast zwykłej z atutów (efekt „zamianaUmiejetnosci”) jako wiersze okna: przełącznik z opisem
+ * „rzut: Zręczność + Akrobatyka” i wiersze nowego atrybutu i umiejętności, które zastępują zwykłe
+ * (rules/pule.mjs → rozpiszZamiane). Pula liczy atrybut, umiejętność z bonusem, modyfikator grupy, kości z atutów dla
  * tego atrybutu i umiejętności oraz (w teście, nie w ataku) stany zależne od grupy atrybutu. Używa jej też okno ataku
  * (walka/atak.mjs) z `bron`: wtedy działają też efekty z celem „atak” i zawężeniem do broni.
  */
@@ -113,9 +118,17 @@ export function wierszeZamianyUmiejetnosci(aktor, { umiejetnosc, atrybut, bron =
     + (Number(modGrupy(aktor, atr).wartosc) || 0) + suma(wierszePuliZAtutow(atuty, [atr, um], pule))
     + (bron ? 0 : suma(wierszeStanow(aktor, zakresyTestu(ATRYBUTY[atr].grupa, um))));
   const L = k => game.i18n.localize(k);
-  return zamianyUmiejetnosciZAtutow(atuty, { umiejetnosc, atrybut, bron, pula, wOkrzyku }).map(w => ({
-    ...w, opis: game.i18n.format("EL.Atut.zamianaUmiejetnosciOpis", { atrybut: L(ATRYBUTY[w.atrybut].etykieta), umiejetnosc: L(UMIEJETNOSCI[w.umiejetnosc].etykieta) })
-  }));
+  const poziom = um => Number(s.umiejetnosci?.[um]?.poziom) || 0, bonus = um => Number(s.umiejetnosci?.[um]?.bonus) || 0;
+  return zamianyUmiejetnosciZAtutow(atuty, { umiejetnosc, atrybut, bron, pula, wOkrzyku }).flatMap((w, i) => {
+    const nazwa = L(UMIEJETNOSCI[w.umiejetnosc].etykieta);
+    const opis = game.i18n.format("EL.Atut.zamianaUmiejetnosciOpis", { atrybut: L(ATRYBUTY[w.atrybut].etykieta), umiejetnosc: nazwa });
+    return rozpiszZamiane({ ...w, opis }, {
+      klucz: `${umiejetnosc}:${wOkrzyku ? "okrzyk" : "test"}:${i}`, zwykla: (pule[atrybut] ?? 0) + poziom(umiejetnosc) + bonus(umiejetnosc),
+      atrybut: { etykieta: ATRYBUTY[w.atrybut].etykieta, wartosc: pule[w.atrybut] ?? 0 },
+      umiejetnosc: { etykieta: `${nazwa} (${w.etykieta})`, wartosc: poziom(w.umiejetnosc) },
+      bonus: { etykieta: "EL.Test.bonusUmiejetnosci", wartosc: bonus(w.umiejetnosc) },
+      reszta: L("EL.Atut.zamianaReszta") });
+  });
 }
 
 /**

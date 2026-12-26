@@ -9,6 +9,6 @@ Pocisk to najprostsza forma projekcji, polegająca na dostarczenia zaklęcia do 
 
 **Wzmocnienie:** Za każde wzmocnienie Pocisku, otrzymujesz bonus 1 kostki w teście Alokacji.
 
-*W Foundry: kości za Wzmocnienia Pocisku dopisz w oknie testu Alokacji w polu „Dodatkowe kości”.*
+*W Foundry: okno testu Alokacji samo dodaje pozycję „Wzmocnienia Pocisku”: 1 kość za każde Wzmocnienie Pocisku w tej formule.*
 
 Źródło: Postać, część „Magia Arkanów”.

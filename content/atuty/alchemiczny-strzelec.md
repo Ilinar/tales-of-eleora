@@ -11,4 +11,4 @@ efekty:
 ---
 Gdy używasz broni palnej, możesz nią atakować za pomocą Alchemii.
 
-*W Foundry: okno ataku bronią palną ma pozycję „Alchemiczny Strzelec” z różnicą kości między Alchemią (z Intelektem) a zwykłą pulą ataku tej broni. Gdy Alchemia daje więcej kości, pozycja jest już zaznaczona.*
+*W Foundry: okno ataku bronią palną ma pozycję „Alchemiczny Strzelec”. Gdy jest zaznaczona, rzucasz Intelektem i Alchemią zamiast atrybutem i umiejętnością tej broni. System zaznacza ją sam, gdy Alchemia daje więcej kości. Gdy ją odznaczysz, wróci zwykła pula.*

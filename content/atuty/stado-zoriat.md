@@ -15,4 +15,4 @@ Wybierając tę cechę, postać gracza staje się członkiem jednego z najwięks
 
 Zoriaci nigdy nie biegną na oślep – zawsze najpierw dokładnie przyglądają się swojej drodze, wykorzystując jej ukształtowanie na swoją korzyść. Zamiast na Bieganie możesz rzucać na Percepcję w testach poruszania się.
 
-*W Foundry: okno testu Biegania ma pozycję „Stado Zoriat” z różnicą kości między Percepcją (z Intuicją) a Bieganiem (z Krzepą). Gdy Percepcja daje więcej kości, pozycja jest już zaznaczona.*
+*W Foundry: okno testu Biegania ma pozycję „Stado Zoriat”. Gdy jest zaznaczona, rzucasz Intuicją i Percepcją zamiast Krzepą i Bieganiem. System zaznacza ją sam, gdy Percepcja daje więcej kości. Gdy ją odznaczysz, wróci zwykła pula.*

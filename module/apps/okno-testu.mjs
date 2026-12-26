@@ -3,7 +3,7 @@
  * dodatkowe kości, Trudność i Wsparcie. Shift+klik na karcie pomija okno.
  */
 import { SYSTEM_ID } from "../config.mjs";
-import { sumaPuli } from "../rules/pule.mjs";
+import { rozstrzygnijZamiany, sumaPuli } from "../rules/pule.mjs";
 import { trudnoscZaklecia } from "../rules/magia.mjs";
 import { policzWiersz, jedenZGrupy, testNiepotrzebny } from "../rules/atuty.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
@@ -47,15 +47,16 @@ const { DialogV2 } = foundry.applications.api;
 export async function oknoTestu({ tytul, wiersze, trudnosc = true, domyslnaTrudnosc = 0, wsparcie = true, uwaga = "", spor = null, wzmocnienia = null, ciagle = null }) {
   const lista = jedenZGrupy(wiersze).map(w => ({ ...w, aktywne: w.aktywne !== false, nazwa: game.i18n.localize(w.etykieta),
     ...(w.liczba ? { opisLiczby: opisLiczby(w.liczba), wynik: wynikLiczby(w) } : {}) }));
+  const ukryte = rozstrzygnijZamiany(lista).map(w => !!w.ukryty);
   const content = await foundry.applications.handlebars.renderTemplate(`systems/${SYSTEM_ID}/templates/okna/test.hbs`, {
-    wiersze: lista, trudnosc, domyslnaTrudnosc, wsparcie, uwaga, spor, wzmocnienia, ciagle, suma: sumaPuli(lista)
+    wiersze: lista.map((w, i) => ({ ...w, ukryty: ukryte[i] })), trudnosc, domyslnaTrudnosc, wsparcie, uwaga, spor, wzmocnienia, ciagle, suma: sumaPuli(lista)
   });
 
   const odczytaj = form => {
     const dane = new foundry.applications.ux.FormDataExtended(form).object;
     // Wiersz premii zależnej od liczby: gracz wpisuje liczbę, a premię liczy policzWiersz.
-    const w = lista.map((x, i) => x.liczba ? policzWiersz({ ...x, aktywne: !!dane[`w${i}a`] }, dane[`w${i}n`])
-      : { ...x, aktywne: !!dane[`w${i}a`], wartosc: Number(dane[`w${i}v`]) || 0 });
+    const w = rozstrzygnijZamiany(lista.map((x, i) => x.liczba ? policzWiersz({ ...x, aktywne: !!dane[`w${i}a`] }, dane[`w${i}n`])
+      : { ...x, aktywne: !!dane[`w${i}a`], wartosc: Number(dane[`w${i}v`]) || 0 }));
     const dodatkowe = Number(dane.dodatkowe) || 0;
     const wsp = Number(dane.wsparcie) || 0;
     if (dodatkowe) w.push({ etykieta: "EL.Test.dodatkoweKosci", nazwa: game.i18n.localize("EL.Test.dodatkoweKosci"), wartosc: dodatkowe, aktywne: true });
@@ -80,6 +81,8 @@ export async function oknoTestu({ tytul, wiersze, trudnosc = true, domyslnaTrudn
       const odswiez = () => {
         const w = odczytaj(form);
         form.querySelector("[data-suma]").textContent = w.kosci;
+        // Zamiana umiejętności (Taniec Ostrzy): widać albo zwykły atrybut i umiejętność, albo te z atutu.
+        for (const tr of form.querySelectorAll("[data-wiersz]")) tr.hidden = !!w.wiersze[Number(tr.dataset.wiersz)]?.ukryty;
         // Wiersze z liczbą: premia po prawej liczy się od nowa po wpisaniu liczby w opisie.
         for (const pole of form.querySelectorAll("[data-wynik]")) {
           const x = w.wiersze[Number(pole.dataset.wynik)];
@@ -109,6 +112,6 @@ export async function oknoTestu({ tytul, wiersze, trudnosc = true, domyslnaTrudn
 
 /** Wynik „bez okna” (Shift+klik): wszystkie źródła jak są. */
 export function bezOkna(wiersze, trudnosc = 0, wzmocnienia = null) {
-  const w = jedenZGrupy(wiersze).map(x => ({ ...x, aktywne: x.aktywne !== false, nazwa: game.i18n.localize(x.etykieta) }));
+  const w = rozstrzygnijZamiany(jedenZGrupy(wiersze).map(x => ({ ...x, aktywne: x.aktywne !== false, nazwa: game.i18n.localize(x.etykieta) })));
   return { wiersze: w, trudnosc, wsparcie: 0, kosci: sumaPuli(w), spor: null, wzmocnienia: wzmocnienia?.wartosc ?? null, ciagly: "" };
 }

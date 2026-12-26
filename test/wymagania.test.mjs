@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { rozbierz } from "../tools/pola.mjs";
-import { odczytajWymagania, sprawdzWymagania, postacDoWymagan, znaneNazwy, podobneNazwy, normalizuj } from "../module/rules/wymagania.mjs";
+import { odczytajWymagania, sprawdzWymagania, postacDoWymagan, znaneNazwy, podobneNazwy, normalizuj, adresyNazw, czesciWymagan } from "../module/rules/wymagania.mjs";
 import { UMIEJETNOSCI, ATRYBUTY } from "../module/config.mjs";
 
 const TRESC = new URL("../content/", import.meta.url);
@@ -126,4 +126,24 @@ test("zdolności z osiągniętych poziomów typu i archetypu spełniają wymagan
   assert.equal(wynik("Zdolność: Pieśń Barda", bard(2)).wynik, "spelnione");
   assert.equal(sprawdzWymagania("Zdolność – Wzrost Mocy", bard(2), { ...znane, atut: [...znane.atut, "Wzrost Mocy"] }).wynik, "niespelnione");
   assert.equal(sprawdzWymagania("Zdolność – Wzrost Mocy", bard(3), { ...znane, atut: [...znane.atut, "Wzrost Mocy"] }).wynik, "spelnione");
+});
+
+const zAdresem = typ => lista(typ).map(x => ({ ...x, uuid: `${typ}:${x.nazwa}` }));
+const adresy = adresyNazw({ atuty: zAdresem("cecha"), typy: zAdresem("typ"), archetypy: zAdresem("archetyp"), plemiona: zAdresem("plemie"), stany: zAdresem("stan") });
+const odnosniki = tekst => czesciWymagan(tekst, adresy).filter(c => c.uuid).map(c => [c.tekst, c.uuid]);
+
+test("odnośniki w wymaganiach: części razem dają ten sam tekst", () => {
+  for (const t of [...teksty, "", "Nic z tego", "; ,", " Plemię – Khar "]) assert.equal(czesciWymagan(t, adresy).map(c => c.tekst).join(""), t);
+});
+
+test("odnośniki w wymaganiach: nazwy prowadzą do swoich wpisów", () => {
+  assert.deepEqual(odnosniki("Plemię – Khar"), [["Khar", "plemie:Kharowie"]]);
+  assert.deepEqual(odnosniki("Typ – Zieloni Magowie, poziom 1"), [["Zieloni Magowie", "typ:Zieloni Magowie"]]);
+  assert.deepEqual(odnosniki("Archetyp – Mag, Czarownik").map(x => x[0]), ["Mag", "Czarownik"]);
+  assert.deepEqual(odnosniki("Typ: Mazari Drogi Skorpiona bądź Tygrysa").map(x => x[0]), ["Mazari"]);
+  assert.deepEqual(odnosniki("Cecha – Dotknięty Mgłą – 5 poziomów Mutacji").map(x => x[0]), ["Dotknięty Mgłą"]);
+  assert.deepEqual(odnosniki("Plemię – Mazar lub Typ – Mazari"), [["Mazar", "plemie:Mazowie"], ["Mazari", "typ:Mazari"]]);
+  // Umiejętności nie mają opisu, a „Akcja” to nie rodzaj wpisu.
+  assert.deepEqual(odnosniki("Umiejętność – Alchemia na 3 poziomie"), []);
+  assert.deepEqual(odnosniki("Akcja – Wypad"), []);
 });

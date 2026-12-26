@@ -66,7 +66,7 @@ skrypty:
 
 Przy Okrzykach możesz korzystać z Występów zamiast odpowiedniej Umiejętności.
 
-*W Foundry: okno Okrzyku opartego na Perswazji, Blefie albo Zastraszaniu ma pozycję „Prawdziwy Muzyk” z różnicą kości między Występami a tą umiejętnością. Zaznacz ją, gdy Występy dają więcej kości. W zwykłych testach tych umiejętności tej pozycji nie ma.*
+*W Foundry: okno Okrzyku opartego na Perswazji, Blefie albo Zastraszaniu ma pozycję „Prawdziwy Muzyk”. Zaznacz ją, gdy Występy dają więcej kości: zastąpią wtedy tę umiejętność. W zwykłych testach tych umiejętności tej pozycji nie ma.*
 
 ## Poziom 2 – Pieśń
 

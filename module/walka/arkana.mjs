@@ -20,7 +20,7 @@ import { darmoweZWierszy, zachowujeKoncentracje } from "../rules/magia-zdolnosci
 import { poInkantacji } from "../rules/magia.mjs";
 import {
   ocenSlowo, kartaWyzwolenia, trudnoscSlowa, trudnoscPodstawowa, obrazeniaZaPorazke, odchylenieSlowa, nastepneMiejsca, nazwaMiejsca,
-  moznaZakonczyc, parsujBudowe, uwagiFormuly, opisWolnychSlow, obszarKarty, normalizuj
+  moznaZakonczyc, parsujBudowe, uwagiFormuly, opisWolnychSlow, obszarKarty, kosciPocisku, normalizuj
 } from "../rules/arkana.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
@@ -164,10 +164,13 @@ export async function inkantujSlowo(aktor, item, { szybki = false, koszt = "akcj
   const pozaGranice = !spor && maSkrypt(aktor, "pozaGranice") ? MAGIA.arkana.pozaGranice : 0;
   if (pozaGranice) uwagi.push(F("EL.Arkana.pozaGranice", { ile: pozaGranice }));
 
+  // Pocisk: kości za jego Wzmocnienia w teście Alokacji. Zerwana formuła (inne zaklęcie, nowa formuła) się nie liczy.
+  const pocisk = !poza && rodzaj === "alokacja" && !inne && !["nowa", "poza"].includes(ocena.wynik) ? kosciPocisku(kroki) : 0;
+
   const wynik = await przeprowadzTest(aktor, {
     tytul: item.name,
     podtytul: [formula?.name, miejsceSlownie(ocena, miejsca), poziom.napis].filter(Boolean).join(" · "),
-    wiersze: wierszeZaklecia(aktor, item, { kontekst }), szybki,
+    wiersze: [...wierszeZaklecia(aktor, item, { kontekst }), ...(pocisk ? [{ etykieta: "EL.Arkana.wzmocnieniaPocisku", wartosc: pocisk }] : [])], szybki,
     uwaga: [uwagaPrzedRzutem(ocena, formula, miejsca, kroki, inne), ...uwagi].filter(Boolean).join(" "),
     // Na Kogoś: test sporny przeciw Obronie celu (cel odpowiada przyciskiem obrony na karcie), więc bez Trudności.
     domyslnaTrudnosc: spor ? 0 : trudnoscSlowa(zp, 0),

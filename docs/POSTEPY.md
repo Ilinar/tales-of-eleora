@@ -109,7 +109,7 @@ Pozostałe zasady walki:
   przy włączonej tabeli ran system sam nikogo nie oznacza jako martwego: robi to MG przyciskiem „Oznacz jako martwą” na
   karcie rany. Zdrowie liczy się dalej także poniżej −6, a leczenie podnosi je od tej liczby.
   MG ma też na zakładce Bitwa przycisk „Tabela ran”, który sprawdza ranę od razu.
-- Akcje (2) i Reakcja (1) są widoczne na karcie i w trackerze walki. Wracają same na początku tury. System tylko
+- Akcje (2) i Reakcja (1) są widoczne na karcie i w trackerze walki. Lewy klik na liczbie odejmuje, prawy dodaje. Wracają same na początku tury. System tylko
   podświetla przekroczenie limitu, niczego nie blokuje.
 - Na karcie są przyciski Przygotowanie, Zasłona, Celowanie, Odpoczynek i Nowa tura.
 - Krwawienie i Podpalenie zadają obrażenia na koniec tury.
@@ -1713,6 +1713,23 @@ Tak samo działa krytyczna porażka w walce, czyli rzut bez żadnego sukcesu: pr
 - [ ] Wróg ma krytyczną porażkę obok postaci gracza: przycisk widzi ten gracz. Gdy MG rzuca prywatnie, gracz nie widzi nic.
 - [ ] MG ukrył żeton tego, kto rzuca, przeładowuje albo inkantuje: czat nie podpowiada Ataku Okazyjnego.
 - [ ] Postać trzyma kuszę i szablę: Atak Okazyjny z przycisku bierze szablę.
+
+### Poprawki po testach wersji 0.14 (sprawdzone automatem w Foundry; sprawdźcie przy stole)
+
+- **Akcje i Reakcje:** kliknijcie liczbę A albo R na karcie postaci i bestii. Lewy klik odejmuje, prawy dodaje.
+- **Bieg** to czerwony przycisk. Po rzucie zabiera Akcję, a zamknięte okno niczego nie zabiera.
+- **Numery przeciwników:** przeciągnijcie kilka razy tę samą bestię z kompendium na scenę. Każda ma mieć inny numer.
+- **Kto ma Reakcję:** podczas walki żeton ma w rogu tarczę. Czerwona znaczy, że Reakcja jest, szara przekreślona, że jej nie ma.
+  To samo widać na liście walki. MG może to wyłączyć graczom w ustawieniach świata („Gracze widzą reakcje wszystkich”).
+- **Zmień wynik ręcznie:** prawy przycisk na karcie rzutu. Wpisujecie liczbę kości albo sukcesów. Karta pokazuje, jaki wynik
+  był przedtem. Sprawdźcie też obronę i test sporny: wynik ma się zmienić także na karcie ataku.
+- **Zmień cel na wskazany:** wskażcie klawiszem T właściwy żeton i kliknijcie prawym przyciskiem kartę ataku albo testu
+  spornego. Rzut zostaje, a nowy cel się broni. Po zadaniu obrażeń trzeba je najpierw cofnąć.
+- **Zaskoczony:** napis jest przy celu od razu po ataku, a przy obrażeniach widać +1 za Zaskoczenie.
+- **Taniec Ostrzy, Szkoła Dębu i podobne atuty:** okno pokazuje od razu nową umiejętność zamiast zwykłej. Po odznaczeniu
+  pozycji atutu wraca zwykły rzut.
+- **Pocisk:** okno Alokacji samo dodaje kość za każde Wzmocnienie Pocisku.
+- **Wymagania atutów** w kreatorze, w oknie przedmiotu i na zakładce Archetyp można kliknąć, żeby przeczytać opis.
 
 ### Czego automat nie sprawdził (do sprawdzenia przy stole)
 
