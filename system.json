@@ -2,7 +2,7 @@
   "id": "tales-of-eleora",
   "title": "Tales of Eleora",
   "description": "System do gry fabularnej Tales of Eleora (talesofeleora.com): pule k6, sukcesy i Przebicie, atak i obrona, dwa rodzaje obrażeń, stany, akcje w turze.",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "authors": [{ "name": "Ilinar" }],
   "compatibility": { "minimum": "14", "verified": "14" },
   "esmodules": ["module/tales-of-eleora.mjs"],

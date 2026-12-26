@@ -1,36 +1,35 @@
 **Przed aktualizacją zrób kopię świata.**
 
-Najwięcej zmienia się przy obszarach zaklęć: kładziecie je na mapie takie, jak na obrazkach na stronie zasad, a system sam
-wie, kto w nich stoi. Bestie mogą też używać okrzyków.
+Ta wersja odpowiada na Wasze uwagi z testów wersji 0.14. Karta zapisuje teraz akcje Okna razem z wynikami, a poziomy
+kupujecie za PD jednym przyciskiem.
 
-**Magia na mapie:**
-- **Arkana:** Sfera, Stożek, Cięcie, Szlak, Błyskawica, Trójząb i inne Projekcje mają przycisk „Połóż obszar”. Kółko myszy
-  z wciśniętym Ctrl obraca kształt. Mag nie musi dodawać tych słów do karty jeszcze raz.
-- **Dzika Magia:** 54 Emanacje dostały przycisk „Połóż obszar”, a część dawnych obszarów ma nowy kształt albo rozmiar, np. Żar
-  to pas przed magiem, a Kurz stożek.
-  [Lista zmian](https://github.com/Ilinar/tales-of-eleora/blob/main/docs/OBSZARY-DZIKIEJ-MAGII.md).
-- **„Nałóż” dotyczy tych, którzy stoją w obszarze,** a nie tych, których gracz zaznaczył przed rzutem.
-- **Ustawienie „System nakłada sam”:** zaklęcie bez obrażeń działa na wszystkich w obszarze od razu po położeniu. Zaklęcie
-  z obrażeniami czeka na „Nałóż”, żeby postacie zdążyły odskoczyć.
-- **Odskok:** karta ataku obszarowego (zaklęcia, petardy, Zionięcia, Garłacza) ma przycisk „Odskok” dla każdej postaci w obszarze.
-- **Rozładowanie Mocy** ma na karcie „Nałóż”: Gniew zadaje obrażenia, Smutek Unieruchamia, a Strach dodaje kości do Obrony.
-- **Kapłan:** ponowione Przekleństwo dokłada poziom Zmrożenia albo Osłabienia postaciom w obszarze Inwokacji, najwyżej do 3.
-  Tak odpowiedzieli gracze.
+**Czas wolny (Okno):**
+- **Lista akcji z wynikami:** ramka „Czas wolny (Okno)” na zakładce Postać pokazuje, co postać robiła i co wyrzuciła, np.
+  „Trening: Atletyka 3 → 4: 5 sukcesów, zniżka −5 PD”. Po „Nowym Oknie” akcje zostają w części „Poprzednie Okna”. Karta
+  trzyma zapis z trzech tygodni.
+- **„Powtórz”** przy akcji od razu otwiera okno testu z tym samym wyborem.
+- **Zebrane zniżki** z Treningu są na liście razem z ceną poziomu po zniżce.
+
+**Wydawanie PD:**
+- **Wykup po rzucie:** karta udanego Treningu w czacie ma przycisk, np. „Wykup poziom 4 za 13 PD”. Zapisuje zniżkę i podnosi poziom.
+- **„Wykup za PD”** na zakładce Doświadczenie podnosi umiejętność, atrybut albo typ. Przed zakupem widać cenę i wolne PD.
+- **Wykupione poziomy** są zapisane w „Wydane doświadczenie”. Strzałka przy wpisie cofa zakup.
 
 **W walce:**
-- **Okrzyki bestii:** karta bestii ma ramkę „Okrzyki”. Bestia rzuca tyloma kośćmi, ile ma Ataku, a cel odpowiada Hartem. Okrzyki
-  dodaje MG przyciskiem „+”. Obok „Przygotowania” jest też przycisk „Brudne Sztuczki”.
-- **Rozpraszający Krzyk Gryfa** to teraz test sporny z każdym wskazanym przeciwnikiem.
-- **Atak Okazyjny:** czat podpowiada go także wtedy, gdy ktoś przeładowuje broń albo ma krytyczną porażkę obok uzbrojonego wroga.
+- **Akcje i Reakcje:** lewy klik na liczbie odejmuje, prawy dodaje. Bieg zabiera Akcję po rzucie.
+- **Kto ma jeszcze Reakcję:** podczas walki pokazuje to tarcza na żetonie i na liście walki. MG może ją ukryć przed graczami
+  w ustawieniach świata („Gracze widzą reakcje wszystkich”).
+- **Poprawianie rzutu:** prawy klik na karcie w czacie pozwala wpisać wynik ręcznie albo zmienić cel na wskazany, bez nowego rzutu.
+- **„Zaskoczony”** jest przy celu od razu po ataku.
+- **Kilka takich samych bestii** na scenie dostaje kolejne numery, np. Wilk (1), Wilk (2).
 
-**Zasady ze strony:**
-- **Stary** daje 10 PD, ale nauka nowej umiejętności wymaga dwóch akcji Treningu.
-- **Mocna Głowa** kosztuje 30 PD i podnosi Odporność o 1.
+**Atuty i zaklęcia:**
+- **Taniec Ostrzy, Szkoła Dębu i podobne atuty:** okno testu od razu pokazuje umiejętność, którą naprawdę rzucacie.
+- **Pocisk:** okno Alokacji samo dodaje kość za każde Wzmocnienie Pocisku.
+- **Wymagania atutów** można kliknąć, żeby przeczytać opis.
 
-**Naprawione:** znowu da się utworzyć własny archetyp i typ, a pole Deszczu zajmuje dokładnie jedną kratkę.
-
-**Co sprawdzić najpierw:** obszary Emanacji. Pas i linia zaczynają się teraz na polu obok kursora i obracają się co 45 stopni. Przy „System nakłada sam” zwróćcie uwagę na Emanacje, które
-działają na „wszystkie postacie”: trafiają też na wrogów i na samego maga. Zbędny efekt cofa prawy klik na karcie.
+**Co sprawdzić najpierw:** zróbcie Trening, kupcie poziom przyciskiem na karcie w czacie i zobaczcie, czy wydane PD wzrosły
+dokładnie o podaną cenę. Potem cofnijcie zakup.
 
 Pełny opis, lista do odhaczania i sposób zgłaszania błędów:
 [docs/POSTEPY.md](https://github.com/Ilinar/tales-of-eleora/blob/main/docs/POSTEPY.md).
@@ -39,11 +38,14 @@ Pełny opis, lista do odhaczania i sposób zgłaszania błędów:
 1. Ekran startowy Foundry → **Systemy gry** → przy Tales of Eleora kliknij **Aktualizuj**.
 2. Na zakładce z modułami zaktualizuj też **Tales of Eleora: Podręcznik**. Jeśli go jeszcze nie masz (wersja 0.3.1
    i starsze), zainstaluj go i włącz w świecie (kroki 4 i 5 niżej).
-3. **Odśwież postacie i bestie.** To, co już leży na kartach i scenach, zostaje w starej wersji. Z kompendium przeciągnij jeszcze raz:
-   - Emanacje (starą najpierw usuń z karty);
-   - atuty Stary i Mocna Głowa (stary najpierw usuń);
-   - Strzelcowi archetyp i typ, i potwierdź zastąpienie;
-   - Gryfa na scenach. Gryfa, który jest czyimś towarzyszem, nie usuwaj, bo zerwiesz więź.
+3. Jeśli masz wersję 0.15.0, to wszystko: postaci i bestii nie trzeba odświeżać.
+
+Jeśli aktualizujesz z wersji 0.14.0 albo starszej, odśwież postacie i bestie. To, co już leży na kartach i scenach, zostaje
+w starej wersji. Z kompendium przeciągnij jeszcze raz:
+- Emanacje (starą najpierw usuń z karty);
+- atuty Stary i Mocna Głowa (stary najpierw usuń);
+- Strzelcowi archetyp i typ, i potwierdź zastąpienie;
+- Gryfa na scenach. Gryfa, który jest czyimś towarzyszem, nie usuwaj, bo zerwiesz więź.
 
 Jeśli aktualizujesz z wersji 0.13.0 albo starszej, odśwież też resztę:
 - archetyp, typ i plemię przeciągnij z kompendium na kartę jeszcze raz i potwierdź zastąpienie. Po zamianie plemienia
