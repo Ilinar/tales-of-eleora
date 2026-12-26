@@ -47,6 +47,7 @@ import { mocNaKoniecTuryPostaci } from "./emocje.mjs";
 import { poczatekTuryWiary } from "./wiara.mjs";
 import { poczatekTuryZdarzenMagii } from "./zdarzenia-magii.mjs";
 import { oddanieUczestnika, oddanieZTrackera, zaKimStoi } from "./oddanie.mjs";
+import { widziReakcje } from "./znak-reakcji.mjs";
 import { zarejestrujDrugaTure, uczestnicyInicjatywy, uczestnikZeZnacznikami, pierwszaTuraId } from "./druga-tura.mjs";
 import { poczatekTuryPolozenia, koniecTuryPolozenia, FLAGA_BEZ_PRZECIWNIKA } from "./polozenie-tury.mjs";
 
@@ -405,13 +406,15 @@ export function licznikiWTrackerze(app, html) {
     const c = walka.combatants.get(li.dataset.combatantId);
     if (!c) continue;
     const s = c.actor?.system;
-    if (s?.akcje && c.actor.testUserPermission(game.user, "OBSERVER")) {
-      li.querySelector(".eleora-liczniki")?.remove();
+    // Akcje widzi ten, kto może podejrzeć kartę; Reakcje wszyscy, gdy pozwala ustawienie świata (walka/znak-reakcji.mjs).
+    const podglad = !!s?.akcje && c.actor.testUserPermission(game.user, "OBSERVER");
+    li.querySelector(".eleora-liczniki")?.remove();
+    if (podglad || (s?.reakcje && widziReakcje())) {
       const el = document.createElement("div");
       el.className = "eleora-liczniki";
       const kl = v => (v < 0 ? "przekroczone" : v === 0 ? "zero" : "");
-      el.innerHTML = `<span class="${kl(s.akcje.wartosc)}" data-tooltip="${game.i18n.localize("EL.Akcje.akcje")}">A ${s.akcje.wartosc}</span>`
-        + `<span class="${kl(s.reakcje.wartosc)}" data-tooltip="${game.i18n.localize("EL.Akcje.reakcje")}">R ${s.reakcje.wartosc}</span>`;
+      el.innerHTML = (podglad ? `<span class="${kl(s.akcje.wartosc)}" data-tooltip="${game.i18n.localize("EL.Akcje.akcje")}">A ${s.akcje.wartosc}</span>` : "")
+        + `<span class="reakcja ${kl(s.reakcje.wartosc)}" data-tooltip="${game.i18n.localize(s.reakcje.wartosc > 0 ? "EL.Akcje.maReakcje" : "EL.Akcje.bezReakcji")}"><i class="fa-solid fa-shield-halved"></i> R ${s.reakcje.wartosc}</span>`;
       (li.querySelector(".token-name") ?? li).append(el);
     }
     // Oddanie inicjatywy: ikona z celem (widzą wszyscy) i przycisk MG przy bieżącym uczestniku.

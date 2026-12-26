@@ -546,6 +546,8 @@
       "uzyj": "Użyj",
       "licznikA": "Akcje. Lewy klik odejmuje jedną, prawy dodaje.",
       "licznikR": "Reakcje. Lewy klik odejmuje jedną, prawy dodaje.",
+      "maReakcje": "Ma jeszcze Reakcję",
+      "bezReakcji": "Reakcja zużyta",
       "nowaTura": "Nowa tura",
       "przygotowanie": "Przygotowanie",
       "przygotowanieOpis": "Zamienia Akcję na Reakcję."
@@ -2975,6 +2977,8 @@
       "trybInicjatywyOpis": "Oba tryby: (Intuicja)k6 + bonus. Podręcznik: wynik bez części dziesiętnych, remis rozstrzyga w trackerze Intuicja, potem Zręczność, potem los. Roll20: remisy przez części dziesiętne wyniku (Intuicja/10, Zręczność/100), jak w karcie Roll20.",
       "inicjatywaPodrecznik": "Według podręcznika",
       "inicjatywaRoll20": "Jak w Roll20 (części dziesiętne)",
+      "reakcjeDlaGraczy": "Gracze widzą reakcje wszystkich",
+      "reakcjeDlaGraczyOpis": "Włączone: podczas walki każdy widzi na żetonie i na liście walki, kto ma jeszcze Reakcję, także u przeciwników. Wyłączone: widzi to MG, a gracz tylko na liście walki przy postaciach, które może podglądać.",
       "zaskoczenieNaStart": "Zasada domowa: Zaskoczenie na początku walki",
       "zaskoczenieNaStartOpis": "Włączone: po rozpoczęciu walki każdy jest Zaskoczony do swojej pierwszej tury, więc szybsi atakują go bez reakcji obronnej i z +1 obrażeniem. Wyłączone: nikt nie jest Zaskoczony od samego startu. Tura Zaskoczenia, którą MG włącza w trackerze, działa w obu przypadkach.",
       "krytycznySukces": "Krytyczny sukces",

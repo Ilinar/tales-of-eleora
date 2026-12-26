@@ -37,6 +37,7 @@ import { zarejestrujTowarzyszy, podepnijWiez, smiercWiezi, odnowWiez } from "./w
 import { zarejestrujMagie, podepnijSkutekMagii, wczytajObszaryKompendiow } from "./walka/magia.mjs";
 import { podepnijWybuchMocy, zarejestrujEmocje } from "./walka/emocje.mjs";
 import { zarejestrujZnaczniki } from "./walka/znaczniki.mjs";
+import { zarejestrujZnakReakcji } from "./walka/znak-reakcji.mjs";
 import { zarejestrujOsaczenie } from "./walka/osaczenie.mjs";
 import { zarejestrujNastawienie, poprawNastawienie } from "./postac/nastawienie.mjs";
 import { TWORZENIE_DOMYSLNE } from "./rules/tworzenie.mjs";
@@ -194,6 +195,7 @@ Hooks.once("init", () => {
   zarejestrujMagie();
   zarejestrujEmocje();
   zarejestrujZnaczniki();
+  zarejestrujZnakReakcji();
   zarejestrujNowaPostac();
   zarejestrujEksport();
 

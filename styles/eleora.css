@@ -385,6 +385,7 @@
 /* ---------- Tracker walki i HUD ---------- */
 .eleora-liczniki { display: inline-flex; gap: 0.4rem; font-size: 0.8em; margin-left: 0.3rem; opacity: 0.85; }
 .eleora-liczniki .zero { opacity: 0.5; }
+.eleora-liczniki .reakcja:is(.zero, .przekroczone) { text-decoration: line-through; }
 .eleora-liczniki .przekroczone { color: var(--el-porazka); font-weight: bold; }
 .eleora-zaskoczenie { opacity: 0.45; }
 .eleora-zaskoczenie.aktywny { opacity: 1; color: var(--el-uwaga); }
