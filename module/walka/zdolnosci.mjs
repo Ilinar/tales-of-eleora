@@ -25,6 +25,7 @@ import { boom } from "./obszary-petardy.mjs";
 import { wybierzKoszt, zapiszDzialanie } from "./ulgi.mjs";
 import { wydajZasob, dodajBrawure } from "../rules/heroizm.mjs";
 import { zaslonaPrzyZdolnosci } from "../rules/skrypty.mjs";
+import { OKRZYK_BESTII } from "../rules/okrzyki.mjs";
 import { zdarzenieUzycia } from "../rules/pamiec.mjs";
 import { zdarzeniaDzialania } from "../rules/ulgi.mjs";
 import { wskazaneNieObok, wskazaneDalejNiz, przeciwnicyWIluzjach, wrogieZetony, sasiadujaZetony } from "./polozenie.mjs";
@@ -195,6 +196,11 @@ async function uzyjPozycji(aktor, z, item, { szybki = false, wariant = null } = 
   }
   // Zionięcie, Trujący Rzyg, Język Płomieni: test, potem stożek albo linia na mapie (walka/obszary-zdolnosci.mjs).
   if (czyZdolnoscZObszarem(skryptRzutu)) return zdolnoscZObszarem(aktor, z, skryptRzutu, { szybki });
+
+  // Rozpraszający Krzyk Gryfa: Akcja Dodatkowa bestii, która jest Okrzykiem przeciw Hartowi wszystkich w zasięgu.
+  if (skryptRzutu === "okrzykBestii") {
+    return rzutOkrzyku(aktor, item, { szybki, koszt: z.koszt?.rodzaj === "reakcja" ? "reakcja" : "akcja", pozycja: z.nazwa, grupa: z.grupa, pola: OKRZYK_BESTII });
+  }
 
   // Pozycja, która wydaje Kość Brawury albo Łzę Svara: bez zasobu tylko komunikat. Atak i Celowanie płacą dopiero
   // po wykonaniu (przerwane okno nic nie zabiera), reszta od razu.

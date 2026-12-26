@@ -426,6 +426,17 @@ jest bestią albo bestia ma na nim znacznik Celowania. Nocny Łowca zdejmuje kar
 istnieją w Foundry. Dziesięć bestii nie ma własnej ikony i pokazuje domyślny portret: Puchacz, Puszczyk, Sokół
 Turiański, Orzeł, Orzeł Biały – Srebrzyc, Kruk, Krugar, Bazyliszek, Strzyga i Płanetnik.
 
+**Okrzyki bestii** (nowe po wersji 0.14.0, jeszcze niesprawdzone w Foundry). Karta bestii ma ramkę „Okrzyki”. Kliknijcie „+”,
+wybierzcie okrzyk, zaznaczcie cel i kliknijcie A (za Akcję) albo R (za Reakcję). Bestia rzuca tyloma kośćmi, ile ma Ataku,
+a cel odpowiada Hartem. Obok „Przygotowania” jest przycisk „Brudne Sztuczki”: zabiera Reakcję i wysyła opis do czatu.
+**Gryfa, który jest już w waszym świecie, przeciągnijcie jeszcze raz z kompendium,** bo stary nie rzuca na Rozpraszający Krzyk.
+
+- [ ] Groźba u Wilka: okno pokazuje tyle kości, ile Ataku. Gdy cel przegra, „Nałóż” daje Przerażenie.
+- [ ] Rozpraszający Krzyk Gryfa: zaznaczcie kilku przeciwników. Każdy odpowiada Hartem, a „Nałóż” z Rozproszeniem
+      jest tylko przy przegranych. Krzyk zabiera jedną Akcję.
+- [ ] „Zaliczenia” przy Krzyku Gryfa mówią, o ile metrów rośnie zasięg. Czy ktoś jeszcze się w nim mieści, sprawdza MG.
+- [ ] Okrzyk zwykłej postaci ma tyle kości co wcześniej.
+
 ### Zwierzęcy Towarzysze (sprawdzone automatem w Foundry)
 
 - Postać z archetypem Władca Bestii ma w zakładce Archetyp ramkę **„Zwierzęcy Towarzysze”**. Przeciągnij na nią bestię

@@ -1156,3 +1156,10 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
      rozstrzyga MG, system nic nie podpowiada.
 259. **Atak Okazyjny za krytyczną porażkę**: czy prowokuje go każdy rzut bez sukcesu, także obrona w cudzej turze i sam Atak
      Okazyjny? Przyjęte: tak, każdy test w walce.
+
+## Okrzyki bestii
+
+260. **Kości na okrzyk bestii**: strona mówi tylko przy Rozpraszającym Krzyku Gryfa, że to „test sporny Ataku przeciw
+     Hartowi”. Czy każda bestia rzuca na okrzyk tyloma kośćmi, ile ma Ataku? Prosimy o dopisanie tej zasady na stronie.
+     Przyjęte: tak, Siła i Zręczność (z poprawką Ataku od MG) zamiast atrybutu i umiejętności z okrzyku. Kości tylko
+     do ataku, np. z Celowania i Pikowania, się nie dodają.

@@ -16,7 +16,7 @@
  */
 import { ATRYBUTY, UMIEJETNOSCI, MAGIA, SYSTEM_ID, WARUNKI_GDY } from "../config.mjs";
 import { warunkiWlasne } from "./polozenie.mjs";
-import { przeprowadzTest, wierszeStanow, wierszeTestu } from "./testy.mjs";
+import { przeprowadzTest, wierszeStanow, wierszeTestu, wierszeTestuOkrzykuBestii } from "./testy.mjs";
 import { wierszePuliZAtutow, puleAtrybutow, puleIPoziomy, wierszeTrudnosciZAtutow, wymaganePoAtutach, napisTrudnosci, wlaczWarunki } from "../rules/atuty.mjs";
 import {
   trudnoscZaklecia, poTurzeMagii, poInkantacji, zmianyKoncaZaklecia, formaZTypuMagii, skutekZerwania, skutekNieudanej
@@ -478,26 +478,32 @@ export function podepnijSkutekMagii(message, html) {
  * Okrzyk, Zamęt) albo nic (Drwina). Efekty „ulga” (Przemowa, Swobodna Melodia, Wieczny Zamęt) to wiersze kosztu
  * w oknie (walka/ulgi.mjs); zaznaczony wiersz zmienia to, co ubywa. Bez podanego kosztu: koszt z okrzyku (reakcja
  * Okrzyku: Prowokacja, Pomoc), inaczej Akcja. Okrzyk z „przebicia” liczy efekt z przebić każdego celu sporu.
- * @param {{szybki?: boolean, koszt?: string, pozycja?: string, grupa?: string}} [o]  `pozycja`: nazwa pozycji listy
- *   akcji, z której idzie Okrzyk (do ulg zdolności o tej nazwie, np. Wyzywająca Postawa dla Wyzwania); `grupa`: jej grupa
+ * Bestia rzuca tyloma kośćmi, ile ma Ataku, bez atrybutu i umiejętności Okrzyku (walka/testy.mjs →
+ * wierszeTestuOkrzykuBestii).
+ * @param {{szybki?: boolean, koszt?: string, pozycja?: string, grupa?: string, pola?: object}} [o]  `pozycja`: nazwa pozycji listy
+ *   akcji, z której idzie Okrzyk (do ulg zdolności o tej nazwie, np. Wyzywająca Postawa dla Wyzwania); `grupa`: jej grupa;
+ *   `pola`: pola Okrzyku dla przedmiotu, który nim nie jest (rules/okrzyki.mjs → OKRZYK_BESTII)
  */
-export async function rzutOkrzyku(aktor, item, { szybki = false, koszt = null, pozycja = "", grupa = "" } = {}) {
-  const o = item.system;
+export async function rzutOkrzyku(aktor, item, { szybki = false, koszt = null, pozycja = "", grupa = "", pola = null } = {}) {
+  const o = pola ? { ...pola, opis: item.system.opis } : item.system;
+  const bestia = aktor.type === "bestia";
   koszt ??= o.koszt === "reakcja" ? "reakcja" : "akcja";
 
   const atrybut = ATRYBUTY[o.atrybut] ? o.atrybut : "charyzma";
-  const umiejetnosc = UMIEJETNOSCI[o.umiejetnosc] ? o.umiejetnosc : null;
+  // Bestia: bez umiejętności, więc bez zamian umiejętności z atutów.
+  const umiejetnosc = !bestia && UMIEJETNOSCI[o.umiejetnosc] ? o.umiejetnosc : null;
   // Przebicia są tylko w teście spornym (przeciw Hartowi); bez niego okrzyk liczy Zaliczenia z sukcesów.
-  const okrzyk = { wymagane: o.wymagane, auto: o.auto, ...(o.przebicia && o.przeciw === "hart" ? { przebicia: true } : {}) };
+  const okrzyk = { wymagane: o.wymagane, auto: o.auto, ...(o.przebicia && o.przeciw === "hart" ? { przebicia: true } : {}),
+    ...(o.wszyscy ? { wszyscy: true } : {}) };
   const co = [{ cel: "okrzyk" }, ...(pozycja ? [{ cel: "zdolnosc", nazwa: pozycja, grupa }] : [])];
   const nakladanie = [daneNakladania(aktor, item)].filter(Boolean);
   let obszar = null;
   const wynik = await przeprowadzTest(aktor, {
     tytul: item.name,
-    podtytul: game.i18n.localize(umiejetnosc ? UMIEJETNOSCI[umiejetnosc].etykieta : ATRYBUTY[atrybut].etykieta),
+    podtytul: game.i18n.localize(bestia ? "EL.Bestia.atak" : umiejetnosc ? UMIEJETNOSCI[umiejetnosc].etykieta : ATRYBUTY[atrybut].etykieta),
     // Kości z atutów dla okrzyków (cel puli „okrzyk”, np. Czarciousty −1).
     // Atuty i zdolności, po których wzmocnienie wymaga mniej sukcesów (Silny Krzyk), też jako wiersze okna.
-    wiersze: [...wierszeTestu(aktor, { atrybut, umiejetnosc }), ...wierszePuliZAtutow(aktor.system.atuty ?? [], ["okrzyk"], puleAtrybutow(aktor.system)),
+    wiersze: [...(bestia ? wierszeTestuOkrzykuBestii(aktor) : wierszeTestu(aktor, { atrybut, umiejetnosc })), ...wierszePuliZAtutow(aktor.system.atuty ?? [], ["okrzyk"], puleAtrybutow(aktor.system)),
       ...(o.wymagane > 0 ? wierszeTrudnosciZAtutow(aktor.system.atuty ?? [], ["okrzyk"])
         .map(w => ({ ...w, opis: game.i18n.format(w.ulgaOkrzyku < 0 ? "EL.Okrzyk.wzrostOpis" : "EL.Okrzyk.ulgaOpis", { ile: Math.abs(w.ulgaOkrzyku) }) })) : []),
       ...wierszeUlg(aktor, co, koszt), ...wierszeObszaruOkrzyku(aktor)],

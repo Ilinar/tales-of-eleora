@@ -9,6 +9,9 @@ import { wlascicieleTowarzysza, uuidSwiata, aktorSwiata } from "../rules/towarzy
 
 const T = `systems/${SYSTEM_ID}/templates/actor`;
 
+/** Podstawowa reakcja (content/akcje/brudne-sztuczki.md), która ma na karcie bestii własny przycisk. */
+const BRUDNE_SZTUCZKI = "Brudne Sztuczki";
+
 export class ArkuszBestii extends ArkuszPostaci {
   static DEFAULT_OPTIONS = {
     classes: ["eleora", "themed", "theme-light", "arkusz-postaci", "arkusz-bestii"],
@@ -37,6 +40,9 @@ export class ArkuszBestii extends ArkuszPostaci {
         pozycje.set(z.itemId, [...(pozycje.get(z.itemId) ?? []), z]);
       }
     }
+    // Pozycja z podstawowych akcji (kompendium „akcje”); przypięta gwiazdką jest w ulubionych.
+    const brudneSztuczki = [...ctx.zdolnosciUlubione, ...ctx.zdolnosciPodstawowe].flatMap(k => k.lista)
+      .find(z => z.grupa === "podstawowe" && z.nazwa === BRUDNE_SZTUCZKI) ?? null;
     const wszystkieCechy = ctx.cechy.flatMap(c => c.lista).map(i => ({
       ...i, zdolnosci: (pozycje.get(i.id) ?? []).map(z => ({ ...z, wlasnaNazwa: z.nazwa !== i.name }))
     }));
@@ -55,6 +61,7 @@ export class ArkuszBestii extends ArkuszPostaci {
       }),
       cechyBestii: wszystkieCechy.filter(i => i.system.rodzaj !== "akcja"),
       akcjeBestii: wszystkieCechy.filter(i => i.system.rodzaj === "akcja"),
+      brudneSztuczki,
       dzialania: L(DZIALANIA_BESTII[s.bestia.dzialaniaPoziom]),
       wzorAtaku: `${L(ATRYBUTY.sila.etykieta)} + ${L(ATRYBUTY.zrecznosc.etykieta)}`
     });

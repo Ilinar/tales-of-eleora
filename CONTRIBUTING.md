@@ -966,6 +966,7 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `zamaszystyAtakBestii` | atak z Akcji Dodatkowej bestii obejmuje 3 cele, bez kary do obrażeń; ostrzeżenia z mapy jak przy `zamaszystyAtak` | `bestiariusz/odmience/bazyliszek.md` |
 | `atakZAkcji` | przycisk Akcji Dodatkowej bestii otwiera okno ataku, które zużywa koszt tej akcji (przy koszcie „reakcja” to atak za Reakcję, nie Atak Okazyjny); efekt akcji ma przycisk „Nałóż” na karcie ataku | `bestiariusz/hybrydy/czart.md` |
 | `atakObszarowyZAkcji` | to samo dla ataku obszarowego: okno ataku obejmuje wszystkich wskazanych bez ostrzeżenia o liczbie celów | `bestiariusz/hybrydy/gryf.md` |
+| `okrzykBestii` | przycisk Akcji Dodatkowej bestii otwiera okno Okrzyku: test sporny Ataku przeciw Hartowi wszystkich wskazanych, bez ostrzeżenia o liczbie celów, z Zaliczeniem za każde 3 sukcesy; efekt akcji ma przycisk „Nałóż” na karcie testu | `bestiariusz/hybrydy/gryf.md` |
 | `macki` | atak z ramki tego atutu obejmuje dowolnie wiele celów, z karą 2 kości | `dotkniety-mgla-macki.md` |
 | `rozpoznanieGruntu` | atak z ramki tego atutu bez Celowania (go nie dodaje i nie zużywa); trafienie nie zadaje obrażeń broni, ale Przebicia i stałe premie zadają obrażenia, a atakujący dostaje też przycisk „Celowanie +1” | `szkoly-fechtunku/rozpoznanie-gruntu.md` |
 | `podpalonaBron` | reakcja na liście: wybór oliwy z receptur postaci; do końca tury okno ataku ma pozycję oliwy, a karta ataku pokazuje jej opis (i „Nałóż”, gdy receptura ma efekt nakładany) na trafionym | `podpalona-bron.md` |

@@ -1897,6 +1897,9 @@ export const SKRYPTY_ATUTOW = {
   atakZAkcji: { etykieta: "EL.Atut.skrypty.atakZAkcji" },
   // To samo dla ataku obszarowego (Wzbicie): atak obejmuje wszystkich wskazanych.
   atakObszarowyZAkcji: { etykieta: "EL.Atut.skrypty.atakObszarowyZAkcji" },
+  // Akcja Dodatkowa bestii, która jest Okrzykiem (Rozpraszający Krzyk Gryfa): test sporny Ataku przeciw Hartowi
+  // wszystkich wskazanych (rules/okrzyki.mjs → OKRZYK_BESTII, walka/magia.mjs → rzutOkrzyku).
+  okrzykBestii: { etykieta: "EL.Atut.skrypty.okrzykBestii" },
   // Uścisk Raka (Mazari, Rak): użycie ostrzega, gdy w tej turze było już tyle Uścisków, ile poziomów Unieruchomienia
   // postać nałożyła na innych (rules/sprawcy.mjs → limitUsciskuRaka).
   usciskRaka: { etykieta: "EL.Atut.skrypty.usciskRaka", pamiec: true },

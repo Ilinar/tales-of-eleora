@@ -1805,7 +1805,8 @@
         "nadpobudliwosc": "Nadpobudliwość: okno rzutu zaznacza karę, gdy powtarzasz ostatnie działanie",
         "podwojneDobycie": "Podwójne Dobycie: Dobycie bierze do ręki dwie rzeczy",
         "atakZAkcji": "Atak w ramach Akcji Dodatkowej: przycisk otwiera okno ataku, które zużywa koszt tej akcji",
-        "atakObszarowyZAkcji": "Atak obszarowy w ramach Akcji Dodatkowej: przycisk otwiera okno ataku na wszystkich wskazanych i zużywa koszt tej akcji"
+        "atakObszarowyZAkcji": "Atak obszarowy w ramach Akcji Dodatkowej: przycisk otwiera okno ataku na wszystkich wskazanych i zużywa koszt tej akcji",
+        "okrzykBestii": "Okrzyk w ramach Akcji Dodatkowej: przycisk otwiera okno testu Ataku przeciw Hartowi wszystkich wskazanych"
       },
       "warunekOpis": "Kiedy działają efekty z odznaczonym „Działa zawsze”, np. „pod działaniem maści”. Na karcie postaci przy atucie albo zdolności pojawia się pole z tą nazwą do zaznaczenia.",
       "sytuacjaDomyslna": "warunek spełniony",
@@ -2941,7 +2942,10 @@
       "umiejetnosci": "Umiejętności",
       "umiejetnosciWskazowka": "Pula = atrybut umiejętności + Intelekt. Gwiazdka oznacza nazwane premie (np. Tropienie): zaznacza się je w oknie testu. Rozwiń umiejętność, żeby je zmienić.",
       "maPremie": "Ma nazwane premie do zaznaczenia w oknie testu",
-      "bronIPancerz": "Naturalna broń i pancerz"
+      "bronIPancerz": "Naturalna broń i pancerz",
+      "brakOkrzykow": "Brak okrzyków. Kliknij +, żeby wybrać okrzyk z listy, albo przeciągnij go z kompendium.",
+      "okrzykOpis": "Bestia rzuca na okrzyk tyloma kośćmi, ile ma Ataku.",
+      "brudneSztuczkiOpis": "Zużywa Reakcję i wysyła opis Brudnych Sztuczek do czatu."
     },
     "Ustawienia": {
       "trybObrony": "Tryb Obrony",

@@ -134,10 +134,11 @@ cechy:
     rodzaj: akcja
     kosztAkcji: akcja Okrzyku
     img: icons/magic/sonic/scream-wail-shout-teal.webp
+    skrypt: okrzykBestii
     opis: |-
       **Akcja Okrzyku.** Wykonaj test sporny Ataku przeciw Hartowi każdego przeciwnika w zasięgu Okrzyku – przegrani są Rozproszeni. Za każde 3 sukcesy zasięg Okrzyku rośnie o 1 metr.
 
-      *W Foundry: przycisk zużywa Akcję i pokazuje opis z przyciskiem „Nałóż” z Rozproszeniem; kliknij go dla przegranych. Rozproszony przy następnym ataku na niego broni się jak Zaskoczony (bez Uniku i Parowania), a znacznik znika, gdy odpowie na ten atak. Jak każdy stan z okrzyku znika też najpóźniej na początku następnej tury Gryfa. Test sporny i zasięg rozlicza MG.*
+      *W Foundry: wskaż wszystkich przeciwników w zasięgu i kliknij przycisk. Otworzy się okno testu z tyloma kośćmi, ile Gryf ma Ataku, a rzut zużywa Akcję. Każdy wskazany odpowiada Hartem z karty w czacie, a „Nałóż” daje Rozproszenie tym, którzy przegrali. „Zaliczenia” na karcie mówią, o ile metrów rośnie zasięg (zwykle 3 m). Czy ktoś jeszcze jest w większym zasięgu, sprawdza MG. Rozproszony przy następnym ataku na niego broni się jak Zaskoczony (bez Uniku i Parowania), a znacznik znika, gdy odpowie na ten atak. Jak każdy stan z okrzyku znika też najpóźniej na początku następnej tury Gryfa.*
     czasowy:
       nazwa: Rozpraszający Krzyk
       tury: 1
