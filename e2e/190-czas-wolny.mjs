@@ -689,6 +689,35 @@ await krok("i Cechy Pracy", async () => {
   R.ok("i10 Krąg Walki: jedna akcja Okna, dwie karty", s.okno.akcje === 1 && teksty.filter(x => /Zarobek|Plotkowanie/.test(x)).length >= 2, [s.okno, teksty.map(x => x.slice(0, 80))]);
 });
 
+// ---------- s: Stary: dwie akcje Treningu na nową umiejętność; Mocna Głowa: Odporność ----------
+await krok("s Stary i Mocna Głowa", async () => {
+  const dodaj = nazwa => mg.evaluate(async ([n, nazwa]) => {
+    const p = game.packs.get("tales-of-eleora-core.atuty"), e = (await p.getIndex()).find(x => x.name === nazwa);
+    const d = (await p.getDocument(e._id)).toObject(); delete d._id;
+    const a = game.actors.getName(n), przed = a.system.odpornosc.wartosc;
+    const [i] = await a.createEmbeddedDocuments("Item", [d], { eleoraBezPytan: true });
+    return { id: i.id, roznica: a.system.odpornosc.wartosc - przed, koszt: i.system.koszt };
+  }, [MED, nazwa]);
+  const stary = await dodaj("Stary"), glowa = await dodaj("Mocna Głowa");
+  try {
+    R.ok("s1 Mocna Głowa: Odporność o 1 większa, koszt 30; Stary: koszt 10", glowa.roznica === 1 && glowa.koszt === 30 && stary.koszt === 10, [glowa, stary]);
+    await mg.evaluate(async n => { await game.actors.getName(n).unsetFlag("tales-of-eleora", "treningi"); }, MED);
+    await ustaw(MED, { "system.umiejetnosci.plywanie.poziom": 0, "system.okno": { akcje: 0, odpoczynek: false, historia: [] } });
+    for (const [nr, re] of [[1, /Stary: to pierwsza udana akcja Treningu\. Żeby nauczyć się umiejętności Pływanie, postać potrzebuje jeszcze jednej/], [2, /Stary: postać ma już dwie udane akcje Treningu i może nauczyć się umiejętności Pływanie/]]) {
+      await ramka(mg, MED, "trening");
+      await wybierz(mg, { cel: "umiejetnosc:plywanie" });
+      const t = await infoTestu(mg);
+      R.ok(`s2 okno ${nr}. Treningu przypomina o dwóch akcjach`, /Stary: nauka umiejętności na 1 poziom wymaga dwóch udanych akcji Treningu\./.test(t.uwaga), t.uwaga);
+      await kosci(mg, ile(1));
+      const k = await rzuc(mg, MED);
+      R.ok(`s3 karta ${nr}. Treningu`, re.test(k.t), k.t);
+      if (nr === 1) { await klikKarta(mg, k.id, "button[data-akcja=trening]"); await az(async () => (await stan(MED)).treningi.length, 8000); }
+    }
+  } finally {
+    await mg.evaluate(async ([n, ids]) => { const a = game.actors.getName(n); await a.deleteEmbeddedDocuments("Item", ids); await a.unsetFlag("tales-of-eleora", "treningi"); }, [MED, [stary.id, glowa.id]]);
+  }
+});
+
 // ---------- j: Trening reszta: nauka, Trening Bojowy, Wola ----------
 await krok("j Trening reszta", async () => {
   await ustaw(MED, { "system.okno": { akcje: 0, odpoczynek: false, historia: [] } });

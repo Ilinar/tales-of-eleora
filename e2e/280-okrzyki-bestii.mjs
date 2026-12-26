@@ -73,20 +73,23 @@ await krok("przygotuj", async () => {
   przedtem = await mg.evaluate(T => ({ scena: game.scenes.active?.id ?? null, ui: foundry.utils.deepClone(game.settings.get("core", "uiConfig")),
     nakladanie: game.settings.get(T, "nakladanieEfektow"), wiadomosci: game.messages.map(m => m.id) }), T);
   await mg.evaluate(T => game.settings.set(T, "nakladanieEfektow", "recznie"), T);
-  await motyw(mg, "dark");
   const brak = await utworz(mg, [
     { name: WILK, bestia: "Wilk" }, { name: GRYF, bestia: "Gryf" },
     { name: HER, items: [["okrzyki", "Groźba"]], system: { umiejetnosci: { zastraszanie: { poziom: 2 } } } },
     { name: SMI, gracz: true }, { name: ORK, atr: { intelekt: 5, wola: 5 } }
   ]);
-  await mg.evaluate(async ([S, lista]) => {
+  await mg.evaluate(async ([S]) => {
     const s = await Scene.create({ name: S, width: 2000, height: 1200, padding: 0, grid: { size: 100, type: 1, distance: 1, units: "m" }, tokenVision: false, fog: { exploration: false } });
-    const dane = [];
+    await s.activate();
+  }, [S]);
+  for (const p of [mg, gr]) await p.waitForFunction(S => canvas.ready && canvas.scene?.name === S, S, { timeout: 30000 });
+  await mg.evaluate(async ([S, lista]) => {
+    const s = game.scenes.getName(S), dane = [];
     for (const [n, x, y] of lista) dane.push({ ...(await game.actors.getName(n).getTokenDocument()).toObject(), name: n, x: x * 100, y: y * 100, width: 1, height: 1, hidden: false, actorLink: true });
     await s.createEmbeddedDocuments("Token", dane);
-    await s.activate();
   }, [S, [[WILK, 5, 5], [SMI, 6, 5], [HER, 5, 6], [GRYF, 7, 6], [ORK, 8, 6]]]);
-  for (const p of [mg, gr]) await p.waitForFunction(([S, n]) => canvas.ready && canvas.scene?.name === S && n.every(x => canvas.tokens.placeables.some(t => t.name === x && !t.destroyed)), [S, WSZYSCY], { timeout: 45000 });
+  for (const p of [mg, gr]) await p.waitForFunction(([S, n]) => canvas.ready && canvas.scene?.name === S && n.every(x => canvas.tokens.placeables.some(t => t.name === x && !t.destroyed)), [S, WSZYSCY], { timeout: 20000 });
+  await motyw(mg, "dark"); await czekaj(500); await mg.waitForFunction(() => canvas.ready);
   R.ok("wpisy z kompendiów są na miejscu", !brak.length, brak);
 });
 

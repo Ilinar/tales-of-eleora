@@ -426,7 +426,7 @@ jest bestią albo bestia ma na nim znacznik Celowania. Nocny Łowca zdejmuje kar
 istnieją w Foundry. Dziesięć bestii nie ma własnej ikony i pokazuje domyślny portret: Puchacz, Puszczyk, Sokół
 Turiański, Orzeł, Orzeł Biały – Srebrzyc, Kruk, Krugar, Bazyliszek, Strzyga i Płanetnik.
 
-**Okrzyki bestii** (nowe po wersji 0.14.0, jeszcze niesprawdzone w Foundry). Karta bestii ma ramkę „Okrzyki”. Kliknijcie „+”,
+**Okrzyki bestii** (nowe po wersji 0.14.0, sprawdzone automatem w Foundry). Karta bestii ma ramkę „Okrzyki”. Kliknijcie „+”,
 wybierzcie okrzyk, zaznaczcie cel i kliknijcie A (za Akcję) albo R (za Reakcję). Bestia rzuca tyloma kośćmi, ile ma Ataku,
 a cel odpowiada Hartem. Obok „Przygotowania” jest przycisk „Brudne Sztuczki”: zabiera Reakcję i wysyła opis do czatu.
 **Gryfa, który jest już w waszym świecie, przeciągnijcie jeszcze raz z kompendium,** bo stary nie rzuca na Rozpraszający Krzyk.

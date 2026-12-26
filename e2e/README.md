@@ -109,6 +109,7 @@ go nie stawia. Pozostałe mogą wymagać drobnych poprawek przy pierwszym użyci
 | `260-odskok` | przycisk „Odskok” na kartach ataków obszarowych: Rozładowanie Gniewu na wilku, czar, Petarda, Zionięcie, Garłacz | MG, Gracz |
 | `270-okazje` | Atak Okazyjny za Przeładowanie i za krytyczną porażkę | MG, Gracz |
 | `280-okrzyki-bestii` | okrzyki bestii kośćmi Ataku, Rozpraszający Krzyk Gryfa i „Brudne Sztuczki” na karcie bestii | MG, Gracz |
+| `285-kaplan` | karta „Wezwania trwają” Kapłana i Zmrożenie, które rośnie najwyżej do 3 | MG, Gracz |
 
 Pomocniki: `lib.mjs` (logowanie, kości, czat), `pom.mjs` (menu prawego przycisku, czekanie na stan), `pomoc-*.mjs`
 i `160-przygotuj.mjs` (postacie i sceny kolejnych grup zestawów), `straznik.mjs`, `zwiad.mjs`.
