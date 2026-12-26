@@ -3,7 +3,7 @@
  * `statystyka: zasiegOkrzyku` (Doniosły Głos) i `limit: celeOkrzyku` (Dwa Słowa, Trzecia Komenda). Okno Okrzyku tylko
  * ostrzega (walka/testy.mjs → przeprowadzTest); „Nałóż” dalej trafia w zaznaczone żetony (śledzi, nie blokuje).
  */
-import { OKRZYK } from "../config.mjs";
+import { OKRZYK, ATRYBUTY } from "../config.mjs";
 
 const n = v => Number(v) || 0;
 
@@ -32,6 +32,27 @@ export function uwagiOkrzyku({ wskazane = 0, daleko = [], zasieg, cele }) {
   if (daleko.length) uwagi.push({ klucz: "EL.Okrzyk.pozaZasiegiem", dane: { cele: daleko.join(", "), zasieg } });
   return uwagi;
 }
+
+/* ---------- Okrzyki bestii ---------- */
+
+/**
+ * Kości Okrzyku bestii: tyle, ile ma Ataku (docs/DECYZJE.md, „Bestie”), czyli Siła, Zręczność i poprawka MG do Ataku.
+ * Suma wierszy równa się `system.bestia.atak` (rules/pochodne.mjs → policzPochodneBestii).
+ * @param {object} system  dane bestii po wyliczeniach
+ * @returns {{etykieta: string, wartosc: number}[]}
+ */
+export function wierszeOkrzykuBestii(system) {
+  const wiersze = ["sila", "zrecznosc"].map(k => ({ etykieta: ATRYBUTY[k].etykieta, wartosc: n(system?.atrybuty?.[k]?.pula) }));
+  const poprawka = n(system?.bestia?.modAtaku);
+  if (poprawka) wiersze.push({ etykieta: "EL.Bestia.modAtaku", wartosc: poprawka });
+  return wiersze;
+}
+
+/**
+ * Pola Okrzyku dla Akcji Dodatkowej bestii ze skryptem `okrzykBestii` (Rozpraszający Krzyk Gryfa): test sporny przeciw
+ * Hartowi, Zaliczenie za każde 3 sukcesy (o tyle metrów rośnie zasięg) i dowolnie wiele celów (`wszyscy`).
+ */
+export const OKRZYK_BESTII = { przeciw: "hart", wymagane: 3, auto: 0, wszyscy: true };
 
 /* ---------- Okrzyki na postaciach ---------- */
 

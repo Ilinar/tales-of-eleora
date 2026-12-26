@@ -21,7 +21,7 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
 
 1. **Słaba głowa** (+1 otrzymane obrażenie Ogłuszające): czy działa też wtedy, gdy Odporność pochłonęła całe
    obrażenia? Przyjęte: nie, +1 tylko gdy coś przeszło przez Odporność. Czy u Oszołomionego dolicza się przed
-   zamianą Ogłuszających na Fizyczne? Przyjęte: tak, tak samo jak Mocna Głowa.
+   zamianą Ogłuszających na Fizyczne? Przyjęte: tak.
 2. **Bogaty**: Rozstrzygnięte (odpowiedzi graczy, gracze 24 · AT-5): o 20 Gryfów więcej na zakupy przy tworzeniu
    postaci, np. Kmieć do 25 Gryfów zamiast 5.
 3. **Siódmy Syn** („ze standardowym ubiorem podróżnym i szablą, a twój majątek startowy wynosi 10 Gryfów”): czym jest
@@ -75,7 +75,7 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     Krwawienie (poziom 1 na 3 tury, z jego zasadami tamowania i limitem 3 Krwawień)? Przyjęte: tak.
 21. **Tysiąc Cięć**: czy licznik trafień przeciwnika trwa do końca walki? Przyjęte: tak. (Że „podstawowe obrażenia” to
     obrażenia broni, a premie zostają, rozstrzyga strona.)
-22. **Koszt rozwoju z atutu (Delikatny, Stary i podobne) a poziomy kupione wcześniej**: karta liczy wydane PD od nowa
+22. **Koszt rozwoju z atutu (Delikatny i podobne) a poziomy kupione wcześniej**: karta liczy wydane PD od nowa
     z obecnych atutów, więc dopłata obejmuje też poziomy kupione, zanim postać dostała atut, a po wyłączeniu albo
     usunięciu atutu wydane PD maleją. Czy dopłata ma dotyczyć tylko poziomów kupionych z atutem? Przyjęte: liczone
     od nowa z obecnych atutów, bo tak jest prościej i atuty kosztu rozwoju zwykle ma się od stworzenia postaci.
@@ -1159,6 +1159,13 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
 259. **Atak Okazyjny za krytyczną porażkę**: czy prowokuje go każdy rzut bez sukcesu, także obrona w cudzej turze i sam Atak
      Okazyjny? Przyjęte: tak, każdy test w walce.
 
+## Okrzyki bestii
+
+260. **Kości na okrzyk bestii**: strona mówi tylko przy Rozpraszającym Krzyku Gryfa, że to „test sporny Ataku przeciw
+     Hartowi”. Czy każda bestia rzuca na okrzyk tyloma kośćmi, ile ma Ataku? Prosimy o dopisanie tej zasady na stronie.
+     Przyjęte: tak, Siła i Zręczność (z poprawką Ataku od MG) zamiast atrybutu i umiejętności z okrzyku. Kości tylko
+     do ataku, np. z Celowania i Pikowania, się nie dodają.
+
 ## Obszary Projekcji Formy
 
 261. **Stożek**: tekst mówi, że Wzmocnienie wydłuża Stożek o 2 metry, a na obrazku rośnie on o 1. Która wartość jest dobra?
@@ -1171,3 +1178,8 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
      turę, gdy formuła tak mówi.
 265. **Wyłączenie i Kontrolowana Sfera**: czy postać, która wejdzie w obszar później, jest pominięta tak jak wyłączona?
      Przyjęte: zaklęcie na nią nie działa, chyba że gracz albo MG nałoży je sam.
+
+## Trening Starego
+
+266. **Stary**: „wymaga dwóch akcji Treningu aby nauczyć się umiejętności na 1 poziom”. Czy obie akcje muszą być udane?
+     Przyjęte: tak, liczą się tylko udane. Literówka w opisie Mocnej Głowy: „od Alkocholu”.

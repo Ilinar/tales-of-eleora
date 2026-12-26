@@ -17,7 +17,7 @@ import { dodajLiczbyPolozenia } from "../rules/polozenie.mjs";
 import { pelneZatrucie } from "../rules/rany.mjs";
 import { warunkiWlasne, wskazaneDalejNiz, uzbrojeniObok } from "./polozenie.mjs";
 import { przyciskiOkazji } from "./zdarzenia-magii.mjs";
-import { zasiegICeleOkrzyku, uwagiOkrzyku } from "../rules/okrzyki.mjs";
+import { zasiegICeleOkrzyku, uwagiOkrzyku, wierszeOkrzykuBestii } from "../rules/okrzyki.mjs";
 import { kosztZWierszy } from "../rules/ulgi.mjs";
 import { wierszeUlg, zapiszDzialanie } from "./ulgi.mjs";
 import { zdarzenieReakcji } from "../rules/zdarzenia-akcji.mjs";
@@ -65,18 +65,37 @@ export function wierszeTestu(aktor, { atrybut, umiejetnosc = null, statystyka = 
     wiersze.push({ etykieta: "EL.Walka.ciemnosc", wartosc: c.wartosc, aktywne: false, ...(c.zrodlo ? { opis: c.zrodlo } : {}) });
   }
   const pule = puleAtrybutow(s);
-  // U bestii także efekty właścicieli dla Zwierzęcego Towarzysza (Wyczucie Sterowania: Sterowanie do Biegania).
-  // Warunki z położenia żetonu (Nogi za pas: przeciwnik obok) zaznaczają pozycję same.
-  const wlasne = warunkiWlasne(aktor);
-  // Pełny poziom Zatrucia (Gawędziarz): z karty postaci, także bez walki i mapy.
-  const spelnione = { ...wlasne.spelnione, pelneZatrucie: pelneZatrucie(s.zatrucie) };
-  wiersze.push(...wierszePuliZAtutow(dodajLiczbyPolozenia(wlaczWarunki(efektyRzutu(aktor, game.actors), spelnione), wlasne.liczby),
-    ["test", atrybut, umiejetnosc, ...cele].filter(Boolean), puleIPoziomy(s)));
+  wiersze.push(...wierszeAtutowTestu(aktor, ["test", atrybut, umiejetnosc, ...cele].filter(Boolean)));
   if (umiejetnosc) {
     wiersze.push(...wierszeZamianyAtrybutu(s.atuty ?? [], { umiejetnosc, atrybut, pule }));
     wiersze.push(...wierszeZamianyUmiejetnosci(aktor, { umiejetnosc, atrybut }));
   }
   return wiersze;
+}
+
+/** Kości z atutów w teście (efekty `pula` z podanymi celami), z warunkami, które system sprawdza sam. */
+function wierszeAtutowTestu(aktor, cele) {
+  const s = aktor.system;
+  // U bestii także efekty właścicieli dla Zwierzęcego Towarzysza (Wyczucie Sterowania: Sterowanie do Biegania).
+  // Warunki z położenia żetonu (Nogi za pas: przeciwnik obok) zaznaczają pozycję same.
+  const wlasne = warunkiWlasne(aktor);
+  // Pełny poziom Zatrucia (Gawędziarz): z karty postaci, także bez walki i mapy.
+  const spelnione = { ...wlasne.spelnione, pelneZatrucie: pelneZatrucie(s.zatrucie) };
+  return wierszePuliZAtutow(dodajLiczbyPolozenia(wlaczWarunki(efektyRzutu(aktor, game.actors), spelnione), wlasne.liczby), cele, puleIPoziomy(s));
+}
+
+/**
+ * Wiersze Okrzyku bestii: tyle kości, ile ma Ataku (rules/okrzyki.mjs → wierszeOkrzykuBestii), modyfikatory z karty,
+ * stany działające na Atak oraz premie i kary do każdego testu, Siły i Zręczności. Premie tylko do ataku
+ * (Celowanie, Pikowanie) tu nie wchodzą.
+ */
+export function wierszeTestuOkrzykuBestii(aktor) {
+  const wiersze = wierszeOkrzykuBestii(aktor.system);
+  const grupa = modGrupy(aktor, "sila");
+  if (grupa.wartosc) wiersze.push(grupa);
+  const globalny = aktor.system.modyfikatory.globalny;
+  if (globalny) wiersze.push({ etykieta: "EL.Mod.globalny", wartosc: globalny });
+  return [...wiersze, ...wierszeStanow(aktor, ["wszystkie", "atak"]), ...wierszeAtutowTestu(aktor, ["test", "sila", "zrecznosc"])];
 }
 
 /**
@@ -161,7 +180,7 @@ export async function przeprowadzTest(aktor, { tytul, podtytul = "", wiersze, sz
   if (trudnosc && dodatki.test) wiersze = [...wiersze, ...wierszeTrudnosciZAtutow(aktor.system.atuty ?? [], ["test", dodatki.test.umiejetnosc].filter(Boolean))
     .map(w => ({ ...w, opis: game.i18n.format(napisTrudnosci(w.ulgaTrudnosci), { ile: Math.abs(w.ulgaTrudnosci) }) }))];
   // Okno Okrzyku (dodatki.okrzyk, walka/magia.mjs → rzutOkrzyku): zamiany tylko dla Okrzyków i ostrzeżenia o celach.
-  if (dodatki.okrzyk && !gotowyWybor) ({ wiersze, uwaga } = dodatkiOkrzyku(aktor, wiersze, uwaga, umiejetnosc, szybki));
+  if (dodatki.okrzyk && !gotowyWybor) ({ wiersze, uwaga } = dodatkiOkrzyku(aktor, wiersze, uwaga, umiejetnosc, szybki, dodatki.okrzyk.wszyscy));
   // Łza Szczęścia: przed każdym testem (także atakiem i obroną) wydaje Łzę i dodaje Wola + 1 sukcesów.
   const lza = wierszLzySzczescia(aktor.system.skrypty, aktor.system.heroizm, aktor.system.atrybuty?.wola?.pula);
   if (lza) wiersze = [...wiersze, { ...lza, opis: game.i18n.format("EL.Test.lzaSzczesciaOpis", { ile: lza.lzaSzczescia, zostalo: aktor.system.heroizm.lzy }) }];
@@ -250,15 +269,16 @@ function okazjePorazki(aktor) {
 /**
  * Okno Okrzyku: zamiany umiejętności z `wOkrzyku` (Prawdziwy Muzyk, Rozdwojony Język; atrybutem umiejętności Okrzyku)
  * i ostrzeżenie, gdy wskazanych celów jest więcej niż limit albo cel stoi dalej niż zasięg (rules/okrzyki.mjs). Bez
- * ostrzeżeń, gdy Okrzyk idzie na obszar (zaznaczona Pieśń: cele bierze z obszaru) albo bez okna (Shift).
+ * ostrzeżeń, gdy Okrzyk idzie na obszar (zaznaczona Pieśń: cele bierze z obszaru) albo bez okna (Shift). Okrzyk na
+ * wszystkich w zasięgu (`wszyscy`, Rozpraszający Krzyk) nie ma limitu celów.
  */
-function dodatkiOkrzyku(aktor, wiersze, uwaga, umiejetnosc, szybki) {
+function dodatkiOkrzyku(aktor, wiersze, uwaga, umiejetnosc, szybki, wszyscy = false) {
   const atrybut = UMIEJETNOSCI[umiejetnosc]?.atrybut;
   const zamiany = atrybut ? wierszeZamianyUmiejetnosci(aktor, { umiejetnosc, atrybut, wOkrzyku: true }) : [];
   if (szybki || wiersze.some(w => w.aktywne && w.obszarOkrzyku)) return { wiersze: [...wiersze, ...zamiany], uwaga };
   const { zasieg, cele } = zasiegICeleOkrzyku(aktor.system.atuty ?? []);
   const wskazane = [...(game.user?.targets ?? [])].filter(t => t.actor !== aktor).length;
-  const uwagi = uwagiOkrzyku({ wskazane, daleko: wskazane ? wskazaneDalejNiz(aktor, zasieg) : [], zasieg, cele })
+  const uwagi = uwagiOkrzyku({ wskazane, daleko: wskazane ? wskazaneDalejNiz(aktor, zasieg) : [], zasieg, cele: wszyscy ? Infinity : cele })
     .map(u => game.i18n.format(u.klucz, u.dane));
   return { wiersze: [...wiersze, ...zamiany], uwaga: [uwaga, ...uwagi].filter(Boolean).join(" ") };
 }

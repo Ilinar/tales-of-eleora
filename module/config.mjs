@@ -854,7 +854,7 @@ export const EFEKTY_ATUTOW = {
   celowanie:  { cele: ["oznaczenie", "obrazenia", "penetracja", "odpornosc", "wyrwanie", "obrona", "precyzja", "wieleOznaczen", "drugiCel", "jedenZnacznik"] },
   // Koszt rozwoju (rules/rozwoj.mjs → zmianyKosztu): przy atrybucie `wartosc` to PD więcej za każdy poziom (Delikatny),
   // a `mnoznik` zastępuje zwykły mnożnik „× nowy poziom” (Łabędziej Krwi); `nowaUmiejetnosc`: PD więcej za naukę
-  // umiejętności od zera (Stary); `darmowyPoziom`: jeden poziom umiejętności bez PD (Trening Bojowy, Wzrost Mocy), pole
+  // umiejętności od zera; `darmowyPoziom`: jeden poziom umiejętności bez PD (Trening Bojowy, Wzrost Mocy), pole
   // `umiejetnosc` to grupa z GRUPY_DARMOWEGO_POZIOMU albo jedna umiejętność; gracz podnosi ją przyciskiem przy zdolności.
   kosztRozwoju: { cele: [...Object.keys(ATRYBUTY), "nowaUmiejetnosc", "darmowyPoziom"] },
   // Hart przeciwnika niższy o `wartosc`, gdy w teście spornym odpowiada Hartem (walka/spor.mjs). Cel: umiejętność
@@ -1516,6 +1516,7 @@ export const ZDARZENIA_POCHODNE = {
 };
 
 export const SKRYPTY_ATUTOW = {
+  dwaTreningi: { etykieta: "EL.Atut.skrypty.dwaTreningi" },
   karaBroniKrotkiej: { etykieta: "EL.Atut.skrypty.karaBroniKrotkiej" },
   poUdanymParowaniu: { etykieta: "EL.Atut.skrypty.poUdanymParowaniu" },
   poChybieniu: { etykieta: "EL.Atut.skrypty.poChybieniu" },
@@ -1912,6 +1913,9 @@ export const SKRYPTY_ATUTOW = {
   atakZAkcji: { etykieta: "EL.Atut.skrypty.atakZAkcji" },
   // To samo dla ataku obszarowego (Wzbicie): atak obejmuje wszystkich wskazanych.
   atakObszarowyZAkcji: { etykieta: "EL.Atut.skrypty.atakObszarowyZAkcji" },
+  // Akcja Dodatkowa bestii, która jest Okrzykiem (Rozpraszający Krzyk Gryfa): test sporny Ataku przeciw Hartowi
+  // wszystkich wskazanych (rules/okrzyki.mjs → OKRZYK_BESTII, walka/magia.mjs → rzutOkrzyku).
+  okrzykBestii: { etykieta: "EL.Atut.skrypty.okrzykBestii" },
   // Uścisk Raka (Mazari, Rak): użycie ostrzega, gdy w tej turze było już tyle Uścisków, ile poziomów Unieruchomienia
   // postać nałożyła na innych (rules/sprawcy.mjs → limitUsciskuRaka).
   usciskRaka: { etykieta: "EL.Atut.skrypty.usciskRaka", pamiec: true },

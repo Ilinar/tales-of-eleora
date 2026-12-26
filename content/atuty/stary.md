@@ -3,13 +3,9 @@ typ: cecha
 nazwa: Stary
 img: icons/svg/downgrade.svg
 rodzaj: negatywna
-koszt: 20
-efekty:
-  - kosztRozwoju: nowaUmiejetnosc
-    wartosc: 5
-  - statystyka: splendor
-    wartosc: 1
+koszt: 10
+skrypt: dwaTreningi
 ---
-Twoja postać jest już stara. Nauka nowej umiejętności (takiej, w której nie masz żadnego poziomu) kosztuje o 5 punktów doświadczenia więcej. Jako stara osoba widziałeś już wiele i jesteś traktowany z szacunkiem – otrzymujesz 1 punkt Splendoru.
+Twoja postać jest już stara i trudniej uczy się nowych umiejętności – wymaga dwóch akcji Treningu aby nauczyć się umiejętności na 1 poziom.
 
-*W Foundry: pierwszy poziom umiejętności, której nie masz (także z plemienia ani stanu), kosztuje 5 PD więcej. Karta i kreator postaci liczą to same. Splendor na karcie jest o 1 większy.*
+*W Foundry: gdy trenujesz umiejętność, której nie masz, okno Treningu przypomina o dwóch akcjach, a karta w czacie pisze, czy to pierwsza, czy kolejna udana. System rozpoznaje to po zapisanej zniżce, więc po pierwszym udanym Treningu kliknij „Zapisz zniżkę”. Podniesienia poziomu na karcie system nie blokuje.*

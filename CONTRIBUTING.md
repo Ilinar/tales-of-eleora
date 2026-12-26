@@ -980,6 +980,7 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `zamaszystyAtakBestii` | atak z Akcji Dodatkowej bestii obejmuje 3 cele, bez kary do obrażeń; ostrzeżenia z mapy jak przy `zamaszystyAtak` | `bestiariusz/odmience/bazyliszek.md` |
 | `atakZAkcji` | przycisk Akcji Dodatkowej bestii otwiera okno ataku, które zużywa koszt tej akcji (przy koszcie „reakcja” to atak za Reakcję, nie Atak Okazyjny); efekt akcji ma przycisk „Nałóż” na karcie ataku | `bestiariusz/hybrydy/czart.md` |
 | `atakObszarowyZAkcji` | to samo dla ataku obszarowego: okno ataku obejmuje wszystkich wskazanych bez ostrzeżenia o liczbie celów | `bestiariusz/hybrydy/gryf.md` |
+| `okrzykBestii` | przycisk Akcji Dodatkowej bestii otwiera okno Okrzyku: test sporny Ataku przeciw Hartowi wszystkich wskazanych, bez ostrzeżenia o liczbie celów, z Zaliczeniem za każde 3 sukcesy; efekt akcji ma przycisk „Nałóż” na karcie testu | `bestiariusz/hybrydy/gryf.md` |
 | `macki` | atak z ramki tego atutu obejmuje dowolnie wiele celów, z karą 2 kości | `dotkniety-mgla-macki.md` |
 | `rozpoznanieGruntu` | atak z ramki tego atutu bez Celowania (go nie dodaje i nie zużywa); trafienie nie zadaje obrażeń broni, ale Przebicia i stałe premie zadają obrażenia, a atakujący dostaje też przycisk „Celowanie +1” | `szkoly-fechtunku/rozpoznanie-gruntu.md` |
 | `podpalonaBron` | reakcja na liście: wybór oliwy z receptur postaci; do końca tury okno ataku ma pozycję oliwy, a karta ataku pokazuje jej opis (i „Nałóż”, gdy receptura ma efekt nakładany) na trafionym | `podpalona-bron.md` |
@@ -1031,6 +1032,7 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `okazjaPoChybieniu` | (zwykle w `czasowy.skrypty`) gdy atak na postać chybi, karta ma przycisk jej darmowego Ataku Okazyjnego na atakującego | `wiara/litanie-uswiecenia/litania-walki-z-olbrzymami.md` |
 | `chybienieProwokuje` | (zwykle w `czasowy.skrypty`) gdy atak postaci chybi, karta ma przycisk Ataku Okazyjnego na nią dla tego, kto kliknie | `wiara/litanie-klatwy/litania-nieudolnych.md` |
 | `podpaleniePrzyPudle` | (zwykle w `czasowy.skrypty`) gdy atak postaci chybi, karta ma przy celu „Nałóż: Podpalenie” (1 poziom) | `wiara/litanie-uswiecenia/litania-nieuniknionego-ognia.md` |
+| `dwaTreningi` | nauka umiejętności, której postać nie ma, wymaga dwóch udanych akcji Treningu; okno i karta Treningu o tym piszą | `atuty/stary.md` |
 | `zatruciePoFizycznych` | (zwykle w `czasowy.skrypty`) trafienie postaci dodaje do „Zadaj” tyle Zatrucia, ile Obrażeń Fizycznych po Pancerzu | `wiara/litanie-klatwy/litania-wypalonej-ziemi.md` |
 | `trzecieOko` | (cecha bestii) atakujący bez Celowania na postaci ma na karcie ataku przycisk testu Hartu o Trudności 2; porażka odejmuje mu Akcję | `bestiariusz/ptaki/strzyga.md` |
 | `kopia` | (pole `skrypt` broni) trafienie tą bronią daje przycisk rzutu k6: 1–3 łamie broń (gracz ją usuwa) | `bron/kopia.md` |

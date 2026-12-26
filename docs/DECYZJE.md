@@ -133,3 +133,10 @@ Gdy decyzja się zmienia, przepisz ją tutaj na nowo. Starej wersji nie zostawia
 
 - Gdy liczby bestii na stronie nie zgadzają się z zasadami, nie poprawiamy ich sami. Pytanie idzie do autora.
 - Limity Akcji i Reakcji bestii wpisuje MG. Pomysł, żeby rosły z Intuicją, czeka, aż autor opisze to w podręczniku.
+- **Okrzyk bestii ma tyle kości, ile jej Atak:** Siła, Zręczność i poprawka Ataku wpisana przez MG. Atrybut i umiejętność
+  z okrzyku się nie liczą. Tak rozumiemy Rozpraszający Krzyk Gryfa („test sporny Ataku przeciw Hartowi”). Koszt, Zaliczenia,
+  obrona Hartem i „Nałóż” działają jak u postaci.
+- Podstawowe okrzyki dodaje bestii MG: przyciskiem „+” w ramce „Okrzyki” albo przeciągając je z kompendium. Na początku
+  bestia ich nie ma.
+- Karta każdej bestii ma jeden przycisk „Brudne Sztuczki”. Zabiera Reakcję i wysyła opis do czatu.
+- Rozpraszający Krzyk Gryfa sam rzuca test sporny z wszystkimi wskazanymi celami. Skowyt Wilka Alfy zostaje bez rzutu.

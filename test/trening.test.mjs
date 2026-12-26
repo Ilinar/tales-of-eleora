@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { znizkaTreningu, zebranaZnizka, dopiszZnizke, celeTreningu, pdNaPoziom } from "../module/rules/trening.mjs";
+import { znizkaTreningu, zebranaZnizka, dopiszZnizke, celeTreningu, pdNaPoziom, treningNauki } from "../module/rules/trening.mjs";
 import { kosztPoziomu, kosztNastepnegoPoziomu, limitZnizki, rabatyTreningu, kosztPostaci, zmianyKosztu } from "../module/rules/rozwoj.mjs";
 
 const KORZEN = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -18,13 +18,13 @@ test("koszt jednego poziomu: umiejętność 5 × poziom, atrybut 10 × (Wola 20 
   assert.equal(kosztNastepnegoPoziomu("atrybut", "wola", 2), 60);
   assert.equal(kosztPoziomu("atrybut", "krzepa", 1), 0, "atrybut 1 postać ma za darmo");
   assert.equal(kosztPoziomu("umiejetnosc", "atletyka", 2, { startowy: 2 }), 0, "poziom startowy");
-  // Delikatny (+5 PD za Krzepę), Łabędzia Krew (Intuicja 5 × nowy poziom), Stary (+5 za nową umiejętność).
+  // Delikatny (+5 PD za Krzepę), Łabędzia Krew (Intuicja 5 × nowy poziom), +5 PD za nową umiejętność.
   const zmiany = zmianyKosztu([{ rodzaj: "kosztRozwoju", cel: "krzepa", wartosc: 5 }, { rodzaj: "kosztRozwoju", cel: "intuicja", wartosc: 0, mnoznik: 5 },
     { rodzaj: "kosztRozwoju", cel: "nowaUmiejetnosc", wartosc: 5 }]);
   assert.equal(kosztNastepnegoPoziomu("atrybut", "krzepa", 2, { zmiany }), 35);
   assert.equal(kosztNastepnegoPoziomu("atrybut", "intuicja", 2, { zmiany }), 15);
   assert.equal(kosztNastepnegoPoziomu("umiejetnosc", "atletyka", 0, { zmiany }), 10);
-  assert.equal(kosztNastepnegoPoziomu("umiejetnosc", "atletyka", 1, { zmiany }), 10, "dopłata Starego tylko za pierwszy poziom");
+  assert.equal(kosztNastepnegoPoziomu("umiejetnosc", "atletyka", 1, { zmiany }), 10, "dopłata tylko za pierwszy poziom");
 });
 
 test("zniżka: 1 PD za sukces, 0 sukcesów to nieudany trening, koszt nie spada poniżej połowy (w górę)", () => {
@@ -120,4 +120,11 @@ test("PD na trenowany poziom: cena po zniżce i brakujące PD (ostrzeżenie, nie
   assert.equal(cele.find(c => c.klucz === "krzepa").brakuje, 18, "Krzepa 3: 30 PD, postać ma 12");
   // Bez wolnych PD (wywołanie bez sprawdzania) nic nie brakuje.
   assert.equal(celeTreningu({ umiejetnosci: { atletyka: { poziom: 3 } } })[0].brakuje, 0);
+});
+
+test("Stary: nauka umiejętności od zera wymaga dwóch udanych treningów, dalsze poziomy nie", () => {
+  assert.equal(treningNauki({ poziom: 1, udany: true }), "pierwszy");
+  assert.equal(treningNauki({ poziom: 1, udany: true, dotychczas: 2 }), "kolejny");
+  assert.equal(treningNauki({ poziom: 1, udany: false, dotychczas: 2 }), "", "nieudany trening się nie liczy");
+  assert.equal(treningNauki({ poziom: 2, udany: true }), "");
 });

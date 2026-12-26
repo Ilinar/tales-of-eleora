@@ -108,7 +108,8 @@
           <a data-action="akcja" data-akcja="nowaTura" data-tooltip="EL.Akcje.nowaTura"><i class="fa-solid fa-rotate"></i></a>
           <a data-action="akcja" data-akcja="inicjatywa" data-tooltip="EL.Inicjatywa.opis"><i class="fa-solid fa-flag-checkered"></i></a>
         </span>
-        <span class="akcja-reakcja"><button type="button" data-action="akcja" data-akcja="przygotowanie" data-tooltip="EL.Akcje.przygotowanieOpis">{{localize "EL.Akcje.przygotowanie"}}</button></span>
+        <span class="akcja-reakcja"><button type="button" data-action="akcja" data-akcja="przygotowanie" data-tooltip="EL.Akcje.przygotowanieOpis">{{localize "EL.Akcje.przygotowanie"}}</button>
+          {{#if brudneSztuczki}}<button type="button" data-action="akcja" data-akcja="zdolnosc" data-indeks="{{brudneSztuczki.indeks}}" data-tooltip="EL.Bestia.brudneSztuczkiOpis">{{brudneSztuczki.nazwa}}</button>{{/if}}</span>
       </div>
       <div class="statystyka">
         <label>{{localize "EL.Bestia.limity"}}</label>
@@ -157,6 +158,24 @@
       </ul>
     </section>
   </div>
+
+  {{!-- Okrzyki: tyle kości, ile bestia ma Ataku --}}
+  <section class="ramka okrzyki-bestii">
+    <h3>{{localize "EL.Okrzyk.lista"}} <a class="dodaj" data-action="itemDodaj" data-typ="okrzyk" data-tooltip="EL.Okrzyk.nowy"><i class="fa-solid fa-plus"></i></a></h3>
+    <ul class="lista-przedmiotow">
+      {{#each okrzyki}}
+      <li class="draggable" data-item-id="{{item.id}}">
+        <img src="{{item.img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{item.name}}</span>
+        <span class="info" data-tooltip="EL.Bestia.okrzykOpis">{{@root.s.bestia.atak}}k{{#if item.system.przeciw}} · {{localize "EL.Okrzyk.przeciwHart"}}{{/if}}</span>
+        <span class="akcja-reakcja"><button type="button" class="rzut" data-action="rzutOkrzyku" data-koszt="akcja" data-tooltip="EL.Okrzyk.rzut" aria-label="{{localize 'EL.Okrzyk.rzut'}}"><i class="fa-solid fa-dice-d6"></i> <span class="koszt koszt-akcja">A</span></button><button type="button" class="rzut" data-action="rzutOkrzyku" data-koszt="reakcja" data-tooltip="EL.Okrzyk.rzutReakcja" aria-label="{{localize 'EL.Okrzyk.rzutReakcja'}}"><i class="fa-solid fa-dice-d6"></i> <span class="koszt koszt-reakcja">R</span></button></span>
+        <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
+        <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
+      </li>
+      {{else}}
+      <li class="wskazowka">{{localize "EL.Bestia.brakOkrzykow"}}</li>
+      {{/each}}
+    </ul>
+  </section>
 
   {{!-- Umiejętności: pula = atrybut + Intelekt --}}
   <section class="ramka">

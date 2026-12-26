@@ -820,6 +820,14 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   atut wcześniej, nie dostają okrzyku same: trzeba usunąć atut i dodać go jeszcze raz albo przeciągnąć okrzyk
   z kompendium. Inna możliwość: uzgadnianie okrzyków przy każdym otwarciu karty. Zmiana: `uzgodnijOkrzyki`
   w `module/postac/rozwoj.mjs`.
+- **Okrzyk bestii bez premii tylko do ataku**: bestia rzuca tyloma kośćmi, ile ma Ataku, ale Celowanie, Pikowanie i inne
+  kości „do ataku” się nie dodają. Dodają się modyfikatory z karty, stany działające na Atak (np. Szał) oraz
+  premie i kary do każdego testu, do Siły i do Zręczności. Inna możliwość: liczyć wszystko, co liczy zwykły atak.
+  Zmiana: `wierszeTestuOkrzykuBestii` w `module/walka/testy.mjs`.
+- **Zasięg Rozpraszającego Krzyku Gryfa**: „Zaliczenia” na karcie mówią, o ile metrów rośnie zasięg, a MG sam sprawdza,
+  kto się w nim mieści. Gdy wskazany cel stoi dalej niż 3 m, okno ostrzega, ale pozwala rzucić. Inna możliwość: system
+  sam dobiera cele po rzucie. Zmiana: `OKRZYK_BESTII` w `module/rules/okrzyki.mjs` i `dodatkiOkrzyku`
+  w `module/walka/testy.mjs`.
 
 ## Czat: napisy po kliknięciu i cofanie
 

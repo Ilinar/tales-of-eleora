@@ -275,16 +275,18 @@ export async function trening(aktor) {
 
   const atrybut = cel.rodzaj === "atrybut" ? cel.klucz : UMIEJETNOSCI[cel.klucz].atrybut;
   const umiejetnosc = cel.rodzaj === "umiejetnosc" ? cel.klucz : null;
+  // Stary (skrypt `dwaTreningi`): nauka umiejętności od zera wymaga dwóch akcji Treningu; okno i karta tylko o tym piszą.
+  const dwa = umiejetnosc && cel.poziom === 1 ? (s.skrypty ?? []).find(x => x.skrypt === "dwaTreningi")?.zrodlo ?? "" : "";
   const wynik = await przeprowadzTest(aktor, {
     tytul: F("EL.Trening.tytul", { nazwa: nazwa(cel) }),
     podtytul: umiejetnosc ? `${L(UMIEJETNOSCI[umiejetnosc].etykieta)} · ${L(ATRYBUTY[atrybut].etykieta)}` : L("EL.Test.samAtrybut"),
     wiersze: wierszeTestu(aktor, { atrybut, umiejetnosc, cele: celeOkna(s.okno, "trening") }),
-    uwaga: F("EL.Trening.uwaga", { poziom: cel.poziom }),
+    uwaga: [F("EL.Trening.uwaga", { poziom: cel.poziom }), ...(dwa ? [F("EL.Trening.dwaTreningi", { zrodlo: dwa })] : [])].join(" "),
     spor: null, umiejetnosc, doliczCiagly: true,
     dodatki: {
       test: { atrybut, umiejetnosc },
       trening: { rodzaj: cel.rodzaj, klucz: cel.klucz, nazwa: nazwa(cel), poziom: cel.poziom, koszt: cel.koszt, dotychczas: cel.zebrane, zapisano: 0,
-        wolne: Number(s.pd?.wartosc) || 0 },
+        wolne: Number(s.pd?.wartosc) || 0, ...(dwa ? { dwaTreningi: dwa } : {}) },
       okno: { linie }
     }
   });
