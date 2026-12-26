@@ -8,7 +8,6 @@ Przed większą pracą dopisz tu wiersz, a po jej skończeniu usuń go. Inni zob
 
 | Kto | Co robi | Których plików to dotyczy |
 |---|---|---|
-| Ilinar (Claude) | okrzyki na karcie bestii, obszary Arkanów i Dzikiej Magii na mapie, wydanie 0.15.0; postęp w `.superpowers/sdd/wydanie-0-15/progress.md` | `module/`, `content/arkana/`, `content/dzika-magia/`, `lang/pl.json`, `docs/` |
 
 ## Co jest gotowe
 
@@ -59,8 +58,6 @@ przejmie: `docs/LICZENIE-STAN.md`.
 - Kto stawia serwer Foundry dla grupy.
 
 **Do zrobienia**
-- Wydanie: na następną wersję czekają Atak Okazyjny za Przeładowanie i krytyczną porażkę oraz poprawki pola Deszczu
-  i własnego archetypu. Po wydaniu usuń te poprawki ze „Znanych ograniczeń” w `docs/POSTEPY.md`.
 - Własne ikony bestii, które mają domyślny portret: Puchacz, Puszczyk, Sokół Turiański, Orzeł, Orzeł Biały – Srebrzyc,
   Kruk, Krugar, Bazyliszek, Strzyga, Płanetnik.
 - Święty Młot i Grzmot pokazują w oknie ataku po trzy wiersze o wartości 0. Liczą dobrze, ale może to mylić. Trzeba
