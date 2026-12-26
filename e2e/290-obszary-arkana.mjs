@@ -126,7 +126,8 @@ await krok("przygotuj", async () => {
   }, [MAG, STARY, PODST]);
   R.ok("wszystkie słowa są w kompendium", !brak.length, brak);
   await scena(mg, MAPA, { type: 1 });
-  await mg.evaluate(n => game.scenes.getName(n).activate(), MAPA);
+  // Gracz ma widzieć całą mapę: celami stają się tylko żetony, które widzi.
+  await mg.evaluate(async n => { const s = game.scenes.getName(n); await s.update({ tokenVision: false }); await s.activate(); }, MAPA);
   for (const p of [mg, gr]) await p.waitForFunction(n => canvas.ready && canvas.scene?.name === n, MAPA, { timeout: 40000 });
   await zetony(mg, Object.entries(MIEJSCA).map(([n, [c, r]]) => ({ n, r, c, d: n === POZA || n === C1 ? -1 : 1 })));
   await gr.waitForFunction(l => l.every(n => canvas.tokens.placeables.some(t => t.name === n)), WSZYSCY, { timeout: 15000 });
