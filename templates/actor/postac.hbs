@@ -138,7 +138,16 @@
       <input type="number" name="system.okno.akcje" value="{{oknoCzasu.akcje}}" min="0"> <span class="wyliczone">/ {{oknoCzasu.limit}}</span></div>
     <div class="stat" data-tooltip="EL.Okno.odpoczynekOpis"><label>{{localize "EL.Okno.odpoczynekTygodnia"}}</label>
       <input type="checkbox" name="system.okno.odpoczynek" {{checked oknoCzasu.odpoczynek}}></div>
-    <p class="wskazowka">{{localize "EL.Okno.historia"}}: {{#if oknoCzasu.historia}}{{oknoCzasu.historia}}{{else}}{{localize "EL.Okno.historiaPusta"}}{{/if}}</p>
+    <h4>{{localize "EL.Okno.historia"}}</h4>
+    {{#if oknoCzasu.dziennik.teraz.length}}<ul class="lista-okna">{{#each oknoCzasu.dziennik.teraz}}{{> "systems/tales-of-eleora/templates/actor/czesci/akcja-okna.hbs"}}{{/each}}</ul>
+    {{else}}<p class="wskazowka">{{#if oknoCzasu.dawne}}{{oknoCzasu.dawne}}{{else}}{{localize "EL.Okno.historiaPusta"}}{{/if}}</p>{{/if}}
+    {{#if oknoCzasu.dziennik.poprzednie.length}}
+    <details class="koszty-pd" data-id="poprzednie-okna">
+      <summary><span>{{localize "EL.Okno.poprzednie"}}</span></summary>
+      <ul class="lista-okna">{{#each oknoCzasu.dziennik.poprzednie}}{{> "systems/tales-of-eleora/templates/actor/czesci/akcja-okna.hbs"}}{{/each}}</ul>
+    </details>
+    {{/if}}
+    {{> "systems/tales-of-eleora/templates/actor/czesci/znizki.hbs"}}
     <div class="przyciski">
       <button type="button" data-action="akcja" data-akcja="nowyTydzien" data-tooltip="EL.Okno.nowyTydzienOpis">{{localize "EL.Okno.nowyTydzien"}}</button>
       <button type="button" data-action="akcja" data-akcja="noweOkno" data-tooltip="EL.Okno.noweOknoOpis">{{localize "EL.Okno.noweOkno"}}</button>

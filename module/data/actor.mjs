@@ -60,7 +60,12 @@ export class PostacData extends foundry.abstract.TypeDataModel {
       // Czas wolny (rules/okno.mjs): akcje Okna w tym tygodniu, czy był już Odpoczynek, akcje w tym Oknie (Niespokojna dusza).
       okno: new f.SchemaField({
         akcje: liczba(0, { min: 0 }), odpoczynek: new f.BooleanField({ initial: false }),
-        historia: new f.ArrayField(new f.StringField({ required: true, blank: false }))
+        historia: new f.ArrayField(new f.StringField({ required: true, blank: false })),
+        // Zapis akcji z wynikami (rules/dziennik-okna.mjs); `wybor`: co powtarza przycisk „Powtórz”, pusty = bez przycisku.
+        dziennik: new f.ArrayField(new f.SchemaField({
+          id: tekst(), akcja: tekst(), nazwa: tekst(), wynik: tekst(), poprzednie: new f.BooleanField({ initial: false }),
+          liczy: new f.BooleanField({ initial: true }), wybor: new f.ObjectField()
+        }))
       }),
 
       // Plemię, Stan, Archetypy i Typy to przedmioty (Itemy) na aktorze, nie pola tekstowe.
@@ -68,7 +73,13 @@ export class PostacData extends foundry.abstract.TypeDataModel {
       pd: new f.SchemaField({
         // PD z cech negatywnych i wydane PD liczą się z karty; `rozchody` to ręczne poprawki wydanych PD.
         start: liczba(TWORZENIE_DOMYSLNE.pdStart), bonus: liczba(),
-        przychody: wpisyPd(), rozchody: wpisyPd()
+        przychody: wpisyPd(), rozchody: wpisyPd(),
+        // Poziomy kupione przyciskiem „Wykup” (rules/wykup.mjs): sam zapis, nie dolicza się do wydanych PD.
+        // `klucz`: atrybut, umiejętność albo id przedmiotu typu; `wiadomosc`: karta Treningu, z której był zakup.
+        zakupy: new f.ArrayField(new f.SchemaField({
+          id: tekst(), rodzaj: tekst("umiejetnosc"), klucz: tekst(), nazwa: tekst(), poziom: liczba(1, { min: 0 }),
+          cena: liczba(0, { min: 0 }), znizka: liczba(0, { min: 0 }), wiadomosc: tekst()
+        }))
       }),
       // Limity PD na atuty w kreatorze; nowa postać bierze je (i PD na start) z ustawień świata (documents/actor.mjs).
       tworzenie: new f.SchemaField({

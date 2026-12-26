@@ -8,15 +8,20 @@
  * na postać przyciskami na karcie czatu (czat/karty.mjs → sakiewkaZKarty, obrazeniaPracyZKarty).
  * Trening: test umiejętności albo atrybutu obniża koszt następnego poziomu (rules/trening.mjs); zniżkę zapisuje
  * przycisk na karcie czatu (czat/karty.mjs → treningZKarty). Nauka nowej zdolności, zaklęcia albo receptury: bez testu.
+ *
+ * Każda akcja ma dwa kroki: wybór w oknie i wykonanie z gotowym wyborem. Wykonana akcja trafia z wynikiem i wyborem na listę
+ * na karcie (rules/dziennik-okna.mjs), a „Powtórz” (powtorzAkcje) woła samo wykonanie.
  */
 import { SYSTEM_ID, UMIEJETNOSCI, ATRYBUTY, MIEJSCA_KRADZIEZY } from "../config.mjs";
 import {
   POSZUKIWANIA, poAkcjiOkna, celeOkna, nowyTydzien, noweOkno, rodzajePracy, umiejetnosciPracy, rzemiosloDla, maEfektOkna,
   narzedziaAlchemii, sukcesyAlchemii
 } from "../rules/okno.mjs";
+import { dopiszAkcje, poprzednieOkna } from "../rules/dziennik-okna.mjs";
 import { celeTreningu } from "../rules/trening.mjs";
 import { poziomyStartowe, FLAGA_TRENINGI } from "../rules/rozwoj.mjs";
-import { przeprowadzTest, wierszeTestu } from "./testy.mjs";
+import { przeprowadzTest, wierszeTestu, odpoczynek } from "./testy.mjs";
+import { wynikAkcjiOkna } from "../czat/karty.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
 
@@ -29,7 +34,7 @@ const limitOkna = () => Math.max(1, Number(game.settings.get(SYSTEM_ID, "akcjeOk
 
 /**
  * Napisy na kartę: licznik po tej akcji, ostrzeżenie ponad limit albo informacja, że akcja się nie liczy.
- * @returns {{okno: object, linie: string[]}}
+ * @returns {{linie: string[]}}
  */
 function poAkcji(aktor, akcja, liczy) {
   const limit = limitOkna();
@@ -37,7 +42,27 @@ function poAkcji(aktor, akcja, liczy) {
   const linie = liczy
     ? [F("EL.Okno.licznik", { akcje: w.okno.akcje, limit }), w.przekroczone && L("EL.Okno.ponadLimit")]
     : [L("EL.Okno.nieLiczona")];
-  return { okno: w.okno, linie: linie.filter(Boolean) };
+  return { linie: linie.filter(Boolean) };
+}
+
+/**
+ * Zapisz wykonaną akcję: licznik, rodzaj na liście akcji w tym Oknie i wpis z wynikiem na karcie. Liczy się od stanu
+ * postaci z tej chwili, bo w czasie otwartego okna testu mogła dojść inna akcja.
+ * @param {Actor} aktor
+ * @param {object} o
+ * @param {string} o.akcja    klucz z AKCJE_OKNA (Opieka Medyczna liczy się jako Praca)
+ * @param {boolean} o.liczy   czy zużywa akcję Okna
+ * @param {string} o.nazwa    nazwa wpisu, np. „Trening: Atletyka 3 → 4”
+ * @param {string} o.wynik
+ * @param {string} [o.id]     id wpisu, które zna karta czatu (`karta.okno.wpis`)
+ * @param {object} [o.wybor]  wybór do powtórzenia; pusty: bez „Powtórz”
+ * @param {boolean} [o.powtorzLiczy]  „Licz jako akcję Okna” dla „Powtórz” (Polowanie nie liczy się nigdy, a pole zostaje)
+ * @param {object} [o.zmiany] zmiany postaci w tym samym zapisie
+ */
+function zapiszAkcje(aktor, { akcja, liczy, nazwa, wynik, id = foundry.utils.randomID(), wybor = {}, powtorzLiczy = liczy, zmiany = {} }) {
+  const { okno } = poAkcjiOkna(aktor.system.okno, akcja, limitOkna(), { liczy });
+  const wpis = { id, akcja, nazwa, wynik, poprzednie: false, liczy: powtorzLiczy, wybor };
+  return aktor.update({ ...zmiany, "system.okno": { ...okno, dziennik: dopiszAkcje(aktor._source.system.okno?.dziennik, wpis, limitOkna()) } });
 }
 
 /**
@@ -61,10 +86,11 @@ async function oknoAkcji({ tytul, opis, pola = "", ok, ikona }) {
 export async function relacje(aktor) {
   const d = await oknoAkcji({ tytul: L("EL.Okno.akcje.relacje"), opis: L("EL.Okno.relacjeOpis"), ok: L("EL.Okno.relacjeOk"), ikona: "fa-solid fa-people-group" });
   if (!d) return null;
-  const { okno, linie } = poAkcji(aktor, "relacje", !!d.liczy);
+  const { linie } = poAkcji(aktor, "relacje", !!d.liczy);
   const h = aktor.system.heroizm;
   const wartosc = (h.wartosc ?? 0) + 1;
-  await aktor.update({ "system.heroizm.wartosc": wartosc, "system.okno": okno });
+  await zapiszAkcje(aktor, { akcja: "relacje", liczy: !!d.liczy, nazwa: L("EL.Okno.akcje.relacje"), wynik: L("EL.Okno.wynik.relacje"),
+    wybor: { okno: true }, zmiany: { "system.heroizm.wartosc": wartosc } });
   const tekst = [F("EL.Okno.relacjeCzat", { wartosc, max: h.max ?? 0 }), wartosc > (h.max ?? 0) && L("EL.Okno.relacjePonadLimit"), ...linie].filter(Boolean);
   return naCzat(`<h3>${esc(L("EL.Okno.akcje.relacje"))}</h3>${tekst.map(t => `<p>${esc(t)}</p>`).join("")}`, { aktor });
 }
@@ -79,22 +105,26 @@ export async function poszukiwania(aktor) {
 }
 
 /**
- * Test Poszukiwań. Krąg Walki wywołuje Plotkowanie w ramach Pracy: `liczy: false`, `wiersze` z karą i `linie` z opisem.
+ * Test Poszukiwań. Krąg Walki wywołuje Plotkowanie w ramach Pracy: `wPracy`, `liczy: false`, `wiersze` z karą i `linie` z opisem.
  */
-async function testPoszukiwan(aktor, rodzaj, { liczy = true, wiersze = [], linie: dopisek = [] } = {}) {
+async function testPoszukiwan(aktor, rodzaj, { liczy = true, wPracy = false, wiersze = [], linie: dopisek = [] } = {}) {
   const umiejetnosc = POSZUKIWANIA[rodzaj];
   const atrybut = UMIEJETNOSCI[umiejetnosc].atrybut;
   const cele = celeOkna(aktor.system.okno, "poszukiwania", { plotkowanie: rodzaj === "plotkowanie" });
-  const { okno, linie } = poAkcji(aktor, "poszukiwania", liczy);
+  const { linie } = poAkcji(aktor, "poszukiwania", liczy);
+  const wpis = foundry.utils.randomID();
+  const tytul = F("EL.Okno.poszukiwaniaTytul", { rodzaj: L(`EL.Okno.poszukiwania.${rodzaj}`) });
   const wynik = await przeprowadzTest(aktor, {
-    tytul: F("EL.Okno.poszukiwaniaTytul", { rodzaj: L(`EL.Okno.poszukiwania.${rodzaj}`) }),
+    tytul,
     podtytul: `${L(UMIEJETNOSCI[umiejetnosc].etykieta)} · ${L(ATRYBUTY[atrybut].etykieta)}`,
     wiersze: [...wierszeTestu(aktor, { atrybut, umiejetnosc, cele }), ...wiersze],
     uwaga: L(`EL.Okno.poszukiwaniaTrudnosc.${rodzaj}`),
     spor: null, umiejetnosc, doliczCiagly: true,
-    dodatki: { test: { atrybut, umiejetnosc }, okno: { linie: [...dopisek, ...linie] } }
+    dodatki: { test: { atrybut, umiejetnosc }, okno: { wpis, linie: [...dopisek, ...linie] } }
   });
-  if (wynik) await aktor.update({ "system.okno": okno });
+  // Plotkowanie dorzucone do Pracy powtarza się razem z nią, więc samo nie ma „Powtórz”.
+  if (wynik) await zapiszAkcje(aktor, { akcja: "poszukiwania", liczy, nazwa: tytul, wynik: wynikAkcjiOkna(wynik.karta, wynik.message), id: wpis,
+    wybor: wPracy ? {} : { rodzaj } });
   return wynik;
 }
 
@@ -134,7 +164,7 @@ export async function praca(aktor) {
   const d = await oknoAkcji({ tytul: L("EL.Okno.akcje.praca"), opis: L("EL.Praca.opis"), pola, ok: L("EL.Praca.dalej"), ikona: "fa-solid fa-hammer" });
   if (!d) return null;
   const rodzaj = rodzaje.includes(d.rodzaj) ? d.rodzaj : "zarobkowa";
-  const odpoczynek = wOdpoczynku && !!d.wOdpoczynku;
+  const czasOdpoczynku = wOdpoczynku && !!d.wOdpoczynku;
   const plotkowanie = zPlotkowaniem && !!d.zPlotkowaniem;
 
   // Drugi krok: umiejętność (gdy jest wybór) i miejsce Kradzieży.
@@ -152,15 +182,21 @@ export async function praca(aktor) {
     if (umiejetnosci.includes(w.umiejetnosc)) umiejetnosc = w.umiejetnosc;
     if (rodzaj === "kradziez") miejsce = w.miejsce in MIEJSCA_KRADZIEZY ? w.miejsce : "wies";
   }
+  return wykonajPrace(aktor, { rodzaj, umiejetnosc, miejsce, wOdpoczynku: czasOdpoczynku, zPlotkowaniem: plotkowanie }, { liczy: !!d.liczy });
+}
 
+/** Test Pracy z gotowym wyborem. `liczy`: pole „Licz jako akcję Okna”. */
+async function wykonajPrace(aktor, wybor, { liczy: licz }) {
+  const efekty = aktor.system.atuty ?? [];
+  const { rodzaj, umiejetnosc, miejsce = null, wOdpoczynku: czasOdpoczynku = false, zPlotkowaniem: plotkowanie = false } = wybor;
   // Polowanie jest darmowe (raz w tygodniu), a Praca w czasie Odpoczynku nie zużywa akcji Okna.
-  const liczy = !!d.liczy && rodzaj !== "polowanie" && !odpoczynek;
-  const { okno, linie } = poAkcji(aktor, "praca", liczy);
+  const liczy = licz && rodzaj !== "polowanie" && !czasOdpoczynku;
+  const { linie } = poAkcji(aktor, "praca", liczy);
   const atrybut = UMIEJETNOSCI[umiejetnosc].atrybut;
   let wiersze = wierszeTestu(aktor, { atrybut, umiejetnosc, cele: celeOkna(aktor.system.okno, "praca") });
   const dopisek = [];
   if (rodzaj === "polowanie") dopisek.push(L("EL.Praca.polowanieLinia"));
-  if (odpoczynek) { wiersze.push(wierszKary(L("EL.Praca.wOdpoczynkuWiersz"))); dopisek.push(L("EL.Praca.wOdpoczynkuLinia")); }
+  if (czasOdpoczynku) { wiersze.push(wierszKary(L("EL.Praca.wOdpoczynkuWiersz"))); dopisek.push(L("EL.Praca.wOdpoczynkuLinia")); }
   if (plotkowanie) wiersze.push(wierszKary(L("EL.Praca.zPlotkowaniemWiersz")));
   // Rzemiosło z tą umiejętnością: pozycja bez kości, zaznaczona; zarobek razy dwa (Praca Zarobkowa i Polowanie).
   const rzemioslo = ["zarobkowa", "polowanie"].includes(rodzaj) ? rzemiosloDla(umiejetnosc, aktor.items) : "";
@@ -182,19 +218,25 @@ export async function praca(aktor) {
     ...(rodzaj === "alchemia" && maEfektOkna(efekty, "arcyalchemia") ? { arcyalchemia: true } : {}),
     rzemioslo: "", dodano: 0, przyjete: 0
   };
+  const wpis = foundry.utils.randomID();
+  const tytul = F("EL.Praca.tytul", { rodzaj: L(`EL.Praca.rodzaj.${rodzaj}`) });
   const wynik = await przeprowadzTest(aktor, {
-    tytul: F("EL.Praca.tytul", { rodzaj: L(`EL.Praca.rodzaj.${rodzaj}`) }),
+    tytul,
     podtytul: `${L(UMIEJETNOSCI[umiejetnosc].etykieta)} · ${L(ATRYBUTY[atrybut].etykieta)}`,
     wiersze, spor: null, umiejetnosc,
     trudnosc: rodzaj === "kradziez", domyslnaTrudnosc: m?.trudnosc ?? 0,
     uwaga: m ? F("EL.Praca.uwagaKradziezy", { trudnosc: m.trudnosc }) : "",
     przedRzutem: wybor => { naKarte.rzemioslo = wybor.wiersze.some(w => w.rzemioslo && w.aktywne) ? rzemioslo || L("EL.Praca.rzemiosloBrak") : ""; },
-    dodatki: { test: { atrybut, umiejetnosc }, praca: naKarte, ...(auto ? { auto } : {}), okno: { linie: [...dopisek, ...linie] } }
+    dodatki: { test: { atrybut, umiejetnosc }, praca: naKarte, ...(auto ? { auto } : {}), okno: { wpis, linie: [...dopisek, ...linie] } }
   });
   if (!wynik) return wynik;
-  await aktor.update({ "system.okno": okno });
+  // Kradzież i Alchemia mają umiejętność o tej samej nazwie: wtedy bez powtórzenia w nawiasie.
+  const nazwaUm = L(UMIEJETNOSCI[umiejetnosc].etykieta);
+  const nazwa = nazwaUm === L(`EL.Praca.rodzaj.${rodzaj}`) ? tytul : `${tytul} (${nazwaUm})`;
+  await zapiszAkcje(aktor, { akcja: "praca", liczy, powtorzLiczy: licz, nazwa,
+    wynik: wynikAkcjiOkna(wynik.karta, wynik.message), id: wpis, wybor: { rodzaj, umiejetnosc, miejsce: miejsce ?? "", wOdpoczynku: czasOdpoczynku, zPlotkowaniem: plotkowanie } });
   // Krąg Walki: Plotkowanie w ramach tej Pracy, z karą 2 kości, bez osobnej akcji Okna.
-  if (plotkowanie) await testPoszukiwan(aktor, "plotkowanie", { liczy: false, wiersze: [wierszKary(L("EL.Praca.zPlotkowaniemWiersz"))],
+  if (plotkowanie) await testPoszukiwan(aktor, "plotkowanie", { liczy: false, wPracy: true, wiersze: [wierszKary(L("EL.Praca.zPlotkowaniemWiersz"))],
     linie: [L("EL.Praca.zPlotkowaniemLinia")] });
   return wynik;
 }
@@ -225,9 +267,16 @@ export async function opieka(aktor) {
   const d = await oknoAkcji({ tytul: L("EL.Okno.akcje.opieka"), opis: L("EL.Okno.opiekaOpisOkna"), ok: L("EL.Okno.dalej"), ikona: "fa-solid fa-kit-medical",
     pola: `<p class="uwaga">${esc(L("EL.Okno.opiekaPacjenci"))}</p>${pola}` });
   if (!d) return null;
-  const cele = kandydaci.filter((k, i) => d[`p${i}`]).map(k => ({ aktor: k.aktor.uuid, nazwa: k.aktor.name, klucze: [] }));
+  const cele = kandydaci.filter((k, i) => d[`p${i}`]).map(k => ({ aktor: k.aktor.uuid, nazwa: k.aktor.name }));
+  return wykonajOpieke(aktor, cele, { liczy: !!d.liczy });
+}
+
+/** Test Opieki Medycznej z wybranymi pacjentami. */
+async function wykonajOpieke(aktor, pacjenci, { liczy }) {
+  const cele = pacjenci.map(p => ({ ...p, klucze: [] }));
   // Opieka Medyczna to rodzaj Pracy (zasady, „Praca”): na liście akcji Okna liczy się jako Praca.
-  const { okno, linie } = poAkcji(aktor, "praca", !!d.liczy);
+  const { linie } = poAkcji(aktor, "praca", liczy);
+  const wpis = foundry.utils.randomID();
   const umiejetnosc = "medycyna";
   const atrybut = UMIEJETNOSCI[umiejetnosc].atrybut;
   const wynik = await przeprowadzTest(aktor, {
@@ -235,11 +284,20 @@ export async function opieka(aktor) {
     podtytul: `${L(UMIEJETNOSCI[umiejetnosc].etykieta)} · ${L(ATRYBUTY[atrybut].etykieta)}`,
     wiersze: wierszeTestu(aktor, { atrybut, umiejetnosc, cele: celeOkna(aktor.system.okno, "praca") }),
     spor: null, umiejetnosc,
-    dodatki: { test: { atrybut, umiejetnosc }, opieka: { cele, nastepny: 0 }, okno: { linie: [L("EL.Okno.opiekaOdpoczynek"), ...linie] } }
+    dodatki: { test: { atrybut, umiejetnosc }, opieka: { cele, nastepny: 0 }, okno: { wpis, linie: [L("EL.Okno.opiekaOdpoczynek"), ...linie] } }
   });
-  if (wynik) await aktor.update({ "system.okno": okno });
+  if (wynik) await zapiszAkcje(aktor, { akcja: "praca", liczy, nazwa: L("EL.Okno.akcje.opieka"), wynik: wynikAkcjiOkna(wynik.karta, wynik.message), id: wpis,
+    wybor: { opieka: pacjenci } });
   return wynik;
 }
+
+/** Cele Treningu tej postaci: umiejętności i atrybuty z płatnym następnym poziomem. */
+const mozliweCele = aktor => {
+  const s = aktor.system;
+  return celeTreningu({ atrybuty: s.atrybuty, umiejetnosci: s.umiejetnosci, efekty: s.atuty ?? [],
+    startowe: poziomyStartowe(aktor.items), treningi: aktor.getFlag(SYSTEM_ID, FLAGA_TRENINGI) ?? [], wolne: Number(s.pd?.wartosc) || 0 });
+};
+const nazwaCelu = c => L((c.rodzaj === "atrybut" ? ATRYBUTY : UMIEJETNOSCI)[c.klucz].etykieta);
 
 /**
  * Trening: wybór celu (atrybut albo umiejętność z kosztem następnego poziomu i zebraną zniżką) albo nauki nowej
@@ -248,11 +306,8 @@ export async function opieka(aktor) {
  * celów i karta w czacie to mówią; system nie blokuje treningu.
  */
 export async function trening(aktor) {
-  const s = aktor.system;
-  const cele = celeTreningu({ atrybuty: s.atrybuty, umiejetnosci: s.umiejetnosci, efekty: s.atuty ?? [],
-    startowe: poziomyStartowe(aktor.items), treningi: aktor.getFlag(SYSTEM_ID, FLAGA_TRENINGI) ?? [], wolne: Number(s.pd?.wartosc) || 0 });
-  const nazwa = c => L((c.rodzaj === "atrybut" ? ATRYBUTY : UMIEJETNOSCI)[c.klucz].etykieta);
-  const opcja = c => `<option value="${c.rodzaj}:${c.klucz}">${esc(F("EL.Trening.cel", { ...c, nazwa: nazwa(c) }))}${
+  const cele = mozliweCele(aktor);
+  const opcja = c => `<option value="${c.rodzaj}:${c.klucz}">${esc(F("EL.Trening.cel", { ...c, nazwa: nazwaCelu(c) }))}${
     c.brakuje ? esc(F("EL.Trening.celBrakPd", { brakuje: c.brakuje })) : ""}</option>`;
   const grupa = (rodzaj, etykieta) => {
     const lista = cele.filter(c => c.rodzaj === rodzaj);
@@ -264,34 +319,68 @@ export async function trening(aktor) {
   const d = await oknoAkcji({ tytul: L("EL.Okno.akcje.trening"), opis: L("EL.Trening.opis"), pola, ok: L("EL.Trening.dalej"), ikona: "fa-solid fa-dumbbell" });
   if (!d) return null;
   const cel = cele.find(c => `${c.rodzaj}:${c.klucz}` === d.cel);
-  const { okno, linie } = poAkcji(aktor, "trening", !!d.liczy);
+  const liczy = !!d.liczy;
+  if (cel) return wykonajTrening(aktor, cel, { liczy });
+  const { linie } = poAkcji(aktor, "trening", liczy);
+  const tytul = String(d.nazwa ?? "").trim();
+  await zapiszAkcje(aktor, { akcja: "trening", liczy, nazwa: L("EL.Trening.naukaTytul"), wynik: tytul });
+  const tekst = [tytul ? F("EL.Trening.naukaCzat", { nazwa: tytul }) : L("EL.Trening.naukaBezNazwy"), ...linie];
+  return naCzat(`<h3>${esc(L("EL.Trening.naukaTytul"))}</h3>${tekst.map(t => `<p>${esc(t)}</p>`).join("")}`, { aktor });
+}
 
-  if (!cel) {
-    const tytul = String(d.nazwa ?? "").trim();
-    await aktor.update({ "system.okno": okno });
-    const tekst = [tytul ? F("EL.Trening.naukaCzat", { nazwa: tytul }) : L("EL.Trening.naukaBezNazwy"), ...linie];
-    return naCzat(`<h3>${esc(L("EL.Trening.naukaTytul"))}</h3>${tekst.map(t => `<p>${esc(t)}</p>`).join("")}`, { aktor });
-  }
-
+/** Test Treningu wybranego atrybutu albo umiejętności (`cel` z mozliweCele). */
+async function wykonajTrening(aktor, cel, { liczy }) {
+  const s = aktor.system;
+  const { linie } = poAkcji(aktor, "trening", liczy);
+  const wpis = foundry.utils.randomID();
   const atrybut = cel.rodzaj === "atrybut" ? cel.klucz : UMIEJETNOSCI[cel.klucz].atrybut;
   const umiejetnosc = cel.rodzaj === "umiejetnosc" ? cel.klucz : null;
   // Stary (skrypt `dwaTreningi`): nauka umiejętności od zera wymaga dwóch akcji Treningu; okno i karta tylko o tym piszą.
   const dwa = umiejetnosc && cel.poziom === 1 ? (s.skrypty ?? []).find(x => x.skrypt === "dwaTreningi")?.zrodlo ?? "" : "";
   const wynik = await przeprowadzTest(aktor, {
-    tytul: F("EL.Trening.tytul", { nazwa: nazwa(cel) }),
+    tytul: F("EL.Trening.tytul", { nazwa: nazwaCelu(cel) }),
     podtytul: umiejetnosc ? `${L(UMIEJETNOSCI[umiejetnosc].etykieta)} · ${L(ATRYBUTY[atrybut].etykieta)}` : L("EL.Test.samAtrybut"),
     wiersze: wierszeTestu(aktor, { atrybut, umiejetnosc, cele: celeOkna(s.okno, "trening") }),
     uwaga: [F("EL.Trening.uwaga", { poziom: cel.poziom }), ...(dwa ? [F("EL.Trening.dwaTreningi", { zrodlo: dwa })] : [])].join(" "),
     spor: null, umiejetnosc, doliczCiagly: true,
     dodatki: {
       test: { atrybut, umiejetnosc },
-      trening: { rodzaj: cel.rodzaj, klucz: cel.klucz, nazwa: nazwa(cel), poziom: cel.poziom, koszt: cel.koszt, dotychczas: cel.zebrane, zapisano: 0,
+      trening: { rodzaj: cel.rodzaj, klucz: cel.klucz, nazwa: nazwaCelu(cel), poziom: cel.poziom, koszt: cel.koszt, dotychczas: cel.zebrane, zapisano: 0,
         wolne: Number(s.pd?.wartosc) || 0, ...(dwa ? { dwaTreningi: dwa } : {}) },
-      okno: { linie }
+      okno: { wpis, linie }
     }
   });
-  if (wynik) await aktor.update({ "system.okno": okno });
+  if (wynik) await zapiszAkcje(aktor, { akcja: "trening", liczy, nazwa: F("EL.Okno.wynik.trening", { nazwa: nazwaCelu(cel), obecny: cel.obecny, poziom: cel.poziom }),
+    wynik: wynikAkcjiOkna(wynik.karta, wynik.message), id: wpis, wybor: { rodzaj: cel.rodzaj, klucz: cel.klucz } });
   return wynik;
+}
+
+/**
+ * „Powtórz” z listy akcji na karcie: ta sama akcja z tym samym wyborem, od razu okno testu. Relacje otwierają swoje okno, bo
+ * bez rzutu dają Kość Heroizmu. Trening idzie na obecny następny poziom. Gdy wyboru nie da się już powtórzyć (nie ma
+ * pacjentów, postać straciła cechę z Polowaniem), otwiera się zwykłe okno tej akcji.
+ */
+export async function powtorzAkcje(aktor, id) {
+  const wpis = aktor.system.okno?.dziennik?.find(w => w.id === id);
+  if (!wpis) return null;
+  const { akcja, liczy } = wpis, wybor = foundry.utils.deepClone(wpis.wybor ?? {});
+  if (akcja === "odpoczynek") return odpoczynek(aktor);
+  if (akcja === "relacje") return relacje(aktor);
+  if (akcja === "poszukiwania") return wybor.rodzaj in POSZUKIWANIA ? testPoszukiwan(aktor, wybor.rodzaj, { liczy }) : poszukiwania(aktor);
+  if (akcja === "trening") {
+    const cel = mozliweCele(aktor).find(c => c.rodzaj === wybor.rodzaj && c.klucz === wybor.klucz);
+    return cel ? wykonajTrening(aktor, cel, { liczy }) : trening(aktor);
+  }
+  if (akcja !== "praca") return null;
+  if (wybor.opieka) {
+    const pacjenci = wybor.opieka.filter(p => p?.aktor && fromUuidSync(p.aktor, { strict: false }));
+    return pacjenci.length ? wykonajOpieke(aktor, pacjenci, { liczy }) : opieka(aktor);
+  }
+  const efekty = aktor.system.atuty ?? [];
+  if (!rodzajePracy(efekty).includes(wybor.rodzaj) || !umiejetnosciPracy(wybor.rodzaj, efekty).includes(wybor.umiejetnosc)
+    || (wybor.rodzaj === "kradziez" && !(wybor.miejsce in MIEJSCA_KRADZIEZY))) return praca(aktor);
+  return wykonajPrace(aktor, { ...wybor, miejsce: wybor.miejsce || null, wOdpoczynku: !!wybor.wOdpoczynku && maEfektOkna(efekty, "pracaWOdpoczynku"),
+    zPlotkowaniem: !!wybor.zPlotkowaniem && maEfektOkna(efekty, "plotkowanieWPracy") }, { liczy });
 }
 
 /** Nowy tydzień: licznik akcji od zera, znów darmowy Odpoczynek i pełne Kości Brawury (jak dotąd przycisk w ramce Heroizm). */
@@ -302,9 +391,9 @@ export async function nowyTydzienOkna(aktor) {
   return naCzat(`<p>${esc(L("EL.Okno.nowyTydzienCzat"))}</p>`, { aktor });
 }
 
-/** Nowe Okno: jak nowy tydzień, a do tego pusta lista akcji w tym Oknie. */
+/** Nowe Okno: jak nowy tydzień, a do tego akcje z listy przechodzą do poprzednich Okien. */
 export async function noweOknoPostaci(aktor) {
   const h = aktor.system.heroizm;
-  await aktor.update({ "system.okno": noweOkno(), ...(h?.brawuraMax ? { "system.heroizm.brawura": h.brawuraMax } : {}) });
+  await aktor.update({ "system.okno": { ...noweOkno(), dziennik: poprzednieOkna(aktor._source.system.okno?.dziennik) }, ...(h?.brawuraMax ? { "system.heroizm.brawura": h.brawuraMax } : {}) });
   return naCzat(`<p>${esc(L("EL.Okno.noweOknoCzat"))}</p>`, { aktor });
 }

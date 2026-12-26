@@ -1,0 +1,7 @@
+{{#if @root.znizki.length}}
+<h4 data-tooltip="EL.Wykup.znizkiOpis">{{localize "EL.Wykup.znizki"}}</h4>
+<ul class="lista-okna">{{#each @root.znizki}}
+<li><span class="nazwa">{{localize "EL.Wykup.znizka" nazwa=nazwa obecny=obecny poziom=poziom znizka=znizka limit=limit cena=cena}}</span>
+  {{#if @root.edytowalny}}<a data-action="wykup" data-rodzaj="{{rodzaj}}" data-klucz="{{klucz}}" data-poziom="{{poziom}}"><i class="fa-solid fa-cart-shopping"></i> {{localize "EL.Wykup.kup"}}</a>{{/if}}</li>
+{{/each}}</ul>
+{{/if}}

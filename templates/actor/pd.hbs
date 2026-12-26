@@ -11,6 +11,8 @@
       <label>{{localize "EL.PD.bonus"}} <input type="number" name="system.pd.bonus" value="{{s.pd.bonus}}"></label>
       <span data-tooltip="EL.PD.negatywneOpis">{{localize "EL.PD.negatywne"}}: <strong>{{s.pd.negatywne}}</strong></span>
     </div>
+    {{#if edytowalny}}<div class="przyciski"><button type="button" data-action="wykup" data-tooltip="EL.Wykup.przyciskOpis"><i class="fa-solid fa-cart-shopping"></i> {{localize "EL.Wykup.tytul"}}</button></div>{{/if}}
+    {{> "systems/tales-of-eleora/templates/actor/czesci/znizki.hbs"}}
   </section>
   <div class="dwie-kolumny">
     <section class="ramka">
@@ -33,6 +35,13 @@
         <ul>{{#each pozycje}}<li><span>{{nazwa}}{{#if trening}} <small data-tooltip="EL.PD.zTreninguOpis">({{localize "EL.PD.zTreningu" ile=trening}})</small>{{/if}}</span> <span>{{koszt}}</span></li>{{/each}}</ul>
       </details>
       {{/each}}
+      {{#if zakupy.length}}
+      <h4 data-tooltip="EL.Wykup.listaOpis">{{localize "EL.Wykup.lista"}}</h4>
+      <ul class="lista-okna">{{#each zakupy}}
+        <li><span class="nazwa">{{nazwa}} {{poziom}}: <strong>{{cena}} PD</strong>{{#if znizka}} <small>({{localize "EL.PD.zTreningu" ile=znizka}})</small>{{/if}}</span>
+          {{#if @root.edytowalny}}<a data-action="cofnijZakup" data-wpis="{{id}}" data-tooltip="EL.Wykup.cofnijOpis"><i class="fa-solid fa-rotate-left"></i></a>{{/if}}</li>
+      {{/each}}</ul>
+      {{/if}}
       <h4>{{localize "EL.PD.poprawki"}} ({{s.pd.poprawki}}) <a class="dodaj" data-action="dodajWpis" data-sciezka="system.pd.rozchody" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h4>
       <p class="wskazowka">{{localize "EL.PD.poprawkiOpis"}}</p>
       {{#each s.pd.rozchody}}

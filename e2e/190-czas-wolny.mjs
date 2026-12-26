@@ -197,6 +197,12 @@ await krok("przygotuj", async () => {
         "system.umiejetnosci.medycyna.poziom": 3, "system.umiejetnosci.bronCiezka.poziom": 2, "system.atrybuty.wola.wartosc": 3 });
     }
   }, POSTACIE);
+  // Opieka pokazuje postacie z żetonem na scenie, którą ogląda gracz: Pacjent musi tam stać.
+  const scena = await gr.evaluate(() => (canvas?.scene ?? game.scenes.viewed)?.id ?? null);
+  await mg.evaluate(async ([s, n]) => {
+    const sc = game.scenes.get(s), a = game.actors.getName(n);
+    if (sc && !sc.tokens.some(t => t.actorId === a.id)) await sc.createEmbeddedDocuments("Token", [(await a.getTokenDocument({ x: 0, y: 0 })).toObject()]);
+  }, [scena, PAC]);
   const w = await gr.evaluate(n => n.map(x => [x, !!game.actors.getName(x), game.actors.getName(x)?.isOwner ?? null]), [MED, PAC]);
   R.info("gracz widzi: " + JSON.stringify(w));
 });
@@ -447,9 +453,9 @@ await krok("d Test ciągły", async () => {
 
 // ---------- e: ramka, licznik, limit, Nowy tydzień, Nowe Okno, Relacje (MG) ----------
 await krok("e Ramka i Relacje", async () => {
-  await ustaw(MED, { "system.okno": { akcje: 0, odpoczynek: false, historia: [] }, "system.heroizm.wartosc": 0, "system.heroizm.brawura": 0 });
+  await ustaw(MED, { "system.okno": { akcje: 0, odpoczynek: false, historia: [], dziennik: [] }, "system.heroizm.wartosc": 0, "system.heroizm.brawura": 0 });
   let r = await tekstRamki(mg, MED);
-  R.ok("e1 ramka „Czas wolny (Okno)”: licznik 0 / 1, lista pusta", r.akcje === "0" && /\/ 1/.test(r.t) && /jeszcze żadnej/.test(r.t), r);
+  R.ok("e1 ramka „Czas wolny (Okno)”: licznik 0 / 1, lista pusta", r.akcje === "0" && /\/ 1/.test(r.t) && /jeszcze żadnej/i.test(r.t), r);
   const hmax = (await stan(MED)).hmax;
   await ramka(mg, MED, "relacje");
   const i = await wybierz(mg);

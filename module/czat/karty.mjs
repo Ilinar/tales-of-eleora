@@ -24,6 +24,8 @@ import { rozdzielLeczenie, zarobekPracy, walki, kradziez, dodajDoSakiewki } from
 import { doliczPoZmianie, stanKartyCiaglego } from "../rules/ciagly.mjs";
 import { znizkaTreningu, zebranaZnizka, dopiszZnizke, pdNaPoziom, treningNauki } from "../rules/trening.mjs";
 import { FLAGA_TRENINGI } from "../rules/rozwoj.mjs";
+import { zmienWynikAkcji } from "../rules/dziennik-okna.mjs";
+import { opcjaPostaci, kupPoziom, cofnijZakup, potwierdzZakup, poprawCeneZakupu, zakupPonizej } from "../postac/wykup.mjs";
 import { wynikiWobecCelu } from "../rules/celowanie.mjs";
 import { opisKoncaStanu, silaPostaci } from "./koniec-stanu.mjs";
 
@@ -255,7 +257,9 @@ export function kontekstPracy(karta, ocena = ocenKarte(karta)) {
 /**
  * Trening w Oknie (rules/trening.mjs): zniżka z tego treningu, zebrana razem i limit. Liczy się z sukcesów w chwili
  * wyświetlenia (Kość Heroizmu po rzucie się liczy); po zapisaniu karta pokazuje zapisaną zniżkę.
- * @returns {{linie: string[], ile: number, zapisano: number}}
+ * `cena`: cena poziomu po zebranej zniżce do przycisku „Wykup” (null: bez przycisku, bo trening się nie udał albo Stary
+ * potrzebuje jeszcze jednego); `wykupiono`: napis po zakupie.
+ * @returns {{linie: string[], ile: number, zapisano: number, cena: number|null, wykupiono: string}}
  */
 export function kontekstTreningu(karta, ocena = ocenKarte(karta)) {
   const t = karta.trening;
@@ -271,14 +275,59 @@ export function kontekstTreningu(karta, ocena = ocenKarte(karta)) {
   // Stary: pierwszy poziom umiejętności wymaga dwóch udanych akcji Treningu.
   const nauka = t.dwaTreningi ? treningNauki({ poziom: t.poziom, udany: w.udany || zapisano > 0, dotychczas: t.dotychczas }) : "";
   if (nauka) linie.push(F(nauka === "pierwszy" ? "EL.Trening.pierwszyZDwoch" : "EL.Trening.kolejnyZDwoch", { ...cel, zrodlo: t.dwaTreningi }));
+  const razem = zapisano ? Math.min(w.limit, (Number(t.dotychczas) || 0) + zapisano) : w.razem;
+  const wykupiono = t.wykupiono ? F("EL.Wykup.wykupiono", { ...cel, cena: t.wykupiono.cena }) : "";
   // Wolne PD z chwili otwarcia okna (starsze karty ich nie mają: wtedy samo przypomnienie).
-  if (t.wolne === undefined || t.wolne === null) { if (w.udany || zapisano) linie.push(F("EL.Trening.przypomnienie", cel)); }
-  else {
-    const razem = zapisano ? Math.min(w.limit, (Number(t.dotychczas) || 0) + zapisano) : w.razem;
+  // Po wykupie porównanie z wolnymi PD jest nieaktualne.
+  const znaneWolne = t.wolne !== undefined && t.wolne !== null;
+  if (!wykupiono && !znaneWolne && (w.udany || zapisano)) linie.push(F("EL.Trening.przypomnienie", cel));
+  if (!wykupiono && znaneWolne) {
     const pd = pdNaPoziom({ koszt: t.koszt, zebrane: razem, wolne: t.wolne });
     linie.push(F(pd.brakuje ? "EL.Trening.brakPd" : "EL.Trening.maPd", { ...cel, ...pd, wolne: Number(t.wolne) || 0 }));
   }
-  return { linie, ile: zapisano ? 0 : w.ile, zapisano };
+  const doKupienia = (w.udany || zapisano > 0) && nauka !== "pierwszy" && !wykupiono;
+  return { linie, ile: zapisano ? 0 : w.ile, zapisano, wykupiono, cena: doKupienia ? pdNaPoziom({ koszt: t.koszt, zebrane: razem, wolne: 0 }).cena : null };
+}
+
+/** Czy któryś gracz, do którego należy postać, nie widzi wyniku tej wiadomości (rzut ukryty albo tylko dla MG). */
+function wynikUkryty(message, aktor) {
+  if (!message) return false;
+  if (message.blind) return true;
+  if (!message.whisper?.length || !aktor) return false;
+  return game.users.some(u => !u.isGM && u.id !== message.author?.id && !message.whisper.includes(u.id) && aktor.testUserPermission(u, "OWNER"));
+}
+
+/**
+ * Wynik akcji Okna w jednej linijce na listę na karcie postaci (rules/dziennik-okna.mjs): sukcesy i to, co z nich wynika.
+ * Wyniku rzutu, którego gracz nie widzi w czacie, lista nie zdradza.
+ */
+export function wynikAkcjiOkna(karta, message = null) {
+  if (wynikUkryty(message, fromUuidSync(karta.aktor, { strict: false }))) return game.i18n.localize("EL.Okno.wynik.ukryty");
+  const ocena = ocenKarte(karta);
+  const F = (k, d) => game.i18n.format(k, d);
+  const sukcesy = Math.max(0, ocena.sukcesy);
+  const czesci = [`${sukcesy} ${slowoSukces(sukcesy)}`];
+  if (karta.praca) {
+    const p = kontekstPracy(karta, ocena);
+    if (p.dodano || p.grosze) czesci.push(F(p.dodano ? "EL.Okno.wynik.dodano" : "EL.Okno.wynik.zarobek", { grosze: p.dodano || p.grosze }));
+    if (p.przyjete || p.obrazenia) czesci.push(F("EL.Okno.wynik.obrazenia", { ile: p.przyjete || p.obrazenia }));
+  }
+  if (karta.trening) {
+    const t = kontekstTreningu(karta, ocena);
+    if (t.zapisano) czesci.push(F("EL.Okno.wynik.znizka", { ile: t.zapisano }));
+    else if (t.ile) czesci.push(F("EL.Okno.wynik.znizkaDoZapisu", { ile: t.ile }));
+    if (karta.trening.wykupiono) czesci.push(F("EL.Okno.wynik.wykupiono", { poziom: karta.trening.poziom }));
+  }
+  return czesci.join(", ");
+}
+
+/** Popraw wynik na liście akcji Okna po zmianie karty (Kość Heroizmu, Wsparcie, wynik ręczny, zapisana zniżka, zakup). */
+async function poprawAkcjeOkna(karta, message) {
+  if (!karta.okno?.wpis) return;
+  const aktor = await fromUuid(karta.aktor);
+  if (!aktor?.isOwner) return;
+  const dziennik = zmienWynikAkcji(aktor._source.system.okno?.dziennik, karta.okno.wpis, wynikAkcjiOkna(karta, message));
+  if (dziennik) await aktor.update({ "system.okno.dziennik": dziennik });
 }
 
 /** Opieka Medyczna: pula, ile zostało i pacjenci z kluczami wyleczonych punktów (każdy napis cofa jeden punkt). */
@@ -536,6 +585,10 @@ const OPERACJE = {
   trening(karta, { ile = 0, cofnij = false } = {}) {
     if (karta.trening) karta.trening.zapisano = cofnij ? 0 : Math.max(0, Number(ile) || 0);
   },
+  /** Trening w Oknie: poziom kupiony za PD z tej karty (`cofnij`: przycisk wraca). */
+  wykup(karta, { id = "", cena = 0, cofnij = false } = {}) {
+    if (karta.trening) karta.trening.wykupiono = cofnij ? null : { id, cena };
+  },
   /** Opieka Medyczna: punkt wyleczony u pacjenta `cel` (`klucz`: numer kliknięcia; `cofnij`: napis znika, punkt wraca do puli). */
   opieka(karta, { cel, klucz, cofnij = false }) {
     const c = karta.opieka?.cele?.[cel];
@@ -571,6 +624,7 @@ async function zapiszOperacje({ wiadomosc, op }) {
   await zapiszKarte(message, karta);
   if (["heroizm", "recznie"].includes(op.typ)) await poprawZaciecie(karta, sukcesyPrzed);
   if (roznica) await zmienSumeCiaglego(karta, roznica);
+  await poprawAkcjeOkna(karta, message);
 }
 
 /**
@@ -788,21 +842,70 @@ async function sakiewkaZKarty({ wiadomosc }, nadawca) {
  * zmniejsza rules/rozwoj.mjs → rabatyTreningu, gdy postać ma ten poziom. Prawy klik na napisie cofa zniżkę.
  */
 async function treningZKarty({ wiadomosc }, nadawca) {
+  const z = await kartaTreningu(wiadomosc, nadawca);
+  if (z && !z.karta.trening.zapisano) await zapiszZnizke(z, nadawca);
+}
+
+/** Karta Treningu i jej postać, gdy `nadawca` może użyć przycisku; inaczej null. */
+async function kartaTreningu(wiadomosc, nadawca) {
   const message = game.messages.get(wiadomosc);
   const karta = message && kartaZWiadomosci(message);
-  const t = karta?.trening;
-  if (!t || t.zapisano) return;
-  if (!autorWiarygodny(message, karta.aktor)) return;
+  if (!karta?.trening || !autorWiarygodny(message, karta.aktor)) return null;
   const aktor = await fromUuid(karta.aktor);
-  if (!aktor?.system?.pd || !uprawniony(nadawca, karta.aktor) || !wiadomoscDoZapisu(message)) return;
+  if (!aktor?.system?.pd || !uprawniony(nadawca, karta.aktor) || !wiadomoscDoZapisu(message)) return null;
+  return { message, karta, aktor };
+}
+
+async function zapiszZnizke({ message, karta, aktor }, nadawca) {
+  const t = karta.trening;
   const cel = { rodzaj: t.rodzaj, klucz: t.klucz, poziom: t.poziom };
   const treningi = aktor.getFlag(SYSTEM_ID, FLAGA_TRENINGI) ?? [];
   const { ile } = znizkaTreningu({ koszt: t.koszt, dotychczas: zebranaZnizka(treningi, cel), sukcesy: ocenKarte(karta).sukcesy });
   if (!ile) return;
   await zmienKarte(message, { typ: "trening", ile });
   await aktor.setFlag(SYSTEM_ID, FLAGA_TRENINGI, dopiszZnizke(treningi, cel, ile));
+  await poprawCeneZakupu(aktor, cel, ile);
   await zapiszZastosowanie(message, { klucz: "trening", rodzaj: "trening", kto: nadawca, aktor, dane: { ...cel, ile },
     opis: game.i18n.format("EL.Trening.zapisano", { ile }) });
+}
+
+/**
+ * Trening w Oknie: przycisk „Wykup poziom”. Najpierw zapisuje zniżkę z tej karty (jeśli jeszcze jej nie zapisano), potem podnosi
+ * poziom za obecną cenę (postac/wykup.mjs). Gdy postać nie jest już o poziom niżej, nic nie kupuje. Prawy klik na napisie
+ * cofa zakup; zniżka zostaje zebrana.
+ */
+async function wykupZKarty({ wiadomosc }, nadawca) {
+  const z = await kartaTreningu(wiadomosc, nadawca);
+  if (!z) return;
+  const { message, karta, aktor } = z, t = karta.trening;
+  if (kontekstTreningu(karta).cena === null || !opcjaPostaci(aktor, t)) return;
+  if (!t.zapisano) await zapiszZnizke(z, nadawca);
+  const wpis = await kupPoziom(aktor, opcjaPostaci(aktor, t), { wiadomosc: message.id });
+  await zmienKarte(message, { typ: "wykup", id: wpis.id, cena: wpis.cena });
+  await zapiszZastosowanie(message, { klucz: "wykup", rodzaj: "wykup", kto: nadawca, aktor, dane: { id: wpis.id },
+    opis: game.i18n.format("EL.Wykup.wykupiono", wpis) });
+}
+
+/** Klik „Wykup poziom”: pytanie z ceną, w której jest już zniżka z tej karty, a po zgodzie zakup u aktywnego MG. */
+async function zapytajOWykup(message, karta) {
+  const t = karta.trening;
+  const aktor = await fromUuid(karta.aktor);
+  const o = aktor && opcjaPostaci(aktor, t);
+  if (!o) return ui.notifications.warn(game.i18n.localize("EL.Wykup.nieaktualne"));
+  const znizka = t.zapisano ? o.znizka : znizkaTreningu({ koszt: o.koszt, dotychczas: o.znizka, sukcesy: ocenKarte(karta).sukcesy }).razem;
+  const zeZnizka = { ...o, znizka, ...pdNaPoziom({ koszt: o.koszt, zebrane: znizka, wolne: aktor.system.pd.wartosc }) };
+  if (await potwierdzZakup(aktor, zeZnizka)) return wykonajUMG("wykup", { wiadomosc: message.id });
+}
+
+/** „Cofnij” z listy „Wykupione poziomy” na karcie postaci: cofa zakup i przywraca przycisk na karcie w czacie. */
+export async function cofnijZakupZListy(aktor, id) {
+  const { stan, wpis } = await cofnijZakup(aktor, id);
+  if (stan === "wyzszy") return ui.notifications.warn(game.i18n.format("EL.Wykup.wyzszy", wpis));
+  if (!wpis) return;
+  // Skopiowana postać ma te same wpisy: karta w czacie należy do oryginału.
+  const message = game.messages.get(wpis.wiadomosc);
+  const karta = message && kartaZWiadomosci(message);
+  if (karta?.aktor === aktor.uuid && karta.trening?.wykupiono?.id === id) await zmienKarte(message, { typ: "wykup", cofnij: true });
 }
 
 /**
@@ -970,6 +1073,7 @@ export function zarejestrujKarty() {
   zarejestrujWKolejce("sakiewka", sakiewkaZKarty);
   zarejestrujWKolejce("obrazeniaPracy", obrazeniaPracyZKarty);
   zarejestrujWKolejce("trening", treningZKarty);
+  zarejestrujWKolejce("wykup", wykupZKarty);
   zarejestrujWKolejce("ciagly", przelaczCiagly);
   // Cofnięcie prawym klikiem (czat/cofanie.mjs): przycisk karty wraca do użycia.
   zarejestrujRodzajCofania("atak", async (message, { dane }) => {
@@ -995,8 +1099,17 @@ export function zarejestrujKarty() {
     const ile = Number(dane?.ile) || 0;
     if (!ile || !aktor) return;
     await aktor.setFlag(SYSTEM_ID, FLAGA_TRENINGI, dopiszZnizke(aktor.getFlag(SYSTEM_ID, FLAGA_TRENINGI) ?? [], dane, -ile));
+    await poprawCeneZakupu(aktor, dane, -ile);
     return game.i18n.format("EL.Trening.cofnieto", { ile });
-  });
+  }, { przeszkoda: message => kartaZWiadomosci(message)?.trening?.wykupiono ? game.i18n.localize("EL.Wykup.najpierwWykup") : "" });
+  zarejestrujRodzajCofania("wykup", async (message, { dane }, aktor) => {
+    const { stan, wpis } = await cofnijZakup(aktor, dane?.id);
+    await zmienKarte(message, { typ: "wykup", cofnij: true });
+    return wpis ? game.i18n.format(stan === "obniz" ? "EL.Wykup.cofnieto" : "EL.Wykup.cofnietoWpis", wpis) : "";
+  }, { przeszkoda: (message, { dane }, aktor) => {
+    const wpis = zakupPonizej(aktor, dane?.id);
+    return wpis ? game.i18n.format("EL.Wykup.wyzszy", wpis) : "";
+  } });
   zarejestrujRodzajCofania("obrazeniaPracy", message => zmienKarte(message, { typ: "praca", pole: "przyjete", cofnij: true }));
 }
 
@@ -1168,6 +1281,7 @@ async function obsluzAkcje(message, d, ev) {
     case "sakiewka": return karta.praca?.dodano ? undefined : wykonajUMG("sakiewka", { wiadomosc: message.id });
     case "obrazeniaPracy": return karta.praca?.przyjete ? undefined : wykonajUMG("obrazeniaPracy", { wiadomosc: message.id });
     case "trening": return karta.trening?.zapisano ? undefined : wykonajUMG("trening", { wiadomosc: message.id });
+    case "wykup": return karta.trening?.wykupiono ? undefined : zapytajOWykup(message, karta);
     case "kontra": return wykonajUMG("kontra", { wiadomosc: message.id, cel: Number(d.cel) });
     case "przekieruj": {
       const { przekierujAtak } = await import("../walka/atak.mjs");

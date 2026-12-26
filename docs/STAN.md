@@ -8,7 +8,6 @@ Przed większą pracą dopisz tu wiersz, a po jej skończeniu usuń go. Inni zob
 
 | Kto | Co robi | Których plików to dotyczy |
 |---|---|---|
-| Ilinar | Akcje Okna: zapis wyników, powtarzanie, wykup poziomów za PD; potem wydanie | `module/walka/okno.mjs`, `module/czat/karty.mjs`, `module/apps/arkusz-postaci.mjs`, zakładki Postać i Doświadczenie |
 
 ## Co jest gotowe
 

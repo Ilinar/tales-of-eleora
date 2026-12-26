@@ -18,11 +18,14 @@ import { testUmiejetnosci, testAtrybutu, testSpecjalny, testStatystyki, odpoczyn
 import { nazwaTestu } from "../walka/spor.mjs";
 import { stanKartyCiaglego } from "../rules/ciagly.mjs";
 import { podroz } from "../walka/podroz.mjs";
-import { relacje, poszukiwania, opieka, praca, trening, nowyTydzienOkna, noweOknoPostaci } from "../walka/okno.mjs";
+import { relacje, poszukiwania, opieka, praca, trening, nowyTydzienOkna, noweOknoPostaci, powtorzAkcje } from "../walka/okno.mjs";
+import { dziennikNaKarte } from "../rules/dziennik-okna.mjs";
+import { zebraneZnizki } from "../rules/wykup.mjs";
+import { opcjePostaci, wykupZKartyPostaci } from "../postac/wykup.mjs";
 import { atakuj, rzutObrony, przeladuj } from "../walka/atak.mjs";
 import { PIESCI, bronieDoAtaku, poPrzeladowaniu } from "../rules/bron.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
-import { opisaneCechy } from "../czat/karty.mjs";
+import { opisaneCechy, cofnijZakupZListy } from "../czat/karty.mjs";
 import { zdolnosciPostaci, grupujZdolnosci, rozdzielUlubione, WYWOLANIA_ZDOLNOSCI } from "../rules/zdolnosci.mjs";
 import { zapiszAnalize } from "../walka/znaczniki.mjs";
 import { uzyjZdolnosci, podstawoweAkcje, etykietaZrodla } from "../walka/zdolnosci.mjs";
@@ -123,6 +126,9 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       kreator: ArkuszPostaci.#kreator,
       dodajWpis: ArkuszPostaci.#dodajWpis,
       usunWpis: ArkuszPostaci.#usunWpis,
+      powtorzOkno: ArkuszPostaci.#powtorzOkno,
+      wykup: ArkuszPostaci.#wykup,
+      cofnijZakup: ArkuszPostaci.#cofnijZakup,
       itemUtworz: ArkuszPostaci.#itemUtworz,
       itemDodaj: ArkuszPostaci.#itemDodaj,
       itemWybierz: ArkuszPostaci.#itemWybierz,
@@ -327,6 +333,9 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       obszary: daneObszarow(aktor),
       zdolnosciLuzem: typ("zdolnosc").filter(i => !i.system.zrodlo).map(i => ({ id: i.id, img: i.img, name: i.name, system: i.system, sytuacja: sytuacjaPrzy(i) })),
       pdKoszty: this.#kosztyPd(),
+      // Zniżki z Treningu, które czekają na wykup, i poziomy kupione przyciskiem „Wykup” od najnowszych (postac/wykup.mjs).
+      znizki: aktor.type === "bestia" ? [] : zebraneZnizki(opcjePostaci(aktor)),
+      zakupy: [...(s.pd?.zakupy ?? [])].reverse(),
       pdKlasa: aktor.type === "postac" && s.pd.wartosc < 0 ? "przekroczone" : "",
       aktor, s, system: s, zrodlo: aktor._source.system, zakladka: this.zakladka, zakladki: ZAKLADKI,
       bn: aktor.type === "bn",
@@ -357,7 +366,9 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
         akcje: s.okno?.akcje ?? 0, limit: game.settings.get(SYSTEM_ID, "akcjeOkna"),
         przekroczone: (s.okno?.akcje ?? 0) > game.settings.get(SYSTEM_ID, "akcjeOkna"),
         odpoczynek: !!s.okno?.odpoczynek,
-        historia: (s.okno?.historia ?? []).map(k => L(`EL.Okno.akcje.${k}`)).join(", ")
+        dziennik: dziennikNaKarte(s.okno?.dziennik),
+        // Akcje sprzed zapisu wyników (świat zaktualizowany w trakcie Okna): same nazwy.
+        dawne: (s.okno?.historia ?? []).map(k => L(`EL.Okno.akcje.${k}`)).join(", ")
       }
     });
   }
@@ -801,6 +812,22 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     const lista = foundry.utils.deepClone(foundry.utils.getProperty(this.document._source, sciezka) ?? []);
     lista.splice(Number(el.dataset.indeks), 1);
     await this.document.update({ [sciezka]: lista });
+  }
+
+  /** „Powtórz” na liście akcji Okna. */
+  static #powtorzOkno(ev, el) {
+    if (this.isEditable) return powtorzAkcje(this.document, el.dataset.wpis);
+  }
+
+  /** „Wykup” przy zebranej zniżce (dane w przycisku) albo „Wykup za PD” z listą do wyboru. */
+  static #wykup(ev, el) {
+    if (!this.isEditable) return;
+    const { rodzaj, klucz, poziom } = el.dataset;
+    return wykupZKartyPostaci(this.document, rodzaj ? { rodzaj, klucz, poziom } : null);
+  }
+
+  static #cofnijZakup(ev, el) {
+    if (this.isEditable) return cofnijZakupZListy(this.document, el.dataset.wpis);
   }
 
   /** „+” na karcie: lista z kompendium, a z niej przycisk do własnego wpisu. `data-nowy`: jaki typ ma własny wpis, gdy inny niż na liście. */

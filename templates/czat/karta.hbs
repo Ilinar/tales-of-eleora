@@ -294,10 +294,12 @@
 
   {{#if trening}}
   {{#each trening.linie}}<p class="okno-czasu">{{this}}</p>{{/each}}
-  {{#if (or trening.zapisano trening.ile)}}
+  {{#if (or trening.zapisano trening.ile trening.wykupiono (ne trening.cena null))}}
   <div class="przyciski stopka" data-wlasciciel="{{karta.aktor}}">
     {{#if trening.zapisano}}<span class="zastosowano" data-cofnij="trening">{{localize "EL.Trening.zapisano" ile=trening.zapisano}}</span>
-    {{else}}<button type="button" data-akcja="trening" data-tooltip="EL.Trening.zapiszOpis">{{localize "EL.Trening.zapisz" ile=trening.ile}}</button>{{/if}}
+    {{else if (and trening.ile (not trening.wykupiono))}}<button type="button" data-akcja="trening" data-tooltip="EL.Trening.zapiszOpis">{{localize "EL.Trening.zapisz" ile=trening.ile}}</button>{{/if}}
+    {{#if trening.wykupiono}}<span class="zastosowano" data-cofnij="wykup">{{trening.wykupiono}}</span>
+    {{else if (ne trening.cena null)}}<button type="button" data-akcja="wykup" data-tooltip="EL.Wykup.zKartyOpis">{{localize "EL.Wykup.zKarty" poziom=karta.trening.poziom cena=trening.cena}}</button>{{/if}}
   </div>
   {{/if}}
   {{/if}}

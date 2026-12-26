@@ -51,7 +51,7 @@ Zmienne:
 | `FOUNDRY_URL` | adres serwera, domyślnie `http://localhost:30001` |
 | `PRZEGLADARKA` | `msedge` (domyślnie), `chrome` albo `chromium` |
 | `NOWE=1` | tworzy postacie i scenę od nowa (zestawy 140–200 i te, które korzystają z `160-przygotuj.mjs`) |
-| `BEZMAPY=1` | przeglądarka bez mapy, szybciej; nie dla zestawów, które używają żetonów. Zestawy bez mapy (60, 90, 190) uruchamiaj z nią, bo przeglądarki padają przy rysowaniu mapy |
+| `BEZMAPY=1` | przeglądarka bez mapy, szybciej; nie dla zestawów, które używają żetonów. Zestawy bez mapy (60, 90, 190) uruchamiaj z nią; w `190` kroki `^[al] ` (Opieka z drugim pacjentem) puść osobno bez niej |
 | `KLATKI` | ile razy na sekundę rysowana jest mapa, od 10 (domyślnie) do 60. Podnieś np. do filmu albo gdy test zależy od płynnej animacji |
 | `GL` | opcje przeglądarki; bez mapy najszybciej działa `--disable-gpu --mute-audio`. Na Windowsie mapę rysuje karta graficzna. Komputer bez niej: `--use-angle=swiftshader --enable-unsafe-swiftshader --mute-audio`, ale wtedy testy zajmują cały procesor |
 
@@ -114,6 +114,7 @@ go nie stawia. Pozostałe mogą wymagać drobnych poprawek przy pierwszym użyci
 | `290-obszary-arkana` | obszary Arkanów: kształty jak na stronie, „Nałóż” z położonego obszaru, „System nakłada sam”, Formuły Bryzara i Mokoszy, starsze kopie słów, gracz bez prawa tworzenia obszarów | MG, Gracz |
 | `295-obszary-emanacje` | obszary Dzikiej Magii: rozmiar bez Przesyceń i z jednym (Popiół, Żar, Kurz, Dzikie Cięcie), Pieśń tylko dla sojuszników, „System nakłada sam” przy obrażeniach | MG, Gracz |
 | `300-uwagi-014` | lewy i prawy klik na A i R, Bieg za Akcję, numery żetonów, znak Reakcji i jego ustawienie, wynik wpisany ręcznie, podmiana celu, „Zaskoczony”, Taniec Ostrzy, kości z Pocisku, odnośniki w wymaganiach | MG, Gracz |
+| `310-okno-wykup` | lista akcji Okna z wynikami, „Powtórz”, poprzednie Okna, zebrane zniżki, wykup z czatu i z karty, cofanie; bez mapy (`BEZMAPY=1`) | MG, Gracz |
 | `297-obszary-ksztalty` | Trójząb, Gwiazda, Błyskawica, Dłoń Bryzara, obszary iluzji, Emanacje z kilku części (Szpony Śmierci, Pęknięcie, Odpady, Moczary), kształty na heksach i bez siatki, pola obszaru w oknie przedmiotu; cały trwa ponad 15 minut, więc uruchamiaj po kilka kroków i na końcu „sprzątanie” | MG, Gracz |
 
 Pomocniki: `lib.mjs` (logowanie, kości, czat), `pom.mjs` (menu prawego przycisku, czekanie na stan), `pomoc-*.mjs`

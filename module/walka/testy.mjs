@@ -3,7 +3,8 @@ import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, STATYSTYKI_TESTU } from "../config.m
 import { zrodlaTestu, zrodlaZeStanow, zakresyTestu, rozpiszZamiane, zamianyNaPoczatek } from "../rules/pule.mjs";
 import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { rzucPula } from "./rzut.mjs";
-import { utworzKarte, ocenKarte } from "../czat/karty.mjs";
+import { utworzKarte, ocenKarte, wynikAkcjiOkna } from "../czat/karty.mjs";
+import { dopiszAkcje } from "../rules/dziennik-okna.mjs";
 import { wierszePuliZAtutow, zamianyAtrybutu, puleAtrybutow, puleIPoziomy, wierszeHartuZAtutow, karaHartu, zamianyUmiejetnosciZAtutow,
   wierszeTrudnosciZAtutow, trudnoscPoAtutach, napisTrudnosci, karaCiemnosci, wlaczWarunki, jedenZGrupy } from "../rules/atuty.mjs";
 import { celeSporu, kluczTestu, nazwaTestu, opcjeTestow, testZKlucza } from "./spor.mjs";
@@ -434,10 +435,11 @@ export async function odpoczynek(aktor) {
   }));
   // Premię zaznaczonych receptur karta dostaje w przedRzutem, zanim powstanie (pole `odpoczynek` jest obiektem).
   const naKarte = { premia: 0 };
+  const wpis = foundry.utils.randomID();
   let wybrane = null;
   const wynik = await testAtrybutu(aktor, "krzepa", { wiersze, cele: celeOkna(aktor.system.okno, "odpoczynek"),
     przedRzutem: wybor => { wybrane = wybraneMasci(wybor.wiersze); naKarte.premia = wybrane.premia; },
-    dodatki: { odpoczynek: naKarte, tytul: game.i18n.localize("EL.Odpoczynek.tytul") } });
+    dodatki: { odpoczynek: naKarte, okno: { wpis, linie: [] }, tytul: game.i18n.localize("EL.Odpoczynek.tytul") } });
   if (!wynik) return wynik;
   // Maść zużywa się przy teście, nie przy kliknięciu leczenia.
   for (const z of wybrane?.zmiany ?? []) {
@@ -446,10 +448,13 @@ export async function odpoczynek(aktor) {
       game.i18n.format("EL.Preparat.zostalo", { ile: z.ilosc })].join(" · "))}</p>`, { aktor });
   }
   const odnowa = odnowPoOdpoczynku(aktor.system.heroizm, aktor.getFlag(SYSTEM_ID, "odpoczynkiLez") ?? 0);
-  // Znacznik „Odpoczynek w tym tygodniu” (rules/okno.mjs); drugi Odpoczynek w tygodniu tylko przypomina, że nie jest darmowy.
+  // Lista akcji na karcie (rules/dziennik-okna.mjs) i znacznik „Odpoczynek w tym tygodniu” (rules/okno.mjs); drugi
+  // Odpoczynek w tygodniu tylko przypomina, że nie jest darmowy.
   const okno = poOdpoczynku(aktor.system.okno);
   await aktor.update({ "system.zdrowie.obuchowe": 0, ...odnowa.zmiany, [`flags.${SYSTEM_ID}.odpoczynkiLez`]: odnowa.licznik,
-    "system.okno": okno.okno });
+    "system.okno": { ...okno.okno, dziennik: dopiszAkcje(aktor._source.system.okno?.dziennik, { id: wpis, akcja: "odpoczynek",
+      nazwa: game.i18n.localize("EL.Odpoczynek.tytul"), wynik: wynikAkcjiOkna(wynik.karta, wynik.message), poprzednie: false, liczy: false, wybor: { rodzaj: "odpoczynek" } },
+    game.settings.get(SYSTEM_ID, "akcjeOkna")) } });
   if (okno.kolejny) await naCzat(`<p>${foundry.utils.escapeHTML(game.i18n.localize("EL.Okno.kolejnyOdpoczynek"))}</p>`, { aktor });
   const wrocilo = [odnowa.brawura && "EL.Zasob.odnowionaBrawura", odnowa.lzy && "EL.Zasob.odnowioneLzy"].filter(Boolean);
   if (wrocilo.length) await naCzat(wrocilo.map(k => `<p>${game.i18n.localize(k)}</p>`).join(""), { aktor });

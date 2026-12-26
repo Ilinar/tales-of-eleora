@@ -28,8 +28,11 @@ const mistrzowie = () => game.users.filter(u => u.isGM).map(u => u.id);
  * (albo listę napisów) do wiadomości o cofnięciu.
  */
 const rodzaje = {};
-export function zarejestrujRodzajCofania(rodzaj, fn) {
+/** Rodzaj → `(message, zapis, aktor) => napis`: powód, dla którego nie można teraz cofnąć (pusty: można). */
+const przeszkody = {};
+export function zarejestrujRodzajCofania(rodzaj, fn, { przeszkoda = null } = {}) {
   rodzaje[rodzaj] = fn;
+  if (przeszkoda) przeszkody[rodzaj] = przeszkoda;
 }
 
 /** Znaczniki zastosowań na wiadomości (do napisów). */
@@ -159,6 +162,13 @@ export async function cofnijZastosowanie({ wiadomosc, klucz }, nadawca) {
   const zapis = zapisDoCofniecia(lista, { wiadomosc, klucz, uzytkownik: uzytkownik.id, mg: uzytkownik.isGM });
   if (!zapis) {
     if (nadawca === game.user.id) ui.notifications.warn(L("EL.Cofanie.brakZapisu"));
+    return;
+  }
+  // Przeszkodę sprawdzamy, zanim zniknie zapis: po jej usunięciu prawy klik nadal działa.
+  const powod = przeszkody[zapis.rodzaj]?.(message, zapis, aktor);
+  if (powod) {
+    if (nadawca === game.user.id) ui.notifications.warn(powod);
+    else await naCzat(e(powod), { whisper: [uzytkownik.id] });
     return;
   }
   await aktor.setFlag(SYSTEM_ID, ZAPISY, bezWpisu(lista, zapis.klucz));

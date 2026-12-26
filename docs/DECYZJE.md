@@ -71,6 +71,9 @@ Gdy decyzja się zmienia, przepisz ją tutaj na nowo. Starej wersji nie zostawia
 - **Numery przeciwników** zależą od nazw żetonów na scenie, więc trzy wilki to Wilk (1), Wilk (2) i Wilk (3). Żetonów, które już
   stoją na scenie, system nie przemianowuje.
 
+- **Lista akcji Okna** na karcie zapisuje wyniki rzutów i pozwala powtórzyć akcję. Po „Nowym Oknie” akcje zostają jako starsze.
+  Karta trzyma zapis z trzech tygodni: 3 × „Akcje Okna w tygodniu” i 3 darmowe Odpoczynki.
+
 ## Karta i lista akcji
 
 - Zakładki jak na Roll20: Postać, Bitwa, Archetyp, Ekwipunek, Doświadczenie i „Wszystko”.
@@ -89,6 +92,8 @@ Gdy decyzja się zmienia, przepisz ją tutaj na nowo. Starej wersji nie zostawia
 - „Stwórz postać” na liście aktorów tworzy własną postać i otwiera kreator. Za gracza bez uprawnienia tworzy ją MG, który
   jest w grze. Zwykłe „Utwórz aktora” otwiera kartę bez kreatora.
 - Każdy wybór w kreatorze od razu zapisuje się na karcie. Niewydane PD przepadają po zakończeniu; można to odznaczyć.
+- „Wykup” za PD podnosi umiejętność, atrybut albo typ o 1 poziom i zapisuje zakup w „Wydane doświadczenie”. Atuty, archetypy
+  i zaklęcia dodaje się plusem na karcie.
 - Plemię daje cechy i przedmioty bez kosztu PD. Trofeum z narodzin działa zawsze i nie liczy się do trzech noszonych.
 - Zakupy liczą się do limitu ze stanu, także rzeczy dodane ręcznie. Sakiewka jest osobno.
 - Atut może na początku gry dać albo zabrać pieniądze, rzeczy i umiejętności. U gotowej postaci system najpierw pyta.

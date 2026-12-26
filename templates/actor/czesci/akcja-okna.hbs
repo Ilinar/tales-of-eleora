@@ -1,0 +1,2 @@
+<li class="akcja-okna"><span class="nazwa">{{nazwa}}{{#if wynik}}: <strong>{{wynik}}</strong>{{/if}}</span>
+  {{#if (and powtorz @root.edytowalny)}}<a data-action="powtorzOkno" data-wpis="{{id}}" data-tooltip="{{#if (eq akcja "relacje")}}EL.Okno.powtorzRelacjeOpis{{else}}EL.Okno.powtorzOpis{{/if}}"><i class="fa-solid fa-rotate-right"></i> {{localize "EL.Okno.powtorz"}}</a>{{/if}}</li>

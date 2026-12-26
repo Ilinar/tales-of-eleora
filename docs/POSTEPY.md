@@ -832,9 +832,9 @@ leczącego, Trującego Rzygu, Języka Płomieni, Oliwy, Pyłu, Miny i Wzbicia Gr
 
 ### Czas wolny (Okna) (sprawdzony automatem w Foundry)
 - **Ramka „Czas wolny (Okno)”** na zakładce Postać: licznik akcji Okna w tym tygodniu (limit ustawia MG w ustawieniach
-  świata, domyślnie 1), znacznik Odpoczynku w tym tygodniu i lista akcji w tym Oknie. Licznik niczego nie blokuje:
+  świata, domyślnie 1), znacznik Odpoczynku w tym tygodniu i lista akcji. Licznik niczego nie blokuje:
   akcja ponad limit tylko ostrzega w czacie. „Nowy tydzień” zeruje licznik i znacznik i odnawia Kości Brawury, a „Nowe
-  Okno” czyści też listę akcji. W ramce są też przyciski Odpoczynek i Podróż.
+  Okno” przenosi też akcje z listy do poprzednich Okien. W ramce są też przyciski Odpoczynek i Podróż.
 - **Relacje** dodają 1 Kość Heroizmu. **Poszukiwania** pytają o rodzaj i rzucają test Handlowania, Wiedzy albo Blefu.
   **Opieka Medyczna** pyta o pacjentów (postacie z żetonem na oglądanej scenie i wskazane klawiszem T) i rzuca test Medycyny, a na karcie w czacie każdy pacjent ma przycisk „Wylecz 1”,
   dopóki starcza sukcesów; prawy klik na „−1” cofa punkt. W oknie każdej akcji jest pole „Licz jako akcję Okna”.
@@ -844,6 +844,22 @@ leczącego, Trującego Rzygu, Języka Płomieni, Oliwy, Pyłu, Miny i Wzbicia Gr
   zaznaczenia w oknie testu.
 - **Sprawdźcie szczególnie:** Opiekę Medyczną z pacjentem innego gracza (z MG i bez MG); cofanie punktu; Odpoczynek
   postaci leczonej magicznie; ostrzeżenie ponad limit; wygląd ramki na karcie i karty Opieki w ciemnym motywie; pozycje Współpraca (Leorianie) i Niespokojna dusza (Turianie) w testach Pracy i Treningu.
+
+### Lista akcji Okna i wykup za PD (sprawdzone automatem w Foundry)
+- **Lista akcji** w ramce „Czas wolny (Okno)” pokazuje, co postać robiła i co wyrzuciła, np. „Trening: Atletyka 3 → 4: 3 sukcesy,
+  zniżka −3 PD”. Kość Heroizmu wydana po rzucie poprawia wynik na liście. Karta trzyma akcje z trzech tygodni: trzy razy
+  tyle, ile pozwala ustawienie „Akcje Okna w tygodniu”, i trzy Odpoczynki.
+- **„Powtórz”** otwiera od razu okno testu z tym samym wyborem. Trening idzie na następny poziom, a Relacje pytają jak zwykle.
+- **Zebrane zniżki** z Treningu są w tej ramce i na zakładce Doświadczenie, z ceną poziomu i przyciskiem „Wykup”.
+- **Wykup po rzucie:** karta Treningu w czacie ma przycisk „Wykup poziom 4 za 17 PD”. Zapisuje zniżkę i podnosi poziom.
+- **„Wykup za PD”** na zakładce Doświadczenie: lista umiejętności, atrybutów i typów z cenami. Przed zakupem okno pokazuje cenę
+  i wolne PD. Gdy brakuje PD albo umiejętność przekroczy 2 × atrybut, ostrzega, ale pozwala kupić.
+- **Wykupione poziomy** są zapisane w „Wydane doświadczenie”. Strzałka przy wpisie cofa zakup, tak samo prawy klik na napisie w czacie.
+
+Do odhaczenia:
+- [ ] Zróbcie każdą akcję Okna i sprawdźcie, czy wynik na liście zgadza się z czatem. Potem „Powtórz” i „Nowe Okno”.
+- [ ] Trening, Kość Heroizmu, „Wykup poziom”: poziom rośnie o 1, a wydane PD dokładnie o cenę z pytania przed zakupem.
+- [ ] Kupcie poziom typu: na karcie pojawia się zdolność z tego poziomu. Cofnijcie zakup: PD wracają.
 
 ### Praca w Oknie (sprawdzona automatem w Foundry)
 - **Przycisk „Praca”** w ramce „Czas wolny (Okno)” pyta o rodzaj: Praca Zarobkowa, Walki, Kradzież albo Alchemia,

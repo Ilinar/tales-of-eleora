@@ -1265,6 +1265,17 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   w oknie wyboru ma dopisek „ponad limit z atrybutu”, a po kliknięciu karta ostrzega, ale poziom podnosi. Inne
   możliwości: wyłączony przycisk albo pytanie przed podniesieniem. Zmiana: `limitDarmowego` w `module/rules/rozwoj.mjs`,
   `#darmowePrzy` w `module/apps/arkusz-postaci.mjs`.
+- **„Powtórz” na liście akcji Okna** liczy się do akcji Okna tak jak pierwowzór (pole „Licz jako akcję Okna” zostaje takie
+  samo) i zawsze otwiera okno testu. Nauka i Plotkowanie dorzucone do Pracy nie mają przycisku. Gdy rzut
+  jest ukryty przed graczem, lista pisze „wynik zna MG”. Limit trzech tygodni obejmuje
+  całą listę, także poprzednie Okna. Inne możliwości: pytanie o liczenie za każdym razem, rzut bez okna, osobny limit dla
+  trwającego Okna. Zmiana: `powtorzAkcje` w `module/walka/okno.mjs`, `module/rules/dziennik-okna.mjs`.
+- **Wykup za PD** nie wymaga akcji Treningu (pytanie 86) i tylko ostrzega o braku PD i limicie 2 × atrybut. Po nieudanym Treningu
+  i po pierwszym z dwóch Treningów Starego karta w czacie nie ma przycisku, ale na zakładce Doświadczenie poziom można
+  kupić. Lista zakupów to zapis: wydane PD liczą się z poziomów, więc poziom wpisany ręcznie też kosztuje, ale nie ma go na liście.
+  Cofnięcie zakupu zostawia zebraną zniżkę, a cofnięcie poziomu typu zabiera też darmowe poziomy umiejętności z jego zdolności.
+  Inne możliwości: blokada bez PD, wykup tylko po Treningu. Zmiana:
+  `module/rules/wykup.mjs`, `module/postac/wykup.mjs`.
 - **Trening a wolne PD**: okno Treningu pisze przy poziomie, ile PD brakuje, a karta w czacie po teście porównuje wolne
   PD z ceną poziomu po zniżce z zebranych sukcesów (także tego treningu). Wolne PD system bierze z chwili otwarcia
   okna. Trening można zacząć bez PD. Karta sprzed tej zmiany pokazuje dawne przypomnienie. Inne możliwości: sprawdzać
