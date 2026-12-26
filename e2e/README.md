@@ -140,6 +140,7 @@ przedrostek, np. „T30 ”, żeby zestawy sobie nie przeszkadzały.
 - Treść zwiniętych `<details>` czytaj przez `textContent`, nie `innerText`.
 - „Zadaj obrażenia” i „Nałóż” widzi właściciel celu, czyli przy BN-ach MG.
 - Przed kliknięciem w mapę zamknij karty postaci, bo ją zasłaniają.
+- Zanim zaczniesz kłaść obszar, ustaw kursor na środku mapy. Przy krawędzi okna Foundry samo przewija mapę i klik wypada poza ekranem.
 
 **Mapa i walka**
 - Każde konto działa w osobnej przeglądarce. Przy kilku kontach w jednej karty padają.

@@ -112,6 +112,8 @@ await krok("gracz sam kładzie obszar", async () => {
   const gr = await zaloguj(b, "Gracz");
   await gr.waitForFunction(n => canvas.ready && canvas.scene?.name === n, KW, { timeout: 30000 });
   await czekaj(800); await caleWidoku(gr);
+  // Kursor z dala od krawędzi okna: przy niej Foundry samo przewija mapę i klik wypada poza ekranem.
+  await gr.mouse.move(850, 500);
   const p = gr.evaluate(async ([n, MOD]) => {
     const a = game.actors.getName(n); const m = await import(MOD + "walka/obszary.mjs");
     window.__log = [];
