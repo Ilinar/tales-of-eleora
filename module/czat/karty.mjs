@@ -22,7 +22,7 @@ import { leczenieOdpoczynku, skutekOdpoczynku } from "../rules/odpoczynek.mjs";
 import { zmeczenieKarty, zmeczenieZTempa } from "../rules/podroz.mjs";
 import { rozdzielLeczenie, zarobekPracy, walki, kradziez, dodajDoSakiewki } from "../rules/okno.mjs";
 import { doliczPoZmianie, stanKartyCiaglego } from "../rules/ciagly.mjs";
-import { znizkaTreningu, zebranaZnizka, dopiszZnizke, pdNaPoziom } from "../rules/trening.mjs";
+import { znizkaTreningu, zebranaZnizka, dopiszZnizke, pdNaPoziom, treningNauki } from "../rules/trening.mjs";
 import { FLAGA_TRENINGI } from "../rules/rozwoj.mjs";
 import { wynikiWobecCelu } from "../rules/celowanie.mjs";
 import { opisKoncaStanu, silaPostaci } from "./koniec-stanu.mjs";
@@ -267,6 +267,9 @@ export function kontekstTreningu(karta, ocena = ocenKarte(karta)) {
   else if (!w.udany) linie.push(L("EL.Trening.nieudany"));
   else if (!w.ile) linie.push(F("EL.Trening.pelnyLimit", { ...cel, limit: w.limit }));
   else linie.push(F("EL.Trening.wynik", { ...cel, ile: w.ile, razem: w.razem, limit: w.limit }));
+  // Stary: pierwszy poziom umiejętności wymaga dwóch udanych akcji Treningu.
+  const nauka = t.dwaTreningi ? treningNauki({ poziom: t.poziom, udany: w.udany || zapisano > 0, dotychczas: t.dotychczas }) : "";
+  if (nauka) linie.push(F(nauka === "pierwszy" ? "EL.Trening.pierwszyZDwoch" : "EL.Trening.kolejnyZDwoch", { ...cel, zrodlo: t.dwaTreningi }));
   // Wolne PD z chwili otwarcia okna (starsze karty ich nie mają: wtedy samo przypomnienie).
   if (t.wolne === undefined || t.wolne === null) { if (w.udany || zapisano) linie.push(F("EL.Trening.przypomnienie", cel)); }
   else {

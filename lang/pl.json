@@ -713,6 +713,9 @@
       "nieudany": "Trening się nie udaje (0 sukcesów).",
       "pelnyLimit": "Zniżka na {nazwa} {poziom} jest już pełna (−{limit} PD). Ten trening jej nie zwiększa.",
       "przypomnienie": "Zniżka obniży koszt, gdy podniesiesz {nazwa} na {poziom}. Przed ostatnim treningiem postać musi mieć PD na ten poziom.",
+      "dwaTreningi": "{zrodlo}: nauka umiejętności na 1 poziom wymaga dwóch udanych akcji Treningu.",
+      "pierwszyZDwoch": "{zrodlo}: to pierwsza udana akcja Treningu. Żeby nauczyć się umiejętności {nazwa}, postać potrzebuje jeszcze jednej. Zapisz zniżkę, a następna karta to policzy.",
+      "kolejnyZDwoch": "{zrodlo}: postać ma już dwie udane akcje Treningu i może nauczyć się umiejętności {nazwa}.",
       "celBrakPd": " (brakuje {brakuje} PD)",
       "brakPd": "Postać ma {wolne} wolnych PD, a {nazwa} {poziom} kosztuje po zniżce {cena} PD: brakuje {brakuje}. Trening możesz zacząć wcześniej, ale przed ostatnim treningiem postać musi mieć PD na ten poziom.",
       "maPd": "Postać ma {wolne} wolnych PD, a {nazwa} {poziom} kosztuje po zniżce {cena} PD. Zniżka obniży koszt, gdy podniesiesz ten poziom na zakładce Doświadczenie.",
@@ -1528,6 +1531,7 @@
         "podpalenieCelu": "poziom Podpalenia celu"
       },
       "skrypty": {
+        "dwaTreningi": "Stary: nauka nowej umiejętności wymaga dwóch akcji Treningu",
         "turackaZaslona": "Turacka Zasłona: ostrzeżenie przy ataku w tej samej turze",
         "wiezStada": "Więź Stada: ramka towarzyszy ostrzega, gdy jest ich więcej niż Intuicja",
         "sfora": "Sfora: ramka towarzyszy ostrzega przy ich liczbie ponad Intuicję i Trudności ponad 3",

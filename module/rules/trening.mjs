@@ -43,6 +43,17 @@ export function dopiszZnizke(treningi, cel, ile) {
 }
 
 /**
+ * Stary (skrypt `dwaTreningi`): nauka umiejętności, której postać nie ma, wymaga dwóch udanych akcji Treningu. Wcześniejszy
+ * udany trening widać po zapisanej zniżce na ten poziom.
+ * @param {{poziom: number, udany: boolean, dotychczas?: number}} o  trenowany poziom, wynik testu, zniżka zapisana wcześniej
+ * @returns {""|"pierwszy"|"kolejny"}  "": zasada nie dotyczy tego treningu albo trening się nie udał
+ */
+export function treningNauki({ poziom, udany, dotychczas = 0 }) {
+  if (liczba(poziom) !== 1 || !udany) return "";
+  return liczba(dotychczas) > 0 ? "kolejny" : "pierwszy";
+}
+
+/**
  * PD na trenowany poziom (zasady: „podczas ostatniej akcji treningu gracz musi już mieć ich odpowiednią liczbę”):
  * cena poziomu po zebranej zniżce i ile PD brakuje do niej postaci. System tylko ostrzega.
  * @param {{koszt: number, zebrane?: number, wolne: number}} o  koszt poziomu, zebrana zniżka, wolne PD postaci

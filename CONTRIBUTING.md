@@ -1017,6 +1017,7 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `okazjaPoChybieniu` | (zwykle w `czasowy.skrypty`) gdy atak na postać chybi, karta ma przycisk jej darmowego Ataku Okazyjnego na atakującego | `wiara/litanie-uswiecenia/litania-walki-z-olbrzymami.md` |
 | `chybienieProwokuje` | (zwykle w `czasowy.skrypty`) gdy atak postaci chybi, karta ma przycisk Ataku Okazyjnego na nią dla tego, kto kliknie | `wiara/litanie-klatwy/litania-nieudolnych.md` |
 | `podpaleniePrzyPudle` | (zwykle w `czasowy.skrypty`) gdy atak postaci chybi, karta ma przy celu „Nałóż: Podpalenie” (1 poziom) | `wiara/litanie-uswiecenia/litania-nieuniknionego-ognia.md` |
+| `dwaTreningi` | nauka umiejętności, której postać nie ma, wymaga dwóch udanych akcji Treningu; okno i karta Treningu o tym piszą | `atuty/stary.md` |
 | `zatruciePoFizycznych` | (zwykle w `czasowy.skrypty`) trafienie postaci dodaje do „Zadaj” tyle Zatrucia, ile Obrażeń Fizycznych po Pancerzu | `wiara/litanie-klatwy/litania-wypalonej-ziemi.md` |
 | `trzecieOko` | (cecha bestii) atakujący bez Celowania na postaci ma na karcie ataku przycisk testu Hartu o Trudności 2; porażka odejmuje mu Akcję | `bestiariusz/ptaki/strzyga.md` |
 | `kopia` | (pole `skrypt` broni) trafienie tą bronią daje przycisk rzutu k6: 1–3 łamie broń (gracz ją usuwa) | `bron/kopia.md` |
