@@ -44,7 +44,7 @@ function kosztPoziomow(od, poziom, mnoznik, dodatek = 0) {
 /**
  * Zmiany kosztu rozwoju z atutów (efekt `kosztRozwoju`): dla atrybutu `dodatek` (PD więcej za każdy poziom, np.
  * Delikatny +5 za Krzepę) i `mnoznik` (zamiast zwykłego, np. Łabędziej Krwi: Intuicja 5 × nowy poziom; przy kilku
- * liczy się najniższy), a `nowaUmiejetnosc`: PD więcej za pierwszy poziom umiejętności, której postać nie miała (Stary).
+ * liczy się najniższy), a `nowaUmiejetnosc`: PD więcej za pierwszy poziom umiejętności, której postać nie miała.
  * @param {object[]} efekty  efekty atutów (rules/atuty.efektyAtutow)
  * @returns {{atrybuty: Record<string, {dodatek: number, mnoznik: number}>, nowaUmiejetnosc: number}}
  */

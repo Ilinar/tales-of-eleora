@@ -239,7 +239,7 @@ mieć **efekty**, które działają same:
 - premie do Pancerza, Odporności, Zdrowia, Obrony i innych wartości na karcie;
 - więcej Akcji lub Reakcji na turę;
 - zmiana typu zadawanych obrażeń (Tatuaż Skorpiona: ataki bez broni zadają Fizyczne);
-- mniej otrzymanych obrażeń (Mocna Głowa: −1 Obuchowych);
+- mniej otrzymanych obrażeń danego typu;
 - nowa reakcja jako przycisk na zakładce Bitwa (Dowódca), który zużywa Reakcję i pisze w czacie.
 
 Atut z efektami ma na karcie przełącznik, który wyłącza go bez usuwania. Efekty edytuje się w oknie atutu.
@@ -321,7 +321,7 @@ Najważniejsze mechanizmy:
   2 Zdrowia za poziom mutacji i 1 Splendor za każde 2 poziomy, a Odmieniony znosi utratę Zdrowia. Kły, Szczypce,
   Niedźwiedzia Łapa i Rogi to broń w kompendium Broń. Zamaszysty Atak i Macki atakują kilka
   zaznaczonych celów jednym rzutem. Kalectwa dają kary do testów i Ruchu.
-- **Koszt rozwoju** (Delikatny, Stary): karta liczy wydane PD z dopłatą z atutu.
+- **Koszt rozwoju** (Delikatny): karta liczy wydane PD z dopłatą z atutu.
 - **Pole „Skrypt” w oknie atutu**: lista gotowych działań dla atutów, których nie da się opisać efektami
   (Specjalizacja w Broni: Krótka, Wybicie, Rozpruwanie, Tysiąc Cięć).
 - **Pamięć walki**: w walce prowadzonej w trackerze Foundry system pamięta pierwszy poziom Krwawienia albo Podpalenia
@@ -1103,7 +1103,9 @@ zgadzają się z tym, jak gracie przy stole.
 - [ ] Cechy broni na czacie: zaatakujcie Bolą i Halabardą, najedźcie kursorem na każdą cechę na karcie ataku. Pojawia się
       dymek z opisem; przy Boli próg Oszołomienia to 5. Wyślijcie broń na czat z karty postaci: cechy też mają dymki.
       Sprawdźcie jasny i ciemny motyw.
-- [ ] Mocna Głowa: Obuchowe od ataku są o 1 mniejsze (na karcie ataku widać to w rozbiciu obrażeń).
+- [ ] Mocna Głowa: Odporność na karcie jest o 1 większa.
+- [ ] Stary: Trening umiejętności, której postać nie ma. Okno przypomina o dwóch akcjach Treningu, a karta w czacie pisze, czy to
+      pierwsza, czy druga udana. **Starego i Mocną Głowę dodane do karty wcześniej usuńcie i przeciągnijcie jeszcze raz.**
 - [ ] Dowódca: przycisk „Okrzyk jako reakcja” na zakładce Bitwa zabiera Reakcję i pisze w czacie.
 - [ ] Umieranie: atak Fizyczny do 0 Zdrowia → Nieprzytomność, Krwawienie i wpis „krwawi i umiera”. Krwawienie
       nie znika po 3 turach. Po zdjęciu Krwawienia (albo uleczeniu powyżej 0) pojawia się karta rany z częścią ciała
