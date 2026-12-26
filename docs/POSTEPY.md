@@ -543,13 +543,17 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
   Głos Boga) i niższy poziom zaklęcia (Szkoła Iluzji). Ulubione Słowo to pozycja +2 kości do zaznaczenia. Mag dostaje
   Podstawową Formułę, a Kapłan i Guślarz Podstawową Inwokację, gdy osiągną pierwszy poziom. Upust Emocji i Potężne
   Rozładowanie podnoszą limit Rozładowania, a Rozładowanie, Oczyszczenie i Wywołanie z listy akcji działają od razu.
-- **Obszar zaklęcia.** 58 zaklęć i 3 Inwokacje mają na karcie czatu przycisk „Połóż obszar”. Obszar rośnie
+- **Obszar zaklęcia.** 112 zaklęć i 3 Inwokacje mają na karcie czatu przycisk „Połóż obszar”. Obszar rośnie
   z każdym Wzmocnieniem, a aura Inwokacji idzie razem z żetonem. W oknie przedmiotu zaklęcia można ustawić kształt
   i rozmiar obszaru oraz to, na kogo działa.
 - **Sfera, Stożek, Cięcie i inne Projekcje** mają obszar takiego kształtu jak na obrazkach na stronie zasad. Kółko myszy
   z wciśniętym Ctrl obraca go co 45 stopni. Po położeniu „Nałóż” pokazuje postacie, które stoją w obszarze, a nie zaznaczone przed rzutem.
   Przy ustawieniu „System nakłada sam” dostają efekt od razu, ale zaklęcie z obrażeniami czeka na „Nałóż”, żeby postacie
   zdążyły odskoczyć. Magowie, którzy mają te słowa na karcie, nie muszą ich dodawać jeszcze raz.
+- **Emanacje i Pieśni** mają obszar takiego kształtu i rozmiaru jak na obrazkach na stronie zasad, np. Żar to pas przed magiem,
+  a Kurz stożek. Pas rośnie za Przesycenia także na boki. Pieśni i Emanacje, których opis mówi o sojusznikach albo
+  przeciwnikach, działają tylko na nich. Lista zmian i zaklęć, które obszaru jeszcze nie mają:
+  `docs/OBSZARY-DZIKIEJ-MAGII.md`.
 - **Deszcz.** Karta efektów formuły z Deszczem ma przycisk „Połóż pola”: kładziesz nim po kolei 10 pól metr na metr
   (10 więcej za każde Wzmocnienie). Prawy przycisk przerywa, a następne kliknięcie kładzie brakujące pola. „Nałóż”
   Intencji nakłada efekt na postać tyle razy, na ilu polach stoi jej żeton; kolejne kliknięcie dodaje jedno nałożenie.
@@ -635,7 +639,7 @@ leczącego, Trującego Rzygu, Języka Płomieni, Oliwy, Pyłu, Miny i Wzbicia Gr
 - **Emanacje i iluzje z obszarem:** Kurz / Piach w Oczy i Wulkan (wejście i początek tury), Popiół, Gorączka
   i Przygniatający Presja (początek tury), Grzęzawisko Osłabienia i Trujące Błota (początek tury, a wejście raz na
   rundę), Miecz Gniewu (wejście w aurę i ruch w niej: przycisk 4 Obrażeń Fizycznych, jeśli ostrze trafi), Zbrojny,
-  Oddział i Bestia (początek tury w kole wokół iluzji). Emanacje bez podanego rozmiaru kładą koło o promieniu 1 m.
+  Oddział i Bestia (początek tury w kole wokół iluzji).
 - **Zaklęcia, maść i bestie bez obszaru:** po „Nałóż” postać ma efekt zaklęcia, a na początku każdej jej tury w walce
   przychodzi karta: Mdłości (3 punkty Zatrucia), Ukochani i Rozproszenie (znacznik Rozproszenia), Nosiciel (Zatrucie dla
   postaci obok), Śluz Damokosza i Maść ze Śluzu Damokosza (leczenie), Przerażenie i Sokole Oczy (przypomnienie). Hiena
@@ -1410,8 +1414,13 @@ usuńcie je i przeciągnijcie jeszcze raz z kompendium. Wyjątkiem są tarcze: p
 - [ ] Ustawienie „System nakłada sam”: Niebezpieczeństwo i Pole Łańcuchów działają na wszystkich w obszarze zaraz po
       położeniu, a prawy klik na karcie to cofa. Nikt zaznaczony przed rzutem, a stojący poza obszarem, nic nie dostaje.
 - [ ] Mag stworzony na starszej wersji: jego Sfera ma „Połóż obszar” bez dodawania słowa jeszcze raz.
-- [ ] Pieśni i Emanacje bez obrażeń przy „System nakłada sam” trafiają na wszystkich w obszarze, także na wrogów. Cofnijcie
-      zbędne prawym klikiem i napiszcie, przy których zaklęciach to przeszkadza.
+- [ ] Emanacje z obszarem kładą to, co jest na obrazku na stronie: Popiół, Żar, Kurz, Dzikie Cięcie i kilka wybranych z listy
+      w `docs/OBSZARY-DZIKIEJ-MAGII.md`. Pas i linię połóżcie też na ukos i napiszcie, czy pola się zgadzają.
+- [ ] Szpony Śmierci, Pęknięcie, Odpady i Moczary kładziecie z kilku części. Napiszcie, czy to wygodne.
+- [ ] Pieśń o Przygodach Damira przy „System nakłada sam”: premię dostają bard i sojusznicy w aurze, a wrogowie nie.
+- [ ] Emanacje na „wszystkie postacie” (np. Rozrzewnienie, Kraken, Gotowość) przy „System nakłada sam” trafiają na wszystkich
+      w obszarze, także na wrogów i samego maga. Cofnijcie zbędne prawym klikiem i napiszcie, przy których zaklęciach to
+      przeszkadza.
 
 ### Poprawki po testach automatem i cofanie prawym klikiem (sprawdzone automatem; sprawdźcie przy stole, czy w grze działa tak samo)
 
@@ -1675,8 +1684,9 @@ Zmienione wpisy trzeba dodać do postaci na nowo z kompendium (bronie, atuty i t
 ### Obszary Emanacji, wymagania i Kapłan (do sprawdzenia przy stole)
 
 - [ ] **Obszar Emanacji rośnie sam za Przesycenia.** Fala Mocy z 2 Przesyceniami: „Połóż obszar” daje pas długi na
-      8 metrów zamiast 4. To samo przy 20 Emanacjach z przyciskiem „Połóż obszar”, np. Ryk Narwii, Krąg Płomieni, Wulkan.
-      **Emanacje dodane do karty wcześniej usuńcie i przeciągnijcie jeszcze raz z kompendium,** bo stare nie rosną.
+      8 metrów zamiast 4. To samo przy 67 Emanacjach z przyciskiem „Połóż obszar”, np. Ryk Narwii, Krąg Płomieni, Wulkan.
+      **Emanacje dodane do karty wcześniej usuńcie i przeciągnijcie jeszcze raz z kompendium,** bo stare mają dawny rozmiar
+      albo nie mają przycisku.
 - [ ] Atut Wyrwanie u postaci ze Szpiegiem albo Szpetnym, ale bez Szponu: jest ikona niespełnionych wymagań.
 - [ ] **Kapłan na Przekleństwach:** na początku jego tury czat pokazuje kartę „Wezwania trwają”. Zaznaczcie postacie, które
       stoją w obszarze Inwokacji, i kliknijcie „Nałóż”: Zmrożenie (Mroźny Płomieniu) albo Osłabienie (Poskromicielu Silnych)

@@ -13,7 +13,7 @@ czasowy:
   tury: 0
   stany:
     - stan: oslabienie
-obszar: { ksztalt: aura, metry: 1, zaPrzesycenie: 1 }   # otaczające cię postacie: przyjęte sąsiadujące, aura o promieniu 1 m; rośnie o 1 m za Przesycenie
+obszar: { ksztalt: aura, metry: 2, zaPrzesycenie: 1, dla: inni }   # aura o promieniu 2 m z obrazka na stronie, bez samego maga (otaczające cię postacie); rośnie o 1 m za Przesycenie
 # 2 obrażenia Ogłuszające (w systemie: Obuchowe) na początku tury postaci, która stoi w aurze.
 skutkiObszaru:
   poczatekTury:
@@ -26,6 +26,6 @@ Otaczające Cię postacie czują się słabo – na czas trwania zaklęcia otrzy
 
 **Przesycenie:** Każde przesycenie zwiększa zasięg zaklęcia o 1 metr.
 
-*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania (aura o promieniu 1 metra wokół ciebie), a postacie obok ciebie staną się celami; odznacz siebie. „Nałóż” na karcie Wyładowania daje zaznaczonym postaciom wokół ciebie Osłabienie. Efekt nie ma limitu tur: zdejmij go z karty celu, gdy postać się wyzwoli albo zaklęcie się skończy. Gdy postać zaczyna turę w walce w aurze, czat pokazuje kartę z przyciskiem „Nałóż”: 2 obrażenia Ogłuszające (na karcie: Obuchowe). Karta przychodzi każdej postaci w aurze, także tej, która nie była celem: kliknij tylko u tych, na które działa zaklęcie. Trudności Wyzwolenia i dłuższego czasu działania ze Wzmocnień pilnuje MG. Za każde Przesycenie system powiększa promień aury o 1 metr.*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania: aura o promieniu 2 metrów wokół ciebie idzie razem z twoim żetonem. Postacie w obszarze poza tobą staną się celami. „Nałóż” na tej samej karcie daje im Osłabienie. Efekt nie ma limitu tur: zdejmij go z karty celu, gdy postać się wyzwoli albo zaklęcie się skończy. Gdy postać zaczyna turę w walce w aurze, czat pokazuje kartę z przyciskiem „Nałóż”: 2 obrażenia Ogłuszające (na karcie: Obuchowe). Karta przychodzi każdej postaci w aurze, także tej, która nie była celem: kliknij tylko u tych, na które działa zaklęcie. Trudności Wyzwolenia i dłuższego czasu działania ze Wzmocnień pilnuje MG. Za każde Przesycenie system powiększa promień aury o 1 metr.*
 
 Źródło: Postać, część „Emanacje”.

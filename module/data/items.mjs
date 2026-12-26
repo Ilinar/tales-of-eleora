@@ -51,14 +51,15 @@ const efekty = () => new f.ArrayField(new f.SchemaField({
  * Obszar zaklęcia na mapie (przycisk „Połóż obszar” na karcie czatu; config.KSZTALTY_ZAKLEC): `ksztalt` („” = bez
  * obszaru), `metry` (promień albo długość bez Wzmocnień), `zaWzmocnienie` (metry więcej za każde Wzmocnienie),
  * `zaPrzesycenie` (metry więcej za każde Przesycenie, tylko Emanacja),
- * `szerokosc` (tylko linia, 0 = 1 m), `pola` (ile osobnych obszarów kładzie gracz z jednej karty, 0 albo 1 = jeden;
+ * `szerokosc` (tylko linia, 0 = 1 m), `szerokoscZaPrzesycenie` (tylko linia, metry szerokości więcej za każde Przesycenie),
+ * `pola` (ile osobnych obszarów kładzie gracz z jednej karty, 0 albo 1 = jeden;
  * Deszcz: 10 pól 1 × 1 m) i `polaZaWzmocnienie` (pola więcej za każde Wzmocnienie), `czesci` (z ilu kształtów składa
  * się jeden obszar, 0 albo 1 = z jednego; Szlak: 5), `czesciZaWzmocnienie` (części więcej za każde Wzmocnienie),
  * `czesciPodwaja` (każde Wzmocnienie rozdwaja końcowe części: Błyskawica), `wybor` (po położeniu mag wskazuje, na kogo
  * z obszaru zaklęcie działa) i `dla` (config.DLA_KOGO_OBSZAR, „” = dla wszystkich w obszarze).
  */
 const obszarZaklecia = () => new f.SchemaField({
-  ksztalt: tekst(), metry: ulamek(0), zaWzmocnienie: ulamek(0), zaPrzesycenie: ulamek(0), szerokosc: ulamek(0),
+  ksztalt: tekst(), metry: ulamek(0), zaWzmocnienie: ulamek(0), zaPrzesycenie: ulamek(0), szerokosc: ulamek(0), szerokoscZaPrzesycenie: ulamek(0),
   pola: liczba(0, { min: 0 }), polaZaWzmocnienie: liczba(0, { min: 0 }),
   czesci: liczba(0, { min: 0 }), czesciZaWzmocnienie: liczba(0, { min: 0 }), czesciPodwaja: new f.BooleanField(), wybor: new f.BooleanField(), dla: tekst()
 });

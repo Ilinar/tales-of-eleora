@@ -10,7 +10,7 @@ czasowy:
   efekty:
     - statystyka: ruch
       wartosc: -1
-obszar: { ksztalt: kolo, metry: 1, zaPrzesycenie: 1 }   # strona nie podaje rozmiaru: koło o promieniu 1 m (przyjęte); rośnie o 1 m za Przesycenie
+obszar: { ksztalt: linia, metry: 2, szerokosc: 3, zaPrzesycenie: 1, szerokoscZaPrzesycenie: 2 }   # pas 3 m szeroki i 2 m długi z obrazka na stronie; za Przesycenie 1 m dłuższy i o jedno pole szerszy z każdego boku
 # Punkt Zmęczenia na początku tury postaci w obszarze.
 skutkiObszaru:
   poczatekTury:
@@ -23,6 +23,6 @@ Twoje Przygnębienie przygniata wszystkich na wybranym przez ciebie obszarze –
 
 **Przesycenie:** Każde Przesycenie zaklęcia zwiększa obszar jego działania o jeden metr.
 
-*W Foundry: karta Wyładowania ma przycisk „Połóż obszar” (koło o promieniu 1 m, bo strona nie podaje rozmiaru). Zaznacz postacie w obszarze i kliknij „Nałóż”: ich Ruch jest o 1 metr mniejszy (nie mniej niż 1 metr; tego pilnuje MG). Gdy postać zaczyna turę w walce w obszarze, czat pokazuje kartę z przyciskiem „Nałóż”: punkt Zmęczenia. Punkt więcej za każde Wzmocnienie dodaje MG. Za każde Przesycenie system powiększa promień koła o 1 metr. Zaklęcie trwa, dopóki cel się nie wyzwoli (Trudność Wyzwolenia 5 i 1 więcej za każde Wzmocnienie).*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż pas szeroki na 3 pola i długi na 2 metry. Ustaw kursor na krawędzi pola, od którego pas ma się zacząć. Kółko myszy z wciśniętym Ctrl go obraca. Na obrazku na stronie pas leży tuż przed magiem, a opis pozwala wybrać miejsce. Postacie w obszarze staną się celami. Kliknij przy nich „Nałóż” na tej samej karcie: ich Ruch jest o 1 metr mniejszy (nie mniej niż 1 metr; tego pilnuje MG). Gdy postać zaczyna turę w walce w obszarze, czat pokazuje kartę z przyciskiem „Nałóż”: punkt Zmęczenia. Punkt więcej za każde Wzmocnienie dodaje MG. Za każde Przesycenie system wydłuża pas o 1 metr i poszerza go o jedno pole z każdego boku. Zaklęcie trwa, dopóki cel się nie wyzwoli (Trudność Wyzwolenia 5 i 1 więcej za każde Wzmocnienie).*
 
 Źródło: Postać, część „Emanacje”.

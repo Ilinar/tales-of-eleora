@@ -10,6 +10,7 @@ czasowy:
   efekty:
     - pula: bieganie
       wartosc: -3
+obszar: { ksztalt: linia, metry: 3, szerokosc: 3, zaPrzesycenie: 1 }   # pas 3 m szeroki i 3 m długi z obrazka na stronie; za Przesycenie 1 m dłuższy
 ---
 Wszystkie postacie w obszarze zaklęcia otrzymują karę 3 kostek do testów Biegania.
 
@@ -17,6 +18,6 @@ Wszystkie postacie w obszarze zaklęcia otrzymują karę 3 kostek do testów Bie
 
 **Przesycenie:** Każde Przesycenie zaklęcia zwiększa obszar jego działania o jeden metr.
 
-*W Foundry: zaznacz postacie w obszarze i kliknij „Nałóż” na karcie Wyładowania: mają karę do testów Biegania. Zaklęcie trwa, dopóki cel się nie wyzwoli: Trudność Wyzwolenia to 1 i 1 więcej za każde Wzmocnienie, a każdy sukces nieudanego testu obniża ją o 1. Cel rzuca Wyzwolenie z karty (Hart), a Trudności pilnuje MG. Po udanym Wyzwoleniu usuń efekt z karty celu. Wzmocnienie mówi też o poziomie Unieruchomienia, którego ta Emanacja nie nakłada, więc wpis go pomija. Strona nie podaje podstawowego czasu działania, więc efekt nie ma limitu tur, a wpis pomija dłuższy czas z Wzmocnień.*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż przed sobą pas szeroki na 3 pola i długi na 3 metry. Ustaw kursor na krawędzi swojego pola, od której pas ma się zacząć. Kółko myszy z wciśniętym Ctrl go obraca. Postacie w obszarze staną się celami. Kliknij przy nich „Nałóż” na tej samej karcie: mają karę do testów Biegania. Zaklęcie trwa, dopóki cel się nie wyzwoli: Trudność Wyzwolenia to 1 i 1 więcej za każde Wzmocnienie, a każdy sukces nieudanego testu obniża ją o 1. Cel rzuca Wyzwolenie z karty (Hart), a Trudności pilnuje MG. Po udanym Wyzwoleniu usuń efekt z karty celu. Wzmocnienie mówi też o poziomie Unieruchomienia, którego ta Emanacja nie nakłada, więc wpis go pomija. Strona nie podaje podstawowego czasu działania, więc efekt nie ma limitu tur, a wpis pomija dłuższy czas z Wzmocnień. Za każde Przesycenie system wydłuża pas o 1 metr.*
 
 Źródło: Postać, część „Emanacje”.

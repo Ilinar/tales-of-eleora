@@ -5,7 +5,7 @@ nazwa: Pieśń o Szarży Racisława
 trudnosc: 4
 skupia:
   radosc: 4
-obszar: { ksztalt: aura, metry: 3 }   # w zasięgu 3 m od ciebie: aura o promieniu 3 m; Wzmocnienia nie powiększają obszaru
+obszar: { ksztalt: aura, metry: 3, dla: sojusznicy }   # w zasięgu 3 m od ciebie: aura o promieniu 3 m; Wzmocnienia nie powiększają obszaru
 ---
 Poprawna Inkantacja Pieśni o Szarży Racisława Skupia 4 Poziomy Radości.
 

@@ -16,7 +16,7 @@ czasowy:
   obrazenia:
     - typ: fizyczne
       wartosc: 5
-obszar: { ksztalt: kolo, metry: 1, zaPrzesycenie: 2 }   # strona nie podaje rozmiaru: koło o promieniu 1 m (przyjęte); rośnie o 2 m za Przesycenie
+obszar: { ksztalt: kolo, metry: 2, zaPrzesycenie: 2 }   # koło o promieniu 2 m wokół maga z obrazka na stronie; rośnie o 2 m za Przesycenie
 # Karta w czacie na początku tury na polu Wulkanu i przy wejściu na nie (jeden ruch to jedna karta).
 skutkiObszaru:
   wejscie:
@@ -28,6 +28,6 @@ Twoja nienawiść wybucha w formie Wulkanu – we wszystkie strony rozlewa się 
 
 **Przesycenie:** Za każde podniesienie obszar Wulkanu rośnie o 2 metry.
 
-*W Foundry: karta Wyładowania ma przycisk „Połóż obszar” (koło o promieniu 1 m, bo strona nie podaje rozmiaru). Gdy postać zaczyna turę w walce na polu Wulkanu albo na nie wchodzi, czat pokazuje kartę z przyciskiem „Nałóż”: dostaje 5 Obrażeń Fizycznych i zostaje Podpalona. Jeden ruch daje jedną kartę, nawet gdy żeton przejdzie przez lawę. Za każde Przesycenie system powiększa promień koła o 2 metry. Strona nie podaje Wzmocnienia. Strona podaje Poziom 2, a wymagania dają razem 6 punktów (5 Gniewu i 1 Smutku), więc karta podpowie tę Emanację dopiero po przypisaniu jej do poziomu 6 lub wyższego (pytanie do autora).*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż koło o promieniu 2 metrów ze środkiem na swoim polu. Gdy postać zaczyna turę w walce na polu Wulkanu albo na nie wchodzi, czat pokazuje kartę z przyciskiem „Nałóż”: dostaje 5 Obrażeń Fizycznych i zostaje Podpalona. Jeden ruch daje jedną kartę, nawet gdy żeton przejdzie przez lawę. Za każde Przesycenie system powiększa promień koła o 2 metry. Strona nie podaje Wzmocnienia. Strona podaje Poziom 2, a wymagania dają razem 6 punktów (5 Gniewu i 1 Smutku), więc karta podpowie tę Emanację dopiero po przypisaniu jej do poziomu 6 lub wyższego (pytanie do autora).*
 
 Źródło: Postać, część „Emanacje”.

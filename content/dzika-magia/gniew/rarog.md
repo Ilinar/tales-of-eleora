@@ -9,6 +9,7 @@ czasowy:
   obrazenia:
     - typ: fizyczne
       wartosc: 4
+obszar: { ksztalt: kolo, metry: 1 }   # koło o promieniu 1 m z obrazka na stronie
 ---
 Twoja Emanacja przybiera kształt Ognistego Ptaka – Raroga, który zadaje 4 obrażeń wszystkim na obszarze zaklęcia.
 
@@ -18,6 +19,6 @@ Na początku każdej swojej tury, możesz przesunąć Raroga w nowe miejsce w od
 
 **Przesycenie:** Każde przesycenie zwiększa obrażenia zadawane przez Raroga o 1.
 
-*W Foundry: zaznacz postacie w obszarze, w którym pojawia się Raróg, i kliknij „Nałóż” na karcie Wyładowania: dostają obrażenia. Strona nie podaje typu obrażeń, więc wpis zadaje Fizyczne. Obrażenia z Przesyceń, ruch Raroga i to, kiedy znów zadaje obrażenia, rozstrzyga MG.*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż koło o promieniu 1 metra (3 na 3 pola) w miejscu, w którym pojawia się Raróg, najdalej 5 metrów od ciebie. Postacie w obszarze staną się celami. Kliknij przy nich „Nałóż” na tej samej karcie: dostają obrażenia. Strona nie podaje typu obrażeń, więc wpis zadaje Fizyczne. Obrażenia z Przesyceń, ruch Raroga i to, kiedy znów zadaje obrażenia, rozstrzyga MG.*
 
 Źródło: Postać, część „Emanacje”.

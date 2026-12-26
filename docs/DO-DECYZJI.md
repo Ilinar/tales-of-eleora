@@ -14,14 +14,43 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   niższy poziom nie działa w Emanacjach i Pieśniach. Zmiana: `module/rules/magia-zdolnosci.mjs`.
 - **Przedmioty z poziomu** (Podstawowa Formuła, Podstawowa Inwokacja i inne) dodają się raz, gdy postać osiąga poziom,
   i nie wracają po usunięciu; nie dublują przedmiotu o tej nazwie. Zmiana: `module/postac/rozwoj.mjs`.
-- **Obszary zaklęć w treści**: „3 sąsiadujące pola” to pas szeroki na 3 pola przed postacią; kwadrat to linia o tej
-  samej długości i szerokości; obszar Emanacji rośnie sam za Przesycenia z rzutu. Gdy Dziki Mag wymienia
+- **Obszary zaklęć w treści**: Emanacje mają kształt i rozmiar z obrazków na stronie, a gdy obrazek przeczy tekstowi, wygrywa
+  tekst. „3 sąsiadujące pola” to rząd trzech pól przed postacią, przy Dzikim Cięciu szerszy o jedno pole z każdego końca za
+  Przesycenie. Obszar Emanacji rośnie sam za Przesycenia z rzutu. Gdy Dziki Mag wymienia
   Przesycenia na Wzmocnienia (Dzika Emanacja), system dalej liczy obszar ze wszystkich Przesyceń, a gracz sam go
   zmniejsza. Inna możliwość: pytanie o wymianę przed położeniem obszaru. Zmiana: pole `obszar` w plikach zaklęć,
   `poWyladowaniu` w `module/walka/emocje.mjs`.
-- **Rzeka Ognia** („5 sąsiadujących pól”, zasięg 6 metrów): pas szeroki na 5 pól i długi na 6 metrów przed postacią, tak
-  jak przy „3 sąsiadujących polach”. Inna możliwość: pola wokół postaci, każde z własnym pasem. Zmiana: pole `obszar`
+- **Rzeka Ognia** („5 sąsiadujących pól”, zasięg 6 metrów): pas szeroki na 5 pól i długi na 6 metrów przed postacią. Na
+  obrazku ma 5 metrów, a pierwszy rząd tylko 3 pola. Inna możliwość: dokładnie jak na obrazku. Zmiana: pole `obszar`
   w `content/dzika-magia/gniew/rzeka-ognia.md`.
+- **Emanacje bez przycisku „Połóż obszar”.** Obrazek pokazuje kształt, którego system nie ma, więc wpis nie udaje dokładnego
+  obszaru i pola zaznacza gracz:
+  - „młot”, czyli jedno pole i za nim rzędy po trzy (Osamotnienie, Rdza, Pewność, Oczyszczający Podmuch, Odnowa,
+    Trzask z Entuzjazmu, Przypływ Adrenaliny);
+  - szeroki stożek od rzędu trzech pól (Fortuna, Animusz, Błysk, Grzmot z Entuzjazmu, Przełamanie Limitów);
+  - krzyż, który rośnie (Mdłości, Gorycz, Pęta Smutku), grot (Hańba), trzy linie z pustymi polami między nimi (Bezradność,
+    Przepełnienie Lękiem) i koło ze ściętymi rogami (Rozluźnienie, Uniesienie).
+
+  Osamotnienie bez obszaru na mapie nie wyłącza flanki samo. Inna możliwość: dodać do systemu „młot” i szeroki stożek, co da
+  przycisk 12 zaklęciom, albo położyć podobny kształt mimo różnicy. Zmiana: `polaKsztaltu` w `module/rules/obszary.mjs`,
+  pole `obszar` w plikach zaklęć.
+- **Emanacje, których obszaru nie da się ustalić** (Nosiciel, Izolacja, Ohyda, Czempion, Igły Zgorszenia, Wodrak, Tuba, Lekkość,
+  Podporządkowanie, Błyskawica, Wiązka Błyskawic), też nie mają przycisku do odpowiedzi autora. Nie mają go też Emanacje bez
+  obrazka i te, którym każde Przesycenie dodaje jedno pole (Płomienny Zamach, Uziemienie, Grzmot ze Smutku, Cięcie Tafli,
+  Wichrowa Włócznia).
+- **Emanacje z kilku części.** Szpony Śmierci i Pęknięcie to trzy linie, które zaczynają się na drugim polu od maga (na wprost
+  i na oba skosy). Odpady to dwie linie i trzy kolejne za każde Wzmocnienie. Moczary to dwa rzędy trzech pól położone na krzyż.
+  Gracz kładzie części po kolei, a postać w dwóch częściach dostaje efekt raz (przy Odpadach „Nałóż” można kliknąć kilka
+  razy). Inna możliwość: jeden gotowy kształt. Zmiana: `czesci` w pliku zaklęcia.
+- **Zaklęcia na jedną postać, które rosną za Przesycenia** (Zawahanie, Senność, Wywyższenie, Szept, Działaj!, Wyostrzenie
+  Zmysłów): „Połóż obszar” pojawia się od pierwszego Przesycenia, z promieniem 1 metra za każde. Inna możliwość: przycisk
+  zawsze, z obszarem jednego pola. Zmiana: `metry: 0` w pliku zaklęcia, `obszarZaklecia` w `module/rules/magia-zdolnosci.mjs`.
+- **Małe różnice między systemem a obrazkiem.** Kurz i Zgniecenie z Przesyceniem mają w systemie zwykły stożek (na obrazku
+  dalszy rząd ma o 2 pola mniej). Grzęzawisko Osłabienia ma w pierwszym rzędzie 5 pól, a nie 3. Bagno Zatracenia to koło wokół
+  maga, bo tak mówi tekst, z rozmiarem 5 na 5 pól z obrazka. Zmiana: pole `obszar` w plikach zaklęć.
+- **Pas i linia zaczynają się tam, gdzie wskazuje kursor.** Foundry przyciąga go do środka, krawędzi albo rogu pola, więc
+  opisy każą ustawić kursor na krawędzi. Ze środka pola pas obejmuje połówki pól na końcach. Inna możliwość: pas z pól kratki,
+  jak Stożek. Zmiana: `KSZTALTY_Z_POL` i `polaKsztaltu` w `module/rules/obszary.mjs`.
 - **Ulubiony Kształt i Intuicyjna Przemiana** (Brązowi Magowie) obniżają Trudność słowa, a nie jego poziom, bo strona
   mówi o Trudności. Koszt Wzmocnienia zostaje więc bez zmian. Inna możliwość: niższy poziom słowa, czyli też tańsze
   Wzmocnienia. Zmiana: `content/archetypy/mag/brazowi-magowie.md`.
@@ -80,8 +109,13 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   Inna możliwość: pytanie o każdego, kto wejdzie. Zmiana: `oknoWyboru` w `module/walka/obszary.mjs`.
 - **Na kogo działa obszar.** Pole `obszar.dla` mówi, czy zaklęcie działa na wszystkich w obszarze, na sojuszników,
   na przeciwników czy na wszystkich oprócz rzucającego. Bez niego ustawienie „System nakłada sam” dawałoby premie Inwokacji
-  Obronnej także wrogom. Kto jest sojusznikiem, mówi nastawienie żetonu. Inna możliwość: efekt zawsze na wszystkich,
+  Obronnej także wrogom. Mają je Pieśni oraz te Emanacje, których tekst wprost mówi, kogo dotyczą. Kto jest sojusznikiem,
+  mówi nastawienie żetonu. Inna możliwość: efekt zawsze na wszystkich,
   a gracz cofa zbędne. Zmiana: pole `dla` w pliku zaklęcia, `obszarDotyczy` w `module/rules/obszary.mjs`.
+- **Emanacje na „wszystkie postacie”** (np. Rozrzewnienie, Kraken, Żywa Woda, Płaszcz Wody, Gotowość, Inspiracja) nie mają `dla`,
+  więc przy „System nakłada sam” dostają je wszyscy w obszarze: także wrogowie premie, a sojusznicy i sam mag kary. Zbędne
+  nałożenie cofa prawy klik. Obrazki nie malują pola maga, więc możliwe, że aura go nie obejmuje (pytanie do autora). Inna
+  możliwość: `dla: inni` przy aurach albo `dla: sojusznicy` przy premiach. Zmiana: pole `dla` w plikach zaklęć.
 - **„System nakłada sam” po położeniu obszaru.** Efekt dostają ci, którzy stoją w obszarze w chwili położenia. Kto wejdzie
   później albo na kogo gracz przesunie obszar, ma na karcie przycisk „Nałóż”. Żetonów ukrytych przez MG system nie
   obejmuje sam, a gracz nie widzi ich na przyciskach. Porażka odwrócona Kością Heroizmu już po położeniu obszaru niczego
@@ -94,8 +128,9 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   W nowym miejscu działają wszystkie Intencje i Słowa Żywiołów tej formuły. „System nakłada sam” pomija postać, którą ta
   formuła trafiła już w tej turze. Nowa Intencja bez nowej Alokacji i Projekcji nie daje przycisku. Zmiana: `obszarKarty`
   w `module/rules/arkana.mjs`.
-- **Zaklęcia dodane do karty postaci wcześniej** nie mają zapisanego obszaru, więc system bierze go z kompendium. Karty się
-  przy tym nie zmieniają. Kto celowo usunął obszar ze Słowa Mocy, zobaczy go znowu. Zmiana: `obszarZKopii`
+- **Słowa Mocy dodane do karty postaci wcześniej** nie mają zapisanego obszaru, więc system bierze go z kompendium. Karty się
+  przy tym nie zmieniają. Starsze Emanacje i Pieśni biorą z kompendium tylko to, na kogo działają: nowy rozmiar dostaną po
+  usunięciu z karty i dodaniu jeszcze raz. Kto celowo usunął obszar ze Słowa Mocy, zobaczy go znowu. Zmiana: `obszarZKopii`
   w `module/rules/magia-zdolnosci.mjs`.
 - **Siła Projekcji Pętających** (Sznur, Łańcuch, Pole Łańcuchów, Żywe Łańcuchy) to Trudność Wyzwolenia i punkty życia
   projekcji, nie poziom stanu; Unieruchomienie do Wyzwolenia. Zmiana: pliki `content/arkana/projekcje-petajace/`.
@@ -729,7 +764,7 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   i `wpisyEfektow` w `module/walka/obszary-skutki.mjs`.
 - **Pył z Rusałki**: test Woli o Trudności 3 przy wejściu i na początku tury; przy każdym kolejnym ruchu gracz klika
   przycisk testu jeszcze raz. Porażki system nie rozlicza. Zmiana: `content/receptury/pyly/pyl-z-rusalki.md`.
-- **Żar**: koło o promieniu 1 m (strona nie podaje rozmiaru), karta raz na postać przy pierwszym ruchu w obszarze;
+- **Żar**: karta raz na postać przy pierwszym ruchu w obszarze;
   kolejne ruchy rozlicza MG. Ruchy żetonów idą po kolei, więc kilka żetonów naraz dostaje po jednej karcie. Inna
   możliwość: karta przy każdym ruchu (usuń `raz: true`). Zmiana: `content/dzika-magia/wstret/zar.md`.
 - **Dusząca Mieszanka** liczy dwa różne obszary Pyłu postaci, także z tej samej receptury. Inna możliwość: tylko
@@ -753,9 +788,6 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Panel „Obszary na mapie”** przy Pyle i Oliwie pyta o recepturę postaci tego rodzaju: obszar dostaje jej efekt
   i skutki jak z karty rzutu. „Bez receptury” kładzie pusty obszar. Petarda z panelu nie ma liczb wybuchu (kładzie
   się ją z karty rzutu). Zmiana: `polozZKarty` w `module/walka/obszary.mjs`.
-- **Rozmiar emanacji bez podanego obszaru** (Kurz / Piach w Oczy, Popiół, Grzęzawisko Osłabienia, Trujące Błota,
-  Wulkan, Przygniatający Presja): koło o promieniu 1 m, jak przy Żarze. Za Przesycenia koło rośnie samo (poza
-  Grzęzawiskiem, które nie ma Przesycenia). Inna możliwość: inny promień. Zmiana: pole `obszar` w plikach w `content/dzika-magia/` (pytanie do autora).
 - **Grzęzawisko Osłabienia i Trujące Błota**: karta przy wejściu raz na rundę walki na postać (`razWRundzie`), a na
   początku tury zawsze. Poza walką każde wejście daje kartę. Inna możliwość: wejście i początek tury liczone razem
   raz na rundę. Zmiana: `razWRundzie` w treści, `skutkiZFlagi` i `dotknieciRundaPo` w
@@ -1363,9 +1395,9 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   Zmiana: `zapiszOdskok` w `module/walka/odskok.mjs`.
 - **Rozładowanie Radości**: ostrzeżenie o zasięgu 3 m (z Duchowym wsparciem 10 m) dotyczy postaci wskazanych przed
   kliknięciem. Zmiana: `ZASIEG_RADOSCI` w `module/walka/emocje.mjs`.
-- **Uderzenie Fali: stożek ma długość zasięgu broni**, bo strona podaje tylko, że Przesycenie wydłuża go o 1 metr.
-  Metry z Przesyceń gracz dolicza sam. Inna możliwość: stała długość, np. 3 metry jak w Zionięciu. Zmiana: `wartosc`
-  efektu `atakWKsztalcie` w pliku Emanacji (0 = zasięg broni).
+- **Uderzenie Fali: ataki uderzają w stożku długim na 2 metry**, jak na obrazku na stronie, i o 1 metr dłuższym za każde
+  Przesycenie z rzutu Wyładowania. Broń o większym zasięgu stożka nie wydłuża. Inna możliwość: długość równa zasięgowi broni.
+  Zmiana: `wartosc` efektu `atakWKsztalcie` w pliku Emanacji (0 = zasięg broni).
 - **Litania Świętej Włóczni: postacie między atakującym a celem to zwykłe cele tego samego ataku** (każda broni się
   sama), a nie obrażenia „Na linii” jak przy Błyskawicy. Okno ataku je wypisuje i nie ogranicza liczby celów, a gracz
   wskazuje je klawiszem T. Inna możliwość: wskazywać je samoczynnie. Zmiana: `ksztaltAtaku` w `module/walka/atak.mjs`.

@@ -8,6 +8,7 @@ poziom: 2
 wymaganaMoc:
   smutek: 1
   strach: 1
+obszar: { ksztalt: kolo, metry: 0, zaPrzesycenie: 1 }   # bez Przesyceń jedna postać, więc bez obszaru; za każde Przesycenie 1 m wokół niej (obrazek na stronie)
 ---
 Wybierz postać – gdy wykonuje Atak, cel ataku może wykonać darmową reakcję.
 
@@ -15,6 +16,6 @@ Wybierz postać – gdy wykonuje Atak, cel ataku może wykonać darmową reakcj�
 
 **Przesycenie:** Każde Przesycenie zaklęcia zwiększa obszar jego działania o jeden metr.
 
-*W Foundry: ta Emanacja nie ma efektu do nałożenia. Darmowej reakcji celu, którego atakuje wybrana postać, pilnuje MG. Trudności Wyzwolenia i dłuższego czasu działania ze Wzmocnień pilnuje MG, a obszar z Przesyceń zaznacza gracz. Strona nie podaje wymagań tej Emanacji; system przyjmuje 1 Smutku i 1 Strachu, po równo do Poziomu 2 (pytanie do autora).*
+*W Foundry: ta Emanacja nie ma efektu do nałożenia. Darmowej reakcji celu, którego atakuje wybrana postać, pilnuje MG. Trudności Wyzwolenia i dłuższego czasu działania ze Wzmocnień pilnuje MG. Strona nie podaje wymagań tej Emanacji; system przyjmuje 1 Smutku i 1 Strachu, po równo do Poziomu 2 (pytanie do autora). Bez Przesyceń zaklęcie działa na jedną postać, więc karta nie ma przycisku „Połóż obszar”. Gdy masz Przesycenia, karta go ma: połóż koło ze środkiem na wybranej postaci. Jego promień to tyle metrów, ile masz Przesyceń.*
 
 Źródło: Postać, część „Emanacje”.

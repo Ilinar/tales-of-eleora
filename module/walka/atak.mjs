@@ -699,7 +699,7 @@ function uwagiPolozenia(aktor, item, bron, cele, zPolozenia, wrecz, zdolnosc = n
 /**
  * Kształt ataku: zdolność ze skryptem z config.KSZTALTY_ZDOLNOSCI (Stożek Jadu bazyliszka), broń z polem
  * `ksztaltAtaku` (Garłacz, Kosa: stożek o długości `metryKsztaltu`, 0 = zasięg broni; Błyskawica: linia) albo efekt
- * `atakWKsztalcie` na postaci (Uderzenie Fali: stożek, `wartosc` w metrach, 0 = zasięg broni; Litania Świętej
+ * `atakWKsztalcie` na postaci (Uderzenie Fali: stożek, `wartosc` w metrach; 0 = zasięg broni; Litania Świętej
  * Włóczni: linia, `zEfektu`). null bez kształtu.
  * @returns {{ksztalt: string, metry: number, nazwa: string, obrazenia?: number, zEfektu?: true}|null}
  */

@@ -233,7 +233,7 @@ async function oknoObszaru(dane) {
 async function oknoWyboru(nazwa, postacie, odpowiedzi) {
   const nowe = postacie.filter(c => !odpowiedzi.has(c.aktor));
   if (nowe.length) {
-    const pola = nowe.map(c => `<label><input type="checkbox" name="postac" value="${e(c.aktor)}" checked> ${e(c.nazwa)}</label>`).join("<br>");
+    const pola = nowe.map(c => `<label><input type="checkbox" name="postac" value="${e(c.aktor)}" checked> ${e(c.nazwa)}</label>`).join("");
     const wybrane = await foundry.applications.api.DialogV2.wait(oknoDialogu({
       window: { title: F("EL.Obszar.Zaklecie.wyborTytul", { nazwa }) },
       content: `<p>${e(L("EL.Obszar.Zaklecie.wyborTresc"))}</p>${pola}`,

@@ -407,15 +407,15 @@ await krok("4.6 Gniew: atak pomija Pancerz; Uderzenie Fali i Litania Świętej W
   await czekaj(1500);
   const po = await sz(mg, WROG);
   R.ok("Gniew: obrażenia ataku pomijają Pancerz 2 celu (karta pisze o tym albo obrażenia pełne)", ok && po.fiz > przed.fiz, { przed: przed.fiz, po: po.fiz, info });
-  // Uderzenie Fali: cone of weapon range; second enemy in the cone not targeted.
+  // Uderzenie Fali: cone of 2 m (more than the sword's range); second enemy in the cone not targeted.
   await reset(mg, WSZYSCY);
-  await postaw(mg, DZ, 6, 5);
+  await postaw(mg, DZ, 6, 5); await postaw(mg, WROG2, 6, 7);
   id = await postuj(DZ, "Uderzenie Fali");
   await wRamce(mg, id, null, "Nałóż na siebie");
   await az(async () => (await sz(mg, DZ)).efekty.length, 5000);
   await celuj(mg, WROG);
   const o = await oknoAtaku(mg, DZ, "Miecz");
-  R.ok("Uderzenie Fali: okno ataku wypisuje postać w stożku, której nie wskazano", new RegExp(WROG2.replace(/ /g, "\\s")).test(o.uwaga + o.tekst), { uwaga: o.uwaga, tekst: o.tekst.slice(0, 300) });
+  R.ok("Uderzenie Fali: okno ataku wypisuje postać 2 metry dalej w stożku, której nie wskazano", new RegExp(WROG2.replace(/ /g, "\\s")).test(o.uwaga + o.tekst), { uwaga: o.uwaga, tekst: o.tekst.slice(0, 300) });
   // Litania Świętej Włóczni: line between attacker and target.
   await reset(mg, WSZYSCY);
   await postaw(mg, KAP, 6, 4); await postaw(mg, WROG, 6, 5); await postaw(mg, WROG2, 6, 6);

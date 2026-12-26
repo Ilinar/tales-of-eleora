@@ -347,7 +347,12 @@ export function pomnozEfekt(d, razy, definicje = {}) {
       // Darmowe Celowanie: 1 znacznik więcej za każdy raz (Prowadzący do Celu), także przy 0 razy.
       if (celowanieRosnie(e)) return { ...reszta, wartosc: (Number(e.wartosc) || 1) + ile };
       return efektRosnie(e) ? { ...reszta, wartosc: e.wartosc * ile } : reszta;
-    });
+    })
+    // Atak w stożku ma jedną długość: stała część i część z Przesyceń to razem jeden wpis (Uderzenie Fali).
+    .reduce((a, e) => {
+      const ten = e.rodzaj === "atakWKsztalcie" ? a.findIndex(x => x.rodzaj === e.rodzaj && x.cel === e.cel) : -1;
+      return ten < 0 ? [...a, e] : a.with(ten, { ...a[ten], wartosc: (Number(a[ten].wartosc) || 0) + (Number(e.wartosc) || 0) });
+    }, []);
   // Siła Unieruchomienia rośnie o `silaRosnie` za każdy raz (Pętanie, Łańcuch, strefy Petardy Uklejcowej).
   const stany = (d.stany ?? []).filter(s => !s.rosnie || ile)
     .map(({ rosnie, silaRosnie, ...s }) => ({ ...s, ...(rosnie ? { poziom: Math.min(definicje[s.stan]?.max ?? Infinity, s.poziom * ile) } : {}),

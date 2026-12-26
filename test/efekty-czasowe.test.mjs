@@ -141,6 +141,11 @@ test("rosnąca część mnoży się, stała zostaje, stan nie przekracza limitu"
   assert.deepEqual(x0.stany, [{ stan: "szal", poziom: 1 }]);
   assert.equal(x0.nazwa, "Obelga");
   assert.deepEqual(pomnozEfekt({ efekty: [{ wartosc: 1, rosnie: true }], stany: [] }, 0, STANY), { efekty: [], stany: [] });
+  // Uderzenie Fali: 2 m stożka i 1 m za każdy raz to jeden stożek, nie dwa. Atak na linii zostaje osobno.
+  const fala = { efekty: [{ rodzaj: "atakWKsztalcie", cel: "stozek", wartosc: 2 }, { rodzaj: "atakWKsztalcie", cel: "linia", wartosc: 0 },
+    { rodzaj: "atakWKsztalcie", cel: "stozek", wartosc: 1, rosnie: true }], stany: [] };
+  assert.deepEqual(pomnozEfekt(fala, 0, STANY).efekty.map(e => [e.cel, e.wartosc]), [["stozek", 2], ["linia", 0]]);
+  assert.deepEqual(pomnozEfekt(fala, 3, STANY).efekty.map(e => [e.cel, e.wartosc]), [["stozek", 5], ["linia", 0]]);
 });
 
 test("liczba wpisana w czacie: całkowita od 0 do 99, bez niej 1", () => {

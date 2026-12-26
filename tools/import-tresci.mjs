@@ -278,6 +278,7 @@ function naglowekZPol(typ, s) {
       if (!KSZTALTY_ZAKLEC[v?.ksztalt]) continue;
       v = { ksztalt: v.ksztalt, metry: v.metry ?? 0, ...(v.zaWzmocnienie && { zaWzmocnienie: v.zaWzmocnienie }),
         ...(v.zaPrzesycenie && { zaPrzesycenie: v.zaPrzesycenie }), ...(v.ksztalt === "linia" && v.szerokosc && { szerokosc: v.szerokosc }),
+        ...(v.ksztalt === "linia" && v.szerokoscZaPrzesycenie && { szerokoscZaPrzesycenie: v.szerokoscZaPrzesycenie }),
         ...(v.pola && { pola: v.pola }), ...(v.polaZaWzmocnienie && { polaZaWzmocnienie: v.polaZaWzmocnienie }),
         ...(v.czesci && { czesci: v.czesci }), ...(v.czesciZaWzmocnienie && { czesciZaWzmocnienie: v.czesciZaWzmocnienie }),
         ...(v.czesciPodwaja && { czesciPodwaja: true }), ...(v.wybor && { wybor: true }), ...(v.dla && { dla: v.dla }) };

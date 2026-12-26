@@ -13,6 +13,7 @@ czasowy:
   obrazenia:
     - typ: zatrucie
       wartosc: 4
+obszar: { ksztalt: linia, metry: 3, zaPrzesycenie: 1, czesci: 2, czesciZaWzmocnienie: 3 }   # 2 odłamki, każdy leci 3 m i 1 m dalej za Przesycenie; za każde Wzmocnienie 3 odłamki więcej
 ---
 Wystrzeliwujesz 2 odłamki gorących skał – Odpady ranią wszystkich znajdujących się na ich drodze w odległości 3 metrów. Każdy trafiony odłamkiem otrzymuje 4 poziomy Zatrucia.
 
@@ -20,6 +21,6 @@ Wystrzeliwujesz 2 odłamki gorących skał – Odpady ranią wszystkich znajduj�
 
 **Podniesienie:** Podniesienie tego zaklęcia powoduje wydłuża długość lotu odłamku o 1 metr
 
-*W Foundry: „Nałóż” na karcie Wyładowania daje zaznaczonym postaciom 4 punkty Zatrucia, tyle co jeden odłamek. Zaznacz trafione postacie i kliknij przycisk każdej z nich tyle razy, ile odłamków ją trafiło. Każde kliknięcie przy tej samej postaci nakłada efekt jeszcze raz, a napis przy przycisku pokazuje, ile razy już trafił (prawy klik na napisie cofa ostatnie nałożenie). Wystrzeliwujesz 2 odłamki i 3 więcej za każde Wzmocnienie; ich kierunki i dłuższy lot z Podniesień (Przesyceń) zaznacza gracz.*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż po kolei lot każdego odłamka: 2 linie po 3 metry, a za każde Wzmocnienie 3 linie więcej, każdą w innym kierunku. Ustaw kursor na krawędzi pola, od którego linia ma się zacząć. Kółko myszy z wciśniętym Ctrl obraca linię. Postacie na liniach staną się celami. „Nałóż” na tej samej karcie daje 4 punkty Zatrucia, tyle co jeden odłamek. Kliknij przycisk każdej z nich tyle razy, ile odłamków ją trafiło. Każde kliknięcie przy tej samej postaci nakłada efekt jeszcze raz, a napis przy przycisku pokazuje, ile razy już trafił (prawy klik na napisie cofa ostatnie nałożenie). Za każde Przesycenie system wydłuża każdą linię o 1 metr.*
 
 Źródło: Postać, część „Emanacje”.

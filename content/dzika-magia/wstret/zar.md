@@ -13,7 +13,7 @@ czasowy:
   stany:
     - stan: podpalenie
       poziom: 2
-obszar: { ksztalt: kolo, metry: 1, zaPrzesycenie: 1 }   # strona nie podaje rozmiaru: koło o promieniu 1 m (przyjęte); rośnie o 1 m za Przesycenie
+obszar: { ksztalt: linia, metry: 2, szerokosc: 3, zaPrzesycenie: 1, szerokoscZaPrzesycenie: 2 }   # pas 3 m szeroki i 2 m długi z obrazka na stronie; za Przesycenie 1 m dłuższy i o jedno pole szerszy z każdego boku
 # Karta w czacie, gdy żeton porusza się w obszarze: każda postać dostaje ją raz.
 skutkiObszaru:
   raz: true
@@ -26,6 +26,6 @@ Twoja niechęć materializuje się w formie rozżarzonych kawałków bazaltu –
 
 **Przesycenie:** Każde przesycenie zwiększa zasięg zaklęcia o 1 metr.
 
-*W Foundry: karta Wyładowania ma przycisk „Połóż obszar” (koło o promieniu 1 m, bo strona nie podaje rozmiaru). Gdy żeton pierwszy raz porusza się w tym obszarze albo do niego wchodzi, czat pokazuje kartę z przyciskiem „Nałóż”: postać dostaje 2 poziomy Podpalenia. Każda postać dostaje tę kartę raz. Przy kolejnych ruchach w obszarze Podpalenie dodaje MG z HUD żetonu. Dłuższego czasu działania ze Wzmocnień pilnuje MG. Za każde Przesycenie system powiększa promień koła o 1 metr.*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż przed sobą pas szeroki na 3 pola i długi na 2 metry. Ustaw kursor na krawędzi swojego pola, od której pas ma się zacząć. Kółko myszy z wciśniętym Ctrl go obraca. Gdy żeton pierwszy raz porusza się w tym obszarze albo do niego wchodzi, czat pokazuje kartę z przyciskiem „Nałóż”: postać dostaje 2 poziomy Podpalenia. Każda postać dostaje tę kartę raz. Przy kolejnych ruchach w obszarze Podpalenie dodaje MG z HUD żetonu. Dłuższego czasu działania ze Wzmocnień pilnuje MG. Za każde Przesycenie system wydłuża pas o 1 metr i poszerza go o jedno pole z każdego boku.*
 
 Źródło: Postać, część „Emanacje”.

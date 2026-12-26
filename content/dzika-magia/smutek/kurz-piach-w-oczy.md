@@ -10,7 +10,7 @@ czasowy:
   koniec: turaCelu
   stany:
     - stan: oslepienie
-obszar: { ksztalt: kolo, metry: 1, zaPrzesycenie: 2 }   # strona nie podaje rozmiaru: koło o promieniu 1 m (przyjęte); rośnie o 2 m za Przesycenie
+obszar: { ksztalt: stozek, metry: 3, zaPrzesycenie: 2 }   # stożek 3 m z obrazka na stronie; rośnie o 2 m za Przesycenie
 # Karta w czacie, gdy żeton wejdzie w kurz albo zacznie w nim turę.
 skutkiObszaru:
   wejscie:
@@ -24,6 +24,6 @@ Wzbijasz Kurz w obszarze zaklęcia – który utrzymuje się w tym obszarze do k
 
 **Przesycenie:** Każde Przesycenie zaklęcia zwiększa obszar jego działania o dwa metry.
 
-*W Foundry: karta Wyładowania ma przycisk „Połóż obszar” (koło o promieniu 1 m, bo strona nie podaje rozmiaru). Zaznacz postacie w obszarze i kliknij „Nałóż”: są Oślepione do końca swojej tury. Gdy żeton wejdzie w kurz albo zacznie w nim turę w walce, czat pokazuje kartę z przyciskiem „Nałóż” dla tej postaci. Każde Wzmocnienie wydłuża Oślepienie o turę: przy Wzmocnieniach zmień czas efektu na karcie celu. Za każde Przesycenie system powiększa promień koła o 2 metry. Zaklęcie trwa, dopóki cel się nie wyzwoli (Trudność Wyzwolenia 5 i 1 więcej za każde Wzmocnienie).*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż stożek długi na 3 metry. Ustaw kursor na swoim polu, bo stożek zaczyna się na polu obok. Kółko myszy z wciśniętym Ctrl go obraca. Postacie w obszarze staną się celami. Kliknij przy nich „Nałóż” na tej samej karcie: są Oślepione do końca swojej tury. Gdy żeton wejdzie w kurz albo zacznie w nim turę w walce, czat pokazuje kartę z przyciskiem „Nałóż” dla tej postaci. Każde Wzmocnienie wydłuża Oślepienie o turę: przy Wzmocnieniach zmień czas efektu na karcie celu. Za każde Przesycenie system wydłuża stożek o 2 metry. Zaklęcie trwa, dopóki cel się nie wyzwoli (Trudność Wyzwolenia 5 i 1 więcej za każde Wzmocnienie).*
 
 Źródło: Postać, część „Emanacje”.

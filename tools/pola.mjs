@@ -888,14 +888,15 @@ const WPISY_POZIOMOW = {
 };
 
 /** Pola obszaru zaklęcia (pole „obszar”, config.KSZTALTY_ZAKLEC). */
-const POLA_OBSZARU = ["ksztalt", "metry", "zaWzmocnienie", "zaPrzesycenie", "szerokosc", "pola", "polaZaWzmocnienie",
+const POLA_OBSZARU = ["ksztalt", "metry", "zaWzmocnienie", "zaPrzesycenie", "szerokosc", "szerokoscZaPrzesycenie", "pola", "polaZaWzmocnienie",
   "czesci", "czesciZaWzmocnienie", "czesciPodwaja", "wybor", "dla"];
 
 /**
  * Obszar zaklęcia na mapie: „obszar: { ksztalt: linia, metry: 1, zaWzmocnienie: 1 }”. `ksztalt`: kolo, aura, stozek,
  * linia, ciecie, kwadrat, trojzab, gwiazda; `metry`: promień, długość albo bok bez Wzmocnień; `zaWzmocnienie`: metry więcej za każde Wzmocnienie;
  * `zaPrzesycenie`: metry więcej za każde Przesycenie (tylko Emanacja; w pliku tylko wtedy, gdy je podano);
- * `szerokosc`: tylko linia (bez niej 1 m); `pola`: ile osobnych obszarów kładzie gracz z jednej karty (Deszcz: 10),
+ * `szerokosc`: tylko linia (bez niej 1 m); `szerokoscZaPrzesycenie`: tylko linia, metry szerokości więcej za każde
+ * Przesycenie, po połowie z każdego boku; `pola`: ile osobnych obszarów kładzie gracz z jednej karty (Deszcz: 10),
  * `polaZaWzmocnienie`: pola więcej za każde Wzmocnienie; `czesci`: z ilu kształtów składa się jeden obszar (Szlak: 5),
  * `czesciZaWzmocnienie`: części więcej za Wzmocnienie, `czesciPodwaja: true`: każde Wzmocnienie rozdwaja końcowe części
  * (Błyskawica: 3, 7, 15); `wybor: true`: po położeniu mag wskazuje, na kogo zaklęcie działa; `dla`: sojusznicy,
@@ -912,7 +913,9 @@ function sprawdzObszar(klucz, wartosc) {
     if (typeof v !== "number" || !isFinite(v) || v < 0) throw new Error(`${klucz}.${k} musi być liczbą od 0 (jest: ${JSON.stringify(v)})`);
     return v;
   };
-  if (wartosc.szerokosc !== undefined && ksztalt !== "linia") throw new Error(`${klucz}: „szerokosc” działa tylko przy „ksztalt: linia”`);
+  for (const k of ["szerokosc", "szerokoscZaPrzesycenie"]) {
+    if (wartosc[k] !== undefined && ksztalt !== "linia") throw new Error(`${klucz}: „${k}” działa tylko przy „ksztalt: linia”`);
+  }
   const pola = k => {
     if (wartosc[k] === undefined) return {};
     const v = wartosc[k];
@@ -930,7 +933,8 @@ function sprawdzObszar(klucz, wartosc) {
   if (wieleCzesci && (wartosc.pola ?? 0) > 1) throw new Error(`${klucz}: podaj „pola” (osobne obszary) albo „czesci” (jeden obszar z kilku kształtów), nie oba`);
   if (wartosc.czesciPodwaja && wartosc.czesciZaWzmocnienie) throw new Error(`${klucz}: przy „czesciPodwaja” nie podawaj „czesciZaWzmocnienie”`);
   return { ksztalt, metry: metry("metry"), zaWzmocnienie: metry("zaWzmocnienie"), szerokosc: metry("szerokosc"),
-    ...(wartosc.zaPrzesycenie === undefined ? {} : { zaPrzesycenie: metry("zaPrzesycenie") }), ...pola("pola"), ...pola("polaZaWzmocnienie"),
+    ...(wartosc.zaPrzesycenie === undefined ? {} : { zaPrzesycenie: metry("zaPrzesycenie") }),
+    ...(wartosc.szerokoscZaPrzesycenie === undefined ? {} : { szerokoscZaPrzesycenie: metry("szerokoscZaPrzesycenie") }), ...pola("pola"), ...pola("polaZaWzmocnienie"),
     ...pola("czesci"), ...pola("czesciZaWzmocnienie"), ...tak("czesciPodwaja"), ...tak("wybor"),
     ...(wartosc.dla === undefined ? {} : { dla: wartosc.dla }) };
 }

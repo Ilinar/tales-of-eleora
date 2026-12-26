@@ -78,6 +78,7 @@ przejmie: `docs/LICZENIE-STAN.md`.
 | `docs/DO-DECYZJI.md` | co wybraliśmy na razie i jak to zmienić |
 | `docs/PYTANIA-DO-AUTORA.md` | pytania o zasady i to, jak system działa do odpowiedzi; numerów nie zmieniać |
 | `docs/LISTA-DLA-AUTORA.md` | te same pytania napisane dla autora; `-SPIS` i `-MAPA` łączą numery, `-GRACZE` to wersja, na którą odpowiadali gracze |
+| `docs/OBSZARY-DZIKIEJ-MAGII.md` | dla testerów: jaki obszar mają Emanacje i Pieśni, jaki miały i które go nie mają |
 | `docs/ODPOWIEDZI-GRACZY.md` | skąd wzięły się zasady, których nie ma na stronie |
 | `docs/ZASADY-NOTATKI.md` | krótki wyciąg zasad; rozstrzyga strona |
 | `docs/ATUTY-PROGRAMISTA.md` | jak w kodzie dodać nowy rodzaj efektu |

@@ -2050,6 +2050,7 @@
         "zaWzmocnienie": "Za Wzmocnienie (m)", "zaWzmocnienieOpis": "O ile metrów rośnie obszar za każde Wzmocnienie.",
         "zaPrzesycenie": "Za Przesycenie (m)", "zaPrzesycenieOpis": "O ile metrów rośnie obszar za każde Przesycenie z Wyładowania.",
         "szerokosc": "Szerokość (m)", "szerokoscOpis": "Szerokość linii w metrach (puste: 1 m).",
+        "szerokoscZaPrzesycenie": "Szerokość za Przesycenie (m)", "szerokoscZaPrzesycenieOpis": "O ile metrów linia jest szersza za każde Przesycenie, po połowie z każdego boku.",
         "pola": "Pola", "polaOpis": "Ile osobnych obszarów gracz kładzie z jednej karty, jeden po drugim (Deszcz: 10). Przy „Nałóż” każda postać dostaje efekt tyle razy, na ilu polach stoi. 0 albo 1: jeden obszar.",
         "polaZaWzmocnienie": "Pola za Wzmocnienie", "polaZaWzmocnienieOpis": "Ile pól więcej za każde Wzmocnienie.",
         "czesci": "Części", "czesciOpis": "Z ilu kształtów składa się jeden obszar (Szlak: 5). Gracz kładzie je po kolei, a postać, która stoi w kilku częściach, dostaje efekt raz. 0 albo 1: jeden kształt.",

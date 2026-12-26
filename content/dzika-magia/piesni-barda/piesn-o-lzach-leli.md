@@ -5,7 +5,7 @@ nazwa: Pieśń o Łzach Leli
 trudnosc: 4
 skupia:
   smutek: 4
-obszar: { ksztalt: aura, metry: 3 }   # w zasięgu 3 m od ciebie: aura o promieniu 3 m; Wzmocnienia nie powiększają obszaru
+obszar: { ksztalt: aura, metry: 3, dla: przeciwnicy }   # w zasięgu 3 m od ciebie: aura o promieniu 3 m; Wzmocnienia nie powiększają obszaru
 ---
 Ta smutna pieśń opowiada o tym, jak Bohaterka Lela ulitowała się nad wygnanymi Faeris i swym światłem poprowadziła ich przez ukryty w magicznej mgle Zagubiony Ocean.
 

@@ -75,6 +75,18 @@ test("obszar zaklęcia: rozmiar rośnie za Wzmocnienie, linia ma szerokość, au
   assert.equal(obszarZaklecia({ ksztalt: "linia", metry: 4, zaPrzesycenie: 2, szerokosc: 3 }, 5).metry, 4);
   assert.equal(obszarZaklecia({ ksztalt: "aura", metry: 1, zaPrzesycenie: 1 }, 0, -2).metry, 1);
   assert.equal(obszarZaklecia({ ksztalt: "aura", metry: 1 }, 0, 4).metry, 1);
+  // Żar: pas rośnie na długość i na szerokość, po jednym polu z każdego boku. Koło i aura nie mają szerokości.
+  const zar = { ksztalt: "linia", metry: 2, szerokosc: 3, zaPrzesycenie: 1, szerokoscZaPrzesycenie: 2 };
+  assert.deepEqual([0, 1, 2].map(p => { const o = obszarZaklecia(zar, 4, p); return [o.metry, o.szerokosc]; }), [[2, 3], [3, 5], [4, 7]]);
+  assert.equal(obszarZaklecia({ ksztalt: "linia", metry: 3, szerokoscZaPrzesycenie: 2 }, 0, 1).szerokosc, 3, "bez „szerokosc” linia zaczyna od 1 m");
+  assert.equal(obszarZaklecia({ ksztalt: "kolo", metry: 1, szerokoscZaPrzesycenie: 2 }, 0, 1).szerokosc, null);
+  // Zawahanie: bez Przesyceń jedna postać, więc nie ma czego kłaść.
+  for (const ksztalt of ["kolo", "aura"]) {
+    const jedna = { ksztalt, metry: 0, zaPrzesycenie: 1 };
+    assert.equal(obszarZaklecia(jedna), null);
+    assert.equal(obszarZaklecia(jedna, 3), null);
+    assert.equal(obszarZaklecia(jedna, 0, 2).metry, 2);
+  }
   // Deszcz: 10 pól 1 × 1 m i 10 więcej za Wzmocnienie; jedno pole to zwykły obszar bez liczby pól.
   const deszcz = { ksztalt: "linia", metry: 1, szerokosc: 1, pola: 10, polaZaWzmocnienie: 10 };
   assert.deepEqual(obszarZaklecia(deszcz), { rodzaj: "zaklecieLinia", metry: 1, szerokosc: 1, przypnij: false, pola: 10 });
@@ -213,6 +225,10 @@ test("plik: inkantacja z zawężeniem, przedmioty z poziomu i obszar zaklęcia; 
   assert.throws(() => slowo({ ksztalt: "linia", pola: 2.5 }), /pola musi być liczbą całkowitą/);
   assert.deepEqual(slowo({ ksztalt: "stozek", metry: 3, zaPrzesycenie: 1 }).system.obszar, { ksztalt: "stozek", metry: 3, zaWzmocnienie: 0, szerokosc: 0, zaPrzesycenie: 1 });
   assert.throws(() => slowo({ ksztalt: "stozek", zaPrzesycenie: -1 }), /zaPrzesycenie musi być liczbą/);
+  assert.deepEqual(slowo({ ksztalt: "linia", metry: 2, szerokosc: 3, zaPrzesycenie: 1, szerokoscZaPrzesycenie: 2 }).system.obszar,
+    { ksztalt: "linia", metry: 2, zaWzmocnienie: 0, szerokosc: 3, zaPrzesycenie: 1, szerokoscZaPrzesycenie: 2 });
+  assert.throws(() => slowo({ ksztalt: "kolo", szerokoscZaPrzesycenie: 2 }), /„szerokoscZaPrzesycenie” działa tylko przy „ksztalt: linia”/);
+  assert.throws(() => slowo({ ksztalt: "linia", szerokoscZaPrzesycenie: -1 }), /szerokoscZaPrzesycenie musi być liczbą/);
   assert.throws(() => slowo({ ksztalt: "linia", polaZaWzmocnienie: -1 }), /polaZaWzmocnienie musi być liczbą całkowitą/);
 });
 
@@ -224,10 +240,79 @@ test("treść: Emanacja z obszarem, który według opisu rośnie za Przesycenie,
     const { naglowek, opis } = rozbierz(fs.readFileSync(new URL(f.replaceAll("\\", "/"), katalog), "utf8"));
     if (!naglowek.obszar) continue;
     const zdanie = /^\*\*(?:Przesycenie|Podniesienie):\*\* (.*)$/m.exec(opis)?.[1] ?? "";
-    const m = /(?:obszar|zasięg).* o (\d+|jeden|dwa)(?: metr\S*)?\.$/.exec(zdanie.trim());
-    const metry = m ? LICZBY[m[1]] ?? Number(m[1]) : 0;
-    assert.equal(naglowek.obszar.zaPrzesycenie ?? 0, metry, `${f}: ${zdanie}`);
+    // Senność: „na odległość dodatkowego metra”.
+    const m = /(?:obszar|zasięg|długość lotu).* o (\d+|jeden|dwa)(?: metr\S*)?\.?$|na odległość (dodatkowego) metra/.exec(zdanie.trim());
+    const metry = m?.[2] ? 1 : m ? LICZBY[m[1]] ?? Number(m[1]) : 0;
+    // Cięcie rośnie z obu końców, więc „o 2 metry” to po jednym na każdy koniec.
+    const { ksztalt, zaPrzesycenie = 0 } = naglowek.obszar;
+    assert.equal(ksztalt === "ciecie" ? zaPrzesycenie * 2 : zaPrzesycenie, metry, `${f}: ${zdanie}`);
     if (metry) ile++;
   }
-  assert.equal(ile, 20);
+  assert.equal(ile, 67);
+});
+
+test("treść: rozmiar obszaru każdej Emanacji i Pieśni bez Przesyceń i z jednym, zgodny z obrazkami i tekstem strony", () => {
+  // Kształt, metry (przy linii: długość x szerokość) bez Przesyceń > z jednym, a po przecinku na kogo działa zaklęcie.
+  // Zmieniasz `obszar` w pliku zaklęcia? Przenieś je tutaj do właściwego wiersza i popraw docs/OBSZARY-DZIKIEJ-MAGII.md.
+  const oczekiwane = {
+    "aura 1 > aura 2": "gniew/krag-plomieni gniew/miecz-gniewu radosc/gotowosc radosc/inspiracja-poziom-3 "
+      + "radosc/uskrzydlona-szarza smutek/roztargnienie",
+    "aura 1 > aura 2, inni": "oddanie/poswiecenie-5 strach/bezpieczna-przystan",
+    "aura 1 > aura 2, przeciwnicy": "oddanie/poswiecenie-3",
+    "aura 2 > aura 2": "strach/macki-strachu strach/zywa-woda",
+    "aura 2 > aura 3": "entuzjazm/precyzja oddanie/pociag oddanie/przyjaciele oddanie/ukochani radosc/okazja smutek/rozrzewnienie "
+      + "strach/plaszcz-wody",
+    "aura 2 > aura 3, inni": "wstret/goraczka",
+    "aura 2 > aura 4": "smutek/trzesienie-ziemi strach/kraken",
+    "aura 3 > aura 3": "piesni-barda/piesn-o-spaleniu-silacza",
+    "aura 3 > aura 3, przeciwnicy": "piesni-barda/piesn-o-lzach-leli piesni-barda/piesn-o-srebrnym-jeleniu "
+      + "piesni-barda/piesn-o-zlamanej-tarczy",
+    "aura 3 > aura 3, sojusznicy": "piesni-barda/piesn-o-przygodach-damira piesni-barda/piesn-o-szarzy-racislawa "
+      + "piesni-barda/piesn-o-wedrowce-braci piesni-barda/piesn-skrzydlatych-jezdzcow",
+    "aura 5 > aura 5": "strach/wir",
+    "brak > aura 1": "entuzjazm/wyostrzenie-zmyslow",
+    "brak > kolo 1": "entuzjazm/dzialaj oddanie/wywyzszenie radosc/szept zwatpienie/sennosc zwatpienie/zawahanie",
+    "ciecie 1 > ciecie 2": "gniew/dzikie-ciecie",
+    "ciecie 1 2 części > ciecie 1 2 części": "zwatpienie/moczary",
+    "kolo 1 > kolo 1": "gniew/rarog",
+    "kolo 2 > kolo 3": "oddanie/mgla",
+    "kolo 2 > kolo 4": "oddanie/chmury wstret/popiol wstret/wulkan zwatpienie/bagno-zatracenia",
+    "linia 1x3 > linia 1x3": "strach/miazdzaca-fala",
+    "linia 2x1 3 części > linia 3x1 3 części, przeciwnicy": "smutek/pekniecie",
+    "linia 2x1 3 części > linia 4x1 3 części": "gniew/szpony-smierci",
+    "linia 2x3 > linia 3x5": "smutek/przygniatajacy-presja wstret/zar",
+    "linia 3x1 > linia 4x3": "smutek/mogila",
+    "linia 3x1 > linia 5x1": "gniew/lanca-gniewu",
+    "linia 3x1 2 części > linia 4x1 2 części": "wstret/odpady",
+    "linia 3x3 > linia 3x3": "zwatpienie/ruchomy-piaski",
+    "linia 3x3 > linia 4x3": "smutek/ociezalosc smutek/uscisk strach/slizg zwatpienie/trema",
+    "linia 3x3 > linia 4x5": "entuzjazm/trans oddanie/lojalnosc oddanie/zauroczenie radosc/upojenie strach/wola-przezycia "
+      + "zwatpienie/lawina-blotna zwatpienie/trujace-blota",
+    "linia 3x3 > linia 5x3": "smutek/kolczaste-okowy",
+    "linia 4x1 > linia 6x1": "gniew/plomienna-szarza",
+    "linia 4x3 > linia 6x3": "gniew/fala-mocy",
+    "linia 5x5 > linia 5x5": "zwatpienie/grzezawisko-oslabienia",
+    "linia 6x5 > linia 9x5": "gniew/rzeka-ognia",
+    "stozek 1 > stozek 1": "zwatpienie/obojetnosc",
+    "stozek 1 > stozek 2": "entuzjazm/ekscytacja entuzjazm/zerwanie-barier radosc/inspiracja-poziom-1 smutek/ostateczny-krok "
+      + "strach/fala strach/woda strach/zmrozenie zwatpienie/watpliwosci",
+    "stozek 1 > stozek 2, przeciwnicy": "wstret/obrzydzenie",
+    "stozek 3 > stozek 3": "zwatpienie/odretwienie",
+    "stozek 3 > stozek 4": "oddanie/fascynacja radosc/orzezwiajaca-bryza strach/ryk-narwii",
+    "stozek 3 > stozek 5": "smutek/kurz-piach-w-oczy wstret/zgniecenie"
+  };
+  const katalog = new URL("../content/dzika-magia/", import.meta.url), jest = {}, ma = {};
+  for (const [opis, pliki] of Object.entries(oczekiwane)) for (const plik of pliki.split(" ")) ma[plik] = opis;
+  for (const f of fs.readdirSync(katalog, { recursive: true }).filter(x => x.endsWith(".md"))) {
+    const plik = f.replaceAll("\\", "/"), { naglowek } = rozbierz(fs.readFileSync(new URL(plik, katalog), "utf8"));
+    if (!naglowek.obszar) continue;
+    // Ta sama kontrola, co przy budowaniu kompendiów: zły kształt, liczba albo nieznane pole dają błąd z nazwą pliku.
+    dokument(`dzika-magia/${plik}`, { naglowek, opis: "" });
+    const rozmiar = przesycenia => {
+      const o = obszarZaklecia(naglowek.obszar, 0, przesycenia);
+      return o ? `${naglowek.obszar.ksztalt} ${o.metry}${o.szerokosc ? `x${o.szerokosc}` : ""}${o.czesci ? ` ${o.czesci} części` : ""}` : "brak";
+    };
+    jest[plik.slice(0, -3)] = `${rozmiar(0)} > ${rozmiar(1)}${naglowek.obszar.dla ? `, ${naglowek.obszar.dla}` : ""}`;
+  }
+  assert.deepEqual(jest, ma);
 });

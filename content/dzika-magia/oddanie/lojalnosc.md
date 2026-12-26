@@ -19,6 +19,7 @@ czasowy:
     - statystykaCoNajmniej: odpornosc
       wartosc: 1
       naPoziom: odpornosc
+obszar: { ksztalt: linia, metry: 3, szerokosc: 3, zaPrzesycenie: 1, szerokoscZaPrzesycenie: 2 }   # pas 3 m szeroki i 3 m długi z obrazka na stronie; za Przesycenie 1 m dłuższy i o jedno pole szerszy z każdego boku
 ---
 Pancerz i Osłona postaci w obszarze zaklęcia rośnie do poziomu twojego Pancerza i Osłony
 
@@ -26,6 +27,6 @@ Pancerz i Osłona postaci w obszarze zaklęcia rośnie do poziomu twojego Pancer
 
 **Przesycenie:** Każde Przesycenie zwiększa obszar zaklęcia o 1 metr.
 
-*W Foundry: zaznacz postacie w obszarze i kliknij „Nałóż” na karcie Emanacji w czacie: ich Pancerz i Odporność rosną do twoich (z chwili nałożenia), a wyższe zostają. „Osłonę” ze strony system czyta jako Odporność (pytanie do autora). Efekt trwa do końca twojego zaklęcia; bez trwającego zaklęcia zdejmij go z karty, gdy minie. Wzmocnienie mówi o Trudności oszacowania, czy postać jest prawdziwa, jak przy iluzjach: system go nie stosuje, a dłuższego czasu działania pilnuje MG. Obszar z Przesyceń zaznacza gracz. Strona podaje Poziom 2, a wymagania dają razem 3 punktów (1 Strachu i 2 Radości), więc karta podpowie tę Emanację dopiero po przypisaniu jej do poziomu 3 lub wyższego (pytanie do autora).*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż przed sobą pas szeroki na 3 pola i długi na 3 metry. Ustaw kursor na krawędzi swojego pola, od której pas ma się zacząć. Kółko myszy z wciśniętym Ctrl go obraca. Postacie w obszarze staną się celami. Kliknij przy nich „Nałóż” na tej samej karcie: ich Pancerz i Odporność rosną do twoich (z chwili nałożenia), a wyższe zostają. „Osłonę” ze strony system czyta jako Odporność (pytanie do autora). Efekt trwa do końca twojego zaklęcia; bez trwającego zaklęcia zdejmij go z karty, gdy minie. Wzmocnienie mówi o Trudności oszacowania, czy postać jest prawdziwa, jak przy iluzjach: system go nie stosuje, a dłuższego czasu działania pilnuje MG. Strona podaje Poziom 2, a wymagania dają razem 3 punktów (1 Strachu i 2 Radości), więc karta podpowie tę Emanację dopiero po przypisaniu jej do poziomu 3 lub wyższego (pytanie do autora). Za każde Przesycenie system wydłuża pas o 1 metr i poszerza go o jedno pole z każdego boku.*
 
 Źródło: Postać, część „Emanacje”.

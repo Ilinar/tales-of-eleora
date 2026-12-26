@@ -19,7 +19,7 @@ czasowy:
     - statystyka: hart
       wartosc: 1
       rosnie: true
-obszar: { ksztalt: aura, metry: 1, zaPrzesycenie: 1 }   # sąsiadujące postacie: aura o promieniu 1 m; rośnie o 1 m za Przesycenie
+obszar: { ksztalt: aura, metry: 1, zaPrzesycenie: 1, dla: inni }   # sąsiadujące postacie: aura o promieniu 1 m; rośnie o 1 m za Przesycenie
 ---
 Wszystkie sąsiadujące z tobą postacie czują się przy tobie bezpieczne Zręcznosć i Hart rośnie o 1.
 
@@ -27,6 +27,6 @@ Wszystkie sąsiadujące z tobą postacie czują się przy tobie bezpieczne Zręc
 
 **Przesycenie:** Każde Przesycenie zaklęcia zwiększa obszar zaklęcia o 1 metr.
 
-*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania (aura o promieniu 1 metra wokół ciebie), a sąsiadujące postacie staną się celami (za każde Przesycenie system powiększa jej promień o 1 metr). Odznacz siebie i kliknij „Nałóż” na karcie Wyładowania: mają Zręczność wyższą o 1 poziom i Hart wyższy o 1, a pole „Ile razy” ma liczbę Wzmocnień. Karta sama przelicza to, co wynika ze Zręczności (np. Unik). Zaklęcie trwa, dopóki cel się nie wyzwoli: Trudność Wyzwolenia to 3 i 1 więcej za każde Wzmocnienie, a każdy sukces nieudanego testu obniża ją o 1. Cel rzuca Wyzwolenie z karty (Hart), a Trudności pilnuje MG. Po udanym Wyzwoleniu usuń efekt z karty celu. Strona nie podaje podstawowego czasu działania, więc efekt nie ma limitu tur, a wpis pomija dłuższy czas z Wzmocnień.*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania (aura o promieniu 1 metra wokół ciebie), a sąsiadujące postacie, bez ciebie, staną się celami (za każde Przesycenie system powiększa jej promień o 1 metr). Kliknij przy nich „Nałóż” na tej samej karcie: mają Zręczność wyższą o 1 poziom i Hart wyższy o 1, a pole „Ile razy” ma liczbę Wzmocnień. Karta sama przelicza to, co wynika ze Zręczności (np. Unik). Zaklęcie trwa, dopóki cel się nie wyzwoli: Trudność Wyzwolenia to 3 i 1 więcej za każde Wzmocnienie, a każdy sukces nieudanego testu obniża ją o 1. Cel rzuca Wyzwolenie z karty (Hart), a Trudności pilnuje MG. Po udanym Wyzwoleniu usuń efekt z karty celu. Strona nie podaje podstawowego czasu działania, więc efekt nie ma limitu tur, a wpis pomija dłuższy czas z Wzmocnień.*
 
 Źródło: Postać, część „Emanacje”.

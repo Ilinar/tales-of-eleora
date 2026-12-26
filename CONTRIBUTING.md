@@ -424,10 +424,13 @@ Pola (w nawiasach `{ }` albo wcięte pod `obszar:`):
   `stozek` (stożek o długości `metry`), `linia` (linia o długości `metry`), `ciecie` (pole punktu zaczepienia i `metry`
   z każdej jego strony), `kwadrat` (bok `metry`, punkt zaczepienia w rogu), `trojzab` (trzy promienie o długości `metry`)
   albo `gwiazda` (osiem promieni o długości `metry`). Pole punktu zaczepienia nie należy do Stożka, Trójzęba i Gwiazdy;
-- `metry`: promień, długość albo bok bez Wzmocnień (domyślnie 0);
+- `metry`: promień, długość albo bok bez Wzmocnień (domyślnie 0). Koło i aura z `metry: 0` i `zaPrzesycenie` kładą się dopiero od
+  pierwszego Przesycenia, bo bez niego zaklęcie działa na jedną postać;
 - `zaWzmocnienie`: o ile metrów obszar rośnie za każde Wzmocnienie, także darmowe;
 - `zaPrzesycenie`: tylko przy Emanacji, o ile metrów obszar rośnie za każde Przesycenie („Podniesienie” na stronie znaczy to samo);
 - `szerokosc`: tylko przy `linia`, szerokość w metrach (domyślnie 1);
+- `szerokoscZaPrzesycenie`: tylko przy `linia` Emanacji, o ile metrów linia jest szersza za każde Przesycenie (2 to jedno pole
+  z każdego boku);
 - `pola`: ile osobnych obszarów gracz kładzie z jednej karty, jeden po drugim (pomiń przy jednym obszarze). Przy
   formule Arkanów „Nałóż” nowych słów działa na każdą postać tyle razy, na ilu polach z tej karty stoi jej żeton;
 - `polaZaWzmocnienie`: ile pól więcej za każde Wzmocnienie;
@@ -445,6 +448,7 @@ Linia nie dłuższa i nie szersza niż jedno pole kładzie się na siatce kwadra
 ```yaml
 obszar: { ksztalt: linia, metry: 3, zaWzmocnienie: 3, szerokosc: 5 }   # Fala: pas 5 m na 3 m, +3 m za Wzmocnienie
 obszar: { ksztalt: stozek, metry: 3, zaPrzesycenie: 1 }   # Ryk Narwii: stożek 3 m, +1 m za Przesycenie
+obszar: { ksztalt: linia, metry: 2, szerokosc: 3, zaPrzesycenie: 1, szerokoscZaPrzesycenie: 2 }   # Żar: pas 3 m na 2 m, za Przesycenie 1 m dłuższy i po 1 m szerszy z obu boków
 obszar: { ksztalt: linia, metry: 1, szerokosc: 1, pola: 10, polaZaWzmocnienie: 10 }   # Deszcz: 10 pól 1 × 1 m, +10 za Wzmocnienie
 obszar: { ksztalt: kwadrat, metry: 1, czesci: 5, czesciZaWzmocnienie: 5 }   # Szlak: jeden obszar z 5 pól, +5 za Wzmocnienie
 obszar: { ksztalt: kolo, metry: 1, zaWzmocnienie: 2, wybor: true }   # Kontrolowana Sfera: mag wybiera, na kogo działa
@@ -1265,7 +1269,7 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 | `statystykaCoNajmniej` | `pancerz`, `odpornosc` | Pancerz albo Odporność co najmniej równe tej wartości (wyższa zostaje; Lojalność) | `wartosc`, `naPoziom` |
 | `bezPremii` | `pancerz`, `odpornosc`, `obronaPancerza` | Pancerz albo Odporność równe 0, `obronaPancerza`: Obrona bez premii z pancerza (Zemsta, Litania Pękniętej Ziemi) | |
 | `obrazeniaZaklec` | `wszystkie` | tyle więcej obrażeń z „Nałóż” zaklęć tej postaci (nie przy leczeniu; Animusz) | `wartosc` |
-| `atakWKsztalcie` | `stozek`, `linia` | ataki postaci w kształcie: `stozek` o długości `wartosc` metrów (0: zasięg broni; Uderzenie Fali), `linia`: także postacie między atakującym a celem, jako zwykłe cele (Litania Świętej Włóczni). Okno ataku wypisuje, kogo jeszcze nie wskazano, i nie ogranicza liczby celów; zwykle w `czasowy` | `wartosc` (tylko `stozek`) |
+| `atakWKsztalcie` | `stozek`, `linia` | ataki postaci w kształcie: `stozek` o długości `wartosc` metrów (0: zasięg broni; dwa wpisy, stały i z `rosnie: true`, dają razem jeden dłuższy stożek; Uderzenie Fali), `linia`: także postacie między atakującym a celem, jako zwykłe cele (Litania Świętej Włóczni). Okno ataku wypisuje, kogo jeszcze nie wskazano, i nie ogranicza liczby celów; zwykle w `czasowy` | `wartosc` (tylko `stozek`) |
 | `zamiastZbroi` | `pancerz` | Pancerz równy tej wartości zamiast Pancerza z założonych pancerzy, gdy jest wyższy (nie sumuje się); zwykle w efekcie nakładanym (`czasowy`) z `naPoziom` | `wartosc`, `naPoziom` |
 | `kosztRozwoju` | atrybut, np. `krzepa`, `nowaUmiejetnosc` albo `darmowyPoziom` | zmienia koszt rozwoju w PD (karta i kreator postaci): przy atrybucie `wartosc` to PD więcej za każdy poziom, a `mnoznik` zastępuje zwykły koszt „10 × nowy poziom” (Wola 20); `nowaUmiejetnosc`: PD więcej za naukę umiejętności od zera; `darmowyPoziom` (tylko w poziomie archetypu i typu, bez liczby): jeden poziom umiejętności bez PD, `umiejetnosc` to grupa `bojowa` (Alchemia, Broń Ciężka, Broń Lekka, Walka Wręcz), `charyzma` (umiejętności Charyzmy bez Magii) albo jedna umiejętność; przy zdolności na karcie pojawia się przycisk „Podnieś” | `wartosc`, `mnoznik`, `umiejetnosc` |
 | `mutacja` | `poziom`, `bezKarZdrowia` | `poziom`: poziom mutacji Dotkniętego Mgłą w `wartosc`; karta odejmuje 2 Zdrowia za poziom i 1 Splendor za każde 2 poziomy wszystkich mutacji; `bezKarZdrowia` (Odmieniony): mutacje nie zabierają Zdrowia | `wartosc` (tylko `poziom`) |

@@ -111,6 +111,7 @@ go nie stawia. Pozostałe mogą wymagać drobnych poprawek przy pierwszym użyci
 | `280-okrzyki-bestii` | okrzyki bestii kośćmi Ataku, Rozpraszający Krzyk Gryfa i „Brudne Sztuczki” na karcie bestii | MG, Gracz |
 | `285-kaplan` | karta „Wezwania trwają” Kapłana i Zmrożenie, które rośnie najwyżej do 3 | MG, Gracz |
 | `290-obszary-arkana` | obszary Arkanów: kształty jak na stronie, „Nałóż” z położonego obszaru, „System nakłada sam”, Formuły Bryzara i Mokoszy, starsze kopie słów, gracz bez prawa tworzenia obszarów | MG, Gracz |
+| `295-obszary-emanacje` | obszary Dzikiej Magii: rozmiar bez Przesyceń i z jednym (Popiół, Żar, Kurz, Dzikie Cięcie), Pieśń tylko dla sojuszników, „System nakłada sam” przy obrażeniach | MG, Gracz |
 
 Pomocniki: `lib.mjs` (logowanie, kości, czat), `pom.mjs` (menu prawego przycisku, czekanie na stan), `pomoc-*.mjs`
 i `160-przygotuj.mjs` (postacie i sceny kolejnych grup zestawów), `straznik.mjs`, `zwiad.mjs`.

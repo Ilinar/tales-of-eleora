@@ -21,7 +21,8 @@ async function czysto() {
 
 /**
  * Area from a spell/recipe of actor `kto` like the card button "Połóż obszar" (obszarNaKarte + Nałóż data), without the
- * size dialog. Aura: pinned to the actor's token; otherwise clicked on cell (x, y). Returns region info.
+ * size dialog. Aura: pinned to the actor's token; otherwise clicked on cell (x, y); a strip starts at the left edge of cell x
+ * when x is given as x - 0.5. Returns region info.
  */
 async function obszar(kto, przedmiot, { x = 0, y = 0, rodzaj = null } = {}) {
   const przypiety = await mg.evaluate(async ([kto, przedmiot, rodzaj, MOD]) => {
@@ -110,13 +111,15 @@ await krok("Grzęzawisko: przycisk Połóż obszar, wejście raz na rundę, pocz
   R.info("okno obszaru: " + (await dlg.innerText()).replace(/\s+/g, " ").slice(0, 200));
   await dlg.locator("button[data-action=ok], button.default, footer button").first().click();
   await czekaj(600);
-  await klikPole(mg, 4, 4);
+  // The strip 5 × 5 m from the page picture starts at the left edge of cell 4, 4: cells 4–8 × 2–6.
+  await klikPole(mg, 3.5, 4);
   await az(async () => (await regiony(mg)).find(r => r.name === "Grzęzawisko Osłabienia"), 6000);
   R.info("czas obszaru z karty: " + (await regiony(mg)).find(r => r.name === "Grzęzawisko Osłabienia")?.flagi?.tury);
   await dlugo("Grzęzawisko Osłabienia");
   const r = (await regiony(mg)).find(r => r.name === "Grzęzawisko Osłabienia");
   R.ok("Grzęzawisko: obszar z przycisku karty ma skutki z treści (razWRundzie, wejście, początek tury)",
     r?.flagi?.skutki?.razWRundzie === true && r.flagi.skutki.wejscie?.length === 1 && r.flagi.skutki.poczatekTury?.length === 1, r?.flagi?.skutki);
+  R.ok("Grzęzawisko: pas 5 × 5 pól, jak na obrazku na stronie", r?.rodzaj === "zaklecieLinia" && eq1(r.pola, [5, 5]), { rodzaj: r?.rodzaj, pola: r?.pola });
   R.info(`Grzęzawisko: ${JSON.stringify({ srodek: r?.srodek, pola: r?.pola, ksztalty: r?.ksztalty })}`);
 
   // Combat: WROG first, then MAG.
@@ -197,7 +200,7 @@ await krok("Zbrojny i Gorączka: początek tury obok iluzji i w aurze", async ()
   const rz = (await regiony(mg)).find(r => r.name === "Zbrojny");
   R.ok("Zbrojny: obszar ze skutkami początku tury", !!rz?.flagi?.skutki?.poczatekTury?.length, rz?.flagi?.skutki);
   await postaw(mg, WROG2, 14, 7);
-  // Gorączka: aura on the mage; WROG next to the mage.
+  // Gorączka: aura of 2 m on the mage; WROG next to the mage.
   await obszar(MAG, "Gorączka");
   await postaw(mg, WROG, 11, 2);
   await czekaj(800);
@@ -229,8 +232,10 @@ await krok("Zbrojny i Gorączka: początek tury obok iluzji i w aurze", async ()
 // ---------- 3.1 Żar: raz (first movement only) ----------
 await krok("Żar: karta tylko przy pierwszym ruchu w obszarze", async () => {
   await czysto();
-  await obszar(MAG, "Żar", { x: 4, y: 8, rodzaj: "zaklecieKolo" });
+  // Strip 3 m wide and 2 m long from the left edge of cell 4, 8: cells 4–5 × 7–9.
+  await obszar(MAG, "Żar", { x: 3.5, y: 8 });
   const rz = (await regiony(mg)).find(r => r.name === "Żar");
+  R.ok("Żar: pas długi na 2 pola i szeroki na 3, jak na obrazku na stronie", rz?.rodzaj === "zaklecieLinia" && eq1(rz.pola, [2, 3]), { rodzaj: rz?.rodzaj, pola: rz?.pola });
   R.info("Żar: " + JSON.stringify(rz?.flagi?.skutki));
   await walka(mg, [[WROG2, 20], [MAG, 10]]);
   let n = await ileW(mg);

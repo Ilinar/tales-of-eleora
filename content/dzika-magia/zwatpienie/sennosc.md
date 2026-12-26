@@ -12,6 +12,7 @@ czasowy:
   tury: 0
   stany:
     - stan: zmeczenie
+obszar: { ksztalt: kolo, metry: 0, zaPrzesycenie: 1 }   # bez Przesyceń jedna postać, więc bez obszaru; za każde Przesycenie 1 m wokół niej (obrazek na stronie)
 ---
 Wybierz postać w zasięgu wzroku, na czas trwania zaklęcia, zawsze gdy wykonuje reakcje otrzymuje 1 punkt Zmęczenia.
 
@@ -19,6 +20,6 @@ Wybierz postać w zasięgu wzroku, na czas trwania zaklęcia, zawsze gdy wykonuj
 
 **Podniesienie:** Za każde podniesienie Senność promieniuje na odległość dodatkowego metra od wybranej postaci.
 
-*W Foundry: gdy wybrana postać pierwszy raz wykona reakcję, zaznacz ją i kliknij „Nałóż” na karcie Wyładowania: dostaje punkt Zmęczenia. Przycisk działa na każdą postać raz, więc za każdą kolejną reakcję punkt Zmęczenia dodaje MG z HUD żetonu. Efekt nie ma limitu tur: zdejmij go z karty, gdy Zmęczenie minie. Trudności Wyzwolenia i dłuższego czasu działania ze Wzmocnień pilnuje MG, a zasięg z Podniesień (Przesyceń) zaznacza gracz. Strona podaje Poziom 4, a wymagania dają razem 5 punktów (3 Smutku i 2 Strachu), więc karta podpowie tę Emanację dopiero po przypisaniu jej do poziomu 5 lub wyższego (pytanie do autora).*
+*W Foundry: gdy wybrana postać pierwszy raz wykona reakcję, zaznacz ją i kliknij „Nałóż” na karcie Wyładowania: dostaje punkt Zmęczenia. Przycisk działa na każdą postać raz, więc za każdą kolejną reakcję punkt Zmęczenia dodaje MG z HUD żetonu. Efekt nie ma limitu tur: zdejmij go z karty, gdy Zmęczenie minie. Trudności Wyzwolenia i dłuższego czasu działania ze Wzmocnień pilnuje MG. Strona podaje Poziom 4, a wymagania dają razem 5 punktów (3 Smutku i 2 Strachu), więc karta podpowie tę Emanację dopiero po przypisaniu jej do poziomu 5 lub wyższego (pytanie do autora). Bez Przesyceń zaklęcie działa na jedną postać, więc karta nie ma przycisku „Połóż obszar”. Gdy masz Przesycenia, karta go ma: połóż koło ze środkiem na wybranej postaci. Jego promień to tyle metrów, ile masz Przesyceń.*
 
 Źródło: Postać, część „Emanacje”.

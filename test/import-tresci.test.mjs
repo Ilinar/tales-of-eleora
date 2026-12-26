@@ -1144,6 +1144,12 @@ test("magia: inkantacja z zawężeniem, przedmioty z poziomu i obszar zaklęcia 
   assert.match(pb.tresc, /obszar:\n {2}ksztalt: linia\n {2}metry: 3\n {2}czesci: 3\n {2}czesciPodwaja: true\n {2}wybor: true\n {2}dla: inni\n/);
   assert.deepEqual(doPorownania(dokument("arkana/projekcje-formy/blyskawica.md", rozbierz(pb.tresc))), doPorownania(blyskawica));
   assert.doesNotMatch(ps.tresc, /czesci|wybor|dla:/);
+  // Żar: poszerzanie pasa za Przesycenie wraca, a przy innych liniach nie zostawia śladu.
+  const zar = dokument("dzika-magia/wstret/zar.md", rozbierz(fs.readFileSync(new URL("../content/dzika-magia/wstret/zar.md", import.meta.url), "utf8")));
+  const pz = przedmiotNaPlik(daneEksportu([zar]).wpisy[0]);
+  assert.match(pz.tresc, /obszar:\n {2}ksztalt: linia\n {2}metry: 2\n(?: {2}\w+: \S+\n)* {2}szerokoscZaPrzesycenie: 2\n/);
+  assert.deepEqual(doPorownania(dokument("dzika-magia/wstret/zar.md", rozbierz(pz.tresc))), doPorownania(zar));
+  assert.doesNotMatch(ps.tresc, /szerokoscZaPrzesycenie/);
   // Bez kształtu pole „obszar” nie trafia do pliku.
   const bez = dokument("arkana/projekcje-formy/x.md", { naglowek: { typ: "slowo", nazwa: "X" }, opis: "" });
   assert.doesNotMatch(przedmiotNaPlik(daneEksportu([bez]).wpisy[0]).tresc, /obszar/);

@@ -19,6 +19,7 @@ czasowy:
     - typ: obuchowe
       wartosc: 5
       rosnie: true
+obszar: { ksztalt: stozek, metry: 3, zaPrzesycenie: 2 }   # stożek 3 m z obrazka na stronie; rośnie o 2 m za Przesycenie
 ---
 Siła twojej pogardy wgniata przeciwników w ziemie. Wszystkie postacie w stożku otrzymują 5 obrażenia Ogłuszające i zostają Obalone. Jeśli postać nosi Ciężki Pancerz otrzymuje 3 dodatkowe obrażenia.
 
@@ -26,6 +27,6 @@ Siła twojej pogardy wgniata przeciwników w ziemie. Wszystkie postacie w stożk
 
 **Wzmocnienie:** Każde wzmocnienie zaklęcia zwiększa obrażenia o 5.
 
-*W Foundry: „Nałóż” na karcie Wyładowania zadaje obrażenia zaznaczonym postaciom w stożku i je powala, a pole „Ile razy” ma liczbę Wzmocnień. 3 dodatkowe obrażenia postaci w Ciężkim Pancerzu zadaje gracz. Powalenie zdejmij z karty, gdy postać wstanie. Zasięg z Podniesień (Przesyceń) zaznacza gracz.*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż stożek długi na 3 metry. Ustaw kursor na swoim polu, bo stożek zaczyna się na polu obok. Kółko myszy z wciśniętym Ctrl go obraca. Postacie w stożku staną się celami. „Nałóż” na tej samej karcie zadaje im obrażenia i je powala, a pole „Ile razy” ma liczbę Wzmocnień. 3 dodatkowe obrażenia postaci w Ciężkim Pancerzu zadaje gracz. Powalenie zdejmij z karty, gdy postać wstanie. Za każde Przesycenie system wydłuża stożek o 2 metry.*
 
 Źródło: Postać, część „Emanacje”.

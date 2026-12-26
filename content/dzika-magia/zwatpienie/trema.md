@@ -13,6 +13,7 @@ czasowy:
   stany:
     - stan: zmrozenie
       rosnie: true
+obszar: { ksztalt: linia, metry: 3, szerokosc: 3, zaPrzesycenie: 1 }   # pas 3 m szeroki i 3 m długi z obrazka na stronie; za Przesycenie 1 m dłuższy
 ---
 Postacie w obszarze zaklęcia nie mogą wypowiedzieć słowa – na czas trwania zaklęcia, żadna postać nim objęta nie może mówić, ani wykonać akcji Inkantacji (za wyjątkiem Ukrytej Inkantacji) Magii Arkanicznej i Świętej.
 
@@ -20,6 +21,6 @@ Postacie w obszarze zaklęcia nie mogą wypowiedzieć słowa – na czas trwania
 
 **Podniesienie:** Podniesienie tego zaklęcia zwiększa obszar działania o 1 metr.
 
-*W Foundry: „Nałóż” na karcie Wyładowania daje zaznaczonym postaciom w obszarze poziom Zmrożenia za każde Wzmocnienie, a pole „Ile razy” ma liczbę Wzmocnień. Zakazu mówienia i Inkantacji Magii Arkanicznej i Świętej pilnuje MG. Obszar z Podniesień (Przesyceń) zaznacza gracz.*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż przed sobą pas szeroki na 3 pola i długi na 3 metry. Ustaw kursor na krawędzi swojego pola, od której pas ma się zacząć. Kółko myszy z wciśniętym Ctrl go obraca. Postacie w obszarze staną się celami. „Nałóż” na tej samej karcie daje im poziom Zmrożenia za każde Wzmocnienie, a pole „Ile razy” ma liczbę Wzmocnień. Zakazu mówienia i Inkantacji Magii Arkanicznej i Świętej pilnuje MG. Za każde Przesycenie system wydłuża pas o 1 metr.*
 
 Źródło: Postać, część „Emanacje”.

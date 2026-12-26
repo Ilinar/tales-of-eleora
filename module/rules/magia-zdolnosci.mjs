@@ -98,13 +98,16 @@ const MAKS_CZESCI = 63;
 /**
  * Obszar zaklęcia na mapie z pola `obszar` (config.KSZTALTY_ZAKLEC): rozmiar rośnie o `zaWzmocnienie` za każde
  * Wzmocnienie (także darmowe) i o `zaPrzesycenie` za każde Przesycenie (Emanacje). Null: zaklęcie bez obszaru.
+ * Linia rośnie też na szerokość o `szerokoscZaPrzesycenie` za każde Przesycenie, po połowie z każdego boku (Żar).
+ * Koło albo aura o promieniu 0, które rośnie za Przesycenia, bez nich nie jest obszarem: zaklęcie działa na jedną postać (Szept).
  * `pola` (tylko gdy więcej niż 1): tyle osobnych obszarów kładzie gracz z jednej karty, `pola` z treści
  * i `polaZaWzmocnienie` więcej za każde Wzmocnienie (Deszcz: 10 pól 1 × 1 m i 10 więcej za Wzmocnienie).
  * `czesci` (tylko gdy więcej niż 1): z ilu kształtów składa się jeden obszar, w którym postać liczy się raz. Za każde
  * Wzmocnienie dochodzi `czesciZaWzmocnienie` (Szlak: 5 i 5 więcej), a z `czesciPodwaja` każda końcowa część rozdwaja
  * się (Błyskawica: 3, 7, 15…). Najwyżej MAKS_CZESCI.
  * `wybor`: po położeniu mag wskazuje, na kogo z obszaru zaklęcie działa; `dla`: DLA_KOGO_OBSZAR.
- * @param {{ksztalt?: string, metry?: number, zaWzmocnienie?: number, zaPrzesycenie?: number, szerokosc?: number, pola?: number,
+ * @param {{ksztalt?: string, metry?: number, zaWzmocnienie?: number, zaPrzesycenie?: number, szerokosc?: number,
+ *   szerokoscZaPrzesycenie?: number, pola?: number,
  *   polaZaWzmocnienie?: number, czesci?: number, czesciZaWzmocnienie?: number, czesciPodwaja?: boolean, wybor?: boolean, dla?: string}} obszar
  * @param {number} [wzmocnienia]
  * @param {number} [przesycenia]  Przesycenia z Wyładowania
@@ -114,14 +117,16 @@ const MAKS_CZESCI = 63;
 export function obszarZaklecia(obszar, wzmocnienia = 0, przesycenia = 0) {
   const rodzaj = KSZTALTY_ZAKLEC[obszar?.ksztalt];
   if (!rodzaj) return null;
-  const w = Math.max(0, n(wzmocnienia));
+  const w = Math.max(0, n(wzmocnienia)), p = Math.max(0, n(przesycenia));
+  const metry = n(obszar.metry) + n(obszar.zaWzmocnienie) * w + n(obszar.zaPrzesycenie) * p;
+  if (metry <= 0 && ["kolo", "aura"].includes(obszar.ksztalt) && n(obszar.zaPrzesycenie) > 0) return null;
   const pola = Math.floor(n(obszar.pola) + n(obszar.polaZaWzmocnienie) * w);
   const podstawa = Math.max(1, Math.floor(n(obszar.czesci)));
   const czesci = Math.min(MAKS_CZESCI, obszar.czesciPodwaja ? (podstawa + 1) * 2 ** w - 1 : Math.floor(podstawa + n(obszar.czesciZaWzmocnienie) * w));
   return {
     rodzaj,
-    metry: n(obszar.metry) + n(obszar.zaWzmocnienie) * w + n(obszar.zaPrzesycenie) * Math.max(0, n(przesycenia)),
-    szerokosc: obszar.ksztalt === "linia" ? n(obszar.szerokosc) || 1 : null,
+    metry,
+    szerokosc: obszar.ksztalt === "linia" ? (n(obszar.szerokosc) || 1) + n(obszar.szerokoscZaPrzesycenie) * p : null,
     przypnij: obszar.ksztalt === "aura",
     ...(pola > 1 ? { pola } : {}), ...(czesci > 1 ? { czesci } : {}),
     ...(obszar.wybor ? { wybor: true } : {}), ...(DLA_KOGO_OBSZAR.includes(obszar.dla) ? { dla: obszar.dla } : {})

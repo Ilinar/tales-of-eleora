@@ -13,6 +13,7 @@ czasowy:
   efekty:
     - pula: hart
       wartosc: -1
+obszar: { ksztalt: linia, metry: 3, szerokosc: 3, zaPrzesycenie: 1, szerokoscZaPrzesycenie: 2 }   # pas 3 m szeroki i 3 m długi z obrazka na stronie; za Przesycenie 1 m dłuższy i o jedno pole szerszy z każdego boku
 ---
 Postacie w obszarze zaklęcia umysłu otrzymują karę 1 kostki do testów Hartu i nie mogą wykonać Ataku na ciebie.
 
@@ -20,6 +21,6 @@ Postacie w obszarze zaklęcia umysłu otrzymują karę 1 kostki do testów Hartu
 
 **Przesycenie:** Każde Przesycenie zwiększa obszar zaklęcia o 1 metr.
 
-*W Foundry: „Nałóż” na karcie Wyładowania daje zaznaczonym postaciom w obszarze karę 1 kości do testów Hartu. Efekt nie ma limitu tur: zdejmij go z karty celu, gdy postać się wyzwoli albo zaklęcie się skończy. Zakazu ataku na ciebie pilnuje MG, tak jak Trudności Wyzwolenia i dłuższego czasu działania ze Wzmocnień. Obszar z Przesyceń zaznacza gracz.*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż przed sobą pas szeroki na 3 pola i długi na 3 metry. Ustaw kursor na krawędzi swojego pola, od której pas ma się zacząć. Kółko myszy z wciśniętym Ctrl go obraca. Postacie w obszarze staną się celami. „Nałóż” na tej samej karcie daje im karę 1 kości do testów Hartu. Efekt nie ma limitu tur: zdejmij go z karty celu, gdy postać się wyzwoli albo zaklęcie się skończy. Zakazu ataku na ciebie pilnuje MG, tak jak Trudności Wyzwolenia i dłuższego czasu działania ze Wzmocnień. Za każde Przesycenie system wydłuża pas o 1 metr i poszerza go o jedno pole z każdego boku.*
 
 Źródło: Postać, część „Emanacje”.

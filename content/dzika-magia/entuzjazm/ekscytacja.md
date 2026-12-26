@@ -12,6 +12,7 @@ czasowy:
   tury: 0
   stany:
     - stan: rozkojarzenie
+obszar: { ksztalt: stozek, metry: 1, zaPrzesycenie: 1 }   # stożek 1 m z obrazka na stronie; rośnie o 1 m za Przesycenie
 ---
 Postacie w obszarze zaklęcia zostają Rozkojarzone.
 
@@ -19,6 +20,6 @@ Postacie w obszarze zaklęcia zostają Rozkojarzone.
 
 **Przesycenie:** Każde wzmocnienie zaklęcia zwiększa obszar zaklęcia o 1 metr.
 
-*W Foundry: „Nałóż” na karcie Wyładowania daje zaznaczonym postaciom w obszarze Rozkojarzenie. Efekt nie ma limitu tur: zdejmij go z karty celu, gdy postać się wyzwoli albo zaklęcie się skończy. Opis Wzmocnienia jest taki sam jak w Transie i nie pasuje do tej Emanacji, więc system go nie stosuje (pytanie do autora). Przesycenie (na stronie opisane słowem „wzmocnienie”) zwiększa obszar: zaznacza go gracz.*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż stożek długi na 1 metr (jedno pole przed tobą). Ustaw kursor na swoim polu, bo stożek zaczyna się na polu obok. Kółko myszy z wciśniętym Ctrl go obraca. Postacie w obszarze staną się celami. „Nałóż” na tej samej karcie daje im Rozkojarzenie. Efekt nie ma limitu tur: zdejmij go z karty celu, gdy postać się wyzwoli albo zaklęcie się skończy. Opis Wzmocnienia jest taki sam jak w Transie i nie pasuje do tej Emanacji, więc system go nie stosuje (pytanie do autora). Za każde Przesycenie (na stronie opisane słowem „wzmocnienie”) system wydłuża stożek o 1 metr.*
 
 Źródło: Postać, część „Emanacje”.

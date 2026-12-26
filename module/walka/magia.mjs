@@ -85,7 +85,7 @@ export async function wczytajObszaryKompendiow() {
 
 /**
  * Dane przycisku „Połóż obszar” zaklęcia z polem `obszar` (rules/magia-zdolnosci.mjs → obszarZaklecia); null bez
- * obszaru. Rozmiar rośnie z Wzmocnieniami, a efekty z „Nałóż” idą razem z obszarem. `pola`: ile osobnych pól kładzie
+ * obszaru. Rozmiar rośnie z Wzmocnieniami i Przesyceniami, a efekty z „Nałóż” idą razem z obszarem. `pola`: ile osobnych pól kładzie
  * gracz z karty (Deszcz).
  */
 export function obszarNaKarte(aktor, item, wzmocnienia = 0, nakladanie = [], przesycenia = 0) {

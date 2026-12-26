@@ -20,6 +20,7 @@ czasowy:
     - pula: unik
       wartosc: 1
       rosnie: true
+obszar: { ksztalt: aura, metry: 2 }   # aura o promieniu 2 m z obrazka na stronie
 ---
 Postacie w obszarze zaklęcia otrzymują premię jednej kostki do testów Parowania i Uniku.
 
@@ -27,6 +28,6 @@ Postacie w obszarze zaklęcia otrzymują premię jednej kostki do testów Parowa
 
 **Przesycenie:** Każde Przesycenie dodaje 1 dodatkową kostkę do obrony w trakcie Parowania bądź Uniku.
 
-*W Foundry: zaznacz postacie w obszarze i kliknij „Nałóż” na karcie Wyładowania: mają kość więcej do Parowania i Uniku i jeszcze jedną za każde Przesycenie z rzutu Wyładowania (system liczy je sam). Zaklęcie trwa, dopóki cel się nie wyzwoli: Trudność Wyzwolenia to 3 i 1 więcej za każde Wzmocnienie, a każdy sukces nieudanego testu obniża ją o 1. Cel rzuca Wyzwolenie z karty (Hart), a Trudności pilnuje MG. Po udanym Wyzwoleniu usuń efekt z karty celu. Strona nie podaje podstawowego czasu działania, więc efekt nie ma limitu tur, a wpis pomija dłuższy czas z Wzmocnień.*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania: aura o promieniu 2 metrów wokół ciebie idzie razem z twoim żetonem. Postacie w obszarze staną się celami. Kliknij przy nich „Nałóż” na tej samej karcie: mają kość więcej do Parowania i Uniku i jeszcze jedną za każde Przesycenie z rzutu Wyładowania (system liczy je sam). Zaklęcie trwa, dopóki cel się nie wyzwoli: Trudność Wyzwolenia to 3 i 1 więcej za każde Wzmocnienie, a każdy sukces nieudanego testu obniża ją o 1. Cel rzuca Wyzwolenie z karty (Hart), a Trudności pilnuje MG. Po udanym Wyzwoleniu usuń efekt z karty celu. Strona nie podaje podstawowego czasu działania, więc efekt nie ma limitu tur, a wpis pomija dłuższy czas z Wzmocnień.*
 
 Źródło: Postać, część „Emanacje”.

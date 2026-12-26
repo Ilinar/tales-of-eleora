@@ -897,7 +897,7 @@ export const EFEKTY_ATUTOW = {
   // Obrażenia zaklęć z przycisku „Nałóż” większe o `wartosc` (Animusz): dochodzą do pierwszej pozycji obrażeń zaklęcia
   // postaci, która ma efekt (walka/efekty-czasowe.mjs → daneNakladania).
   obrazeniaZaklec: { cele: ["wszystkie"] },
-  // Ataki postaci w kształcie (walka/atak.mjs → ksztaltAtaku): `stozek` o długości `wartosc` metrów (0: zasięg broni,
+  // Ataki postaci w kształcie (walka/atak.mjs → ksztaltAtaku): `stozek` o długości `wartosc` metrów (0: zasięg broni;
   // Uderzenie Fali) albo `linia`: wszystkie postacie między atakującym a celem (Litania Świętej Włóczni). Okno ataku
   // wypisuje, kto jeszcze stoi w kształcie, i nie ogranicza liczby celów.
   atakWKsztalcie: { cele: ["stozek", "linia"] },

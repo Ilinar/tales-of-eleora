@@ -480,7 +480,8 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     Wzmocnienia z Transu stoi też przy Animuszu, Błysku, Ekscytacji i Grzmocie; Przesycenie opisane słowem
     „wzmocnienie” (Lawina Błotna i inne). Lojalność: czy „Osłona” to Zasłona i po co Trudność oszacowania, czy postać
     jest prawdziwa? Prześladowca: stanu „Ogłuszona” nie ma (Oszołomienie?). Wywyższenie, Działaj!, Wyostrzenie
-    Zmysłów: Przesycenie zwiększa obszar zaklęcia, które ma jeden cel. Wiele Emanacji nie podaje czasu (Nosiciel,
+    Zmysłów: zaklęcie ma jeden cel, a na obrazku Przesycenie obejmuje pola wokół niego. Czy wtedy działa na wszystkich na
+    tych polach? Przyjęte: tak, 1 metr wokół celu za każde Przesycenie. Wiele Emanacji nie podaje czasu (Nosiciel,
     Trujące Błota, Ruchome Piaski, Zemsta, Dominacja ciała). Przyjęte: rozstrzyga nagłówek; stany do Wyzwolenia.
 71. **Emanacje podstawowe**: jaki jest czas podstawowy Zaklęć Umysłu, których Wzmocnienie „wydłuża czas działania
     o 1 Turę”, skoro trwają do Wyzwolenia? Co znaczy „poziom Unieruchomienia” we Wzmocnieniu Emanacji bez
@@ -891,8 +892,8 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
      akcji, w całej turze? Przyjęte: przed każdym ruchem, porażka rozstrzyga MG.
 130. **Oliwy „analogicznie do Ognistej”**: czy każda Oliwa (oprócz Oleum) działa przy wejściu i na początku tury jak
      Ognista Oliwa? Przyjęte: tak.
-131. **Żar**: jaki ma obszar bez Przesyceń? Czy każdy ruch w obszarze daje znowu 2 poziomy Podpalenia, czy raz na
-     postać? Przyjęte: koło o promieniu 1 m; karta raz na postać, kolejne ruchy rozlicza MG.
+131. **Żar**: czy każdy ruch w obszarze daje znowu 2 poziomy Podpalenia, czy raz na postać? Przyjęte: karta raz na postać,
+     kolejne ruchy rozlicza MG. Obszar bez Przesyceń: rozstrzygnięte (obrazek na stronie), pas szeroki na 3 pola i długi na 2.
 132. **Dusząca Mieszanka**: „dwóch różnych rzuconych przez ciebie pyłów” to dwa różne rodzaje Pyłu czy dwa osobne
      rzuty, także tym samym Pyłem? Przyjęte: dwa osobne rzuty.
 133. **Miękinog**: czy Powala każdego, kto wejdzie do obszaru i zacznie w nim turę, czy tylko w chwili rzutu?
@@ -966,7 +967,9 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
 ## Liczenie: obszary
 
 161. **Emanacje bez rozmiaru obszaru** (Kurz / Piach w Oczy, Popiół, Grzęzawisko Osłabienia, Trujące Błota, Wulkan,
-     Przygniatający Presja): jaki obszar mają bez Przesyceń? Przyjęte: koło o promieniu 1 m.
+     Przygniatający Presja): jaki obszar mają bez Przesyceń? Rozstrzygnięte (obrazki na stronie): Kurz to stożek 3 metry,
+     Popiół i Wulkan koło o promieniu 2 metrów wokół maga, Grzęzawisko pas 5 na 5 pól, Trujące Błota pas 3 na 3 pola,
+     a Przygniatający Presja pas szeroki na 3 pola i długi na 2.
 162. **Bestia (Projekcja Iluzji)**: jakiego rodzaju są jej 5 obrażeń? Przyjęte: Fizyczne, jak u Zbrojnego.
 163. **Potężny Uchwyt** (Hiena, Warg): jakiego rodzaju są obrażenia równe Sile? Przyjęte: Fizyczne.
 164. **Mdłości**: czy pierwsze 3 punkty Zatrucia postać dostaje od razu przy rzucie, czy dopiero na początku swojej tury?
@@ -1183,3 +1186,30 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
 
 266. **Stary**: „wymaga dwóch akcji Treningu aby nauczyć się umiejętności na 1 poziom”. Czy obie akcje muszą być udane?
      Przyjęte: tak, liczą się tylko udane. Literówka w opisie Mocnej Głowy: „od Alkocholu”.
+
+## Obszary Emanacji
+
+267. **Zasięg o metr dłuższy w tekście niż na obrazku** (Lanca Gniewu 3 i 2, Fala Mocy 4 i 3, Płomienna Szarża 4 i 3, Rzeka Ognia 6
+     i 5): czy zasięg z tekstu liczy się razem z polem maga? Przyjęte: nie, zaczyna się na polu obok niego.
+268. **O ile rośnie obszar, gdy tekst i obrazek się różnią**: Fala Mocy (tekst 2 metry, obrazek 1), Pęknięcie (tekst 1, obrazek 2),
+     Kolczaste Okowy (tekst 2, obrazek 1). Przyjęte: jak w tekście.
+269. **Obszar, który rośnie tylko na obrazku** (Moczary, Obojętność, Odrętwienie, Ruchomy Piaski, Grzęzawisko Osłabienia, Lekkość,
+     Przełamanie Limitów): tekst nie mówi, że Przesycenie go zwiększa. Czy zwiększa, i o ile? Przyjęte: nie zwiększa.
+270. **Bagno Zatracenia**: tekst mówi „we wszystkich kierunkach od ciebie”, a obrazek pokazuje pas przed magiem. Przyjęte: koło
+     o promieniu 2 metrów wokół maga (5 na 5 pól, jak na obrazku).
+271. **Ostateczny Krok i Pewność**: tekst mówi „wokół siebie” i „promieniująca z ciebie”, a obrazek pokazuje pola przed magiem.
+     Przyjęte: przy Ostatecznym Kroku stożek z obrazka, bo tekst nie podaje rozmiaru; Pewność nie ma jeszcze obszaru.
+272. **Czy obszar wokół maga działa też na niego?** Obrazki nie zamalowują jego pola, a teksty często mówią „wszystkie postacie
+     w obszarze” (np. Rozrzewnienie, Kraken, Płaszcz Wody, Popiół). Przyjęte: działa, chyba że tekst mówi o postaciach
+     „sąsiadujących z tobą” albo „otaczających cię”. Czy taki obszar idzie razem z magiem? Przyjęte: tak, oprócz Popiołu, Wulkanu,
+     Mgły, Chmur i Bagna Zatracenia, które zostają na miejscu.
+273. **Nosiciel**: tekst mówi o jednej postaci do 5 metrów i jej sąsiadach, a obrazek pokazuje stożek 3 metry od maga. Który jest
+     dobry? Przyjęte: tekst.
+274. **Izolacja, Ohyda i Czempion**: co powiększa Przesycenie: grupę wybranych postaci czy odległość od nich? Przyjęte: rozstrzyga MG.
+275. **Tuba**: ile metrów daje pierwsze Przesycenie i czy bez niego premię ma tylko mag? Obrazek od razu zaznacza 8 pól wokół niego.
+     Przyjęte: bez Przesycenia tylko mag.
+276. **Igły Zgorszenia, Błyskawica i Wiązka Błyskawic**: jaki mają zasięg? Podporządkowanie: czy cel musi stać obok maga, jak na
+     obrazku? Przyjęte: rozstrzyga MG.
+277. **Wodrak**: tekst mówi o 3 polach i dwóch strefach, a obrazek pokazuje 4 pola od maga i pola podpisane P1 i P2. Czy P1 to druga
+     strefa, czy pole z Przesycenia? Przyjęte: rozstrzyga MG.
+278. **Lekkość**: który z trzech obrazków jest właściwy? Przyjęte: bez obszaru na mapie.
