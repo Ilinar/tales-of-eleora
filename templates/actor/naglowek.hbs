@@ -13,10 +13,8 @@
       <div class="statystyka"><label>{{localize "EL.Pancerz.nazwa"}} / {{localize "EL.Odpornosc"}}</label><span class="duza">{{s.pancerz.wartosc}} / {{s.odpornosc.wartosc}}</span></div>
       <div class="statystyka akcje">
         <label>{{localize "EL.Akcje.tura"}}</label>
-        <span class="duza"><span class="{{akcjeKlasa}}" data-tooltip="EL.Akcje.akcje">A {{s.akcje.wartosc}}</span> · <span class="{{reakcjeKlasa}}" data-tooltip="EL.Akcje.reakcje">R {{s.reakcje.wartosc}}</span></span>
+        <span class="duza"><a class="licznik-akcji {{akcjeKlasa}}" data-action="akcja" data-akcja="uzyjAkcji" data-tooltip="EL.Akcje.licznikA">A {{s.akcje.wartosc}}</a> · <a class="licznik-akcji {{reakcjeKlasa}}" data-action="akcja" data-akcja="uzyjReakcji" data-tooltip="EL.Akcje.licznikR">R {{s.reakcje.wartosc}}</a></span>
         <span class="male">
-          <a data-action="akcja" data-akcja="uzyjAkcji" data-tooltip="EL.Akcje.uzyjAkcji"><i class="fa-solid fa-minus"></i>A</a>
-          <a data-action="akcja" data-akcja="uzyjReakcji" data-tooltip="EL.Akcje.uzyjReakcji"><i class="fa-solid fa-minus"></i>R</a>
           <a data-action="akcja" data-akcja="nowaTura" data-tooltip="EL.Akcje.nowaTura"><i class="fa-solid fa-rotate"></i></a>
         </span>
       </div>

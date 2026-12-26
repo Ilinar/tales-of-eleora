@@ -332,7 +332,7 @@ export function wierszeStatystyki(aktor, klucz) {
 }
 
 /**
- * Rzut statystyki z karty. Odskok zużywa Reakcję (śledzi, nie blokuje).
+ * Rzut statystyki z karty. Odskok zużywa Reakcję, a Bieg Akcję (śledzi, nie blokuje).
  * `reakcja` nadpisuje zużycie Reakcji (Wyzwolenie z listy), `podtytul` to klucz tłumaczenia. `ulgi`: czym jest
  * działanie dla efektów „ulga” (Odskok z listy akcji: `{cel: "akcja", nazwa}`); okno dostaje pozycje kosztu, a po rzucie
  * działanie trafia do pamięci walki (które to w walce). `trudnosc`: domyślna Trudność w oknie (Trzecie Oko: Hart 2).
@@ -359,6 +359,7 @@ export async function testStatystyki(aktor, klucz, { szybki = false, reakcja = n
     const { koszt } = kosztZWierszy(wynik.wybor?.wiersze ?? [], "reakcja");
     if (koszt === "reakcja") await aktor.uzyjReakcji();
   }
+  if (wynik && def.akcja) await aktor.uzyjAkcji();
   // Reakcja w pamięci walki (Sowia Strategia, Nadpobudliwość): „reakcja:odskok”, „reakcja:wyzwolenie”.
   if (wynik && (co.length || naReakcje)) await zapiszDzialanie(aktor, co, naReakcje ? [zdarzenieReakcji(reakcjaStatystyki(klucz))] : []);
   return wynik;

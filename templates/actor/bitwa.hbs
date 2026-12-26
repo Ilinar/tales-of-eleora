@@ -168,13 +168,13 @@
         <button type="button" data-action="akcja" data-akcja="inicjatywa" data-tooltip="EL.Inicjatywa.opis"><i class="fa-solid fa-dice-d6"></i></button></div>
       <div class="stat"><label>{{localize "EL.Bieg.nazwa"}}</label>
         <input type="number" name="system.walka.biegMod" value="{{s.walka.biegMod}}" data-tooltip="EL.Bieg.mod">
-        <button type="button" data-action="testStatystyki" data-klucz="bieg" data-tooltip="EL.Bieg.opis"><i class="fa-solid fa-dice-d6"></i></button></div>
+        <span class="akcja-reakcja"><button type="button" class="rzut" data-action="testStatystyki" data-klucz="bieg" data-tooltip="EL.Bieg.opis"><i class="fa-solid fa-dice-d6"></i> <span class="koszt koszt-akcja">A</span></button></span></div>
       <div class="stat {{akcjeKlasa}}"><label>{{localize "EL.Akcje.akcje"}}</label>
         <input type="number" name="system.akcje.wartosc" value="{{s.akcje.wartosc}}">
-        <button type="button" data-action="akcja" data-akcja="uzyjAkcji">{{localize "EL.Akcje.uzyj"}}</button></div>
+        <button type="button" data-action="akcja" data-akcja="uzyjAkcji" data-tooltip="EL.Akcje.licznikA">{{localize "EL.Akcje.uzyj"}}</button></div>
       <div class="stat {{reakcjeKlasa}}"><label>{{localize "EL.Akcje.reakcje"}}</label>
         <input type="number" name="system.reakcje.wartosc" value="{{s.reakcje.wartosc}}">
-        <button type="button" data-action="akcja" data-akcja="uzyjReakcji">{{localize "EL.Akcje.uzyj"}}</button></div>
+        <button type="button" data-action="akcja" data-akcja="uzyjReakcji" data-tooltip="EL.Akcje.licznikR">{{localize "EL.Akcje.uzyj"}}</button></div>
       <div class="przyciski">
         <button type="button" data-action="akcja" data-akcja="nowaTura">{{localize "EL.Akcje.nowaTura"}}</button>
         <button type="button" data-action="akcja" data-akcja="przygotowanie" data-tooltip="EL.Akcje.przygotowanieOpis">{{localize "EL.Akcje.przygotowanie"}}</button>

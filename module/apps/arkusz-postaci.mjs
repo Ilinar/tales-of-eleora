@@ -555,6 +555,15 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
         ArkuszPostaci.#ladowanie.call(this, ev, el, -1);
       });
     }
+    // Liczniki Akcji i Reakcji: lewy klik odejmuje (data-action), prawy dodaje.
+    for (const metoda of ["uzyjAkcji", "uzyjReakcji"]) {
+      for (const el of this.element.querySelectorAll(`[data-akcja='${metoda}']`)) {
+        el.addEventListener("contextmenu", ev => {
+          ev.preventDefault();
+          if (this.isEditable) this.document[metoda](-1);
+        });
+      }
+    }
     // Przeciąganie przedmiotów z karty.
     for (const li of this.element.querySelectorAll("[data-item-id].draggable")) {
       li.setAttribute("draggable", "true");

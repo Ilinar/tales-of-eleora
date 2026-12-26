@@ -241,13 +241,13 @@ export const SPOSOBY_ZDROWIA = {
 
 /**
  * Statystyki z własnym rzutem (karta Roll20: „Wyzwolenie” i Bieg). `grupa` wybiera modyfikator i stany
- * (fizyczne/psychiczne), `reakcja`: rzut zużywa Reakcję. Bieg to test Krzepy z Bieganiem + modyfikator Biegu.
+ * (fizyczne/psychiczne), `reakcja`: rzut zużywa Reakcję, `akcja`: Akcję. Bieg to test Krzepy z Bieganiem + modyfikator Biegu.
  */
 export const STATYSTYKI_TESTU = {
   hart:     { etykieta: "EL.Hart.nazwa",     grupa: "psychiczny" },
   zwinnosc: { etykieta: "EL.Zwinnosc.nazwa", grupa: "fizyczny" },
   odskok:   { etykieta: "EL.Odskok.nazwa",   grupa: "fizyczny", reakcja: true },
-  bieg:     { etykieta: "EL.Bieg.nazwa",     grupa: "fizyczny" }
+  bieg:     { etykieta: "EL.Bieg.nazwa",     grupa: "fizyczny", akcja: true }
 };
 
 /** Umiejętności dodawane do Mocy (lista „Umiejętność dodawana do mocy magicznej” z Roll20). */

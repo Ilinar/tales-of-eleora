@@ -544,8 +544,8 @@
       "akcje": "Akcje",
       "reakcje": "Reakcje",
       "uzyj": "Użyj",
-      "uzyjAkcji": "Użyj Akcji",
-      "uzyjReakcji": "Użyj Reakcji",
+      "licznikA": "Akcje. Lewy klik odejmuje jedną, prawy dodaje.",
+      "licznikR": "Reakcje. Lewy klik odejmuje jedną, prawy dodaje.",
       "nowaTura": "Nowa tura",
       "przygotowanie": "Przygotowanie",
       "przygotowanieOpis": "Zamienia Akcję na Reakcję."
@@ -1279,7 +1279,7 @@
     "Bieg": {
       "nazwa": "Bieg",
       "mod": "Modyfikator Biegu",
-      "opis": "Test Krzepy z Bieganiem + modyfikator Biegu. Shift: bez okna."
+      "opis": "Test Krzepy z Bieganiem + modyfikator Biegu. Zużywa Akcję. Shift: bez okna."
     },
     "Zaslona": {
       "nazwa": "Zasłona",

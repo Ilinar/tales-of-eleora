@@ -55,6 +55,7 @@
 .eleora .szybkie { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
 .eleora .statystyka label { display: block; font-size: 0.75em; text-transform: uppercase; color: var(--el-szary); }
 .eleora .statystyka .duza { display: block; font-size: 1.3em; font-weight: bold; }
+.eleora .licznik-akcji { color: var(--el-akcent); }
 .eleora .statystyka .male { display: block; font-size: 0.75em; color: var(--el-szary); }
 .eleora .statystyka .male a { margin: 0 0.2rem; }
 

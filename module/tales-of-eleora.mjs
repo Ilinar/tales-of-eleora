@@ -15,6 +15,7 @@ import { EleoraActor } from "./documents/actor.mjs";
 import { ArkuszPostaci } from "./apps/arkusz-postaci.mjs";
 import { ArkuszBestii } from "./apps/arkusz-bestii.mjs";
 import { ArkuszPrzedmiotu } from "./apps/arkusz-przedmiotu.mjs";
+import { EleoraToken } from "./documents/token.mjs";
 import { EleoraCombat, licznikiWTrackerze, zarejestrujHookiWalki } from "./walka/walka.mjs";
 import { FORMULY_INICJATYWY, MIEJSCA_INICJATYWY } from "./rules/inicjatywa.mjs";
 import { inicjujSocket } from "./czat/socket.mjs";
@@ -54,6 +55,7 @@ Hooks.once("init", () => {
     modlitwa: ModlitwaData, litania: LitaniaData, emanacja: EmanacjaData, piesn: PiesnData, ciagly: CiaglyData
   };
   CONFIG.Combat.documentClass = EleoraCombat;
+  CONFIG.Token.documentClass = EleoraToken;
   CONFIG.Actor.trackableAttributes = {
     postac: { bar: ["zdrowie"], value: ["heroizm.wartosc", "akcje.wartosc", "reakcje.wartosc"] },
     bn: { bar: ["zdrowie"], value: ["heroizm.wartosc", "akcje.wartosc", "reakcje.wartosc"] },

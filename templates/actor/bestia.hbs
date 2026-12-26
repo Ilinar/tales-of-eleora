@@ -73,8 +73,8 @@
       <div class="statystyka" data-tooltip="EL.Bestia.ruchOpis">
         <label>{{localize "EL.Ruch.nazwa"}}</label>
         <span class="duza">{{s.ruch.wartosc}} m</span>
+        <span class="akcja-reakcja"><button type="button" class="rzut" data-action="testStatystyki" data-klucz="bieg" data-tooltip="EL.Bieg.opis"><i class="fa-solid fa-dice-d6"></i> {{localize "EL.Bieg.nazwa"}} <span class="koszt koszt-akcja">A</span></button></span>
         <span class="male">
-          <a class="rzut" data-action="testStatystyki" data-klucz="bieg" data-tooltip="EL.Bieg.opis"><i class="fa-solid fa-dice-d6"></i> {{localize "EL.Bieg.nazwa"}}</a>
           <input class="mod" type="number" name="system.walka.biegMod" value="{{s.walka.biegMod}}" data-tooltip="EL.Bieg.mod">
         </span>
       </div>
@@ -101,10 +101,8 @@
       </div>
       <div class="statystyka akcje">
         <label>{{localize "EL.Akcje.tura"}}</label>
-        <span class="duza"><span class="{{akcjeKlasa}}" data-tooltip="EL.Akcje.akcje">A {{s.akcje.wartosc}}/{{s.akcje.max}}</span> · <span class="{{reakcjeKlasa}}" data-tooltip="EL.Akcje.reakcje">R {{s.reakcje.wartosc}}/{{s.reakcje.max}}</span></span>
+        <span class="duza"><a class="licznik-akcji {{akcjeKlasa}}" data-action="akcja" data-akcja="uzyjAkcji" data-tooltip="EL.Akcje.licznikA">A {{s.akcje.wartosc}}/{{s.akcje.max}}</a> · <a class="licznik-akcji {{reakcjeKlasa}}" data-action="akcja" data-akcja="uzyjReakcji" data-tooltip="EL.Akcje.licznikR">R {{s.reakcje.wartosc}}/{{s.reakcje.max}}</a></span>
         <span class="male">
-          <a data-action="akcja" data-akcja="uzyjAkcji" data-tooltip="EL.Akcje.uzyjAkcji"><i class="fa-solid fa-minus"></i>A</a>
-          <a data-action="akcja" data-akcja="uzyjReakcji" data-tooltip="EL.Akcje.uzyjReakcji"><i class="fa-solid fa-minus"></i>R</a>
           <a data-action="akcja" data-akcja="nowaTura" data-tooltip="EL.Akcje.nowaTura"><i class="fa-solid fa-rotate"></i></a>
           <a data-action="akcja" data-akcja="inicjatywa" data-tooltip="EL.Inicjatywa.opis"><i class="fa-solid fa-flag-checkered"></i></a>
         </span>

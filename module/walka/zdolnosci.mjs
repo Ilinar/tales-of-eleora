@@ -383,11 +383,8 @@ async function uzyjPozycji(aktor, z, item, { szybki = false, wariant = null } = 
         return wynik;
       }
       break;
-    case "bieg": {
-      const wynik = await testStatystyki(aktor, "bieg", { szybki });
-      if (wynik) await aktor.uzyjAkcji();
-      return wynik;
-    }
+    // Akcję zabiera sam rzut (testStatystyki).
+    case "bieg": return testStatystyki(aktor, "bieg", { szybki });
   }
 
   // Postawa Sowy: wybór typu akcji, który prowokuje Atak Okazyjny (pamięć walki, do twojej następnej tury).
