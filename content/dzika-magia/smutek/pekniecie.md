@@ -17,6 +17,6 @@ Ziemia pęka tworząc Trudny Teren i Powalając przeciwników w obszarze zaklęc
 
 **Przesycenie:** Każde Przesycenie zaklęcia zwiększa obszar jego działania o jeden metr.
 
-*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż po kolei trzy linie po 2 metry: na wprost i na oba skosy. Każda zaczyna się na drugim polu od ciebie, bo pola tuż przy tobie nie należą do obszaru. Ustaw kursor na krawędzi pola, od którego linia ma się zacząć. Kółko myszy z wciśniętym Ctrl obraca linię. Przeciwnicy w obszarze staną się celami. Kliknij przy nich „Nałóż” na tej samej karcie: dostają Powalenie. Trudny Teren rysuje MG na mapie. Strona nie mówi, jaką karę zwiększa Wzmocnienie, więc wpis go pomija. Za każde Przesycenie system wydłuża każdą linię o 1 metr.*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż po kolei trzy linie po 2 metry: na wprost i na oba skosy. Każda zaczyna się na drugim polu od ciebie, bo pola tuż przy tobie nie należą do obszaru. Ustaw kursor na polu tuż przy sobie, bo linia zaczyna się na następnym. Kółko myszy z wciśniętym Ctrl obraca linię. Przeciwnicy w obszarze staną się celami. Kliknij przy nich „Nałóż” na tej samej karcie: dostają Powalenie. Trudny Teren rysuje MG na mapie. Strona nie mówi, jaką karę zwiększa Wzmocnienie, więc wpis go pomija. Za każde Przesycenie system wydłuża każdą linię o 1 metr.*
 
 Źródło: Postać, część „Emanacje”.

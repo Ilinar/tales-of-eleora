@@ -317,7 +317,7 @@ export async function polozObszar(aktor, { rodzaj, nazwa = "", zrodlo = "", nakl
   if (!zeton) {
     ui.notifications.info(ileCzesci > 1 ? F("EL.Obszar.Zaklecie.ileCzesci", { ile: ileCzesci }) : L("EL.Obszar.jakKlasc"));
     // Kształt z pól kratki obraca system co 45° (Foundry umie tylko co 90°): nowe pola wokół tego samego punktu.
-    const polami = zPol(cfg.ksztalt, siatka), krok = krokObrotu(cfg.ksztalt);
+    const polami = ksztalt.type === "grid", krok = krokObrotu(cfg.ksztalt);
     const kierunki = new Map();
     const podglad = await canvas.regions.placeRegion(dokument, {
       create: false, allowRotation: Z_KIERUNKIEM.includes(cfg.ksztalt) && !(polami && !krok),
@@ -325,7 +325,8 @@ export async function polozObszar(aktor, { rodzaj, nazwa = "", zrodlo = "", nakl
         if (!polami) return true;
         const kierunek = (kierunki.get(shapeIndex) ?? kierunekZObrotu(dane.rotacja)) + krok * Math.sign(event.delta);
         kierunki.set(shapeIndex, kierunek);
-        shape.updateSource({ offsets: polaNaScenie({ ksztalt: cfg.ksztalt, pola: metryNaPola(dane.metry, siatka), kierunek }, canvas.grid.getOffset(shape.origin)) });
+        shape.updateSource({ offsets: polaNaScenie({ ksztalt: cfg.ksztalt, pola: metryNaPola(dane.metry, siatka), szerokosc: metryNaPola(szerokosc ?? cfg.szerokosc ?? 1, siatka), kierunek },
+          canvas.grid.getOffset(shape.origin)) });
         return false;
       },
       // Cele na żywo: żetony w podglądzie stają się zaznaczone.

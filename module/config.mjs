@@ -487,7 +487,7 @@ export const PREPARATY_RZUCANE = ["pyl", "petarda", "raca"];
  * - `ksztalt`: `kolo` (pole i pola w promieniu `metry`, na kratce kwadrat 3 × 3 przy 1 m), `emanacja` (wokół żetonu
  *   postaci, jedzie razem z nim), `stozek` (od punktu, długość `metry`, kąt `kat`), `linia` (długość `metry`,
  *   szerokość `szerokosc`), `ciecie` (punkt i `metry` po obu jego stronach), `kwadrat` (bok `metry` od punktu w rogu),
- *   `trojzab` i `gwiazda` (3 albo 8 promieni o długości `metry`); na kratce kwadratowej stożek i te cztery to pola
+ *   `trojzab` i `gwiazda` (3 albo 8 promieni o długości `metry`); na kratce kwadratowej stożek, linia i te cztery to pola
  *   z rules/obszary.mjs → polaKsztaltu;
  * - `metry`: promień albo długość w metrach; `metryNaPoziom`: promień według poziomu zdolności (od najwyższego progu);
  * - `strefy`: promienie stref w metrach od środka (Petarda: strefa 1 to samo pole wybuchu, promień 0); obszar ma promień

@@ -18,6 +18,6 @@ Twój Strach materializuje się w postaci lawiny ziemi i głazów zadając wszys
 
 **Przesycenie:** Każde wzmocnienie zwiększa obszar zaklęcia i obrażenia o 1.
 
-*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż przed sobą pas szeroki na 3 pola i długi na 3 metry. Ustaw kursor na krawędzi swojego pola, od której pas ma się zacząć. Kółko myszy z wciśniętym Ctrl go obraca. Postacie w obszarze staną się celami. „Nałóż” na tej samej karcie zadaje im obrażenia. Przesunięcie o 3 pola, zaporę z kamieni i Trudny Teren zaznacza MG. Opis Przesycenia mówi o wzmocnieniu; system przyjmuje, że to Przesycenie, więc 1 obrażenie więcej za każde Przesycenie zadaje MG. Strona nie podaje Wzmocnienia. Za każde Przesycenie system wydłuża pas o 1 metr i poszerza go o jedno pole z każdego boku.*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż przed sobą pas szeroki na 3 pola i długi na 3 metry. Ustaw kursor na swoim polu, bo pas zaczyna się na polu obok. Kółko myszy z wciśniętym Ctrl go obraca. Postacie w obszarze staną się celami. „Nałóż” na tej samej karcie zadaje im obrażenia. Przesunięcie o 3 pola, zaporę z kamieni i Trudny Teren zaznacza MG. Opis Przesycenia mówi o wzmocnieniu; system przyjmuje, że to Przesycenie, więc 1 obrażenie więcej za każde Przesycenie zadaje MG. Strona nie podaje Wzmocnienia. Za każde Przesycenie system wydłuża pas o 1 metr i poszerza go o jedno pole z każdego boku.*
 
 Źródło: Postać, część „Emanacje”.

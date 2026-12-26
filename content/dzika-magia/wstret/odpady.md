@@ -21,6 +21,6 @@ Wystrzeliwujesz 2 odłamki gorących skał – Odpady ranią wszystkich znajduj�
 
 **Podniesienie:** Podniesienie tego zaklęcia powoduje wydłuża długość lotu odłamku o 1 metr
 
-*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż po kolei lot każdego odłamka: 2 linie po 3 metry, a za każde Wzmocnienie 3 linie więcej, każdą w innym kierunku. Ustaw kursor na krawędzi pola, od którego linia ma się zacząć. Kółko myszy z wciśniętym Ctrl obraca linię. Postacie na liniach staną się celami. „Nałóż” na tej samej karcie daje 4 punkty Zatrucia, tyle co jeden odłamek. Kliknij przycisk każdej z nich tyle razy, ile odłamków ją trafiło. Każde kliknięcie przy tej samej postaci nakłada efekt jeszcze raz, a napis przy przycisku pokazuje, ile razy już trafił (prawy klik na napisie cofa ostatnie nałożenie). Za każde Przesycenie system wydłuża każdą linię o 1 metr.*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż po kolei lot każdego odłamka: 2 linie po 3 metry, a za każde Wzmocnienie 3 linie więcej, każdą w innym kierunku. Linia zaczyna się na polu obok kursora. Kółko myszy z wciśniętym Ctrl obraca linię. Postacie na liniach staną się celami. „Nałóż” na tej samej karcie daje 4 punkty Zatrucia, tyle co jeden odłamek. Kliknij przycisk każdej z nich tyle razy, ile odłamków ją trafiło. Każde kliknięcie przy tej samej postaci nakłada efekt jeszcze raz, a napis przy przycisku pokazuje, ile razy już trafił (prawy klik na napisie cofa ostatnie nałożenie). Za każde Przesycenie system wydłuża każdą linię o 1 metr.*
 
 Źródło: Postać, część „Emanacje”.

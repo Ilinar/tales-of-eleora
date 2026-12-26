@@ -73,13 +73,13 @@ async function wyladuj(nazwa, emocje, przesycenia) {
   return m;
 }
 /** Klik na polu po obrocie kółkiem z wciśniętym Ctrl (`ruchy` × 45°). */
-async function klikObrocony(p, x, y, ruchy, klawisz = "Control") {
+async function klikObrocony(p, x, y, ruchy) {
   await p.evaluate(() => canvas.pan({ x: 800, y: 500, scale: 0.6 })); await czekaj(800);
   const xy = await p.evaluate(([x, y]) => canvas.clientCoordinatesFromCanvas(canvas.grid.getCenterPoint({ i: y, j: x })), [x, y]);
   await p.mouse.move(xy.x - 30, xy.y - 30); await p.mouse.move(xy.x, xy.y, { steps: 5 }); await czekaj(300);
-  await p.keyboard.down(klawisz);
+  await p.keyboard.down("Control");
   for (let i = 0; i < ruchy; i++) { await p.mouse.wheel(0, 100); await czekaj(200); }
-  await p.keyboard.up(klawisz); await czekaj(200);
+  await p.keyboard.up("Control"); await czekaj(200);
   await p.mouse.click(xy.x, xy.y); await czekaj(900);
 }
 /** „Połóż obszar” na karcie i okienko rozmiaru; `klik` kładzie obszar myszą (aura jej nie potrzebuje). */
@@ -120,14 +120,14 @@ await krok("Popiół z 1 Przesyceniem: koło o promieniu 4 m", async () => {
 await krok("Żar z 1 Przesyceniem: pas 3 m długi i 5 m szeroki", async () => {
   await odNowa();
   const m = await wyladuj("Żar", { gniew: 1, smutek: 1 }, 1);
-  // Kursor na lewej krawędzi pola 5, 5: pas zaczyna się równo od tego pola.
-  const o = await poloz(m.id, () => klikPole(gr, 4.5, 5));
+  // Kursor na polu 4, 5: pas zaczyna się na polu obok.
+  const o = await poloz(m.id, () => klikPole(gr, 4, 5));
   R.ok("3 pola w głąb i 5 na szerokość", samePola(o, prostokat(5, 3, 7, 7)), o);
   await gr.screenshot({ path: OUT + "295-zar.png" }).catch(() => {});
   await czysc();
   const ukos = await wyladuj("Żar", { gniew: 1, smutek: 1 }, 0);
-  const u = await poloz(ukos.id, () => klikObrocony(gr, 4.5, 4.5, 3, "Shift"));
-  R.info("Żar na ukos (kursor na rogu pola 5, 5): " + JSON.stringify(u?.pola));
+  const u = await poloz(ukos.id, () => klikObrocony(gr, 4, 4, 1));
+  R.ok("na ukos 6 pól, jak na obrazku na stronie", samePola(u, ["5,4", "4,5", "5,5", "6,5", "5,6", "6,6"]), u);
   await gr.screenshot({ path: OUT + "295-zar-ukos.png" }).catch(() => {});
 });
 
@@ -188,7 +188,7 @@ await krok("Żar przy „System nakłada sam”: Podpalenie czeka na „Nałóż
   await odNowa("samo"); await cel(gr);
   const pali = () => mg.evaluate(n => canvas.tokens.placeables.find(t => t.name === n).actor.stany?.podpalenie ?? 0, WROG);
   const m = await wyladuj("Żar", { gniew: 1, smutek: 1 }, 0);
-  await poloz(m.id, () => klikPole(gr, 4.5, 5));
+  await poloz(m.id, () => klikPole(gr, 4, 5));
   R.ok("postać na pasie ma „Nałóż”", await maPrzyciski(gr, m.id, "Nałóż", WROG), await ramki(gr, m.id));
   await czekaj(2500);
   R.ok("stojąca postać nie dostaje Podpalenia sama", await pali() === 0, await pali());

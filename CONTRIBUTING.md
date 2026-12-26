@@ -445,7 +445,8 @@ Pola (w nawiasach `{ }` albo wcięte pod `obszar:`):
   rzucającego). Pomiń, gdy działa na wszystkich. Wpisz je zawsze, gdy zaklęcie pomaga albo szkodzi tylko części postaci,
   bo inaczej „System nakłada sam” da efekt wszystkim. Kto jest sojusznikiem, mówi nastawienie żetonu.
 
-Linia nie dłuższa i nie szersza niż jedno pole kładzie się na siatce kwadratowej jako jedna cała kratka.
+Linia nie dłuższa i nie szersza niż jedno pole kładzie się na siatce kwadratowej jako jedna cała kratka pod kursorem. Dłuższa
+albo szersza zaczyna się na polu obok kursora i ma 8 kierunków.
 
 ```yaml
 obszar: { ksztalt: linia, metry: 3, zaWzmocnienie: 3, szerokosc: 5 }   # Fala: pas 5 m na 3 m, +3 m za Wzmocnienie

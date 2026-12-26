@@ -7,8 +7,8 @@
  * na jedno pole (metryNaPoleSceny), rozmiar pola w pikselach i kształt żetonu 1 × 1 dla podstawy koła (Foundry:
  * CONST.TOKEN_SHAPES). Kształty mają `gridBased: true`, więc na kratce kwadratowej z jednakowymi skosami koło o promieniu
  * 1 m wokół pola to kwadrat 3 × 3 pola (pole i sąsiednie), tak jak liczy zasady (po skosie tak samo jak prosto).
- * Stożek i kształty zaklęć z obrazków na stronie zasad (Cięcie, Trójząb…) to na kratce kwadratowej lista pól (polaKsztaltu,
- * kształt Foundry `grid`).
+ * Stożek, linia i kształty zaklęć z obrazków na stronie zasad (Cięcie, Trójząb…) to na kratce kwadratowej lista pól
+ * (polaKsztaltu, kształt Foundry `grid`): linia Foundry na ukos objęłaby trzy razy więcej pól niż na obrazku.
  */
 import { OBSZARY } from "../config.mjs";
 import { premieStatystyk } from "./atuty.mjs";
@@ -80,7 +80,7 @@ export function czasObszaru(rodzaj, { efekty = [], pule = {} } = {}) {
 /* ---------- Kształty z pól (kratka kwadratowa) ---------- */
 
 /** Kształty, które na kratce kwadratowej są listą pól od punktu zaczepienia. */
-export const KSZTALTY_Z_POL = ["stozek", "ciecie", "kwadrat", "trojzab", "gwiazda"];
+export const KSZTALTY_Z_POL = ["stozek", "linia", "ciecie", "kwadrat", "trojzab", "gwiazda"];
 /** Najdłuższy bok albo promień kształtu z pól: razem najwyżej MAKS_POL pól w obszarze (także z prośby gracza do MG). */
 const MAKS_BOK = 50;
 export const MAKS_POL = MAKS_BOK * MAKS_BOK;
@@ -102,14 +102,17 @@ export const krokObrotu = ksztalt => (ksztalt === "kwadrat" ? 2 : ksztalt === "g
 /**
  * Pola kształtu jako przesunięcia od punktu zaczepienia P = {i: 0, j: 0} (i: wiersz, j: kolumna, jak w Foundry):
  * - `stozek` prosto: kolejne rzędy szerokie na 1, 3, 5… pól; na ukos: kwadrat N × N, który dotyka P rogiem; bez P;
+ * - `linia`: N pól w głąb i `szerokosc` pól w poprzek (parzysta: o pole więcej po jednej stronie); na ukos schodkowy pas:
+ *   pola w odległości od 1 do N od P, najwyżej pół szerokości od przekątnej; bez P;
  * - `ciecie`: P i N pól po obu jego stronach, prosto albo na ukos;
  * - `kwadrat`: N × N z P w rogu;
  * - `trojzab`: trzy promienie po N pól, środkowy i oba sąsiednie kierunki; bez P;
  * - `gwiazda`: osiem promieni po N pól; bez P.
- * @param {{ksztalt: string, pola: number, kierunek?: number}} o  `pola`: N; `kierunek`: 0–7 (KIERUNKI)
+ * @param {{ksztalt: string, pola: number, kierunek?: number, szerokosc?: number}} o  `pola`: N; `kierunek`: 0–7
+ *   (KIERUNKI); `szerokosc`: szerokość linii w polach
  * @returns {{i: number, j: number}[]}  bez powtórzeń; pusta lista dla innego kształtu
  */
-export function polaKsztaltu({ ksztalt, pola, kierunek = 0 }) {
+export function polaKsztaltu({ ksztalt, pola, kierunek = 0, szerokosc = 1 }) {
   const ile = Math.min(MAKS_BOK, Math.max(ksztalt === "ciecie" ? 0 : 1, Math.round(n(pola))));
   const k = numerKierunku(kierunek);
   const [di, dj] = KIERUNKI[k];
@@ -124,6 +127,16 @@ export function polaKsztaltu({ ksztalt, pola, kierunek = 0 }) {
       if (k % 2) return odRogu(k, 1);
       return Array.from({ length: ile }, (_, x) => x + 1).flatMap(rzad =>
         Array.from({ length: 2 * rzad - 1 }, (_, x) => x - rzad + 1).map(bok => ({ i: di ? di * rzad : bok, j: dj ? dj * rzad : bok })));
+    case "linia": {
+      const wPoprzek = Math.min(MAKS_BOK, Math.max(1, Math.round(n(szerokosc))));
+      const boki = Array.from({ length: wPoprzek }, (_, x) => x - Math.floor((wPoprzek - 1) / 2));
+      // Na ukos: `a` pól wzdłuż wierszy i `a + bok` wzdłuż kolumn; większa z tych liczb to odległość od P.
+      return Array.from({ length: ile }, (_, x) => x + 1).flatMap(rzad => boki.map(bok => {
+        if (!(k % 2)) return { i: di ? di * rzad : bok, j: dj ? dj * rzad : bok };
+        const a = rzad - Math.max(0, bok);
+        return { i: di * a || 0, j: dj * (a + bok) || 0 };
+      }));
+    }
     case "ciecie": return [...promien((k + 4) % 8).reverse(), { i: 0, j: 0 }, ...promien(k)];
     case "kwadrat": return odRogu(k, 0);
     case "trojzab": return [(k + 7) % 8, k, (k + 1) % 8].flatMap(promien);
@@ -141,6 +154,10 @@ export const metryNaPola = (metry, siatka = {}) => Math.round(n(metry) / (n(siat
 /** Czy kształt na tej siatce jest listą pól. */
 export const zPol = (ksztalt, siatka = {}) => siatka.typ === SIATKA_KWADRATOWA && KSZTALTY_Z_POL.includes(ksztalt);
 
+/** Linia, która na kratce kwadratowej mieści się w jednym polu (Deszcz, Wiązka 1 m): samo pole pod kursorem, bez obrotu. */
+export const jednoPole = ({ ksztalt, metry, szerokosc = 1 }, siatka = {}) => ksztalt === "linia" && siatka.typ === SIATKA_KWADRATOWA
+  && Math.max(n(metry), n(szerokosc)) <= (n(siatka.metryNaPole) || 1);
+
 /** Metry na piksele sceny (promień, długość kształtu). */
 export const naPiksele = (metry, siatka = {}) => n(metry) / (n(siatka.metryNaPole) || 1) * (n(siatka.rozmiar) || 100);
 
@@ -150,7 +167,7 @@ export const naPiksele = (metry, siatka = {}) => n(metry) / (n(siatka.metryNaPol
  * - `emanacja`: wokół żetonu `zeton` ({x, y, width, height, shape} w pikselach i polach, jak dokument żetonu);
  * - `stozek`: od punktu (x, y) w kierunku `rotacja` (stopnie, 0 = w prawo), długość w metrach, kąt `kat`;
  * - `linia`: od punktu (x, y), długość w metrach, szerokość `szerokosc` w metrach. Linia mieszcząca się w jednym polu
- *   kratki (Deszcz: 1 × 1 m) to samo to pole: początek linii Foundry przyciąga co pół pola, więc leżałaby między polami;
+ *   kratki (Deszcz: 1 × 1 m) to samo pole z punktem (x, y);
  * - KSZTALTY_Z_POL na kratce kwadratowej: lista pól wokół pola z punktem (x, y), obrót co 45°. Na heksach i bez siatki
  *   stożek jest stożkiem Foundry, `kwadrat` prostokątem, `ciecie` linią o długości obu ramion i pola środka, a `trojzab`
  *   i `gwiazda` środkową linią (resztę promieni dokłada promienieZLinii po położeniu).
@@ -161,9 +178,14 @@ export const naPiksele = (metry, siatka = {}) => n(metry) / (n(siatka.metryNaPol
 export function ksztaltObszaru({ ksztalt, metry, kat = 90, szerokosc = 1, rotacja = 0 }, siatka = {}, { x = 0, y = 0, zeton = null } = {}) {
   const rozmiar = n(siatka.rozmiar) || 100;
   const promien = naPiksele(metry, siatka);
+  if (jednoPole({ ksztalt, metry, szerokosc }, siatka)) {
+    return { type: "emanation", base: { type: "token", x: Math.round(x - rozmiar / 2), y: Math.round(y - rozmiar / 2), width: 1, height: 1,
+      shape: n(siatka.ksztaltPola) }, radius: 0, gridBased: true };
+  }
   if (zPol(ksztalt, siatka)) {
     const pole = { i: Math.floor(y / rozmiar), j: Math.floor(x / rozmiar) };
-    return { type: "grid", offsets: polaNaScenie({ ksztalt, pola: metryNaPola(metry, siatka), kierunek: kierunekZObrotu(rotacja) }, pole),
+    return { type: "grid", offsets: polaNaScenie({ ksztalt, pola: metryNaPola(metry, siatka), szerokosc: metryNaPola(szerokosc, siatka),
+      kierunek: kierunekZObrotu(rotacja) }, pole),
       origin: { x: (pole.j + 0.5) * rozmiar, y: (pole.i + 0.5) * rozmiar } };
   }
   switch (ksztalt) {
@@ -181,10 +203,6 @@ export function ksztaltObszaru({ ksztalt, metry, kat = 90, szerokosc = 1, rotacj
     case "trojzab": case "gwiazda":
       return { type: "line", x, y, length: Math.max(1, promien), width: rozmiar, rotation: n(rotacja), gridBased: true };
     case "linia":
-      if (siatka.typ === SIATKA_KWADRATOWA && promien <= rozmiar && naPiksele(szerokosc, siatka) <= rozmiar) {
-        return { type: "emanation", base: { type: "token", x: Math.round(x - rozmiar / 2), y: Math.round(y - rozmiar / 2), width: 1, height: 1,
-          shape: n(siatka.ksztaltPola) }, radius: 0, gridBased: true };
-      }
       return { type: "line", x, y, length: Math.max(1, promien), width: Math.max(1, naPiksele(szerokosc, siatka)), rotation: n(rotacja), gridBased: true };
     default:
       // Koło: emanacja wokół jednego pola, żeby środkiem było pole, a nie róg kratki.

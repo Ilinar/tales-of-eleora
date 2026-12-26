@@ -26,6 +26,6 @@ Twoja niechęć materializuje się w formie rozżarzonych kawałków bazaltu –
 
 **Przesycenie:** Każde przesycenie zwiększa zasięg zaklęcia o 1 metr.
 
-*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż przed sobą pas szeroki na 3 pola i długi na 2 metry. Ustaw kursor na krawędzi swojego pola, od której pas ma się zacząć. Kółko myszy z wciśniętym Ctrl go obraca. Gdy żeton pierwszy raz porusza się w tym obszarze albo do niego wchodzi, czat pokazuje kartę z przyciskiem „Nałóż”: postać dostaje 2 poziomy Podpalenia. Każda postać dostaje tę kartę raz. Przy kolejnych ruchach w obszarze Podpalenie dodaje MG z HUD żetonu. Dłuższego czasu działania ze Wzmocnień pilnuje MG. Za każde Przesycenie system wydłuża pas o 1 metr i poszerza go o jedno pole z każdego boku.*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż przed sobą pas szeroki na 3 pola i długi na 2 metry. Ustaw kursor na swoim polu, bo pas zaczyna się na polu obok. Kółko myszy z wciśniętym Ctrl go obraca. Gdy żeton pierwszy raz porusza się w tym obszarze albo do niego wchodzi, czat pokazuje kartę z przyciskiem „Nałóż”: postać dostaje 2 poziomy Podpalenia. Każda postać dostaje tę kartę raz. Przy kolejnych ruchach w obszarze Podpalenie dodaje MG z HUD żetonu. Dłuższego czasu działania ze Wzmocnień pilnuje MG. Za każde Przesycenie system wydłuża pas o 1 metr i poszerza go o jedno pole z każdego boku.*
 
 Źródło: Postać, część „Emanacje”.

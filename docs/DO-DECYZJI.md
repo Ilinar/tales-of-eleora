@@ -48,9 +48,10 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Małe różnice między systemem a obrazkiem.** Kurz i Zgniecenie z Przesyceniem mają w systemie zwykły stożek (na obrazku
   dalszy rząd ma o 2 pola mniej). Grzęzawisko Osłabienia ma w pierwszym rzędzie 5 pól, a nie 3. Bagno Zatracenia to koło wokół
   maga, bo tak mówi tekst, z rozmiarem 5 na 5 pól z obrazka. Zmiana: pole `obszar` w plikach zaklęć.
-- **Pas i linia zaczynają się tam, gdzie wskazuje kursor.** Foundry przyciąga go do środka, krawędzi albo rogu pola, więc
-  opisy każą ustawić kursor na krawędzi. Ze środka pola pas obejmuje połówki pól na końcach. Inna możliwość: pas z pól kratki,
-  jak Stożek. Zmiana: `KSZTALTY_Z_POL` i `polaKsztaltu` w `module/rules/obszary.mjs`.
+- **Pas i linia to pola kratki, jak Stożek.** Zaczynają się na polu obok kursora i mają 8 kierunków, bo na ukos zwykła
+  linia Foundry obejmuje trzy razy więcej pól niż obrazek na stronie. Linii pod innym kątem (np. do celu 3 pola w bok
+  i 1 w górę) położyć się nie da. Inna możliwość: dowolny kąt, ale z nadmiarem pól. Dotyczy to też Wiązki, Fali, Ściany
+  i Języka Płomieni. Zmiana: `KSZTALTY_Z_POL` i `polaKsztaltu` w `module/rules/obszary.mjs`.
 - **Ulubiony Kształt i Intuicyjna Przemiana** (Brązowi Magowie) obniżają Trudność słowa, a nie jego poziom, bo strona
   mówi o Trudności. Koszt Wzmocnienia zostaje więc bez zmian. Inna możliwość: niższy poziom słowa, czyli też tańsze
   Wzmocnienia. Zmiana: `content/archetypy/mag/brazowi-magowie.md`.

@@ -97,15 +97,16 @@ test("kształt emanacji wokół żetonu: podstawa z położenia i rozmiaru żeto
 test("kształt stożka i linii: długość z metrów, kąt, szerokość, kierunek", () => {
   assert.deepEqual(ksztaltObszaru({ ksztalt: "stozek", metry: 3, kat: 90, rotacja: 45 }, bezSiatki, { x: 10, y: 20 }),
     { type: "cone", x: 10, y: 20, radius: 300, angle: 90, rotation: 45, curvature: "round", gridBased: true });
-  assert.deepEqual(ksztaltObszaru({ ksztalt: "linia", metry: 4, szerokosc: 1 }, kratka, { x: 0, y: 0 }),
+  assert.deepEqual(ksztaltObszaru({ ksztalt: "linia", metry: 4, szerokosc: 1 }, bezSiatki, { x: 0, y: 0 }),
     { type: "line", x: 0, y: 0, length: 400, width: 100, rotation: 0, gridBased: true });
-  // Linia w jednym polu kratki (Deszcz) to samo pole pod kursorem; dłuższa, szersza albo bez siatki zostaje linią.
+  // Linia w jednym polu kratki (Deszcz) to samo pole pod kursorem; dłuższa albo szersza to pola od następnego, a bez siatki linia Foundry.
   const pole = ksztaltObszaru({ ksztalt: "linia", metry: 1, szerokosc: 1 }, kratka, { x: 850, y: 550 });
   assert.deepEqual(pole, { type: "emanation", base: { type: "token", x: 800, y: 500, width: 1, height: 1, shape: 4 }, radius: 0, gridBased: true });
   assert.equal(ksztaltZProsby(pole).radius, 0);
-  for (const [o, s] of [[{ metry: 2, szerokosc: 1 }, kratka], [{ metry: 1, szerokosc: 3 }, kratka], [{ metry: 1, szerokosc: 1 }, bezSiatki]]) {
-    assert.equal(ksztaltObszaru({ ksztalt: "linia", ...o }, s).type, "line");
-  }
+  assert.equal(ksztaltObszaru({ ksztalt: "linia", metry: 1, szerokosc: 1 }, bezSiatki).type, "line");
+  assert.deepEqual(ksztaltObszaru({ ksztalt: "linia", metry: 2, szerokosc: 1 }, kratka, { x: 850, y: 550 }),
+    { type: "grid", offsets: [{ i: 5, j: 9 }, { i: 5, j: 10 }], origin: { x: 850, y: 550 } });
+  assert.equal(ksztaltObszaru({ ksztalt: "linia", metry: 1, szerokosc: 3 }, kratka).offsets.length, 3);
   // Zerowa długość nie daje pustego kształtu.
   assert.equal(ksztaltObszaru({ ksztalt: "stozek", metry: 0 }, bezSiatki).radius, 1);
   assert.equal(ksztaltObszaru({ ksztalt: "stozek", metry: 0 }, kratka).offsets.length, 1);
@@ -144,6 +145,21 @@ test("pola Stożka: prosto rzędy 1, 3, 5…, na ukos kwadrat od rogu; bez punkt
   assert.deepEqual(s(3, 6), ["#####", ".###.", "..#..", "..P.."], "trzeci rząd ma 5 pól");
   // Prosto i na ukos tyle samo pól.
   for (const pola of [1, 2, 4, 6]) for (let k = 0; k < 8; k++) assert.equal(polaKsztaltu({ ksztalt: "stozek", pola, kierunek: k }).length, pola * pola);
+});
+
+test("pola linii i pasa: prosto prostokąt, na ukos schodkowy pas z obrazków na stronie; bez punktu zaczepienia", () => {
+  const l = (pola, szerokosc, kierunek) => rysunek({ ksztalt: "linia", pola, szerokosc, kierunek });
+  assert.deepEqual(l(3, 1, 0), ["P###"]);
+  assert.deepEqual(l(3, 1, 7), ["...#", "..#.", ".#..", "P..."], "Lanca Gniewu na ukos: same pola po skosie");
+  assert.deepEqual(l(2, 3, 6), ["###", "###", ".P."], "Żar prosto");
+  assert.deepEqual(l(2, 3, 7), [".##", "###", "P#."], "Żar na ukos: 6 pól, tak jak prosto");
+  assert.deepEqual(l(2, 3, 3), [".#P", "###", "##."]);
+  assert.deepEqual(l(3, 5, 7), ["..###", ".####", "#####", ".P##.", "..#.."], "Żar z 1 Przesyceniem");
+  assert.deepEqual(l(1, 3, 7), ["##", "P#"], "Miażdżąca Fala");
+  assert.deepEqual(l(2, 4, 0), [".##", "P##", ".##", ".##"], "parzysta szerokość: o pole więcej po jednej stronie");
+  for (const [pola, szer] of [[1, 1], [2, 3], [4, 4], [6, 5], [10, 10]]) for (let k = 0; k < 8; k++) {
+    assert.equal(polaKsztaltu({ ksztalt: "linia", pola, szerokosc: szer, kierunek: k }).length, pola * szer, `${pola} × ${szer}, kierunek ${k}`);
+  }
 });
 
 test("pola Cięcia: punkt i N pól po obu stronach, prosto i na ukos", () => {

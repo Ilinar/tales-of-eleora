@@ -111,8 +111,8 @@ await krok("Grzęzawisko: przycisk Połóż obszar, wejście raz na rundę, pocz
   R.info("okno obszaru: " + (await dlg.innerText()).replace(/\s+/g, " ").slice(0, 200));
   await dlg.locator("button[data-action=ok], button.default, footer button").first().click();
   await czekaj(600);
-  // The strip 5 × 5 m from the page picture starts at the left edge of cell 4, 4: cells 4–8 × 2–6.
-  await klikPole(mg, 3.5, 4);
+  // The strip 5 × 5 m from the page picture starts next to the clicked cell 3, 4: cells 4–8 × 2–6.
+  await klikPole(mg, 3, 4);
   await az(async () => (await regiony(mg)).find(r => r.name === "Grzęzawisko Osłabienia"), 6000);
   R.info("czas obszaru z karty: " + (await regiony(mg)).find(r => r.name === "Grzęzawisko Osłabienia")?.flagi?.tury);
   await dlugo("Grzęzawisko Osłabienia");
@@ -232,8 +232,8 @@ await krok("Zbrojny i Gorączka: początek tury obok iluzji i w aurze", async ()
 // ---------- 3.1 Żar: raz (first movement only) ----------
 await krok("Żar: karta tylko przy pierwszym ruchu w obszarze", async () => {
   await czysto();
-  // Strip 3 m wide and 2 m long from the left edge of cell 4, 8: cells 4–5 × 7–9.
-  await obszar(MAG, "Żar", { x: 3.5, y: 8 });
+  // Strip 3 m wide and 2 m long next to the clicked cell 3, 8: cells 4–5 × 7–9.
+  await obszar(MAG, "Żar", { x: 3, y: 8 });
   const rz = (await regiony(mg)).find(r => r.name === "Żar");
   R.ok("Żar: pas długi na 2 pola i szeroki na 3, jak na obrazku na stronie", rz?.rodzaj === "zaklecieLinia" && eq1(rz.pola, [2, 3]), { rodzaj: rz?.rodzaj, pola: rz?.pola });
   R.info("Żar: " + JSON.stringify(rz?.flagi?.skutki));

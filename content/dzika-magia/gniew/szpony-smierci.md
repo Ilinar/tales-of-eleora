@@ -24,6 +24,6 @@ Szpony Śmierci rozcinają wszystkie postaci w obszarze zadając im 5 obrażenia
 
 **Przesycenie:** Każde przesycenie zwiększa zasięg szponów o 2 metry.
 
-*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż po kolei trzy linie po 2 metry: na wprost i na oba skosy. Każda zaczyna się na drugim polu od ciebie, bo pola tuż przy tobie nie należą do obszaru. Ustaw kursor na krawędzi pola, od którego linia ma się zacząć. Kółko myszy z wciśniętym Ctrl obraca linię. Postacie w obszarze staną się celami. Kliknij przy nich „Nałóż” na tej samej karcie: dostają obrażenia i 3 znaczniki Odsłonięcia, a pole „Ile razy” ma liczbę Wzmocnień. Strona nie podaje typu obrażeń, więc wpis zadaje Fizyczne. Za każde Przesycenie system wydłuża każdą linię o 2 metry.*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż po kolei trzy linie po 2 metry: na wprost i na oba skosy. Każda zaczyna się na drugim polu od ciebie, bo pola tuż przy tobie nie należą do obszaru. Ustaw kursor na polu tuż przy sobie, bo linia zaczyna się na następnym. Kółko myszy z wciśniętym Ctrl obraca linię. Postacie w obszarze staną się celami. Kliknij przy nich „Nałóż” na tej samej karcie: dostają obrażenia i 3 znaczniki Odsłonięcia, a pole „Ile razy” ma liczbę Wzmocnień. Strona nie podaje typu obrażeń, więc wpis zadaje Fizyczne. Za każde Przesycenie system wydłuża każdą linię o 2 metry.*
 
 Źródło: Postać, część „Emanacje”.

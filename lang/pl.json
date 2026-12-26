@@ -2078,7 +2078,7 @@
       "poleZ": "Pole {nr} z {ile}.",
       "ponownieTytul": "Obszar już leży na mapie",
       "ponownieTresc": "Obszar z tej karty już położono. Położyć drugi? Przy Petardzie powstanie druga karta wybuchu.",
-      "jakKlasc": "Przesuń obszar myszą i kliknij lewym przyciskiem, żeby go położyć. Prawy przycisk anuluje. Kółko myszy z wciśniętym Ctrl obraca stożek, linię i inne kształty, które mają kierunek. Z klawiszem Shift linia i pas obracają się szybciej.",
+      "jakKlasc": "Przesuń obszar myszą i kliknij lewym przyciskiem, żeby go położyć. Prawy przycisk anuluje. Kółko myszy z wciśniętym Ctrl obraca stożek, linię i inne kształty, które mają kierunek.",
       "bok": "Bok (m)",
       "ramie": "Długość po każdej stronie środkowego pola (m)",
       "promien": "Promień (m)",

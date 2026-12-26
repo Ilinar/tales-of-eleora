@@ -20,6 +20,6 @@ Ziemia przed tobą zapada się tworząc Mogiłę do której wpadają znajdujące
 
 **Przesycenie:** Każde Przesycenie zaklęcia zwiększa obszar jego działania o jeden metr.
 
-*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż przed sobą linię długą na 3 metry. Ustaw kursor na krawędzi swojego pola, od której linia ma się zacząć. Kółko myszy z wciśniętym Ctrl ją obraca. Postacie w obszarze staną się celami. Kliknij przy nich „Nałóż” na tej samej karcie: dostają obrażenia Ogłuszające (na karcie: Obuchowe), a pole „Ile razy” ma liczbę Wzmocnień. Aby wyjść, postać zdaje test Wspinaczki o Trudności 1 i 1 więcej za każde Wzmocnienie; pilnuje tego MG. Za każde Przesycenie system wydłuża linię o 1 metr i poszerza ją o jedno pole z każdego boku.*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż przed sobą linię długą na 3 metry. Ustaw kursor na swoim polu, bo linia zaczyna się na polu obok. Kółko myszy z wciśniętym Ctrl ją obraca. Postacie w obszarze staną się celami. Kliknij przy nich „Nałóż” na tej samej karcie: dostają obrażenia Ogłuszające (na karcie: Obuchowe), a pole „Ile razy” ma liczbę Wzmocnień. Aby wyjść, postać zdaje test Wspinaczki o Trudności 1 i 1 więcej za każde Wzmocnienie; pilnuje tego MG. Za każde Przesycenie system wydłuża linię o 1 metr i poszerza ją o jedno pole z każdego boku.*
 
 Źródło: Postać, część „Emanacje”.

@@ -15,6 +15,6 @@ Rzeka Ognia zadaje 8 Obrażenia Fizycznych wszystkim w zasięgu. Emanacja Rzeki 
 
 **Przesycenie:** Każde wzmocnienie zwiększa o zasięg Rzeki Ognia o 3 metry.
 
-*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż pas szeroki na 5 pól i długi na 6 metrów przed sobą, a postacie w nim staną się celami. Ustaw kursor na krawędzi swojego pola, od której pas ma się zacząć. Kółko myszy z wciśniętym Ctrl obraca pas. Kliknij przy nich „Nałóż” na tej samej karcie: dostają obrażenia. Za każde Przesycenie system wydłuża pas o 3 metry.*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż pas szeroki na 5 pól i długi na 6 metrów przed sobą, a postacie w nim staną się celami. Ustaw kursor na swoim polu, bo pas zaczyna się na polu obok. Kółko myszy z wciśniętym Ctrl obraca pas. Kliknij przy nich „Nałóż” na tej samej karcie: dostają obrażenia. Za każde Przesycenie system wydłuża pas o 3 metry.*
 
 Źródło: Postać, część „Emanacje”.

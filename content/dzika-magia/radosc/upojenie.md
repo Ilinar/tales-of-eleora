@@ -18,6 +18,6 @@ Postacie w obszarze zaklęcia wpadają w Szał i mogą wykonać jedną dodatkow�
 
 **Przesycenie:** Każde wzmocnienie zaklęcia zwiększa obszar zaklęcia o 1 metr.
 
-*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż przed sobą pas szeroki na 3 pola i długi na 3 metry. Ustaw kursor na krawędzi swojego pola, od której pas ma się zacząć. Kółko myszy z wciśniętym Ctrl go obraca. Postacie w obszarze staną się celami. Kliknij przy nich „Nałóż” na tej samej karcie: wpadają w Szał i mają jedną Akcję więcej w turze. Trudność Wyzwolenia to 6, a każdy sukces nieudanego testu obniża ją o 1; pilnuje jej MG. Po udanym Wyzwoleniu usuń efekt i Szał z karty celu. Za każde Przesycenie system wydłuża pas o 1 metr i poszerza go o jedno pole z każdego boku.*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż przed sobą pas szeroki na 3 pola i długi na 3 metry. Ustaw kursor na swoim polu, bo pas zaczyna się na polu obok. Kółko myszy z wciśniętym Ctrl go obraca. Postacie w obszarze staną się celami. Kliknij przy nich „Nałóż” na tej samej karcie: wpadają w Szał i mają jedną Akcję więcej w turze. Trudność Wyzwolenia to 6, a każdy sukces nieudanego testu obniża ją o 1; pilnuje jej MG. Po udanym Wyzwoleniu usuń efekt i Szał z karty celu. Za każde Przesycenie system wydłuża pas o 1 metr i poszerza go o jedno pole z każdego boku.*
 
 Źródło: Postać, część „Emanacje”.
