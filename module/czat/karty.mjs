@@ -119,7 +119,8 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
   // Jedno Kłucie: gdy penetracja zdejmuje cały Pancerz celu, Przebicia liczą się podwójnie.
   const podwojne = !!e.podwojnePrzebicia && wspolne.pancerz <= wspolne.penetracja;
   // Rzut preparatem: Przebicia zadają obrażenia tylko przy Podpaleniu (rules/rzut.mjs → bronRzutu).
-  const przebicieObrazen = e.odrzucenie || (e.rzut && !e.rzut.przebicia) ? 0 : r.przebicie * (podwojne ? 2 : 1);
+  // Schwytanie, Powalenie i Oślepienie z Brudnych Sztuczek: stan zamiast obrażeń z Przebić.
+  const przebicieObrazen = e.odrzucenie || e.przebiciaBezObrazen || (e.rzut && !e.rzut.przebicia) ? 0 : r.przebicie * (podwojne ? 2 : 1);
   // Premia za pierwsze trafienie w walce (Rzemiosło: Miecznik): tylko pierwszy cel karty, któremu zadano obrażenia.
   const nrCelu = karta.atak.cele.indexOf(cel);
   const pierwszy = (e.premiaPierwszego ?? 0) > 0 && (karta.atak.pierwszyCel ?? nrCelu) === nrCelu ? e.premiaPierwszego : 0;

@@ -316,6 +316,10 @@
       "zamach": "Zamach",
       "zamachOpis": "Reakcja broni Zamach: następny atak obejmuje kilka celów (zaznacz ich żetony). Zeruje się po ataku i z nową turą.",
       "opisZamachu": "do {ile} celów",
+      "unieruchomienie": "Unieruchomienie",
+      "unieruchomienieOpis": "Reakcja broni Unieruchomienie: po trafieniu następny atak ma przycisk Unieruchomienia, a jego Siła to Przebicia. Znika po ataku i z nową turą.",
+      "opisUnieruchomienia": "po trafieniu Unieruchomienie, Siła równa Przebiciom",
+      "unieruchomienieGotowe": "Następny atak w tej turze Unieruchamia. Po trafieniu kliknij „Nałóż: Unieruchomienie” na karcie ataku.",
       "opisDrugiegoCelu": "drugi cel +{ile} obrażeń",
       "opisCelowaniaPoTrafieniu": "bez obrażeń broni: obrażenia z Przebić i premii, a trafienie daje Celowanie +1",
       "opisJednegoKlucia": "bez obrażeń broni; gdy atak omija cały Pancerz, Przebicia liczą się podwójnie",
@@ -936,6 +940,25 @@
       "nazwa": "Zwinność",
       "opis": "Zwinność = Siła + Zręczność + bonusy. Rzut z Modyfikatorem Fizycznym. Shift: bez okna."
     },
+    "BrudnaSztuczka": {
+      "pole": "Brudna Sztuczka",
+      "poleOpis": "Efekt przygotowany reakcją Brudne Sztuczki. Dotyczy następnego ataku bez broni; znika po nim i z nową turą.",
+      "pytanie": "Co ma dać twój następny atak bez broni zamiast obrażeń z Przebić?",
+      "gotowa": "Przygotowany efekt: {nazwa}. Okno następnego ataku bez broni w tej turze ma go już zaznaczonego.",
+      "odepchniecie": { "nazwa": "Odepchnięcie", "wiersz": "Brudna Sztuczka: Odepchnięcie", "opis": "cel przesuwa się o 1 metr za każde Przebicie" },
+      "schwytanie": { "nazwa": "Schwytanie", "wiersz": "Brudna Sztuczka: Schwytanie", "opis": "Unieruchomienie, Siła równa Przebiciom",
+        "opisPelne": "Unieruchomienie, Siła równa Przebiciom, i pełne obrażenia" },
+      "powalenie": { "nazwa": "Powalenie", "wiersz": "Brudna Sztuczka: Powalenie", "opis": "cel jest Powalony" },
+      "oslepienie": { "nazwa": "Oślepienie", "wiersz": "Brudna Sztuczka: Oślepienie", "opis": "cel jest Oślepiony na jedną turę" }
+    },
+    "FalujacaZaslona": {
+      "podtytul": "Test Występów: 1 punkt Obrony za każdy sukces",
+      "uwaga": "Po rzucie kliknij „Nałóż na siebie” na karcie. Obrona rośnie do początku twojej następnej tury, bez zwykłej premii z Zasłony.",
+      "uwagaStara": "Ten atut jest z wcześniejszej wersji i nie ma przycisku „Nałóż na siebie”. Dodaj go jeszcze raz z kompendium albo wpisz sukcesy przy Obronie.",
+      "czat": "{nazwa} używa zdolności {zdolnosc}. Liczy się jak Zasłona.",
+      "pole": "Falująca Zasłona",
+      "poleOpis": "Liczy się jak Zasłona, ale nie daje jej zwykłej premii. Znika na początku twojej następnej tury."
+    },
     "Kontrczarowanie": {
       "podtytul": "Test Magii przeciw Inkantacji przeciwnika",
       "uwaga": "Za każdy sukces przeciwnik dostaje 1 kość kary w swoim teście Magii do końca tej tury (przeciw Własnemu Językowi 1 kość za 2 sukcesy). Po rzucie zaznacz przeciwnika i kliknij „Nałóż” na karcie, zanim on rzuci."
@@ -1437,6 +1460,7 @@
         "magiczneGesty": "Magiczne Gesty",
         "precyzja": "Precyzja (Celowanie i przebicie za Reakcję)", "poteznyAtak": "Potężny Atak (obrażenia za Reakcję)",
         "zamach": "Zamach (następny atak na kilka celów)",
+        "brudneSztuczki": "Brudne Sztuczki (wybór efektu następnego ataku bez broni)",
         "okrzyk": "Okrzyk (wybór z karty postaci)", "uzyciePreparatu": "Preparat (wybór receptury, przycisk „Nałóż”)",
         "pelneCelowanie": "Celowanie (3 znaczniki naraz)", "oznaczenieWszystkich": "Oznaczenie wszystkich wskazanych przeciwników", "szal": "Szał (stan na postaci)", "leczenie": "Leczenie (2 punkty Zdrowia)",
         "brawura": "+1 Kość Brawury",
@@ -1527,6 +1551,7 @@
         "zaslonaWRundzie": "Po Zasłonie w tej rundzie",
         "zaslonaPoAtaku": "Zasłona po Ataku w twojej ostatniej turze",
         "brudneSztuczkiWRundzie": "Po Brudnych Sztuczkach w tej rundzie",
+        "poUnieruchomieniu": "Atak po reakcji Unieruchomienie",
         "pierwszyAtakPoAnalizie": "Pierwszy Atak po Analizie w tej turze",
         "czwartyOkrzyk": "Czwarty Okrzyk w tej turze",
         "premiaNieOddana": "Premia nie jest teraz u innej postaci",
@@ -1576,6 +1601,11 @@
         "koscPancerza": "kość z Pancerza (Średni 2, Ciężki 3)",
         "tarczeZCiezarem": "używane tarcze z Ciężarem",
         "atakTura": "Ataki w tej turze",
+        "reakcjeBojoweRunda": "Reakcje Bojowe w tej rundzie od ostatniego ataku",
+        "szybkiePrzeladowanieTura": "Szybkie Przeładowania w tej turze od ostatniego ataku",
+        "pchniecieTura": "Pchnięcia w tej turze od ostatniego ataku",
+        "precyzjaTura": "Precyzje w tej turze od ostatniego ataku",
+        "wiecejProchu": "użycia Więcej Prochu od ostatniego ataku",
         "atakRunda": "Ataki w tej rundzie",
         "atakWlasnaTura": "Ataki w twojej ostatniej turze",
         "unikRunda": "Uniki w tej rundzie",
@@ -1876,10 +1906,9 @@
         "rozmycie": "Rozmycie: Gra Cieni liczy się jak Przygotowanie",
         "wojskowePrzygotowanie": "Wojskowe Przygotowanie: po Przygotowaniu ruch przeciwnika w zasięgu broni białej daje kartę z Atakiem Okazyjnym",
         "mamCie": "Mam cię!: przy Wojskowym Przygotowaniu także wejście w zasięg; bez limitu Ataków Okazyjnych jedną bronią",
-        "brudnaSztuczkaAtakiem": "Brudne Sztuczki atakiem: w ataku bez broni pozycja „Brudna Sztuczka” zamiast obrażeń",
-        "brudnaSztuczkaWiersz": "Brudna Sztuczka",
-        "brudnaSztuczkaOpis": "bez obrażeń; przy Odepchnięciu każde Przebicie to 1 metr",
-        "zBara": "Z Bara!: atak z tej pozycji ma zaznaczone Odepchnięcie zamiast obrażeń",
+        "brudnaSztuczkaAtakiem": "Brudne Sztuczki atakiem: w ataku bez broni cztery pozycje „Brudna Sztuczka” do wyboru, bez Reakcji",
+        "pelneSchwytanie": "Chwyt Raka: Schwytanie z Brudnych Sztuczek zadaje też obrażenia z Przebić",
+        "zBara": "Z Bara!: atak z tej pozycji ma zaznaczone Odepchnięcie zamiast obrażeń z Przebić",
         "stadoHyzar": "Stado Hyżar: okno Odskoku w twojej turze przypomina o atucie",
         "postawaSowy": "Postawa Sowy: użycie pyta o typ akcji i zapamiętuje go do twojej następnej tury",
         "nadpobudliwosc": "Nadpobudliwość: okno rzutu zaznacza karę, gdy powtarzasz ostatnie działanie",
@@ -3040,7 +3069,7 @@
       "bronIPancerz": "Naturalna broń i pancerz",
       "brakOkrzykow": "Brak okrzyków. Kliknij +, żeby wybrać okrzyk z listy, albo przeciągnij go z kompendium.",
       "okrzykOpis": "Bestia rzuca na okrzyk tyloma kośćmi, ile ma Ataku.",
-      "brudneSztuczkiOpis": "Zużywa Reakcję i wysyła opis Brudnych Sztuczek do czatu."
+      "brudneSztuczkiOpis": "Zużywa Reakcję i pyta o efekt: Odepchnięcie, Schwytanie, Powalenie albo Oślepienie. Dotyczy następnego ataku bestii."
     },
     "Ustawienia": {
       "trybObrony": "Tryb Obrony",

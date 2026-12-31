@@ -18,6 +18,7 @@ import { zaslonaPrzeciwWObronie } from "../rules/pochodne.mjs";
 import { metryZJednostekSceny } from "../rules/polozenie.mjs";
 import { klucznikWRece } from "../rules/bron.mjs";
 import { kluczDzialania } from "../rules/zdarzenia-akcji.mjs";
+import { zdarzenieBojowe } from "../rules/reakcje-bojowe.mjs";
 import { dodajSprawce } from "../rules/sprawcy.mjs";
 import { zapisZmian, odwrocenie, cofnijCelowanie, opisCofniecia } from "../rules/cofanie.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
@@ -588,8 +589,11 @@ export class EleoraActor extends Actor {
       "system.reakcje.wartosc": reakcje,
       "system.zaslona.ile": 0,
       "system.zaslona.przeciw": "",
+      "system.zaslona.bezPremii": false,
       "system.walka.poteznyAtak": 0,
       "system.walka.zamach": false,
+      "system.walka.unieruchomienie": false,
+      "system.walka.brudnaSztuczka": "",
       ...(this.system.magia ? { "system.magia.gestyGotowe": false } : {})
     });
     if (komunikat) await naCzat(game.i18n.format("EL.Czat.nowaTura", { nazwa: this.name, akcje }), { aktor: this });
@@ -972,7 +976,7 @@ export class EleoraActor extends Actor {
     await this.update({ "system.walka.poteznyAtak": premia, ...this.#zuzycie(koszt) });
     await naCzat(game.i18n.format("EL.Czat.poteznyAtak", { nazwa: this.name, premia }), { aktor: this });
     // Klucznik w ręku: razem z Potężnym Atakiem darmowa Precyzja (wybór celu).
-    if (klucznikWRece(this.items.contents)) await this.precyzja({ koszt: "darmowa" });
+    if (klucznikWRece(this.items.contents) && await this.precyzja({ koszt: "darmowa" })) await this.zapiszZdarzenia([zdarzenieBojowe("Precyzja")]);
   }
 
   /** Reakcja broni Zamach: następny atak w tej turze obejmuje kilka celów (`koszt: "darmowa"`: Miecznik, Mam Was!). */
@@ -996,12 +1000,28 @@ export class EleoraActor extends Actor {
       ? game.i18n.format("EL.Czat.zaslonaKolejna", { nazwa: this.name, ile: z.ile, wartosc: (Number(z.podstawa) || 0) + (Number(z.reszta) || 0), razem: z.laczna })
       : game.i18n.format("EL.Czat.zaslona", { nazwa: this.name, wartosc: z.wartosc }))
       + (zamiana ? ` ${game.i18n.format("EL.Czat.zaslonaZamiana", { atut: zamiana.zrodlo ?? "", atrybut: game.i18n.localize(ATRYBUTY[zamiana.atrybut].etykieta) })}` : "");
+    const nakladanie = await this.#nakladaniePoZaslonie();
+    await naCzat(tekst, { aktor: this, ...(nakladanie.length ? { nakladanie } : {}) });
+    await this.zapiszZdarzenia(["zaslona", ...zdarzenia]);
+  }
+
+  /** Przyciski „Nałóż” zdolności ze skryptem `poZaslonie`. */
+  async #nakladaniePoZaslonie() {
     const skrypty = poZaslonie(this.system.skrypty ?? []);
     // Import w chwili użycia: walka/efekty-czasowe.mjs sięga do kart czatu, które importują dokumenty.
     const { daneNakladania } = skrypty.length ? await import("../walka/efekty-czasowe.mjs") : {};
-    const nakladanie = skrypty.map(x => daneNakladania(this, this.items.get(x.id))).filter(Boolean);
-    await naCzat(tekst, { aktor: this, ...(nakladanie.length ? { nakladanie: nakladanie.map(d => ({ ...d, uzycie: true })) } : {}) });
-    await this.zapiszZdarzenia(["zaslona", ...zdarzenia]);
+    return skrypty.map(x => daneNakladania(this, this.items.get(x.id))).filter(Boolean).map(d => ({ ...d, uzycie: true }));
+  }
+
+  /**
+   * Falująca Zasłona po teście Występów: liczy się jak Zasłona dla atutów i pamięci walki, ale nie daje jej premii.
+   * Wiadomość jest tylko wtedy, gdy po Zasłonie jest co nałożyć (skrypt `poZaslonie`).
+   */
+  async zaslonaBezPremii({ koszt = "akcja", nazwa = "" } = {}) {
+    await this.update({ "system.zaslona.bezPremii": true, ...this.#zuzycie(koszt) });
+    const nakladanie = await this.#nakladaniePoZaslonie();
+    if (nakladanie.length) await naCzat(game.i18n.format("EL.FalujacaZaslona.czat", { nazwa: this.name, zdolnosc: nazwa }), { aktor: this, nakladanie });
+    await this.zapiszZdarzenia(["zaslona"]);
   }
 
   /**

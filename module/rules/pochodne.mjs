@@ -33,6 +33,9 @@ export function migrujZaslone(zaslona) {
   return zaslona;
 }
 
+/** Czy postać się zasłania: Zasłona, Zasłona przeciw jednej postaci albo Falująca Zasłona (`bezPremii`). */
+export const zaslaniaSie = zaslona => liczbaZaslon(zaslona) > 0 || !!zaslona?.przeciw || !!zaslona?.bezPremii;
+
 /** Liczba Zasłon użytych w tej turze (stare `uzyta: true` = 1). */
 export const liczbaZaslon = zaslona => Math.max(0, Math.floor(n(zaslona?.ile)) || (zaslona?.uzyta ? 1 : 0));
 

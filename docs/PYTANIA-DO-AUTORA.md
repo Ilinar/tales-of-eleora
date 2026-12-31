@@ -1214,3 +1214,18 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
 277. **Wodrak**: tekst mówi o 3 polach i dwóch strefach, a obrazek pokazuje 4 pola od maga i pola podpisane P1 i P2. Czy P1 to druga
      strefa, czy pole z Przesycenia? Przyjęte: rozstrzyga MG.
 278. **Lekkość**: który z trzech obrazków jest właściwy? Przyjęte: bez obszaru na mapie.
+
+## Reakcje przed atakiem
+
+279. **Brudne Sztuczki bestii**: czy jej naturalny atak (kły, pazury) to „Atak Wręcz bez broni”? Przyjęte: tak, tak samo jak
+     atak częścią ciała z mutacji.
+280. **Brudne Sztuczki i obrażenia podstawowe**: opis wyłącza „obrażenia od przebić”. Czy obrażenia podstawowe zostają, także
+     w Z Bara! i u Zbira na 3 poziomie? Przyjęte: tak.
+281. **Sprawności Bojowe i Trofeum z Niedźwiedzia**: czy premia sumuje się, gdy przed jednym atakiem użyjesz tej samej reakcji
+     dwa razy? Przyjęte: tak, każde użycie od ostatniego ataku dodaje 1. Tak samo Ostrożne Dosypywanie.
+282. **Unieruchomienie z Siłą z Przebić**: jaką ma Siłę, gdy atak trafi bez Przebić? Przyjęte: 0, więc wystarczy samo Wyzwolenie.
+283. **Falująca Zasłona**: czy atuty, które działają po Zasłonie, działają też po niej? Przyjęte: tak, liczy się jak Zasłona, tylko
+     nie daje jej zwykłej premii.
+284. **Owinięcie**: czy jego Unieruchomienie to ta sama reakcja co na Kiścieniu, czyli z Siłą równą Przebiciom? Przyjęte: tak.
+285. **Więcej Prochu i Sprawności Bojowe**: czy premia czeka na strzał także do następnej tury? Przyjęte: tak, opis mówi tylko
+     o „następnym ataku”.

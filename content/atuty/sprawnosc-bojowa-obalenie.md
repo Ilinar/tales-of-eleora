@@ -16,4 +16,4 @@ Sprawność Bojowa to zdolność, która pozwala wzmocnić jedną z wybranych Re
 
 Zawsze gdy używasz Unieruchomienia, zamiast Unieruchamiać przeciwnika, możesz go Powalić.
 
-*W Foundry: zaznacz „Sprawność Bojowa: Obalenie” w oknie ataku po reakcji Unieruchomienia, gdy wolisz Powalić. Po trafieniu karta ataku pokaże przycisk „Nałóż: Powalenie”. Unieruchomienia wtedy nie nakładaj.*
+*W Foundry: gdy po reakcji Unieruchomienie wolisz Powalić, zaznacz w oknie ataku „Sprawność Bojowa: Obalenie” i odznacz „Unieruchomienie”. Po trafieniu karta ataku pokaże przycisk „Nałóż: Powalenie”.*

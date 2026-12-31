@@ -428,7 +428,7 @@ Turiański, Orzeł, Orzeł Biały – Srebrzyc, Kruk, Krugar, Bazyliszek, Strzyg
 
 **Okrzyki bestii** (sprawdzone automatem w Foundry). Karta bestii ma ramkę „Okrzyki”. Kliknijcie „+”,
 wybierzcie okrzyk, zaznaczcie cel i kliknijcie A (za Akcję) albo R (za Reakcję). Bestia rzuca tyloma kośćmi, ile ma Ataku,
-a cel odpowiada Hartem. Obok „Przygotowania” jest przycisk „Brudne Sztuczki”: zabiera Reakcję i wysyła opis do czatu.
+a cel odpowiada Hartem. Obok „Przygotowania” jest przycisk „Brudne Sztuczki”: zabiera Reakcję i pyta o efekt następnego ataku.
 **Gryfa, który jest już w waszym świecie, przeciągnijcie jeszcze raz z kompendium,** bo stary nie rzuca na Rozpraszający Krzyk.
 
 - [ ] Groźba u Wilka: okno pokazuje tyle kości, ile Ataku. Gdy cel przegra, „Nałóż” daje Przerażenie.
@@ -686,8 +686,8 @@ leczącego, Trującego Rzygu, Języka Płomieni, Oliwy, Pyłu, Miny i Wzbicia Gr
 - **Same się liczą:** Kombinacja po Brudnej Sztuczce atakiem i po Z Bara!, Mocne uderzenia (darmowe Brudne Sztuczki po
   „W drzazgi!”), Przewaga tylko bronią wziętą po Zgarnięciu, Mignięcie jako Unik, Zawsze w ruchu z całej rundy,
   Komendy Bojowe po wybranej akcji, druga Postawa Róży (+1 Pancerza), Nadpobudliwość przy powtórzonym działaniu,
-  Rozmycie z nową reakcją Gra Cieni. Z Bara! i Brudna Sztuczka mają pozycję, która zamienia obrażenia na metry
-  Odepchnięcia.
+  Rozmycie z nową reakcją Gra Cieni. Z Bara! i Brudna Sztuczka mają pozycję, która zamienia obrażenia z Przebić
+  na metry Odepchnięcia.
 - **Bestie:** Bycza Szarża Czarta i Wzbicie Gryfa otwierają okno ataku i zużywają tylko koszt tej akcji.
 - **Sprawdźcie szczególnie:** kartę Ataku Okazyjnego po ruchu wroga (u MG i gracza), okno Dobycia, metry Zawsze w ruchu
   po ruchach w kilku turach i podświetlenie przycisków na liście akcji.
@@ -1757,6 +1757,13 @@ Tak samo działa krytyczna porażka w walce, czyli rzut bez żadnego sukcesu: pr
 - [ ] **Bestia:** karta ma ramkę „Celowanie” z przyciskami i listą celów, tak jak postać.
 - [ ] **Ekwipunek:** przeciągnijcie przedmiot z „Podręcznego” do „Schowka” i z powrotem. Ciężar zmienia się od razu.
 - [ ] **Szkoła Proporca** kosztuje 30 PD, a „Tylko Włócznia” 20 PD.
+- [ ] **Brudne Sztuczki** (postać i bestia): przycisk pyta o Odepchnięcie, Schwytanie, Powalenie albo Oślepienie. Zaatakujcie bez
+      broni: zostają tylko obrażenia podstawowe, a karta podaje metry albo ma „Nałóż”.
+- [ ] **Unieruchomienie** z Bata, Boli, Kiścienia, Czekoty i Kietlicza: po reakcji następny atak ma przycisk „Nałóż: Unieruchomienie”
+      z Siłą równą Przebiciom. Tak samo u Gryfa, przeciągniętego jeszcze raz z kompendium.
+- [ ] **Trofeum z Niedźwiedzia i Sprawności Bojowe** w walce liczą reakcje same: po dwóch Szybkich Przeładowaniach Łuku Długiego okno ataku ma przy
+      nich „2”. Po ataku liczenie zaczyna się od nowa. Trofeum i Sprawności, które są już na karcie, dodajcie jeszcze raz z kompendium.
+- [ ] **Falująca Zasłona** otwiera test Występów, a „Nałóż na siebie” daje tyle Obrony, ile sukcesów. Atut też dodajcie jeszcze raz.
 
 ### Czego automat nie sprawdził (do sprawdzenia przy stole)
 

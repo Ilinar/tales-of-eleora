@@ -243,6 +243,10 @@ warunki:
     odPoziomu: 3
 # Skrypty zdolności dróg Mazari (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Rak, poziom 3 – Chwyt Raka: Schwytanie z Brudnych Sztuczek zadaje też obrażenia z Przebić.
+  - skrypt: pelneSchwytanie
+    droga: Rak
+    odPoziomu: 3
   # Czapla, poziom 7 – Przyczajona Czapla: atak wręcz na przeciwnika, który nie stoi obok, to atak z Zaskoczenia.
   - skrypt: przyczajonaCzapla
     droga: Czapla
@@ -432,7 +436,7 @@ Zawsze gdy używasz maści bądź mikstury, możesz natychmiast wykonać darmow�
 
 Gdy używasz Szarży, możesz wykonać darmową Brudną Sztuczkę Odepchnięcia.
 
-*W Foundry: przy Szarży kliknij „Brudne Sztuczki” na liście reakcji i w pytaniu o koszt zaznacz „Barania Szarża (Baran): Darmowa”: przycisk nie zużyje Reakcji. Odepchnięcie rozstrzygnij sam i przesuń żetony.*
+*W Foundry: przy Szarży kliknij „Brudne Sztuczki” na liście reakcji i w pytaniu o koszt zaznacz „Barania Szarża (Baran): Darmowa”: przycisk nie zużyje Reakcji. Potem wybierz Odepchnięcie. Karta następnego ataku bez broni poda, o ile metrów przesunąć cel; żetony przesuwasz sam.*
 
 ### Poziom 5 – Z główki
 
@@ -529,7 +533,7 @@ Po każdym użyciu maści twoje przedramiona utwardzają się. Póki jej działa
 
 Gdy użyjesz Brudnej Sztuczki Schwytania, zadajesz pełne Obrażenia od Ataku.
 
-*W Foundry: Brudne Sztuczki system tylko ogłasza w czacie. Po Schwytaniu zadaj obrażenia z karty ataku jak zwykle („Zadaj obrażenia”), a Schwytanie rozegraj przy stole.*
+*W Foundry: gdy w Brudnych Sztuczkach wybierzesz Schwytanie, karta ataku liczy pełne obrażenia, także z Przebić, i ma przycisk „Nałóż: Unieruchomienie”.*
 
 ### Poziom 5 – Uścisk Raka
 

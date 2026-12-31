@@ -170,8 +170,10 @@ await krok("„Brudne Sztuczki” na karcie bestii", async () => {
   const ileP = await mg.evaluate(n => [...game.actors.getName(n).sheet.element.querySelectorAll("button")].filter(b => b.textContent.trim() === "Brudne Sztuczki").length, WILK);
   R.ok("karta ma jeden taki przycisk", ileP === 1, ileP);
   await klikKarty(WILK, ".statystyka.akcje button[data-akcja=zdolnosc]", "Brudne Sztuczki");
+  const o = mg.locator(".application.dialog", { hasText: "Oślepienie" }).last(); await o.waitFor();
+  await o.locator("input[value=powalenie]").check(); await o.locator("button[data-action=ok]").click();
   const m = await az(async () => (await wiad(mg, n0)).find(m => /Brudne Sztuczki/.test(m.t)));
-  R.ok("czat ma opis z listą efektów", /Odepchnięcie, Schwytanie, Powalenie, Oślepienie/.test(m?.t ?? ""), m?.t);
+  R.ok("czat podaje wybrany efekt", /Przygotowany efekt: Powalenie/.test(m?.t ?? ""), m?.t);
   const po = await az(async () => { const s = await stan(mg, WILK); return s.R === przed.R - 1 && s; });
   R.ok("przycisk zabiera Reakcję, a nie Akcję", !!po && po.A === przed.A, [przed.A, przed.R, po?.A, po?.R]);
 });

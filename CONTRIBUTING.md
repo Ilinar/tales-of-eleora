@@ -1228,8 +1228,9 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `rozmycie` | reakcja Gra Cieni (pozycja listy reakcji) liczy się jak Przygotowanie | `archetypy/alchemik/cien.md` |
 | `wojskowePrzygotowanie` | po Przygotowaniu w turze postaci ruch przeciwnika po polach w zasięgu jej broni białej albo wyjście z zasięgu daje kartę z przyciskiem Ataku Okazyjnego (mapa z kwadratami albo bez siatki) | `archetypy/wojownik/_archetyp.md` |
 | `mamCie` | przy `wojskowePrzygotowanie` także wejście w zasięg daje kartę; okno Ataku Okazyjnego nie ostrzega przed drugim atakiem tą samą bronią w rundzie | `archetypy/wojownik/gwardzista.md` |
-| `brudnaSztuczkaAtakiem` | okno ataku bez broni ma pozycję „Brudna Sztuczka”: bez obrażeń, Przebicia to metry Odepchnięcia, zapis Brudnych Sztuczek dla `brudneSztuczkiWRundzie` | `archetypy/lotr/zbir.md` |
-| `zBara` | okno ataku z tej pozycji ma zaznaczone Odepchnięcie zamiast obrażeń (Przebicia to metry) | `archetypy/lotr/zbir.md` |
+| `brudnaSztuczkaAtakiem` | okno ataku bez broni ma bez reakcji cztery pozycje „Brudna Sztuczka” (Odepchnięcie, Schwytanie, Powalenie, Oślepienie): bez obrażeń z Przebić, zapis Brudnych Sztuczek dla `brudneSztuczkiWRundzie` | `archetypy/lotr/zbir.md` |
+| `pelneSchwytanie` | Schwytanie z Brudnych Sztuczek zadaje też obrażenia z Przebić | `archetypy/alchemik/mazari.md` |
+| `zBara` | okno ataku z tej pozycji ma zaznaczone Odepchnięcie zamiast obrażeń z Przebić (Przebicia to metry) | `archetypy/lotr/zbir.md` |
 | `stadoHyzar` | okno Odskoku w turze postaci przypomina, że atut pozwala na Odskok w dowolnym momencie tury | `atuty/stado-hyzar.md` |
 | `postawaSowy` | użycie ramki atutu pyta o typ akcji, który prowokuje Atak Okazyjny; wybór zostaje w pamięci walki i w podpowiedzi reakcji z `gdy: postawaSowy` | `atuty/szkoly-fechtunku/postawa-sowy.md` |
 | `nadpobudliwosc` | okno ataku, obrony, Okrzyku i Inkantacji zaznacza pozycje kary z tego atutu, gdy to działanie jest takie samo jak ostatnie | `atuty/nadpobudliwosc.md` |
@@ -1426,7 +1427,7 @@ efekty:
   Występy zamiast Perswazji przy Okrzykach). Nie łączy się z bronią.
 - `odPoziomu` (tylko w archetypie i typie): do zdolności z którego poziomu należy efekt.
 - `droga` (tylko w typie z drogami, Mazari): efekt należy do zdolności z poziomu `odPoziomu` tej drogi.
-- `zaKazde` (przy `pula`, `statystyka` i przy `bron` z celem `obrazenia`, `penetracja` albo `nadwyzka`): premia zależna od liczby,
+- `zaKazde` (przy `pula`, `statystyka` i przy `bron` z celem `obrazenia`, `penetracja`, `nadwyzka` albo `zaciecie`): premia zależna od liczby,
   np. „+1 kość za każdą Maść”. Wpisz, co się liczy (`zaKazde: Maść na tobie`). Okno rzutu pokaże pozycję z polem,
   w którym gracz wpisze, ile tego ma, a system policzy premię. `coIle: 2` daje premię za każde pełne 2 sztuki
   („za każde 2 metry”). Nie łączy się z `naPoziom`.
@@ -1434,7 +1435,9 @@ efekty:
   może ją poprawić w oknie. Liczniki: `atakTura`, `atakRunda` (Ataki wykonane wcześniej w tej turze albo rundzie),
   `atakWlasnaTura` (Ataki z ostatniej tury postaci, liczą się też w cudzych turach), `unikRunda`, `unikPrzypadlosciWalka`
   i `udanyUnikPrzypadlosciWalka` (użycia Najwierniejszych w tej walce: wszystkie albo udane), `zaslonaParowanieRunda`,
-  `przeladowanieRunda`, `ruchTura` i `ruchWlasnaTura` (akcje Ruchu z listy; przesunięty żeton bez akcji to jeden ruch),
+  `przeladowanieRunda`, `reakcjeBojoweRunda` (Reakcje Bojowe w tej rundzie od ostatniego ataku; Trofeum z Niedźwiedzia),
+  `szybkiePrzeladowanieTura`, `pchniecieTura`, `precyzjaTura` (ta jedna reakcja w tej turze od ostatniego ataku; Sprawności Bojowe),
+  `wiecejProchu` (użycia Więcej Prochu od ostatniego ataku, także z poprzednich tur), `ruchTura` i `ruchWlasnaTura` (akcje Ruchu z listy; przesunięty żeton bez akcji to jeden ruch),
   `powaleniPrzeciwnicyRunda` (różni przeciwnicy z tej sceny, którzy dostali stan Powalenie w tej rundzie, od kogokolwiek; Łowy),
   `powaleniaSeria` (przeciwnicy powaleni w Serii: kolejne ataki postaci, z których każdy kończy się Powaleniem z przycisku stanu na karcie ataku; Seria),
   `tatuazeMazari` (Tatuaże Mazari na karcie: droga typu Mazari i atuty „Tatuaż Mazari: …”), `tatuazeAktywne` (te, które teraz działają: efekt preparatu, który je aktywował, albo trucizna w miejscu, które je aktywuje),

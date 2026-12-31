@@ -924,11 +924,10 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   podpowiedzi na przycisku) oraz w czacie po nałożeniu efektu bez limitu tur. Inna możliwość: dopisek tylko przy
   Unieruchomieniu i Przerażeniu. Zmiana: pole `koniec` w `STANY` (`module/config.mjs`).
 - **Skąd Siła Unieruchomienia.** Nowe pole `silaUnieruchomienia` przy stanie Unieruchomienie: `przebicia`
-  (Przyszpilenie, Gryf), `opis` (Chwyt, Bazyleum, Kryształowy Sen, Petarda Ukłejcowa, Trucizna z Jadu Bazyliszka),
-  bez pola: Siła unieruchamiającego (Owinięcie, Pętla, Oplątanie bestii, Psubrat, Żmijołap). Owinięcie dostało Siłę
-  unieruchamiającego, bo jego ramka reakcji nie podaje Siły, choć reakcja Unieruchomienia na Kiścieniu i Bacie mówi
-  „Siłą Unieruchomienia są twoje Przebicia”. Inna możliwość: Owinięcie z Przebiciami (`silaUnieruchomienia:
-  przebicia` w `content/atuty/owiniecie.md`). Siła to pula Siły postaci w chwili pokazania karty.
+  (Przyszpilenie, reakcja Unieruchomienie z broni, Owinięcia i Gryfa), `opis` (Chwyt, Bazyleum, Kryształowy Sen, Petarda Ukłejcowa, Trucizna z Jadu Bazyliszka),
+  bez pola: Siła unieruchamiającego (Pętla, Oplątanie bestii, Psubrat, Żmijołap). Pozycja „Owinięcie” zaznaczona bez
+  reakcji też daje Siłę unieruchamiającego. Inna możliwość: Przebicia (`silaUnieruchomienia: przebicia`
+  w `content/atuty/owiniecie.md`). Siła to pula Siły postaci w chwili pokazania karty.
 
 ## Zmiany według odpowiedzi graczy
 
@@ -1009,6 +1008,13 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   przy miejscu ze swojego opisu, żeby płaszcz upuszczony przypadkiem na „Podręczny” nie stracił Splendoru. Rzeczy z tej samej
   karty przenoszą się wszędzie. Broń, pancerz i tarcza nie mają jeszcze miejsca w schowku. Inna możliwość: zawsze
   ramka, na którą upuszczono. Zmiana: `_onDropItem` w `module/apps/arkusz-postaci.mjs`.
+- **Brudne Sztuczki po reakcji:** okno ataku pokazuje wszystkie cztery efekty, a wybrany jest zaznaczony, żeby gracz mógł jeszcze
+  zmienić zdanie. Shift+klik wybiera Odepchnięcie bez pytania. Atak bronią nie zużywa przygotowanej sztuczki, bo dotyczy ona ataku bez
+  broni. Inna możliwość: tylko wybrany efekt. Zmiana: `wierszeBrudnychSztuczek` w `module/rules/reakcje-bojowe.mjs`.
+- **Unieruchomienie z broni działa na każdy następny atak**, nie tylko bronią, która je dała. Inna możliwość: tylko ta broń.
+  Zmiana: `wierszeAtaku` w `module/walka/atak.mjs`.
+- **Poza walką system nie liczy Reakcji Bojowych**, bo nie wie, kiedy zaczyna się tura: gracz wpisuje liczbę w oknie ataku. Każdy atak,
+  także Okazyjny, zaczyna liczenie od nowa. Zmiana: `zapiszZdarzenia` w `module/rules/pamiec.mjs`.
 
 ## Liczenie: zdarzenia magii
 
@@ -1115,9 +1121,9 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   w `module/walka/zdarzenia-akcji.mjs`.
 - **Mignięcie** to przycisk wśród darmowych działań, który zapisuje Unik bez rzutu. System nie wie, kiedy trwa
   Wymuszenie, więc gracz klika sam (pytanie 146). Zmiana: `jakUnik` w `DARMOWE_DZIALANIA` i w `module/walka/zdarzenia-akcji.mjs`.
-- **Brudna Sztuczka atakiem i Z Bara!**: pozycja zeruje obrażenia, a karta pokazuje metry z Przebić jak przy
-  Odrzuceniu. Schwytanie, Powalenie i Oślepienie gracz nakłada sam. Z Bara! zawsze liczy się dla Kombinacji, także gdy
-  gracz odznaczy Odepchnięcie. Zmiana: `wierszeWynikuAtaku` w `module/rules/skrypty.mjs`.
+- **Brudna Sztuczka atakiem i Z Bara!**: Przebicia nie zadają obrażeń, a podstawowe zostają (pytanie 280). Z Bara! zawsze liczy się dla Kombinacji, także gdy
+  gracz odznaczy Odepchnięcie. Zmiana: `wierszeWynikuAtaku` w `module/rules/skrypty.mjs` i `wierszeBrudnychSztuczek`
+  w `module/rules/reakcje-bojowe.mjs`.
 - **Zawsze w ruchu**: metry rundy to suma ruchów żetonu w walce zapisana po każdym ruchu, co najmniej droga z tej tury.
   Cofnięcie ruchu (Ctrl+Z) metrów nie odejmuje. Zmiana: `metryRundy` w `module/walka/zdarzenia-akcji.mjs`, licznik
   `metryRunda` w `module/config.mjs`.

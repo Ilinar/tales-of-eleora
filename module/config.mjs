@@ -340,6 +340,7 @@ export const WYWOLANIA = {
   precyzja: "EL.Zdolnosc.wywolanie.precyzja",
   poteznyAtak: "EL.Zdolnosc.wywolanie.poteznyAtak",
   zamach: "EL.Zdolnosc.wywolanie.zamach",
+  brudneSztuczki: "EL.Zdolnosc.wywolanie.brudneSztuczki",
   pelneCelowanie: "EL.Zdolnosc.wywolanie.pelneCelowanie",
   oznaczenieWszystkich: "EL.Zdolnosc.wywolanie.oznaczenieWszystkich",
   szal: "EL.Zdolnosc.wywolanie.szal",
@@ -972,7 +973,7 @@ export const GRUPY_ZAWEZENIA = [...Object.keys(GRUPY_SLOW), ...RODZAJE_SLOW, ...
   "wywolanie", "skupienie", "piesn", "wyladowanie", ...Object.keys(EMOCJE)];
 
 /** Cele efektu „bron”, które mogą rosnąć z liczbą (pole `zaKazde`); poziomy stanu nie. */
-export const ZA_KAZDE_BRONI = ["obrazenia", "penetracja", "nadwyzka"];
+export const ZA_KAZDE_BRONI = ["obrazenia", "penetracja", "nadwyzka", "zaciecie"];
 
 /**
  * Wartości używającego dla `naPoziom` w efekcie nakładanym (pole `czasowy`, tylko `statystyka` i `pula`):
@@ -1173,6 +1174,8 @@ export const WARUNKI_GDY = {
   pelneZatrucie: { etykieta: "EL.Atut.gdy.pelneZatrucie", postac: true },
   // Premia nie jest teraz u innej postaci (Analiza Bitewna; flaga `oddanePremie`, walka/efekty-czasowe.mjs → zapiszOddanie).
   premiaNieOddana: { etykieta: "EL.Atut.gdy.premiaNieOddana", postac: true },
+  // Użyta reakcja broni Unieruchomienie, jeszcze przed atakiem (data/actor.mjs; Potężne Unieruchomienie). Działa też poza walką.
+  poUnieruchomieniu: { etykieta: "EL.Atut.gdy.poUnieruchomieniu", postac: true },
   // Założona broń (rules/bron.mjs → warunkiBroni; tylko pozycje listy akcji, w walce): Szabla (Potężne Cięcie), broń biała
   // albo żadna (Pazury Mazari), dwuręczna bez własnej reakcji Potężny Atak (Specjalizacja w Broni: Dwuręczna).
   zSzabla: { etykieta: "EL.Atut.gdy.zSzabla", postac: true },
@@ -1201,6 +1204,7 @@ export const WARUNKI_GDY = {
  * Liczby z pamięci walki i ze stanu postaci dla pola `zaKazde` (rules/pamiec.mjs → liczbaZPamieci): okno rzutu i karta
  * wpisują je same, a gracz może je poprawić w oknie. Inny tekst w `zaKazde` to opis liczby, którą wpisuje gracz.
  * - `zdarzenia` i `okres`: ile razy zaszło któreś z tych zdarzeń w tej turze, rundzie, twojej ostatniej turze albo walce;
+ * - `odAtaku`: ile było w tym okresie Reakcji Bojowych od ostatniego ataku (rules/reakcje-bojowe.mjs): zdarzenia z tym początkiem;
  * - `rozne`: ile różnych zdarzeń z tym początkiem (różni trafieni przeciwnicy, różne Okrzyki);
  * - `postac`: liczba ze stanu postaci (metry przebyte w tej turze, stracone Zdrowie, przeciwnicy z Celowaniem).
  */
@@ -1214,6 +1218,13 @@ export const LICZNIKI_ZDARZEN = {
   udanyUnikPrzypadlosciWalka: { etykieta: "EL.Atut.liczniki.udanyUnikPrzypadlosciWalka", zdarzenia: ["unikPrzypadlosci:udany"], okres: "walka" },
   zaslonaParowanieRunda: { etykieta: "EL.Atut.liczniki.zaslonaParowanieRunda", zdarzenia: ["zaslona", "parowanie"], okres: "runda" },
   przeladowanieRunda: { etykieta: "EL.Atut.liczniki.przeladowanieRunda", zdarzenia: ["przeladowanie"], okres: "runda" },
+  // Reakcje Bojowe od ostatniego ataku: wszystkie w tej rundzie (Trofeum z Niedźwiedzia) i jedna wybrana w tej turze (Sprawności
+  // Bojowe). Więcej Prochu w całej walce, bo opis mówi o następnym ataku, a strzał bywa dopiero w następnej turze.
+  reakcjeBojoweRunda: { etykieta: "EL.Atut.liczniki.reakcjeBojoweRunda", odAtaku: "bojowa:", okres: "runda" },
+  szybkiePrzeladowanieTura: { etykieta: "EL.Atut.liczniki.szybkiePrzeladowanieTura", odAtaku: "bojowa:szybkie przeładowanie", okres: "tura" },
+  pchniecieTura: { etykieta: "EL.Atut.liczniki.pchniecieTura", odAtaku: "bojowa:pchnięcie", okres: "tura" },
+  precyzjaTura: { etykieta: "EL.Atut.liczniki.precyzjaTura", odAtaku: "bojowa:precyzja", okres: "tura" },
+  wiecejProchu: { etykieta: "EL.Atut.liczniki.wiecejProchu", odAtaku: "bojowa:więcej prochu", okres: "walka" },
   ruchTura: { etykieta: "EL.Atut.liczniki.ruchTura", zdarzenia: ["uzycie:ruch"], okres: "tura", ruch: true },
   ruchWlasnaTura: { etykieta: "EL.Atut.liczniki.ruchWlasnaTura", zdarzenia: ["uzycie:ruch"], okres: "wlasnaTura", ruch: true },
   trafieniPrzeciwnicyTura: { etykieta: "EL.Atut.liczniki.trafieniPrzeciwnicyTura", rozne: "trafienie@", okres: "tura" },
@@ -1283,7 +1294,7 @@ export const maGdyCelu = e => ["pula", "bron", "stan", "obrazenia", "celowanie"]
 export const maGdyPolozenia = e => ["pula", "bron", "stan", "obrazenia", "darmowe", "reakcja", "inkantacja"].includes(e.rodzaj) || (e.rodzaj === "celowanie" && CELOWANIE_W_ATAKU.includes(e.cel));
 
 /** Czy efekt może mieć `naPoziom` (wartość razy atrybut albo poziom umiejętności). */
-export const maNaPoziom = e => ["statystyka", "pula", "zamiastZbroi", "statystykaCoNajmniej"].includes(e.rodzaj) || (e.rodzaj === "bron" && ZA_KAZDE_BRONI.includes(e.cel))
+export const maNaPoziom = e => ["statystyka", "pula", "zamiastZbroi", "statystykaCoNajmniej"].includes(e.rodzaj) || (e.rodzaj === "bron" && e.cel !== "zaciecie" && ZA_KAZDE_BRONI.includes(e.cel))
   // Zaklęcia: Trudność albo poziom niższe o atrybut (Intuicyjna Przemiana), darmowe Wzmocnienia równe atrybutowi.
   || (e.rodzaj === "trudnosc" && e.cel === "magia") || (e.rodzaj === "inkantacja" && e.cel !== "bezKoncentracji");
 
@@ -1897,9 +1908,11 @@ export const SKRYPTY_ATUTOW = {
   // ostrzeżenia o drugim Ataku Okazyjnym tą samą bronią w rundzie.
   wojskowePrzygotowanie: { etykieta: "EL.Atut.skrypty.wojskowePrzygotowanie", pamiec: true },
   mamCie: { etykieta: "EL.Atut.skrypty.mamCie" },
-  // Brudne Sztuczki atakiem (Zbir): pozycja okna ataku bez broni, która robi z ataku Brudną Sztuczkę.
+  // Brudne Sztuczki atakiem (Zbir): cztery pozycje okna ataku bez broni, z których jedna robi z ataku Brudną Sztuczkę.
   brudnaSztuczkaAtakiem: { etykieta: "EL.Atut.skrypty.brudnaSztuczkaAtakiem", pamiec: true },
-  // Z Bara! (Zbir): okno ataku z tej pozycji ma zaznaczone Odepchnięcie zamiast obrażeń.
+  // Chwyt Raka (Mazari, Droga Rak): Schwytanie z Brudnych Sztuczek zadaje też obrażenia z Przebić.
+  pelneSchwytanie: { etykieta: "EL.Atut.skrypty.pelneSchwytanie" },
+  // Z Bara! (Zbir): okno ataku z tej pozycji ma zaznaczone Odepchnięcie: metry zamiast obrażeń z Przebić.
   zBara: { etykieta: "EL.Atut.skrypty.zBara", pamiec: true },
   // Stado Hyżar: okno Odskoku w twojej turze pisze, że atut na to pozwala.
   stadoHyzar: { etykieta: "EL.Atut.skrypty.stadoHyzar" },

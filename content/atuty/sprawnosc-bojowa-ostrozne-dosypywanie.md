@@ -7,7 +7,7 @@ koszt: 20
 efekty:
   - bron: zaciecie
     wartosc: 1
-    zawsze: false
+    zaKazde: wiecejProchu
 ---
 Sprawność Bojowa to zdolność, która pozwala wzmocnić jedną z wybranych Reakcji Bojowych – czyli tych wynikających z używanej broni. Każda postać może mieć tylko jedną Sprawność Bojową przypisaną do konkretnej Reakcji Bojowej, za to może mieć kilka Sprawności dla różnych Reakcji Bojowych.
 
@@ -17,4 +17,4 @@ Sprawność Bojowa to zdolność, która pozwala wzmocnić jedną z wybranych Re
 
 Po każdym użyciu Więcej Prochu trudność twojego Zacięcia zmniejsza się o 1.
 
-*W Foundry: w oknie ataku bronią palną zaznacz pozycję atutu, gdy przed strzałem użyłeś Więcej Prochu. Wtedy broń zacina się dopiero przy wyniku o 1 sukces niższym.*
+*W Foundry: okno ataku bronią palną ma pozycję „Sprawność Bojowa: Ostrożne Dosypywanie” z liczbą użyć Więcej Prochu od ostatniego ataku: każde obniża próg Zacięcia o 1. W walce system wpisuje liczbę sam, a ty możesz ją poprawić. Poza walką wpisz ją ręcznie.*

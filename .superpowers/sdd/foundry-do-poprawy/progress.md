@@ -1,9 +1,21 @@
 # Postęp: uwagi „Foundry do poprawy”
 
-Zrobione etapy: 1 (testy i przegląd są, próby w Foundry jeszcze nie było; skrypt `e2e/320-wygoda.mjs`). Następny: etap 2, po zgodzie Ilinara.
+Zrobione etapy: 1 i 2 (testy i przegląd są, próby w Foundry jeszcze nie było; skrypty `e2e/320-wygoda.mjs` i `e2e/321-reakcje.mjs`). Następny: etap 3, po zgodzie Ilinara.
 
 Decyzje Ilinara i zakres każdego etapu są niżej.
 
+**Gdzie zacząć w następnych etapach** (numery wierszy mogły się przesunąć)
+- Zapisana kopia strony zasad leży poza gitem w `tmp/foundry-do-poprawy/strona/` (postać, walka, tworzenie; `.txt` do czytania).
+- Etap 3: `postac.txt:898-1010`, `walka.txt:495-575` i `655-725`; `STANY` w `module/config.mjs` (ok. 173-195), „Stan” w `lang/pl.json`,
+  `content/zasady/stany.md`; pytanie o Groźbę w `docs/PYTANIA-DO-AUTORA.md` (ok. 611). Strona mówi też, że jedna postać nie może
+  być dotknięta dwoma takimi samymi Okrzykami.
+- Etap 4: `StanData` nie ma pola na atuty; `LIMIT_PD_NEGATYWNYCH` jest w `module/rules/rozwoj.mjs` (ok. 257 i 426), limity
+  w `module/data/actor.mjs:86-88`, kreator w `kreator-postaci.mjs` (ok. 149, 235, 314, 448), testy `test/rozwoj.test.mjs:48-69`.
+  Liczba 0 nie może znaczyć „bez limitu”.
+- Etap 5: `uzgodnijZdolnosci` w `module/postac/rozwoj.mjs` (wywołanie w `module/tales-of-eleora.mjs`, ok. 220) i `_stats.compendiumSource`. Lista „Odśwież” ma objąć też Trofeum
+  z Niedźwiedzia, Sprawności Bojowe, Falującą Zasłonę i Gryfa z etapu 2.
+- Etap 6: ciężar w `module/data/actor.mjs` (ok. 205-220), `amunicja` w `module/data/items.mjs` (ok. 177). Strona: 3 bronie i 3 rzeczy
+  użytkowe, każda dodatkowa +1 Ciężaru; Kołczan kosztuje 1 G i mieści 20 pocisków.
 
 ## Context
 
@@ -188,5 +200,5 @@ Gdy Ilinar zechce wydać coś wcześniej, pełna próba zrobionych etapów idzie
 - Zgodę na włączanie serwera w tej pracy Ilinar już dał, więc nie pytam za każdym razem. Tylko świat `eleora-testy`, a po
   testach serwer wyłączam.
 - Pełna próba to nowe skrypty `e2e/` i istniejące, których dotyczą zmiany: `60-kreator`, `73-rozwoj`, `72-bron`, `77-atuty`,
-  `91-poczatek`, `120-okrzyki`, `280-okrzyki-bestii`, `310-okno-wykup`. Do tego zrzuty karty, okien i czatu przy ciemnym motywie.
+  `91-poczatek`, `120-okrzyki`, `140-odpowiedzi`, `170-zdolnosci-410`, `280-okrzyki-bestii`, `310-okno-wykup`. Do tego zrzuty karty, okien i czatu przy ciemnym motywie.
 - Jeden niezależny przegląd na koniec etapu; w etapach 5 i 6 od razu po zmianie danych postaci.

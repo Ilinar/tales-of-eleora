@@ -10,6 +10,6 @@ Atakując Szczypcami, możesz za darmo wykonać reakcje Brudnych Sztuczek – Sc
 
 **Wzmocnienie:** Każde wzmocnienie zwiększa obrażenia o 2.
 
-*W Foundry: słowo nie ma przycisku „Nałóż”. Atak Szczypcami wykonaj jako Atak Wręcz bez broni; obrażenia (2 Fizyczne i 2 więcej za każde Wzmocnienie) rozlicza gracz. Darmowe Brudne Sztuczki – Schwytanie przy ataku Szczypcami też liczy gracz, bez zużycia Reakcji. Tego, że w dłoni ze Szczypcami nie można trzymać broni ani przedmiotu, pilnuje MG.*
+*W Foundry: słowo nie ma przycisku „Nałóż”. Atak Szczypcami wykonaj jako Atak Wręcz bez broni; obrażenia (2 Fizyczne i 2 więcej za każde Wzmocnienie) rozlicza gracz. Przy darmowym Schwytaniu wybierz na zakładce Bitwa „Schwytanie” w polu „Brudna Sztuczka”: tak nie zużyjesz Reakcji. Tego, że w dłoni ze Szczypcami nie można trzymać broni ani przedmiotu, pilnuje MG.*
 
 Źródło: Postać, część „Magia Arkanów”.

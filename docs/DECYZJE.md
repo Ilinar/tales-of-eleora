@@ -160,5 +160,5 @@ Gdy decyzja się zmienia, przepisz ją tutaj na nowo. Starej wersji nie zostawia
   obrona Hartem i „Nałóż” działają jak u postaci.
 - Podstawowe okrzyki dodaje bestii MG: przyciskiem „+” w ramce „Okrzyki” albo przeciągając je z kompendium. Na początku
   bestia ich nie ma.
-- Karta każdej bestii ma jeden przycisk „Brudne Sztuczki”. Zabiera Reakcję i wysyła opis do czatu.
+- Karta każdej bestii ma jeden przycisk „Brudne Sztuczki”. Zabiera Reakcję i pyta o efekt, który dostanie następny atak bestii.
 - Rozpraszający Krzyk Gryfa sam rzuca test sporny z wszystkimi wskazanymi celami. Skowyt Wilka Alfy zostaje bez rzutu.

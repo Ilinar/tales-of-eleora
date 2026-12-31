@@ -12,6 +12,7 @@ import { kartaZWiadomosci, zmienKarte, ocenKarte, wynikCelu } from "../czat/kart
 import { wierszeKarBroniKrotkiej, poUdanymParowaniu, wierszeTysiacaCiec, wierszeWynikuAtaku, obrazeniaRogow, atakBezCelowania, preparatyPostaci,
   wierszePreparatow, kontraObroncy, przekierowanieObroncy, celowanieOdInnych, wierszeObronyPrzeciw, okazjeObroncy, okazjeAtakujacego, efektyTrafien,
   okazjeZeSceny, bronPrzeladowana, SKRYPTY_OKAZJI_ZE_SCENY, PROG_KOPII, PROG_KOPIEJNIKA } from "../rules/skrypty.mjs";
+import { BRUDNE_SZTUCZKI, atakBrudnejSztuczki, wierszeBrudnychSztuczek, wierszUnieruchomienia, zdarzenieBojowe, szybkiePrzeladowanie } from "../rules/reakcje-bojowe.mjs";
 import { nakladanieReceptury, preparatyPoObronie } from "./preparaty.mjs";
 import { wierszeTrucizny, nakladanieTrucizny } from "./trucizny.mjs";
 import { PREMIA_WIECEJ_PROCHU } from "../rules/rzut.mjs";
@@ -34,7 +35,7 @@ import { polozenieWobecCelu, warunkiWlasne, osaczenieObroncy, uzbrojeniObok, str
 import { tatuazePostaci, liczbaAktywnychTatuazy } from "../rules/tatuaze.mjs";
 import { postacWPyle } from "./obszary-zdolnosci.mjs";
 import { zrodlaZPrzebiegu, skryptyPrzebiegu, pozycjaZaskoczenia, zdarzeniaAtakuNaCele, oznaczenieZKrwawienia, kluczCelu } from "../rules/zaskoczenie.mjs";
-import { zaslonaPrzeciwWObronie } from "../rules/pochodne.mjs";
+import { zaslonaPrzeciwWObronie, zaslaniaSie } from "../rules/pochodne.mjs";
 import { zdarzenieReakcji, zdarzenieReakcjiAtaku, zdarzenieOkazjiBroni, prowokacjaPrzeladowania } from "../rules/zdarzenia-akcji.mjs";
 import { przyciskiOkazji } from "./zdarzenia-magii.mjs";
 import { bronPrzewagi, warunkiZMetrow } from "./zdarzenia-akcji.mjs";
@@ -147,6 +148,18 @@ function atakWrecz(item, bron) {
   return bezBroni || !!bron.bestia || (item?.system.kategoria !== "dystansowa" && !(bron.rodzaje ?? []).includes("dystansowa"));
 }
 
+/** Czy ten atak może być Brudną Sztuczką (rules/reakcje-bojowe.mjs → atakBrudnejSztuczki). */
+const sztuczkaMozliwa = (item, bron, zdolnosc) => atakBrudnejSztuczki({ bezBroni: item ? !!item.system.bezBroni : !bron.bestia,
+  naturalna: !!item?.system.naturalna, bestia: !!bron.bestia, rzut: !!bron.rzut }, zdolnosc);
+
+/** Dane przycisku „Nałóż” Oślepienia z Brudnych Sztuczek: jedna tura trafionego. */
+function nakladanieOslepienia(aktor, cele) {
+  const nazwa = game.i18n.localize(BRUDNE_SZTUCZKI.oslepienie.nazwa);
+  return { nazwa, img: "icons/svg/blind.svg", klucz: `oslepienie:${aktor.uuid}`, aktor: aktor.uuid, zrodlo: `${aktor.name}: ${nazwa}`,
+    tury: 1, koniec: "turaCelu", liczy: aktor.uuid, coIle: 1, efekty: [], stany: [{ stan: "oslepienie", poziom: 1 }], obrazenia: [],
+    cele: cele.map(c => ({ aktor: c.aktor, nazwa: c.nazwa })), bron: true, prog: 0 };
+}
+
 /** Opis wiersza okna ataku, który zmienia działanie broni (przebicie, poziomy stanu, nadwyżka). */
 function opisDzialania(w) {
   const f = (k, d) => game.i18n.format(k, d);
@@ -241,6 +254,8 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
       opis: [game.i18n.format("EL.Walka.opisZamachu", { ile: celeZamachu(s.atuty ?? []) }),
         drugi ? game.i18n.format("EL.Walka.opisDrugiegoCelu", { ile: drugi }) : ""].filter(Boolean).join(", ") });
   }
+  // Unieruchomienie (reakcja broni): po trafieniu karta ma przycisk stanu z Siłą równą Przebiciom.
+  if (s.walka.unieruchomienie) { const x = wierszUnieruchomienia(); w.push({ ...x, opis: L(x.opisKlucz) }); }
   if (item?.system.modStaly) w.push({ etykieta: "EL.Bron.modStaly", wartosc: item.system.modStaly });
   w.push(...wierszeStanow(aktor, ["wszystkie", "atak"]));
 
@@ -406,7 +421,10 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
       opis: x.rogi ? game.i18n.format("EL.Walka.opisRogow", { ile: obrazeniaRogow(s.atrybuty.sila?.pula ?? 0) })
       : x.pudlo ? game.i18n.format("EL.Walka.opisPudla", { ile: x.pudlo })
       : x.celowaniePoTrafieniu ? L("EL.Walka.opisCelowaniaPoTrafieniu") : x.podwojnePrzebicia ? L("EL.Walka.opisJednegoKlucia")
-      : x.brudnaSztuczka || x.brudnaSztuczkaZBara ? L("EL.Atut.skrypty.brudnaSztuczkaOpis") : x.zerujBron ? L("EL.Walka.opisZPrzebic") : x.odrzucenieWlasne ? L("EL.Walka.opisZabiSkok") : x.odrzucenie ? L("EL.Walka.opisOdrzucenia") : x.skrzydla ? L("EL.Walka.opisSkrzydel") : "" })));
+      : x.zerujBron ? L("EL.Walka.opisZPrzebic") : x.odrzucenieWlasne ? L("EL.Walka.opisZabiSkok") : x.odrzucenie ? L("EL.Walka.opisOdrzucenia") : x.skrzydla ? L("EL.Walka.opisSkrzydel") : "" })));
+  // Brudne Sztuczki: przygotowane reakcją albo do zaznaczenia u Zbira (rules/reakcje-bojowe.mjs).
+  w.push(...wierszeBrudnychSztuczek(s.skrypty ?? [], { przygotowana: s.walka.brudnaSztuczka, mozliwa: sztuczkaMozliwa(item, bron, zdolnosc) })
+    .map(x => ({ ...x, opis: L(x.opisKlucz) })));
   // Preparaty nałożone atutem (Podpalona Broń, Salamandra): efekt receptury na celu ataku.
   w.push(...wierszePreparatow(preparatyPostaci(aktor.items.contents), atak)
     .map(x => ({ ...x, opis: game.i18n.format(x.preparat.zawsze ? "EL.Walka.opisPreparatuZawsze" : "EL.Walka.opisPreparatu", { zrodlo: x.preparat.zrodlo }) })));
@@ -814,7 +832,7 @@ function zaskoczenieZPrzebiegu(aktor, item, cele, zdolnosc, { okazyjny = false, 
   const wWalce = !!aktor.pamiec;
   const celeZDanymi = cele.map((c, i) => {
     const a = c.aktor ? fromUuidSync(c.aktor, { strict: false }) : null;
-    return { ...c, stany: a?.stany ?? null, zaslania: a ? (a.system?.zaslona?.ile ?? 0) > 0 || !!a.system?.zaslona?.przeciw : null,
+    return { ...c, stany: a?.stany ?? null, zaslania: a ? zaslaniaSie(a.system?.zaslona) : null,
       obok: zPolozenia[i]?.obok ?? null };
   });
   return zrodlaZPrzebiegu(skrypty, { warunek: wWalce ? aktor.warunekZdarzen() : null, licznik: wWalce ? aktor.licznikZdarzen() : null,
@@ -978,6 +996,9 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   if (aktor.system.walka.poteznyAtak && !poteznyAtakNaTure(aktor.system.atuty ?? [])) zmiany["system.walka.poteznyAtak"] = 0;
   // Zamach działa na jeden atak.
   if (aktor.system.walka.zamach) zmiany["system.walka.zamach"] = false;
+  // Unieruchomienie też, a Brudna Sztuczka czeka na atak bez broni.
+  if (aktor.system.walka.unieruchomienie) zmiany["system.walka.unieruchomienie"] = false;
+  if (aktor.system.walka.brudnaSztuczka && sztuczkaMozliwa(item, bron, zdolnosc)) zmiany["system.walka.brudnaSztuczka"] = "";
   // Trucizna w ustach (Żaba): atak z jej pozycją zużywa dawkę, także przy pudle.
   if (rzuty.some(r => (r.wynik.wybor?.wiersze ?? []).some(w => w.aktywne && w.trucizna?.gdzie === "usta"))) zmiany["system.usta"] = zuzyjZUst(aktor.system.usta);
   // Pamięć walki: Atak (Rozpęd, Błyskawiczne Ciosy…) i ulgi kosztu tej zdolności; jeden zapis razem z kosztem.
@@ -1157,6 +1178,9 @@ async function rzutAtaku(wspolne, cele, { szybki = false, polozenie = null, lini
         // Odrzucenie: Przebicia przesuwają przeciwnika zamiast zwiększać obrażenia; Jedno Kłucie: Przebicia podwójnie,
         // gdy atak omija cały Pancerz; Skrzydła: liczba dodatkowych broni miotanych (karty.mjs → wynikCelu).
         if (w.odrzucenie) efekty.odrzucenie = true;
+        // Schwytanie, Powalenie, Oślepienie (Brudne Sztuczki): Przebicia nie zadają obrażeń; Oślepienie trwa jedną turę celu.
+        if (w.przebiciaBezObrazen) efekty.przebiciaBezObrazen = true;
+        if (w.oslepienieNaTure) nakladanie.push(nakladanieOslepienia(aktor, cele));
         // Żabi Skok: o tyle metrów przesuwa się atakujący, a nie cel.
         if (w.odrzucenieWlasne) efekty.odrzucenieWlasne = true;
         if (w.podwojnePrzebicia) efekty.podwojnePrzebicia = true;
@@ -1196,15 +1220,16 @@ async function rzutAtaku(wspolne, cele, { szybki = false, polozenie = null, lini
  * @param {Item} item                     broń z `przeladowanie` > 0
  * @param {object} [o]
  * @param {"akcja"|"reakcja"|"darmowa"} [o.koszt]  co zużywa (np. Szybkie Przeładowanie łuków: reakcja)
+ * @param {string} [o.nazwa]  nazwa pozycji listy akcji (Szybkie Przeładowanie liczy się jako Reakcja Bojowa)
  * @param {boolean} [o.odStartu]  Atak Okazyjny z pola, na którym zaczął się ruch (Przeładowanie w Biegu)
  */
-export async function przeladuj(aktor, item, { koszt = "akcja", odStartu = false } = {}) {
+export async function przeladuj(aktor, item, { koszt = "akcja", odStartu = false, nazwa = "" } = {}) {
   const przed = item.system.ladowanie;
   const zmiana = poPrzeladowaniu(item.system, 1);
   await item.update({ "system.naladowanie": zmiana.naladowanie, "system.zacieta": zmiana.zacieta });
   if (koszt === "akcja") await aktor.uzyjAkcji();
   else if (koszt === "reakcja") await aktor.uzyjReakcji();
-  await aktor.zapiszZdarzenia(["przeladowanie"]);
+  await aktor.zapiszZdarzenia(["przeladowanie", ...(szybkiePrzeladowanie({ koszt, nazwa, reakcje: item.system.reakcje }) ? [zdarzenieBojowe("Szybkie Przeładowanie")] : [])]);
   const po = item.system.ladowanie;
   const L = k => game.i18n.localize(k);
   const stan = !po.naladowana ? game.i18n.format("EL.Bron.postepLadowania", { ile: po.ile, potrzeba: po.potrzeba })
@@ -1402,7 +1427,7 @@ const PRZYGOTOWANIE_KONTRATAKU = { po: "przygotowanie", okres: "wlasnaTura" };
 function okazjeMigawki(aktor) {
   const wlasciciele = aktor.type === "bestia" && game.actors
     ? wlascicieleTowarzysza(uuidSwiata(aktorSwiata(aktor, game.actors)), game.actors.contents) : [];
-  const zaslona = (aktor.system.zaslona?.ile ?? 0) > 0 || !!aktor.system.zaslona?.przeciw;
+  const zaslona = zaslaniaSie(aktor.system.zaslona);
   const bronSie = wlasciciele.filter(w => aktor.items.some(i => i.type === "efekt" && i.system.aktywna !== false
     && i.system.klucz === `komenda:${w.uuid}:obrona`)).map(w => w.uuid);
   // Kontratak (Mistrz Stada) działa po Przygotowaniu właściciela skryptu w jego ostatniej turze (do początku następnej);
@@ -1474,7 +1499,7 @@ function okazjeZeScenyAtaku(aktor, cele, { koszt, okazyjny, item = null, bron = 
       kto: a.uuid, skrypty: a.system.skrypty ?? [],
       celem: cele.map(c => c.aktor === a.uuid || c.token === t.document.uuid),
       obokAtakujacego: moj ? polozenieWobecCelu(a, { token: moj.document.uuid }, { wrecz: false })?.obok ?? null : null,
-      zaslona: (a.system.zaslona?.ile ?? 0) > 0 || !!a.system.zaslona?.przeciw,
+      zaslona: zaslaniaSie(a.system.zaslona),
       oznaczylAtakujacego: wpisy.some(w => w.oznaczenie && ((!!moj && w.token === moj.document.uuid) || (!!w.aktor && w.aktor === aktor.uuid))),
       przeladowana: bronPrzeladowana(a.items.filter(i => i.type === "bron" && i.system.zalozona && dystansowa(i))
         .map(i => ({ przeladowanie: i.system.przeladowanie, naladowana: i.system.ladowanie?.naladowana }))),

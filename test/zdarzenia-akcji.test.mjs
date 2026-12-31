@@ -148,20 +148,13 @@ test("Dobycie: broń i tarcze, pole w ręku, limit", () => {
   assert.equal(limitDobycia(true), 2);
 });
 
-test("okno ataku: Z Bara! zaznaczone, Brudna Sztuczka w ataku bez broni", () => {
+test("okno ataku: Z Bara! zaznaczone, obrażenia broni zostają", () => {
   const zBara = wierszeWynikuAtaku([], { skrypt: "zBara", nazwa: "Z Bara!" }, { obrazeniaBroni: 1, bezBroni: true });
   assert.equal(zBara.length, 1);
   assert.equal(zBara[0].aktywne, true);
   assert.equal(zBara[0].odrzucenie, true);
-  assert.equal(zBara[0].premiaBroni, -1);
-  const skrypty = [{ skrypt: "brudnaSztuczkaAtakiem", zrodlo: "Brudne Sztuczki" }];
-  const brudna = wierszeWynikuAtaku(skrypty, null, { obrazeniaBroni: 1, bezBroni: true });
-  assert.equal(brudna.length, 1);
-  assert.equal(brudna[0].aktywne, false);
-  assert.equal(brudna[0].brudnaSztuczka, true);
-  // Bronią nie ma tej pozycji, a w Z Bara! nie dubluje się.
-  assert.equal(wierszeWynikuAtaku(skrypty, null, { obrazeniaBroni: 3, bezBroni: false }).length, 0);
-  assert.equal(wierszeWynikuAtaku(skrypty, { skrypt: "zBara", nazwa: "Z Bara!" }, { bezBroni: true }).length, 1);
+  assert.equal(zBara[0].zerujBron, undefined);
+  assert.equal(zBara[0].premiaBroni, undefined);
 });
 
 test("lista akcji: warunek pozycji „darmowe” i „reakcja”, Mignięcie, Dobycie", () => {

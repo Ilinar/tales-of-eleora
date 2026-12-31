@@ -14,4 +14,4 @@ Umiesz owinąć bijak Kiścienia wokół nogi przeciwnika, aby go unieruchomić.
 > **Unieruchomienie** (reakcja)
 > Przygotowujesz się do schwytania wroga – następny Atak w tej turze spowoduje Unieruchomienie.
 
-*W Foundry: reakcja Unieruchomienie jest na liście akcji. Przy ataku bronią rzemieniową (np. Kiścieniem) zaznacz „Owinięcie” w oknie ataku po tej reakcji, a po trafieniu karta ataku pokaże przycisk „Nałóż: Unieruchomienie”. Opis Owinięcia nie podaje Siły Unieruchomienia, więc jest nią Siła unieruchamiającego: karta ataku podaje ją po nałożeniu razem z tym, że stan trwa do Wyzwolenia.*
+*W Foundry: reakcja Unieruchomienie jest na liście reakcji. Okno następnego ataku ma po niej zaznaczoną pozycję „Unieruchomienie”, a po trafieniu karta ataku pokazuje przycisk „Nałóż: Unieruchomienie” z Siłą równą Przebiciom, tak jak przy reakcji z samej broni. Pozycji „Owinięcie” nie trzeba wtedy zaznaczać: bez reakcji daje Unieruchomienie z twoją Siłą.*

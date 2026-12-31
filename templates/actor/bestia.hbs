@@ -108,6 +108,8 @@
         </span>
         <span class="akcja-reakcja"><button type="button" data-action="akcja" data-akcja="przygotowanie" data-tooltip="EL.Akcje.przygotowanieOpis">{{localize "EL.Akcje.przygotowanie"}}</button>
           {{#if brudneSztuczki}}<button type="button" data-action="akcja" data-akcja="zdolnosc" data-indeks="{{brudneSztuczki.indeks}}" data-tooltip="EL.Bestia.brudneSztuczkiOpis">{{brudneSztuczki.nazwa}}</button>{{/if}}</span>
+        {{#if s.walka.brudnaSztuczka}}<label class="male" data-tooltip="EL.BrudnaSztuczka.poleOpis">{{localize "EL.BrudnaSztuczka.pole"}} <select name="system.walka.brudnaSztuczka">{{selectOptions opcjeSztuczek selected=s.walka.brudnaSztuczka}}</select></label>{{/if}}
+        {{#if s.walka.unieruchomienie}}<label class="male" data-tooltip="EL.Walka.unieruchomienieOpis"><input type="checkbox" name="system.walka.unieruchomienie" checked> {{localize "EL.Walka.unieruchomienie"}}</label>{{/if}}
       </div>
       <div class="statystyka">
         <label>{{localize "EL.Bestia.limity"}}</label>

@@ -94,6 +94,10 @@ const GRUPA_TYPU = {
 // „Potężny Zamach” (Sprawność Bojowa) to odmiana Potężnego Ataku: ta sama premia do obrażeń.
 export const WYWOLANIA_ZDOLNOSCI = { "Oznaczenie": "oznaczenie", "Magiczne Gesty": "magiczneGesty", "Precyzja": "precyzja", "Potężny Atak": "poteznyAtak",
   "Szybkie Przeładowanie": "przeladowanie", "Zamach": "zamach", "Potężny Zamach": "poteznyAtak",
+  // Unieruchomienie z broni, atutu albo Gryfa: następny atak daje „Nałóż” z Siłą równą Przebiciom (rules/reakcje-bojowe.mjs).
+  "Unieruchomienie": "unieruchomienie",
+  // Falująca Zasłona (Szkoła Proporca): test Występów, a „Nałóż na siebie” daje Obronę za każdy sukces (walka/zdolnosci.mjs).
+  "Falująca Zasłona": "falujacaZaslona",
   // Oplucie (Mazari, Droga Żaba): ramka „(reakcja)” bez słowa „Atak”, a to Atak Wręcz trucizną.
   "Oplucie": "atak",
   // Zamęt (Herold, Wichrzyciel): Okrzyk w ramach reakcji; okno Okrzyku z kosztem ramki (Wieczny Zamęt: ulga).

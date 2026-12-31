@@ -105,7 +105,8 @@ export class PostacData extends foundry.abstract.TypeDataModel {
       obrona: new f.SchemaField({ mod: liczba(), atrybuty: atrybutyBonusowe(), bonusy: bonusy(), warunkowe: bonusy(), opis: tekst() }),
       // `ile`: Zasłony użyte od początku tury (nowa tura zeruje); dawne pole `uzyta: true` = 1 (migrateData).
       // `przeciw`: uuid aktora, przeciw któremu działa Zasłona z Przyjęcia (nowa tura czyści; rules/pochodne.mjs).
-      zaslona: new f.SchemaField({ ile: liczba(0, { min: 0 }), przeciw: tekst(), podstawa: liczba(1), mod: liczba(), atrybuty: atrybutyBonusowe(), bonusy: bonusy() }),
+      // `bezPremii`: Falująca Zasłona, która liczy się jak Zasłona, ale nie daje jej premii.
+      zaslona: new f.SchemaField({ ile: liczba(0, { min: 0 }), przeciw: tekst(), bezPremii: new f.BooleanField(), podstawa: liczba(1), mod: liczba(), atrybuty: atrybutyBonusowe(), bonusy: bonusy() }),
       parowanie: new f.SchemaField({ podstawa: liczba(1), mod: liczba(), atrybuty: atrybutyBonusowe(), bonusy: bonusy() }),
       unik: new f.SchemaField({ atrybut: tekst("zrecznosc"), mod: liczba(), atrybuty: atrybutyBonusowe(), bonusy: bonusy() }),
       // Sekcja „Wyzwolenie” z Roll20: Hart (Intelekt + Wola + Splendor), Zwinność (Siła + Zręczność), Odskok (Zwinność).
@@ -135,6 +136,9 @@ export class PostacData extends foundry.abstract.TypeDataModel {
         poteznyAtak: liczba(0, { min: 0 }),
         // Reakcja broni Zamach: następny atak obejmuje kilka celów (rules/atuty.mjs, limitCelowAtaku).
         zamach: new f.BooleanField({ initial: false }),
+        // Reakcja broni Unieruchomienie i wybrany efekt Brudnych Sztuczek: przygotowany następny atak (rules/reakcje-bojowe.mjs).
+        unieruchomienie: new f.BooleanField({ initial: false }),
+        brudnaSztuczka: tekst(),
         polFlankaAtak: liczba(1), flankaAtak: liczba(2), polFlankaObr: liczba(0), flankaObr: liczba(0),
         inicjatywaBonus: liczba(), biegMod: liczba(),
         // „Specjalne Właściwości Ataku” z Roll20: kości do zaznaczenia w oknie każdego ataku.
@@ -261,7 +265,8 @@ export class PostacData extends foundry.abstract.TypeDataModel {
     const premiaNieOddana = !Object.values(this.parent?.getFlag?.(SYSTEM_ID, "oddanePremie") ?? {})
       .some(uuid => !globalThis.game?.ready || !!globalThis.fromUuidSync?.(uuid, { strict: false }));
     this.atuty = dodajLiczby(wlaczWarunki(efekty.filter(e => !dlaTowarzysza(e)),
-      { szal: !!this.parent?.stany?.szal, zaslona: liczbaZaslon(this.zaslona) > 0, premiaNieOddana, mascBezTarczy,
+      { szal: !!this.parent?.stany?.szal, zaslona: liczbaZaslon(this.zaslona) > 0 || !!this.zaslona?.bezPremii, premiaNieOddana, mascBezTarczy,
+        poUnieruchomieniu: !!this.walka?.unieruchomienie,
         bezSkupionejEmocji: !Object.values(this.magia?.emocje ?? {}).some(v => (Number(v) || 0) > 0), ...spelnione, ...zMetrow }), liczby);
     // Skrypty atutów i zdolności z poziomów (rules/skrypty.mjs), które działają stale: Specjalizacja w Broni: Krótka, Wybicie…
     // Noszony przedmiot też może mieć skrypt (Trofeum z Wilka); „aktywna” przedmiotu to „noszony”, więc liczy dzialaPrzedmiot.

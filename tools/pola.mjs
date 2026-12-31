@@ -438,7 +438,7 @@ function sprawdzEfekty(lista, def = {}) {
       // Premia równa atrybutowi (statystyka, pula, bron z liczbą), a przy „pula” także poziomowi umiejętności
       // (Specjalizacja w Broni: Uniwersalna: poziom Broni Ciężkiej do ataku Bronią Lekką).
       if (!maNaPoziom(wynik)) {
-        throw new Error(`${gdzie}: „naPoziom” działa tylko przy „statystyka”, „pula”, „zamiastZbroi”, „statystykaCoNajmniej”, „bron: ${ZA_KAZDE_BRONI.join("|")}”, „trudnosc: magia” i „inkantacja: wzmocnienie|poziom”`);
+        throw new Error(`${gdzie}: „naPoziom” działa tylko przy „statystyka”, „pula”, „zamiastZbroi”, „statystykaCoNajmniej”, „bron: ${ZA_KAZDE_BRONI.filter(c => c !== "zaciecie").join("|")}”, „trudnosc: magia” i „inkantacja: wzmocnienie|poziom”`);
       }
       // W efekcie nakładanym przy „statystyka” i „pula” także Parowanie albo Zasłona używającego (Obrona, Rozbicie).
       const uzywajacego = def.nakladany && ["statystyka", "pula", "statystykaCoNajmniej"].includes(rodzaj) ? WARTOSCI_UZYWAJACEGO : {};

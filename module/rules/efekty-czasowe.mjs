@@ -265,6 +265,8 @@ export function ileRazy(karta, { sukcesy = 0, przebicie = null, coIle = 1 } = {}
   if (karta.zaklecie) return Math.max(0, Math.floor(Number(karta.zaklecie.wzmocnienia) || 0));
   // Atak testem atrybutu (Uścisk raka): każdy sukces to jeden raz efektu.
   if (karta.atakAtrybutem) return Math.max(0, Math.floor(Number(sukcesy) || 0));
+  // Falująca Zasłona: każdy sukces testu Występów to 1 punkt Obrony.
+  if (karta.falujacaZaslona) return Math.max(0, Math.floor(Number(sukcesy) || 0));
   // Kontrczarowanie: każdy sukces (przeciw Własnemu Językowi co `coIle` sukcesy) to jedna kość kary w teście Magii.
   if (karta.kontrczarowanie) return Math.floor(Math.max(0, Number(sukcesy) || 0) / Math.max(1, Number(coIle) || 1));
   if (karta.atak) {

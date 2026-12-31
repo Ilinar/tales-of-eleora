@@ -26,6 +26,7 @@ import { atakuj, rzutObrony, przeladuj } from "../walka/atak.mjs";
 import { PIESCI, bronieDoAtaku, poPrzeladowaniu } from "../rules/bron.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { opisaneCechy, cofnijZakupZListy } from "../czat/karty.mjs";
+import { BRUDNE_SZTUCZKI } from "../rules/reakcje-bojowe.mjs";
 import { zdolnosciPostaci, grupujZdolnosci, rozdzielUlubione, WYWOLANIA_ZDOLNOSCI } from "../rules/zdolnosci.mjs";
 import { zapiszAnalize } from "../walka/znaczniki.mjs";
 import { uzyjZdolnosci, podstawoweAkcje, etykietaZrodla } from "../walka/zdolnosci.mjs";
@@ -351,6 +352,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       ...this.#listaZdolnosci(items),
       pancerze: typ("pancerz"), tarcze: typ("tarcza"),
       opcjeAtrybutow,
+      opcjeSztuczek: { "": L("EL.Brak"), ...Object.fromEntries(Object.entries(BRUDNE_SZTUCZKI).map(([k, s]) => [k, L(s.nazwa)])) },
       opcjeAtrybutowZBrakiem: { "": L("EL.Brak"), ...opcjeAtrybutow },
       opcjeRuchu: { podstawowy: L("EL.Ruch.podstawowy"), ...opcjeAtrybutow },
       opcjeZdrowia: Object.fromEntries(Object.entries(SPOSOBY_ZDROWIA).map(([k, v]) => [k, L(v)])),
@@ -1156,6 +1158,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
         zm["system.walka.cele"] = [];
         zm["system.walka.poteznyAtak"] = 0;
         zm["system.walka.zamach"] = false;
+        zm["system.walka.unieruchomienie"] = false;
+        zm["system.walka.brudnaSztuczka"] = "";
         zm["system.magia.mocMod"] = 0;
         zm["system.magia.koncentracjaMod"] = 0;
         for (const k of Object.keys(ATRYBUTY)) zm[`system.atrybuty.${k}.mod`] = 0;

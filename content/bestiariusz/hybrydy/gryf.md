@@ -160,13 +160,6 @@ cechy:
     opis: |-
       **Reakcja.** Przygotowujesz się do schwytania wroga – następny Atak w tej turze spowoduje Unieruchomienie. Siłą Unieruchomienia są twoje Przebicia.
 
-      *W Foundry: przycisk zużywa Reakcję i pokazuje opis z przyciskiem „Nałóż” z Unieruchomieniem; po trafieniu wpisz przy nim liczbę Przebić (poziom Unieruchomienia, najwyżej 3).*
-    czasowy:
-      nazwa: Unieruchomienie
-      tury: 0
-      stany:
-        - stan: unieruchomienie
-          rosnie: true
-          silaUnieruchomienia: przebicia
+      *W Foundry: przycisk zużywa Reakcję i przygotowuje następny atak: po trafieniu karta ataku ma przycisk „Nałóż: Unieruchomienie” z Siłą równą Przebiciom.*
 ---
 Źródło: Księga Bestii, sekcja Hybrydy.

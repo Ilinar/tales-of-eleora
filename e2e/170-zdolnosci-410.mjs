@@ -746,13 +746,15 @@ await krok("f6 Brudne Sztuczki (Zbir) bez Reakcji i Kombinacja", async () => {
   const n = await ileWiadomosci(mg);
   const poz = await zListy(ZBIR, "Brudne Sztuczki");
   if (poz.brak) throw new Error("brak Brudnych Sztuczek: " + JSON.stringify(poz.wszystkie));
-  const d = await pytanie().waitFor({ timeout: 1500 }).then(() => true).catch(() => false);
-  const p = d ? await pytanieOKoszt() : null;
+  await pytanie().waitFor();
+  // Od razu okno wyboru efektu, bez pytania o koszt (pola `ulga`).
+  const p = await pytanie().locator("input[name=ulga]").count();
+  await pytanie().locator("button[data-action=ok]").click();
   await czekaj(900);
   const s = await stan(ZBIR);
   R.ok("f6 Brudne Sztuczki z listy reakcji: Reakcja zostaje 1, bez pytania o koszt", poz.kolumna === "Reakcje" && s.R === 1 && !p, { poz, s, p, czat: await wiadomosciOd(mg, n) });
   await walka([[ZBIR, 30], [WB, 10]]);
-  await zListy(ZBIR, "Brudne Sztuczki"); await czekaj(900);
+  await zListy(ZBIR, "Brudne Sztuczki"); await pytanie().waitFor(); await pytanie().locator("button[data-action=ok]").click(); await czekaj(900);
   const r = await atak(ZBIR, null, [WB], { wyslijOkno: false });
   const kb = wOd(r.w, "Kombinacja");
   R.ok("f6 atak bez broni po Brudnych Sztuczkach: Kombinacja zaznaczona", !!kb?.on, opisW(r.w));

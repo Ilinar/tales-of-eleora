@@ -6,12 +6,13 @@
  *
  * We fladze jako tekst JSON (zapis jednym update zastępuje całość, zamiast scalać ze starą pamięcią).
  * Kształt: { walka, stany: {krwawienie: 1}, tura: {klucz, od: {uuid: 2, "uuid:palna": 1}},
- *   runda: {klucz, od}, tysiacCiec: {uuid: 1}, zdarzenia: {tura: {klucz, ile, kolejnosc, nr}, runda: {…}, walka: {ile, kolejnosc, nr}},
+ *   runda: {klucz, od}, tysiacCiec: {uuid: 1}, zdarzenia: {tura: {klucz, ile, kolejnosc, nr, odAtaku}, runda: {…}, walka: {ile, kolejnosc, nr, odAtaku}},
  *   ostatnie: {klucz: wartość} }
  * Trafienia (`tura`, `tysiacCiec`) zapisuje trafiony, z uuid atakującego: zapisuje je ten, kto zadaje obrażenia
  * z karty ataku, a on ma prawo zmieniać trafionego.
  */
 
+import { ZDARZENIE_BOJOWE } from "./reakcje-bojowe.mjs";
 import { WARUNKI_GDY, LICZNIKI_ZDARZEN, SKRYPTY_ATUTOW, ZDARZENIA_POCHODNE } from "../config.mjs";
 
 const n = v => Number(v) || 0;
@@ -55,8 +56,15 @@ export function zapiszZdarzenia(pamiec, zdarzenia, { tura, runda, wlasna = null 
     const ile = { ...(ten ? stary.ile : {}) };
     const kolejnosc = { ...(ten ? stary.kolejnosc : {}) };
     let nr = ten ? n(stary.nr) : 0;
-    for (const z of zdarzenia) { ile[z] = n(ile[z]) + 1; kolejnosc[z] = ++nr; }
-    return { ...(okres === "walka" ? {} : { klucz }), ile, kolejnosc, nr };
+    // Reakcje Bojowe od ostatniego ataku („następny atak” wzmacnia każda z nich): atak zeruje licznik.
+    let odAtaku = { ...(ten ? stary.odAtaku : {}) };
+    for (const z of zdarzenia) {
+      ile[z] = n(ile[z]) + 1;
+      kolejnosc[z] = ++nr;
+      if (z === "atak") odAtaku = {};
+      else if (z.startsWith(ZDARZENIE_BOJOWE)) odAtaku[z] = n(odAtaku[z]) + 1;
+    }
+    return { ...(okres === "walka" ? {} : { klucz }), ile, kolejnosc, nr, ...(Object.keys(odAtaku).length ? { odAtaku } : {}) };
   };
   // Poprzednia własna tura (Zasiek): wpis ostatniej własnej tury zostaje, gdy pierwsze zdarzenie zaczyna nową.
   const stara = pamiec.zdarzenia?.wlasnaTura;
@@ -177,6 +185,7 @@ export function liczbaZPamieci(pamiec, klucze, klucz, postac = {}) {
     const tura = wpisOkresu(pamiec, "tura", klucze)?.ile ?? {};
     return (zPamieci(pamiec, "zaplatanie") ?? []).filter(k => !n(tura[`okrzyk:${k}`])).length;
   }
+  if (d.odAtaku) return Object.entries(wpisOkresu(pamiec, d.okres, klucze)?.odAtaku ?? {}).reduce((a, [k, v]) => k.startsWith(d.odAtaku) ? a + n(v) : a, 0);
   if (d.rozne) return Object.entries(wpisOkresu(pamiec, d.okres, klucze)?.ile ?? {}).filter(([k, v]) => k.startsWith(d.rozne) && n(v) > 0).length;
   const ile = d.zdarzenia.reduce((a, z) => a + ileZdarzen(pamiec, z, d.okres, klucze), 0);
   // Ruch: akcja Ruchu z listy albo przesunięty żeton (metry w tej turze), gdy gracz nie kliknął akcji.

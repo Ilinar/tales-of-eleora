@@ -20,7 +20,8 @@ function napisPremii(p, { k6 = true } = {}) {
     p.wartosc && (k6 ? `${zeZnakiem(p.wartosc)} k6` : zeZnakiem(p.wartosc)),
     p.premiaObrazen && napisObrazen(p.premiaObrazen),
     p.premiaPenetracji && game.i18n.format("EL.Walka.opisPrzebicia", { ile: p.premiaPenetracji }),
-    p.nadwyzka && game.i18n.format("EL.Walka.opisNadwyzki", { ile: p.nadwyzka })
+    p.nadwyzka && game.i18n.format("EL.Walka.opisNadwyzki", { ile: p.nadwyzka }),
+    p.ulgaZaciecia && game.i18n.format("EL.Walka.opisZaciecia", { ile: p.ulgaZaciecia })
   ].filter(Boolean).join(", ");
 }
 

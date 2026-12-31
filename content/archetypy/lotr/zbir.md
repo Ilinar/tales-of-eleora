@@ -30,7 +30,7 @@ efekty:
     wartosc: 1
     zaKazde: trafieniPrzeciwnicyTura
     odPoziomu: 9
-  # Poziom 2 – Z Bara!: darmowy Atak przy akcji Ruchu (Brudna Sztuczka – Odepchnięcie, wynik liczy gracz).
+  # Poziom 2 – Z Bara!: darmowy Atak przy akcji Ruchu (Brudna Sztuczka – Odepchnięcie, skrypt `zBara`).
   - darmowe: atak
     opis: Przy akcji Ruchu; Atak traktowany jako Brudna Sztuczka – Odepchnięcie.
     odPoziomu: 2
@@ -41,10 +41,10 @@ efekty:
     odPoziomu: 4
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
-  # Poziom 2 – Z Bara!: okno ataku z tej pozycji ma zaznaczone Odepchnięcie zamiast obrażeń.
+  # Poziom 2 – Z Bara!: okno ataku z tej pozycji ma zaznaczone Odepchnięcie zamiast obrażeń z Przebić.
   - skrypt: zBara
     odPoziomu: 2
-  # Poziom 3 – Brudne Sztuczki: w ataku bez broni pozycja „Brudna Sztuczka” zamiast obrażeń.
+  # Poziom 3 – Brudne Sztuczki: w ataku bez broni cztery pozycje „Brudna Sztuczka” do wyboru.
   - skrypt: brudnaSztuczkaAtakiem
     odPoziomu: 3
   # Poziom 7 – Błyskawiczne ciosy: drugi Atak w rundzie liczy się jak Przygotowanie.
@@ -58,19 +58,19 @@ skrypty:
 
 Po użyciu Brudnych Sztuczek twoje Ataki do końca rundy zadają o 1 punkt obrażeń więcej.
 
-*W Foundry: po Brudnych Sztuczkach okno ataku do końca rundy ma zaznaczoną pozycję „Kombinacja” (1 obrażenie więcej). Liczą się Brudne Sztuczki z listy reakcji, atak bez broni z zaznaczoną pozycją „Brudna Sztuczka” i atak z przycisku „Z Bara!”.*
+*W Foundry: po Brudnych Sztuczkach okno ataku do końca rundy ma zaznaczoną pozycję „Kombinacja” (1 obrażenie więcej). Liczą się Brudne Sztuczki z listy reakcji, atak bez broni z zaznaczoną „Brudną Sztuczką” i atak z przycisku „Z Bara!”.*
 
 ## Poziom 2 – Z Bara!
 
 Zawsze gdy wykonujesz akcję Ruchu, możesz wykonać darmowy Atak traktowany jako Brudna Sztuczka – Odepchnięcie; jeśli trafisz i odepchniesz przeciwnika, możesz zakończyć ruch na zajmowanym dotąd przez niego polu.
 
-*W Foundry: wśród darmowych działań jest przycisk „Z Bara!”: otwiera okno ataku, które nie zużywa Akcji. Pozycja „Z Bara!” jest w nim zaznaczona: atak nie zadaje obrażeń, a karta pokazuje, o ile metrów odpychasz cel (1 metr za każde Przebicie). Żetony przesuwasz sam. Odznacz pozycję, jeśli wolisz zwykłe obrażenia.*
+*W Foundry: wśród darmowych działań jest przycisk „Z Bara!”: otwiera okno ataku, które nie zużywa Akcji. Pozycja „Z Bara!” jest w nim zaznaczona: atak zadaje tylko obrażenia podstawowe, a karta pokazuje, o ile metrów odpychasz cel (1 metr za każde Przebicie). Żetony przesuwasz sam. Odznacz pozycję, jeśli wolisz zwykłe obrażenia.*
 
 ## Poziom 3 – Brudne Sztuczki
 
 Nie musisz wykonywać reakcji, aby wykonać Brudne Sztuczki – zawsze gdy wykonujesz atak bez broni, możesz zdecydować, że będzie Brudną Sztuczką.
 
-*W Foundry: okno ataku bez broni ma pozycję „Brudna Sztuczka” do zaznaczenia. Zaznaczona sprawia, że atak nie zadaje obrażeń, a karta pokazuje metry Odepchnięcia z Przebić; Schwytanie, Powalenie albo Oślepienie nałóż przyciskiem stanu. Kombinacja zaznaczy się sama. Możesz też kliknąć „Brudne Sztuczki” na liście reakcji: przycisk nie zużyje Reakcji.*
+*W Foundry: okno ataku bez broni ma cztery pozycje „Brudna Sztuczka”: Odepchnięcie, Schwytanie, Powalenie i Oślepienie. Zaznacz jedną, a Przebicia nie zadadzą obrażeń (podstawowe zostają). Karta ataku pokaże metry Odepchnięcia albo przycisk „Nałóż”. Kombinacja zaznaczy się sama. Możesz też kliknąć „Brudne Sztuczki” na liście reakcji: przycisk nie zużyje Reakcji.*
 
 ## Poziom 4 – Garda
 

@@ -104,7 +104,7 @@ export function puleIPoziomy(system) {
 }
 
 /** Pola wiersza okna rzutu, które premia zależna od liczby mnoży (kości i działanie broni). */
-const POLA_LICZBY = ["wartosc", "premiaObrazen", "premiaPenetracji", "nadwyzka"];
+const POLA_LICZBY = ["wartosc", "premiaObrazen", "premiaPenetracji", "nadwyzka", "ulgaZaciecia"];
 
 /**
  * Premia zależna od liczby (pole `zaKazde`, np. Tygrysie Pasy: +1 kość za każdą Maść): wiersz z polem `liczba`,

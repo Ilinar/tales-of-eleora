@@ -75,7 +75,7 @@ Zawsze gdy rzucasz Petardę, możesz zdecydować, czy ma wybuchnąć od razu, cz
 
 Możesz użyć akcji Więcej Prochu w ramach reakcji
 
-*W Foundry: Więcej Prochu jest już na liście reakcji i zużywa Reakcję, bo system nie odróżnia Reakcji Bojowej od innych Reakcji.*
+*W Foundry: Więcej Prochu jest już na liście reakcji i zużywa Reakcję.*
 
 ## Poziom 7 – Zmyłka
 

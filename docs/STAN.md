@@ -16,7 +16,6 @@ Wszystko, co opisuje strona zasad, poza ziołami:
 
 | Dział | Treść | Kod |
 |---|---|---|
-| Ilinar (Claude) | uwagi z testów 0.16 i zmiany zasad, 7 etapów: `.superpowers/sdd/foundry-do-poprawy/progress.md` | karta postaci i bestii, okno testu, atak, okrzyki, kreator, ekwipunek, `content/` |
 | Karta, testy, walka, stany, rany | `content/akcje/`, `content/zasady/` | `module/walka/`, `module/rules/`, `module/czat/` |
 | Archetypy, typy, plemiona, stany | `content/archetypy/`, `content/plemiona/`, `content/stany/` | `module/postac/rozwoj.mjs` |
 | Kreator postaci | | `module/apps/kreator-postaci.mjs`, `module/rules/tworzenie.mjs` |

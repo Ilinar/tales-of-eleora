@@ -25,6 +25,7 @@ import { boom } from "./obszary-petardy.mjs";
 import { wybierzKoszt, zapiszDzialanie } from "./ulgi.mjs";
 import { wydajZasob, dodajBrawure } from "../rules/heroizm.mjs";
 import { zaslonaPrzyZdolnosci } from "../rules/skrypty.mjs";
+import { BRUDNE_SZTUCZKI, zdarzeniaBojowe } from "../rules/reakcje-bojowe.mjs";
 import { OKRZYK_BESTII } from "../rules/okrzyki.mjs";
 import { zdarzenieUzycia } from "../rules/pamiec.mjs";
 import { zdarzeniaDzialania } from "../rules/ulgi.mjs";
@@ -98,7 +99,7 @@ async function przeladujZListy(aktor, z, item, { szybki }) {
     if (odp.bronId) bron = aktor.items.get(odp.bronId) ?? bron;
   }
   // Przeładowanie w Biegu (Zwiadowca): Ataki Okazyjne z pola, na którym zaczął się ruch.
-  return przeladuj(aktor, bron, { koszt: rodzaj, odStartu: item?.system?.skrypt === "przeladowanieWBiegu" });
+  return przeladuj(aktor, bron, { koszt: rodzaj, nazwa: z.nazwa, odStartu: item?.system?.skrypt === "przeladowanieWBiegu" });
 }
 
 /** Efekt nakładany przez zdolność. Efekt broni dokłada sam atak, więc tu go nie ma. */
@@ -268,7 +269,7 @@ async function uzyjPozycji(aktor, z, item, { szybki = false, wariant = null } = 
   const zapisz = async wynik => {
     if (wynik !== null && wynik !== false) {
       // Reakcja po nazwie (Sowia Strategia: dwie takie same reakcje w turze; Nadpobudliwość).
-      await zapiszDzialanie(aktor, co, [zdarzenieUzycia(z.nazwa), ...(rodzaj === "reakcja" ? [zdarzenieReakcji(z.nazwa)] : [])]);
+      await zapiszDzialanie(aktor, co, [zdarzenieUzycia(z.nazwa), ...(rodzaj === "reakcja" ? [zdarzenieReakcji(z.nazwa)] : []), ...zdarzeniaBojowe(z, item?.type)]);
       await zapiszGuslo(aktor, z);
     }
     return wynik;
@@ -348,6 +349,12 @@ async function uzyjPozycji(aktor, z, item, { szybki = false, wariant = null } = 
     case "wywolanie": return wywolanie(aktor, { szybki, koszt: rodzaj === "reakcja" ? "reakcja" : "akcja" });
     case "poteznyAtak": return zapisz(await aktor.poteznyAtak({ koszt: rodzaj }));
     case "zamach": return zapisz(await aktor.zamach({ koszt: rodzaj }));
+    case "brudneSztuczki": return zapisz(await brudneSztuczki(aktor, z, rodzaj, { szybki, ulga }));
+    // Unieruchomienie z broni, atutu (Owinięcie) albo Gryfa: przygotowuje następny atak.
+    case "unieruchomienie":
+      await aktor.update({ "system.walka.unieruchomienie": true, ...kosztReakcji(aktor, rodzaj) });
+      return zapisz(await kartaZdolnosci(aktor, z, rodzaj, { ulga, dopisek: game.i18n.localize("EL.Walka.unieruchomienieGotowe") }));
+    case "falujacaZaslona": return zapisz(await falujacaZaslona(aktor, z, item, rodzaj, { szybki }));
     case "pogon": return zapisz(await pogon(aktor, z, rodzaj, { szybki }));
     case "taranowanie": return zapisz(await taranowanie(aktor, rodzaj, { szybki }));
     case "atakAtrybutem": return zapisz(await atakAtrybutem(aktor, z, item, rodzaj, { szybki }));
@@ -502,6 +509,46 @@ export function uwagaOdskoku(aktor) {
   const s = (aktor.system.skrypty ?? []).find(x => x.skrypt === "stadoHyzar");
   const walczacy = game.combat?.started ? game.combat.combatant : null;
   return s && walczacy && aktor.jestWalczacym?.(walczacy) ? game.i18n.format("EL.ZdarzeniaAkcji.stadoHyzar", { zrodlo: s.zrodlo }) : "";
+}
+
+/** Zmiana danych postaci za koszt pozycji (śledzi, nie blokuje). */
+const kosztReakcji = (aktor, rodzaj) => rodzaj === "akcja" ? { "system.akcje.wartosc": aktor.system.akcje.wartosc - 1 }
+  : rodzaj === "reakcja" ? { "system.reakcje.wartosc": aktor.system.reakcje.wartosc - 1 } : {};
+
+/**
+ * Brudne Sztuczki: wybór efektu, który zastąpi obrażenia od Przebić następnego ataku bez broni (rules/reakcje-bojowe.mjs).
+ * Zamknięte okno nic nie zabiera; Shift: Odepchnięcie bez pytania.
+ */
+async function brudneSztuczki(aktor, z, rodzaj, { szybki = false, ulga = "" } = {}) {
+  const L = k => game.i18n.localize(k), e = foundry.utils.escapeHTML;
+  const [domyslna] = Object.keys(BRUDNE_SZTUCZKI);
+  const wybor = szybki ? domyslna : await foundry.applications.api.DialogV2.wait(oknoDialogu({
+    window: { title: z.nazwa }, rejectClose: false,
+    content: `<p>${e(L("EL.BrudnaSztuczka.pytanie"))}</p>${Object.entries(BRUDNE_SZTUCZKI).map(([k, s]) =>
+      `<label class="ulga"><input type="radio" name="sztuczka" value="${k}"${k === domyslna ? " checked" : ""}> <strong>${e(L(s.nazwa))}</strong>: ${e(L(s.opis))}</label>`).join("<br>")}`,
+    buttons: [{ action: "ok", label: L("EL.Zdolnosc.uzyj"), default: true, callback: (ev, b) => b.form?.elements.sztuczka?.value || domyslna }]
+  }));
+  if (!BRUDNE_SZTUCZKI[wybor]) return null;
+  await aktor.update({ "system.walka.brudnaSztuczka": wybor, ...kosztReakcji(aktor, rodzaj) });
+  return kartaZdolnosci(aktor, z, rodzaj, { ulga, dopisek: game.i18n.format("EL.BrudnaSztuczka.gotowa", { nazwa: L(BRUDNE_SZTUCZKI[wybor].nazwa) }) });
+}
+
+/**
+ * Falująca Zasłona (Szkoła Proporca): test Występów, a „Nałóż na siebie” daje 1 punkt Obrony za każdy sukces do początku
+ * następnej tury (pole `czasowy` atutu, rules/efekty-czasowe.mjs → ileRazy). Liczy się jak Zasłona dla pamięci walki, ale
+ * zwykłej premii z Zasłony nie włącza. Atut dodany przed tą zmianą nie ma pola `czasowy`: zostaje sam test.
+ */
+async function falujacaZaslona(aktor, z, item, rodzaj, { szybki = false } = {}) {
+  const d = item ? daneNakladania(aktor, item) : null;
+  const atrybut = "intuicja", umiejetnosc = "wystepy";
+  const test = await przeprowadzTest(aktor, {
+    tytul: z.nazwa, podtytul: game.i18n.localize("EL.FalujacaZaslona.podtytul"), wiersze: wierszeTestu(aktor, { atrybut, umiejetnosc }), szybki, trudnosc: false,
+    uwaga: game.i18n.localize(d ? "EL.FalujacaZaslona.uwaga" : "EL.FalujacaZaslona.uwagaStara"),
+    dodatki: { test: { atrybut, umiejetnosc }, falujacaZaslona: true, ...(d ? { nakladanie: [{ ...d, mimoPorazki: true, cele: [] }] } : {}) }
+  });
+  if (!test) return null;
+  await aktor.zaslonaBezPremii({ koszt: rodzaj, nazwa: z.nazwa });
+  return test;
 }
 
 /** Atrybut testu w ataku testem atrybutu (Uścisk raka: test Siły). */

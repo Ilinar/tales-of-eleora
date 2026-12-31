@@ -433,30 +433,27 @@ await krok("3.1 Przyszpilenie: Unieruchomienie do Wyzwolenia z Siłą z Przebić
   R.ok("3.1 wilk jest Unieruchomiony", !!s, await stan(mg, WA));
   await li(gr, id).screenshot({ path: OUT + "140-3-przyszpilenie.png" }).catch(() => {});
 });
-await krok("3.2 Gryf: Unieruchomienie z polem „Ile razy”", async () => {
+await krok("3.2 Gryf: reakcja Unieruchomienie przygotowuje następny atak", async () => {
   await reset([GRYF, STR]);
   await celuj(mg, STR);
-  const n0 = await ileWiadomosci(mg);
   await akcjaBestii(mg, GRYF, "Unieruchomienie");
-  const ram = await az(() => mg.evaluate(n => game.messages.contents.slice(n).findLast(m => document.querySelector(`.chat-log [data-message-id="${m.id}"] .eleora-nakladanie`))?.id, n0), 10000);
-  if (!ram) throw new Error("brak wiadomości z ramką Unieruchomienia Gryfa");
+  const gotowe = () => mg.evaluate(n => game.actors.getName(n).system.walka.unieruchomienie, GRYF);
+  R.ok("3.2 reakcja przygotowuje następny atak", await az(gotowe, 10000));
   await kosci(mg, BEZ_KRYT);
   await mg.evaluate(n => { game.eleora.atak.atakuj(game.actors.getName(n), null); }, GRYF);
   const [id] = await wyslij(mg);
+  R.ok("3.2 po ataku przygotowanie znika", await az(async () => !(await gotowe()), 5000));
   await bezObrony(mg, id, 0);
   const prz = (await wynikKarty(mg, id, 0)).wynik?.przebicie;
-  const r = li(mg, ram);
-  const pole = r.locator(".ile-razy input").first();
-  await pole.waitFor({ state: "attached", timeout: 8000 });
-  await pole.fill(String(prz)); await pole.dispatchEvent("input"); await pole.dispatchEvent("change"); await czekaj(500);
-  const opis = (await r.innerText()).replace(/\s+/g, " ");
-  R.ok("3.2 napis w ramce podaje „do Wyzwolenia” i Siłę równą wpisanej liczbie Przebić", new RegExp(`do Wyzwolenia.*Siła Unieruchomienia ${prz} \\(Przebicia\\)`).test(opis), { przebicie: prz, opis: opis.slice(0, 700) });
-  const n = await ileWiadomosci(mg);
-  await kliknij(r.locator(".eleora-nakladanie button", { hasText: new RegExp(`^\\s*Nałóż: ${esc(STR)}( ✓)?\\s*$`) }));
+  const btn = li(mg, id).locator("[data-akcja=stan][data-stan=unieruchomienie]");
+  await btn.first().waitFor({ state: "attached", timeout: 10000 });
+  const tip = await btn.first().getAttribute("data-tooltip");
+  R.ok("3.2 jeden przycisk na karcie ataku, z „do Wyzwolenia” i Siłą równą Przebiciom",
+    await btn.count() === 1 && new RegExp(`do Wyzwolenia.*Siła Unieruchomienia ${prz} \\(Przebicia\\)`).test(tip ?? ""), { tip, przebicie: prz });
+  await kliknij(btn.first());
   const s = await az(async () => { const x = await stan(mg, STR); return x.stany.unieruchomienie && x; }, 10000);
-  const czat = await wiadomosciOd(mg, n);
-  R.ok("3.2 po „Nałóż” Strzelec jest Unieruchomiony, czat podaje „do Wyzwolenia” i Siłę", !!s && czat.some(t => new RegExp(`do Wyzwolenia.*Siła Unieruchomienia ${prz}`).test(t)), { s: s?.stany, czat });
-  await r.screenshot({ path: OUT + "140-3-gryf-ramka.png" }).catch(() => {});
+  R.ok("3.2 po „Nałóż” Strzelec jest Unieruchomiony", !!s, s?.stany);
+  await li(mg, id).screenshot({ path: OUT + "140-3-gryf-karta.png" }).catch(() => {});
 });
 await krok("3.3 dwie tury: Unieruchomienie nie znika", async () => {
   const przed = [await stan(mg, WA), await stan(mg, STR)].map(x => x.stany.unieruchomienie ?? 0);
@@ -864,15 +861,13 @@ await krok("9.1 ciemny motyw: Łza Szczęścia, karta rany przy 0, koniec Unieru
   await li(gr, rana.id).scrollIntoViewIfNeeded().catch(() => {});
   await ocen("karta rany przy 0 Zdrowia", li(gr, rana.id), "140-9-dark-rana-0.png");
   await reset([CYR]);
-  // Napis o końcu Unieruchomienia: wiadomość efektu (Gryf) i napis na karcie ataku (Przyszpilenie).
+  // Napis o końcu Unieruchomienia na karcie ataku (Przyszpilenie, Gryf).
   const ids = await mg.evaluate(() => {
-    const m = game.messages.contents.filter(m => /do Wyzwolenia/.test(m.content));
     const karta = game.messages.contents.findLast(m => document.querySelector(`.chat-log [data-message-id="${m.id}"] [data-cofnij$=":unieruchomienie"]`));
-    return { efekt: m.at(-1)?.id ?? null, karta: karta?.id ?? null };
+    return { karta: karta?.id ?? null };
   });
-  if (ids.efekt) { await li(gr, ids.efekt).scrollIntoViewIfNeeded().catch(() => {}); await ocen("wiadomość „ma teraz efekt Unieruchomienie … do Wyzwolenia”", li(gr, ids.efekt), "140-9-dark-unieruchomienie-czat.png"); }
-  else R.ok("9.1 w czacie jest wiadomość o Unieruchomieniu „do Wyzwolenia” (uruchom najpierw kroki 3.x)", false);
   if (ids.karta) { await li(mg, ids.karta).scrollIntoViewIfNeeded().catch(() => {}); await ocen("napis „Nałożono: Unieruchomienie (do Wyzwolenia, …)” na karcie ataku (MG)", li(mg, ids.karta), "140-9-dark-unieruchomienie-karta.png"); }
+  else R.ok("9.1 na karcie ataku jest napis o Unieruchomieniu „do Wyzwolenia” (uruchom najpierw kroki 3.x)", false);
   await motyw(gr, ""); await motyw(mg, "");
 });
 
