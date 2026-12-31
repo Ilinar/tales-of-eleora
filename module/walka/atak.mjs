@@ -43,6 +43,7 @@ import { nalozylKtos, seriaPoAtaku, celPozaUraza } from "../rules/sprawcy.mjs";
 import { zrodlaStanu } from "./sprawcy.mjs";
 import { atakUstami, zuzyjZUst } from "../rules/tatuaze.mjs";
 import { kolczanAtaku, pociskNaKarte, zabierzPocisk } from "./kolczan.mjs";
+import { zmianaPoRzucie, odswiezRzucona } from "./podnoszenie.mjs";
 import { poUzyciuPreparatu, nakladaniePoTrafieniu, atakDoObrony } from "../rules/skrypty.mjs";
 import { znacznikObrony, mocPoAtaku, wierszLaknienia, laknieniePoObronie, zaznaczAnalize } from "./znaczniki.mjs";
 import { NA_WYLOT_METRY, STRZALY_Z_BLISKA_METRY, OBRAZENIA_STRZALOW_Z_BLISKA, efektyLinii, roleNaLinii, reakcjaNaLinii, strzalPrzezLinie, zuzywaRozproszenie } from "../rules/linia.mjs";
@@ -85,7 +86,7 @@ function daneBroni(item, aktor) {
     sledziLadowanie: s.przeladowanie > 0 && aktor?.type !== "bestia",
     umiejetnosc: s.umiejetnosc, atrybut: s.atrybut,
     // Rzut preparatem (rules/rzut.mjs → bronRzutu): karta ataku liczy jego skutek (walka/preparaty.mjs).
-    ...(s.rzut ? { rzut: s.rzut } : {})
+    ...(s.rzut?.rodzaj ? { rzut: s.rzut } : {})
   };
 }
 
@@ -979,6 +980,8 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   // Rzeźnia (Oprawca): pierwsze Pognębienie w turze nie wlicza się do limitu Ataków Okazyjnych.
   const pozaLimitem = !!zdolnosc?.nazwa && (aktor.system.skrypty ?? []).some(x => x.skrypt === "rzeznia" && x.zrodlo === zdolnosc.nazwa)
     && !aktor.licznikZdarzen()(zdarzenieUzycia(zdolnosc.nazwa), "tura");
+  // Broń, która leży na ziemi albo utkwiła w przeciwniku: tylko ostrzeżenie.
+  if (item?.system.miejsce === "rzucona" && aktor.type !== "bestia") ui.notifications.warn(game.i18n.format("EL.Rzucona.atak", { bron: item.name }));
   // Zakaz ataku po zdolności w tej turze (Turacka Zasłona): śledzi, nie blokuje, więc samo ostrzeżenie.
   for (const s of aktor.system.skrypty ?? []) {
     const zakaz = SKRYPTY_ATUTOW[s.skrypt]?.zakazAtaku;
@@ -1061,16 +1064,22 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
     // Zdolność na każdy cel (`uzycie:<zdolność>@<cel>`): Krwawy Zew liczy Krwawe Skoki na różnych przeciwników.
     ...(zdolnosc?.nazwa ? [...new Set(cele.map(kluczCelu).filter(Boolean))].map(k => `${zdarzenieUzycia(zdolnosc.nazwa)}@${k}`) : [])], { zmiany, ostatnie: ostatniePoAtaku(aktor, pierwszy) });
   // Broń: amunicja −1; broń ładowana się rozładowuje, palna zacina się przy mniej niż 3 sukcesach (z pierwszego rzutu).
-  const zmianyBroni = {};
+  // Rzucona broń wychodzi z ręki (podnoszenie.mjs). Broni usuniętej w czasie ataku nie ma już co zmieniać.
+  const naKarcie = !!item && aktor.items.has(item.id);
+  // Broń z liczbą sztuk w polu „Amunicja” (np. 5 noży w jednym wpisie) traci tylko sztukę, a reszta zostaje w ręku.
+  const wyrzucona = naKarcie && pierwszy.rzut && !item.system.naturalna && !(item.system.amunicja > 0);
+  const zmianyBroni = wyrzucona ? zmianaPoRzucie(rzuty.map(r => r.wynik)) : {};
   if (item && item.system.amunicja > 0) zmianyBroni["system.amunicja"] = item.system.amunicja - 1;
   const strzal = pierwszy.bron.sledziLadowanie ? poStrzale(item.system, wynik.ocena.sukcesy, pierwszy.bron.zaciecie) : null;
   if (strzal) Object.assign(zmianyBroni, { "system.naladowanie": strzal.naladowanie, "system.zacieta": strzal.zacieta });
-  if (item && Object.keys(zmianyBroni).length) await item.update(zmianyBroni);
+  if (naKarcie && Object.keys(zmianyBroni).length) await item.update(zmianyBroni);
+  // Cel mógł się obronić, zanim broń dostała zapis: stan liczy się jeszcze raz z aktualnej karty.
+  if (wyrzucona) await odswiezRzucona(item, wynik.message?.id);
   if (kolczan) await zabierzPocisk(aktor, kolczan, wynik.message);
   await przypomnijRozpad(aktor, wynik.wybor?.wiersze);
   await policzUzyciaPreparatow(aktor, zaznaczone);
   // Broń improwizowana rozpada się po 3 atakach (śledzi, nie usuwa: decyduje gracz albo MG).
-  if (item?.system.improwizowana) {
+  if (naKarcie && item.system.improwizowana) {
     const ataki = (item.system.ataki ?? 0) + 1;
     await item.update({ "system.ataki": ataki });
     if (ataki >= ATAKI_IMPROWIZOWANEJ) await naCzat(game.i18n.format("EL.Czat.improwizowanaRozpad", { bron: item.name }), { aktor });

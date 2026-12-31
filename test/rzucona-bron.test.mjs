@@ -11,6 +11,7 @@ import { zasiegBroni, wZasiegu } from "../module/rules/polozenie.mjs";
 import { jedenZGrupy } from "../module/rules/atuty.mjs";
 import { rozstrzygnijZamiany, scalWariantyRzutu, tylkoWybranyAtak, wybranoRzut, sumaPuli } from "../module/rules/pule.mjs";
 import { bronRzutu } from "../module/rules/rzut.mjs";
+import { stanRzuconej, rzuconaZKarty, kartyRzutu, kluczNapisu, skadBron, PUSTY_RZUT } from "../module/rules/rzucona.mjs";
 
 const TRESC = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "content");
 const tresc = sciezka => dokument(sciezka, rozbierz(fs.readFileSync(path.join(TRESC, sciezka), "utf8")));
@@ -121,4 +122,80 @@ test("zamiana umiejętności, która działa tylko wręcz, nie wyłącza zwykły
   const w = rzut => scalWariantyRzutu(przelacznik(rzut), cios, [zwykla]);
   assert.deepEqual(widac(w(false)), ["Rzut", "Taniec+", "Występy+"]);
   assert.deepEqual(widac(w(true)), ["Rzut+", "Broń Lekka+"]);
+});
+
+/* ---------- Broń po rzucie ---------- */
+
+const cel = (nazwa, trafienie, reszta = {}) => ({ aktor: `Actor.${nazwa}`, token: `Token.${nazwa}`, nazwa, trafienie, ...reszta });
+const stan = (...cele) => { const s = stanRzuconej(cele); return [s.stan, s.nazwa]; };
+
+test("pole `rzut` broni nie robi z niej rzutu preparatem", () => {
+  const s = tresc("bron/sztylet.md").system;
+  assert.equal(mozliwyRzut({ ...s, rzut: { ...PUSTY_RZUT } }), "wybor");
+  assert.equal(mozliwyRzut({ ...s, rzut: { karta: "k1", stan: "lezy" } }), "wybor");
+});
+
+test("stan broni z karty: trafienie, pudło, czekanie na obronę", () => {
+  assert.deepEqual(stanRzuconej([cel("Wilk", true)]), { cel: "Actor.Wilk", token: "Token.Wilk", nazwa: "Wilk", stan: "utkwila" });
+  assert.deepEqual(stan(cel("Wilk", false)), ["lezy", "Wilk"]);
+  assert.deepEqual(stan(cel("Wilk", null)), ["czeka", "Wilk"]);
+});
+
+test("stan broni przy kilku celach: pierwszy trafiony, a bez trafienia pierwszy wskazany", () => {
+  assert.deepEqual(stan(cel("A", false), cel("B", true), cel("C", true)), ["utkwila", "B"]);
+  assert.deepEqual(stan(cel("A", null), cel("B", true)), ["utkwila", "B"]);
+  assert.deepEqual(stan(cel("A", false), cel("B", null)), ["czeka", "A"]);
+  assert.deepEqual(stan(cel("A", false), cel("B", false)), ["lezy", "A"]);
+});
+
+test("postać na linii strzału nie zatrzymuje broni", () => {
+  const naLinii = (nazwa, trafienie) => cel(nazwa, trafienie, { linia: "przestrzal" });
+  assert.deepEqual(stan(naLinii("X", true), cel("A", false)), ["lezy", "A"]);
+  assert.deepEqual(stan(naLinii("X", null), cel("A", false)), ["lezy", "A"]);
+  assert.deepEqual(stan(naLinii("X", true), cel("A", null)), ["czeka", "A"]);
+});
+
+test("rzut bez celu: broń leży na ziemi", () => {
+  assert.deepEqual(stanRzuconej([]), { cel: "", token: "", nazwa: "", stan: "lezy" });
+  assert.equal(kluczNapisu(stanRzuconej([])), "lezy");
+});
+
+test("napis przy broni; rzucona ręcznie na arkuszu leży na ziemi", () => {
+  assert.deepEqual(["czeka", "utkwila", "lezy", ""].map(s => kluczNapisu({ nazwa: "Wilk", stan: s })), ["czeka", "utkwila", "lezyPrzy", "lezy"]);
+  for (const r of [undefined, null, PUSTY_RZUT]) assert.equal(kluczNapisu(r), "lezy");
+});
+
+test("zmiana karty dotyczy tylko broni nadal rzuconej z tej karty", () => {
+  const rzut = { ...PUSTY_RZUT, karta: "k1", dalsze: ["k2"] };
+  assert.deepEqual(kartyRzutu({ rzut }), ["k1", "k2"]);
+  assert.equal(rzuconaZKarty({ miejsce: "rzucona", rzut }, "k1"), true);
+  assert.equal(rzuconaZKarty({ miejsce: "rzucona", rzut }, "k2"), true, "Nacięcie: kolejna karta tego samego rzutu");
+  assert.equal(rzuconaZKarty({ miejsce: "rzucona", rzut }, "k0"), false);
+  assert.equal(rzuconaZKarty({ miejsce: "uzbrojenie", rzut }, "k1"), false, "już podniesiona");
+  assert.equal(rzuconaZKarty({ miejsce: "rzucona", rzut: PUSTY_RZUT }, ""), false);
+  assert.equal(rzuconaZKarty(undefined, "k1"), false);
+});
+
+test("skąd wraca broń: wyrwana tylko wtedy, gdy utkwiła", () => {
+  const item = s => ({ id: "b", name: "Nóż", system: { rzut: { cel: "Actor.Wilk", token: "Token.Wilk", nazwa: "Wilk", stan: s } } });
+  assert.deepEqual(skadBron(item("utkwila")), { id: "b", bron: "Nóż", wyrwana: true, cel: "Actor.Wilk", token: "Token.Wilk", nazwa: "Wilk" });
+  for (const s of ["czeka", "lezy", ""]) assert.equal(skadBron(item(s)).wyrwana, false, s);
+  assert.equal(skadBron({ id: "t", name: "Tarcza", system: {} }).wyrwana, false);
+});
+
+test("rzucona broń nic nie waży i nie daje swoich efektów", async () => {
+  class Pole { constructor(o = {}) { this.o = o; } }
+  globalThis.foundry = { abstract: { TypeDataModel: class {} },
+    data: { fields: Object.fromEntries(["NumberField", "StringField", "HTMLField", "BooleanField", "SchemaField", "ArrayField", "ObjectField", "TypedObjectField"].map(k => [k, Pole])) } };
+  const { PostacData } = await import("../module/data/actor.mjs");
+  const policz = miejsce => {
+    const system = { miejsce, zalozona: true, ciezar: 2, rodzaje: ["miotana"], efektyWRece: false, efekty: [{ rodzaj: "statystyka", cel: "ruch", wartosc: 3, zawsze: true }] };
+    const dane = Object.create(PostacData.prototype);
+    let w;
+    Object.assign(dane, { parent: { type: "bn", items: [{ id: "b", name: "Oszczep", type: "bron", system }] }, _tatuaze: () => ({}), _policz: x => { w = x; } });
+    dane.prepareDerivedData();
+    return [w.ciezar, w.atuty.length, system.zalozona];
+  };
+  assert.deepEqual(policz("uzbrojenie"), [2, 1, true]);
+  assert.deepEqual(policz("rzucona"), [0, 0, false]);
 });

@@ -18,7 +18,7 @@ const RECZNE = "!", NIEZNANE = "?";
 
 /** Pola, które należą do postaci (przełączniki, sztuki, wybory gracza): nie porównujemy ich ani nie zapisujemy. */
 export const STAN_GRACZA = {
-  bron: ["naladowanie", "zacieta", "miejsce", "zalozona", "ataki", "amunicja", "trucizna"],
+  bron: ["naladowanie", "zacieta", "miejsce", "zalozona", "ataki", "amunicja", "trucizna", "rzut"],
   pancerz: ["zalozony"], tarcza: ["miejsce", "uzywana"],
   przedmiot: ["miejsce", "ilosc", "aktywna", "stale", "pociski"],
   cecha: ["aktywna", "sytuacja", "doNazwy"],

@@ -118,7 +118,8 @@ test("dobyta z plecaka broń przechodzi do uzbrojenia, a z pasa zostaje w pasie"
   assert.deepEqual(zmianaReki(b, true, "pasBroni"), { _id: b.id, "system.zalozona": true });
   const lista = [przedmiot("Plecak"), pas("pasBroni"), a, b, bron("Kosa", { miejsce: "schowek" }), bron("Oszczep", { miejsce: "rzucona" })];
   assert.equal(przedmiotyDobycia([{ id: "s", name: "S", type: "bron", system: { miejsce: "schowek" } }], { miejscaRzeczy: false }).length, 1, "bestia dobywa bez względu na miejsce");
-  assert.deepEqual(przedmiotyDobycia(lista).map(p => [p.nazwa, p.gdzie]), [["Topór", "plecak"], ["Nóż", "pasBroni"]]);
+  assert.deepEqual(przedmiotyDobycia(lista).map(p => [p.nazwa, p.gdzie]), [["Topór", "plecak"], ["Nóż", "pasBroni"], ["Oszczep", "rzucone"]]);
+  assert.equal(przedmiotyDobycia(lista).at(-1).zalozona, false, "rzucona broń nie jest w ręku");
 });
 
 const postac = () => ({

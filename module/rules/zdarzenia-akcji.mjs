@@ -125,7 +125,7 @@ export const dodajMetry = (zapis, runda, metry) =>
 
 /**
  * Przedmioty do Dobycia: bronie (bez Pięści i części ciała) i tarcze, założone albo nie, także te z plecaka i z pasa;
- * bez rzeczy ze schowka i rzuconych na ziemię. `gdzie`: gdzie leży rzecz (rules/miejsca.mjs). Ile można dobyć jedną reakcją:
+ * i rzucone, ale bez rzeczy ze schowka. `gdzie`: gdzie leży rzecz (rules/miejsca.mjs). Ile można dobyć jedną reakcją:
  * 1, z Podwójnym Dobyciem 2 (więcej tylko ostrzega).
  * @param {{id: string, name: string, type: string, system: object}[]} items
  * @param {{miejscaRzeczy?: boolean}} [o]  false: bestia, której miejsca na rzeczy nie obowiązują
@@ -134,10 +134,11 @@ export const dodajMetry = (zapis, runda, metry) =>
  */
 export function przedmiotyDobycia(items = [], { miejscaRzeczy = true } = {}) {
   const miejsca = miejscaRzeczy ? rozlozEkwipunek(items).miejsca : new Map();
-  return items.filter(i => !["schowek", "rzucone"].includes(miejsca.get(i.id))).filter(i => (i.type === "bron" && !i.system?.bezBroni && !i.system?.naturalna) || i.type === "tarcza")
+  return items.filter(i => miejsca.get(i.id) !== "schowek").filter(i => (i.type === "bron" && !i.system?.bezBroni && !i.system?.naturalna) || i.type === "tarcza")
     .map(i => {
       const pole = i.type === "tarcza" ? "uzywana" : "zalozona";
-      return { id: i.id, nazwa: i.name, zalozona: i.system?.[pole] !== false, pole, gdzie: miejsca.get(i.id) ?? "" };
+      const gdzie = miejsca.get(i.id) ?? "";
+      return { id: i.id, nazwa: i.name, zalozona: gdzie !== "rzucone" && i.system?.[pole] !== false, pole, gdzie };
     });
 }
 

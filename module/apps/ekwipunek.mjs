@@ -2,6 +2,7 @@
 import { rozlozEkwipunek, rodzajPojemnika, zawartoscZestawu, pociski, pojemnoscKolczanu } from "../rules/miejsca.mjs";
 import { MIEJSCA_NA_RZECZY } from "../config.mjs";
 import { odmianaSukcesow } from "../rules/wynik.mjs";
+import { opisRzuconej } from "../walka/podnoszenie.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -42,7 +43,7 @@ export function widokEkwipunku(aktor, obrazenia) {
   /** Kafelek albo wiersz listy. `miejsce`: ramka, w której stoi. */
   const pozycja = (k, miejsce, { lista = false } = {}) => {
     const i = k.rzecz, d = i.system;
-    const w = { id: i.id, img: i.img, nazwa: i.name, skad: k.skad, info: info(i, miejsce === "pasBroni" && !lista) };
+    const w = { id: i.id, img: i.img, nazwa: i.name, skad: k.skad, info: miejsce === "rzucone" ? opisRzuconej(i) : info(i, miejsce === "pasBroni" && !lista) };
     if (k.zajete) {
       return { ...w, zajete: true, nazwa: k.rzeczy.map(r => r.name).join(", "), info: L("EL.Ekwipunek.zajete") };
     }

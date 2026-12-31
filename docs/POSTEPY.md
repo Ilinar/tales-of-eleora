@@ -1853,6 +1853,22 @@ Bronią z cechą „Miotana” można uderzyć albo rzucić. W oknie ataku wybie
 - [ ] Zaatakujcie bez żetonów na mapie. „Rzut” jest odznaczony i trzeba go zaznaczyć samemu.
 - [ ] Nacięcie na kilka celów: wybór „Rzut” z okna dotyczy każdego z testów.
 
+### Broń po rzucie (do sprawdzenia przy stole)
+
+Rzucona broń znika z ręki i trafia na listę „Rzucone” w Ekwipunku oraz pod tabelę ataków w Bitwie.
+
+- [ ] Rzućcie bronią w przeciwnika. Przed jego obroną przy broni jest napis „broń rzucona w: …”.
+- [ ] Przeciwnik obrywa: napis zmienia się na „broń utkwiła w: …”. Obronił się: „leży przy: …”. Rzut bez celu: „leży na ziemi”.
+- [ ] Zmieńcie wynik na karcie ataku Kością Heroizmu, ręcznie albo zmianą celu. Napis przy broni zmienia się razem z kartą.
+- [ ] Rzućcie w postać innego gracza i niech broni się ze swojego konta. Napis zmienia się u rzucającego. MG musi być w grze.
+- [ ] Kliknijcie „Podnieś”. Broń wraca do ręki, znika jedna Reakcja, a czat mówi, że postać podnosi broń z ziemi albo wyrywa ją
+  z przeciwnika. Z Shiftem broń wraca bez Reakcji i bez wpisu na czacie.
+- [ ] Wyrwijcie broń z przeciwnika, który stoi daleko. System ostrzega, ale pozwala.
+- [ ] Kliknijcie „Zwróć”. Broń wraca do Uzbrojenia, ale nie do ręki, i nic nie kosztuje.
+- [ ] Otwórzcie Dobycie z rzuconą bronią. Okno pokazuje, gdzie leży. Z Podwójnym Dobyciem można podnieść dwie naraz.
+- [ ] Zaatakujcie bronią, która jest rzucona. System ostrzega, ale pozwala.
+- [ ] Rzućcie Nacięciem w kilka celów. Broń utkwi w pierwszym trafionym.
+
 ### Czego automat nie sprawdził (do sprawdzenia przy stole)
 
 - [ ] Przeciąganie zaklęć i słów myszą z kompendium na kartę.

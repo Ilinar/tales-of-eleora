@@ -38,7 +38,8 @@ import { KreatorPostaci } from "./kreator-postaci.mjs";
 import { oknoOdswiezania } from "./odswiezanie.mjs";
 import { widokEkwipunku } from "./ekwipunek.mjs";
 import { RAMKI, miejscePoUpuszczeniu, pojemnoscKolczanu } from "../rules/miejsca.mjs";
-import { przenies, dobadz, podnies, rozpakuj, wyrzucSztuke } from "../postac/ekwipunek.mjs";
+import { przenies, dobadz, zwroc, rozpakuj, wyrzucSztuke } from "../postac/ekwipunek.mjs";
+import { podnies } from "../walka/podnoszenie.mjs";
 import { archetypyPostaci, wolnaNazwaArchetypu, wybierzZListy, wybierzPrzedmiot } from "../postac/rozwoj.mjs";
 import { uuidSwiata, dodajTowarzysza, usunTowarzysza, bezWlasnosci, kosztWiezi, limitTowarzyszy, TRUDNOSC_SFORY } from "../rules/towarzysze.mjs";
 import { ARCHETYP_TOWARZYSZY, FORMY_MAGII, KOMPENDIA_DO_WYBORU, WARUNKI_GDY } from "../config.mjs";
@@ -145,6 +146,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       rzeczDodaj: ArkuszPostaci.#rzeczDodaj,
       rzeczDobadz: ArkuszPostaci.#rzeczDobadz,
       rzeczPodnies: ArkuszPostaci.#rzeczPodnies,
+      rzeczZwroc: ArkuszPostaci.#rzeczZwroc,
       rzeczRozpakuj: ArkuszPostaci.#rzeczRozpakuj,
       sztukaUsun: ArkuszPostaci.#sztukaUsun,
       darmowyPodnies: ArkuszPostaci.#darmowyPodnies,
@@ -1078,9 +1080,17 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     return dobadz(this.document, item, { bezReakcji: ev.shiftKey }).finally(() => ArkuszPostaci.#wTrakcie.delete(item.uuid));
   }
 
+  /** „Podnieś” przy rzuconej broni: Dobycie za Reakcję; z Shiftem sama zmiana, bez Reakcji. */
   static #rzeczPodnies(ev, el) {
     const item = this.#rzecz(el);
-    return item && podnies(item);
+    if (!item || ArkuszPostaci.#wTrakcie.has(item.uuid)) return;
+    ArkuszPostaci.#wTrakcie.add(item.uuid);
+    return podnies(this.document, item, { koszt: ev.shiftKey ? "brak" : "reakcja" }).finally(() => ArkuszPostaci.#wTrakcie.delete(item.uuid));
+  }
+
+  static #rzeczZwroc(ev, el) {
+    const item = this.#rzecz(el);
+    return item && zwroc(item);
   }
 
   static #rzeczRozpakuj(ev, el) {

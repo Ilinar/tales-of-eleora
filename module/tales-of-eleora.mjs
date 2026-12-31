@@ -23,6 +23,7 @@ import { zarejestrujWyglad } from "./wyglad.mjs";
 import { zarejestrujKarty, podepnijKarte } from "./czat/karty.mjs";
 import { zarejestrujCofanie } from "./czat/cofanie.mjs";
 import { zarejestrujKolczan } from "./walka/kolczan.mjs";
+import { zarejestrujPodnoszenie } from "./walka/podnoszenie.mjs";
 import { zarejestrujEkwipunek } from "./postac/ekwipunek.mjs";
 import { zarejestrujMenuSporu } from "./czat/menu-sporu.mjs";
 import { podepnijRane } from "./czat/rana.mjs";
@@ -197,6 +198,7 @@ Hooks.once("init", () => {
   zarejestrujKarty();
   zarejestrujCofanie();
   zarejestrujKolczan();
+  zarejestrujPodnoszenie();
   zarejestrujEkwipunek();
   zarejestrujMenuSporu();
   zarejestrujRozwoj();

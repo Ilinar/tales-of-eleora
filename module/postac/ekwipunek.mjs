@@ -1,10 +1,11 @@
 /**
- * Rzeczy w Ekwipunku: przenoszenie między miejscami, dobywanie z kafelka, „Podnieś”, „Rozpakuj” i wyrzucanie sztuk.
+ * Rzeczy w Ekwipunku: przenoszenie między miejscami, dobywanie z kafelka, „Zwróć”, „Rozpakuj” i wyrzucanie sztuk.
  * Reguły liczy rules/miejsca.mjs, tu są zapisy i komunikaty. System ostrzega, ale na wszystko pozwala.
  */
 import { SYSTEM_ID } from "../config.mjs";
 import { rozlozEkwipunek, rzeczyEkwipunku, rodzajPojemnika, pasujeDoPasa, podzialSztuk, miejscaSztuk, przeniesSztuke, usunSztuke, miejscePoUpuszczeniu,
   zmianaReki } from "../rules/miejsca.mjs";
+import { PUSTY_RZUT } from "../rules/rzucona.mjs";
 import { zdolnosciPostaci, parsujKoszt } from "../rules/zdolnosci.mjs";
 import { uzyjZdolnosci, podstawoweAkcje } from "../walka/zdolnosci.mjs";
 import { rozpakowanyZestaw } from "./rozwoj.mjs";
@@ -20,6 +21,10 @@ export function zarejestrujEkwipunek() {
   Hooks.on("preUpdateItem", (item, zmiany) => {
     if (item.type === "receptura") return przytnijSztuki(item, zmiany);
     const pole = poleReki(item), miejsce = foundry.utils.getProperty(zmiany, "system.miejsce");
+    // Broń, która przestaje być rzucona (podniesiona, zwrócona, przeciągnięta, zmieniona na arkuszu), nie pamięta już rzutu.
+    if (item.type === "bron" && item._source.system.miejsce === "rzucona" && miejsce !== undefined && miejsce !== "rzucona") {
+      foundry.utils.setProperty(zmiany, "system.rzut", { ...PUSTY_RZUT, dalsze: [] });
+    }
     if (!pole || miejsce === undefined || miejsce === "uzbrojenie" || miejsce === item._source.system.miejsce) return;
     const doReki = foundry.utils.getProperty(zmiany, `system.${pole}`) === true && item._source.system[pole] !== true;
     if (!doReki) foundry.utils.setProperty(zmiany, `system.${pole}`, false);
@@ -74,6 +79,8 @@ export async function przenies(aktor, item, ramka, { skad = "", cel = null } = {
   // Pancerz i broń naturalna zmieniają na karcie tylko kolejność.
   const tuLezy = item.type === "pancerz" ? "naSobie" : gdzie === "bezMiejsca" ? "uzbrojenie" : "";
   if (tuLezy && tuLezy === ramka) return zapisz();
+  // Rzucona broń upuszczona na listę „Rzucone” (stoi w ramce Uzbrojenia) dalej jest rzucona.
+  if (gdzie === "rzucone" && cel && uklad.miejsca.get(cel.id) === "rzucone") return zapisz();
   const miejsce = miejscePoUpuszczeniu(item, ramka);
   if (!miejsce) return ui.notifications.info(F("EL.Miejsce.nieTu", { nazwa: item.name }));
   if ((ramka === "pasBroni" || ramka === "pasPreparatow") && miejsce === "pas" && !pasujeDoPasa(item, ramka)) {
@@ -111,7 +118,7 @@ export async function przenies(aktor, item, ramka, { skad = "", cel = null } = {
 }
 
 /** Akcja „Dobycie” z zasad (content/akcje/dobycie.md); bez kompendium akcji taka sama pozycja złożona tutaj. */
-function pozycjaDobycia() {
+export function pozycjaDobycia() {
   return zdolnosciPostaci({ podstawowe: podstawoweAkcje() }).find(z => z.wywolanie === "dobycie")
     ?? { klucz: "podstawowe::Dobycie", nazwa: L("EL.Ekwipunek.dobycie"), koszt: parsujKoszt("reakcja Dobycia"), opis: "", zrodlo: "", poziom: null,
       grupa: "podstawowe", itemId: null, wywolanie: "dobycie", uzycie: null };
@@ -129,8 +136,8 @@ export async function dobadz(aktor, item, { bezReakcji = false } = {}) {
   return item.update(zmiana);
 }
 
-/** „Podnieś”: rzucona broń wraca do uzbrojenia, ale nie do ręki. */
-export const podnies = item => item.update({ "system.miejsce": "uzbrojenie", [`system.${poleReki(item)}`]: false, sort: naKoncu(item.parent) });
+/** „Zwróć”: rzucona broń wraca do uzbrojenia bez kosztu, ale nie do ręki. „Podnieś” jest w walka/podnoszenie.mjs. */
+export const zwroc = item => item.update({ "system.miejsce": "uzbrojenie", [`system.${poleReki(item)}`]: false, sort: naKoncu(item.parent) });
 
 /** „Rozpakuj” przy zestawie ze starszej karty: jeden zestaw zmienia się w swoje rzeczy. */
 export async function rozpakuj(aktor, item) {

@@ -998,8 +998,14 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Przedmiot z kilkoma sztukami** zajmuje tyle miejsc, ile ma sztuk, ale przenosi się i usuwa w całości. Preparat przenosi się po
   jednej sztuce. Inna możliwość: przedmioty też po sztuce. Zmiana: `przenies` w `module/postac/ekwipunek.mjs`.
 - **Shift+klik na „Dobądź” i „W ręku”** zmienia broń bez Reakcji i bez wpisu na czacie, żeby dało się poprawić pomyłkę.
-  „Podnieś” przy rzuconej broni nie zabiera Reakcji i nie daje broni do ręki. Inna możliwość: „Podnieś” zużywa Interakcję.
-  Zmiana: `dobadz` i `podnies` w `module/postac/ekwipunek.mjs`.
+  Tak samo działa Shift+klik na „Podnieś” przy rzuconej broni. Inna możliwość: zmiana zawsze zużywa Reakcję.
+  Zmiana: `dobadz` w `module/postac/ekwipunek.mjs` i `podnies` w `module/walka/podnoszenie.mjs`.
+- **„Zwróć” przy rzuconej broni nic nie kosztuje** i odkłada ją do Uzbrojenia, a nie do ręki. Służy do poprawek i do zebrania broni
+  po walce. Inna możliwość: „Zwróć” działa tylko poza walką. Zmiana: `zwroc` w `module/postac/ekwipunek.mjs`.
+- **Rzut jedną bronią w kilka celów (Nacięcie)**: broń utkwi w pierwszym trafionym, w kolejności celów. Inna możliwość: w ostatnim
+  trafionym. Zmiana: `stanRzuconej` w `module/rules/rzucona.mjs`.
+- **Broń miotana z liczbą w polu „Amunicja”** (np. 5 noży w jednym wpisie) po rzucie traci jedną sztukę i zostaje w ręku. Rzuconych
+  sztuk nie ma na liście „Rzucone”. Inna możliwość: każda rzucona sztuka to osobny wpis. Zmiana: `atakuj` w `module/walka/atak.mjs`.
 - **Nowa i przeniesiona rzecz staje na końcu**, więc to ona trafia ponad limit. Kolejność zmienia się, upuszczając rzecz na inną.
   Inna możliwość: ponad limit trafia najlżejsza. Zmiana: `naKoncu` w `module/postac/ekwipunek.mjs`.
 - **Zdjęty pas** leży w „Na sobie”, a rzeczy z niego wracają na zwykłe miejsca. Pas odłożony do schowka zabiera je ze sobą.

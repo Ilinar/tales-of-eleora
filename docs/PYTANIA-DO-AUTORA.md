@@ -1270,3 +1270,6 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
      z rzeczy ponad limit? Przyjęte: tak, ale system tylko podświetla Ciężar na czerwono, a Zmęczenie dopisuje gracz.
 300. **Kilka sztuk tej samej rzeczy**: czy trzy pochodnie albo trzy mikstury zajmują jedno miejsce, czy trzy? Przyjęte: każda sztuka
      zajmuje osobne miejsce.
+301. **Wyrwanie broni z przeciwnika**: czy kosztuje tyle samo co podniesienie broni z ziemi? Przyjęte: tak, reakcję Dobycia.
+302. **Kto może wyrwać broń**: opis Dobycia mówi tylko o podnoszeniu. Czy rzuconą broń może wyrwać z przeciwnika każdy, czy tylko
+     postać ze Specjalizacją w Broni Miotanej? Przyjęte: każdy, a Specjalizacja dodaje obrażenia.

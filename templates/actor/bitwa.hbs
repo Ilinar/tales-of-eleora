@@ -67,6 +67,15 @@
           {{/if}}
         </tbody>
       </table>
+      {{#if ekwipunek.rzucone.length}}
+      <h4>{{localize "EL.Ekwipunek.rzucone"}}</h4>
+      <ul class="lista-przedmiotow rzucone">
+        {{#each ekwipunek.rzucone}}
+        <li data-item-id="{{id}}"><img src="{{img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{nazwa}}</span><span class="info">{{info}}</span>
+          {{#if @root.edytowalny}}<a class="eq-znak" data-action="rzeczPodnies" data-tooltip="EL.Ekwipunek.podniesOpis">{{localize "EL.Ekwipunek.podnies"}}</a>{{/if}}</li>
+        {{/each}}
+      </ul>
+      {{/if}}
     </div>
 
     <div class="panel magia {{#unless (eq panelWalki "magia")}}ukryta{{/unless}}">

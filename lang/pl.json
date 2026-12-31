@@ -1459,7 +1459,9 @@
       "dobycie": "Dobycie",
       "rzucone": "Rzucone",
       "podnies": "Podnieś",
-      "podniesOpis": "Broń wraca do Uzbrojenia. Reakcji system nie zabiera.",
+      "podniesOpis": "Dobycie: broń trafia do ręki, a ty zużywasz Reakcję. Shift+klik: poprawka pomyłki, bez Reakcji.",
+      "zwroc": "Zwróć",
+      "zwrocOpis": "Zwróć: broń wraca do Uzbrojenia, ale nie do ręki. Nie zużywasz Reakcji.",
       "bezMiejsca": "Nie zajmuje miejsca",
       "zuzyte": "Zużyte (ilość 0)",
       "rozpakuj": "Rozpakuj",
@@ -1494,6 +1496,16 @@
       "interakcja": "Wyjęcie z plecaka wymaga akcji Interakcji: {co}.",
       "nieTu": "{nazwa}: ta rzecz tu nie pasuje, więc została na swoim miejscu.",
       "niePasuje": "{nazwa}: według zasad {pas} nie mieści takich rzeczy. System na to pozwala."
+    },
+    "Rzucona": {
+      "czeka": "broń rzucona w: {cel}",
+      "utkwila": "broń utkwiła w: {cel}",
+      "lezyPrzy": "leży przy: {cel}",
+      "lezy": "leży na ziemi",
+      "podnosi": "{nazwa} podnosi z ziemi: {bron}.",
+      "wyrywa": "{nazwa} wyrywa z: {cel}. Broń: {bron}.",
+      "nieObok": "{bron}: broń utkwiła w: {cel}, a ta postać nie stoi obok ciebie. System pozwala ją wyrwać.",
+      "atak": "{bron}: ta broń jest rzucona. Najpierw ją podnieś. System pozwala atakować dalej."
     },
     "Kolczan": {
       "brak": "{bron}: brakuje Kołczanu z pociskami. System pozwala strzelać dalej.",

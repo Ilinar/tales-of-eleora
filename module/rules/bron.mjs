@@ -76,13 +76,13 @@ export function zasiegRzutu(tekst, { tylkoRzut = false } = {}) {
 }
 
 /**
- * Czy atak tą bronią może być rzutem (nie mylić z `system.rzut`: rzut preparatem). „wybor”: broń Miotana, którą można też
+ * Czy atak tą bronią może być rzutem (`system.rzut.rodzaj` ma tylko rzut preparatem). „wybor”: broń Miotana, którą można też
  * zadać cios; „zawsze”: Miotana z kategorią albo rodzajem „dystansowa”; „”: nie da się nią rzucić.
  * @param {{bezBroni?: boolean, kategoria?: string, rodzaje?: string[], rzut?: object}|null} s  pola broni (system)
  * @returns {""|"wybor"|"zawsze"}
  */
 export function mozliwyRzut(s) {
-  if (!s || s.bezBroni || s.rzut || !(s.rodzaje ?? []).includes("miotana")) return "";
+  if (!s || s.bezBroni || s.rzut?.rodzaj || !(s.rodzaje ?? []).includes("miotana")) return "";
   return doWalkiWrecz(s) ? "wybor" : "zawsze";
 }
 
