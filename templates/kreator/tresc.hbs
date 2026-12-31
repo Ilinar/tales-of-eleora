@@ -10,9 +10,11 @@
   <div class="pola-punktow">
     <label>{{localize "EL.PD.start"}} <input type="number" name="system.pd.start" value="{{s.pd.start}}"></label>
     <label>{{localize "EL.PD.bonus"}} <input type="number" name="system.pd.bonus" value="{{s.pd.bonus}}"></label>
-    <label>{{localize "EL.Kreator.limitCech"}} <input type="number" name="system.tworzenie.limitCech" value="{{s.tworzenie.limitCech}}" min="0"></label>
-    <label>{{localize "EL.Kreator.limitZdolnosci"}} <input type="number" name="system.tworzenie.limitZdolnosci" value="{{s.tworzenie.limitZdolnosci}}" min="0"></label>
-    <label>{{localize "EL.Kreator.limitAtutow"}} <input type="number" name="system.tworzenie.limitAtutow" value="{{s.tworzenie.limitAtutow}}" min="0"></label>
+    {{#each limityAtutow}}
+    <div class="limit-atutow"><label for="{{@root.aktor.id}}-{{pole}}">{{localize etykieta}}</label>
+      {{#unless bezLimitu}}<input type="number" id="{{@root.aktor.id}}-{{pole}}" name="system.tworzenie.{{pole}}" value="{{limit}}" min="0">{{/unless}}
+      <select name="system.tworzenie.{{poleTrybu}}" aria-label="{{localize 'EL.Kreator.trybOpis'}}" data-tooltip="EL.Kreator.trybOpis">{{selectOptions @root.opcjeTrybu selected=tryb}}</select></div>
+    {{/each}}
     <label>{{localize "EL.Kreator.maxAtrybut"}} <input type="number" name="system.tworzenie.maxAtrybut" value="{{s.tworzenie.maxAtrybut}}" min="0"></label>
     <label>{{localize "EL.Kreator.maxPoziomTypu"}} <input type="number" name="system.tworzenie.maxPoziomTypu" value="{{s.tworzenie.maxPoziomTypu}}" min="0"></label>
     <label>{{localize "EL.Kreator.maxArchetypow"}} <input type="number" name="system.tworzenie.maxArchetypow" value="{{s.tworzenie.maxArchetypow}}" min="0"></label>

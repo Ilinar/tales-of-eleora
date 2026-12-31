@@ -253,7 +253,7 @@ export function rabatyTreningu(treningi = [], { atrybuty = {}, umiejetnosci = {}
   return wynik;
 }
 
-/** Cechy negatywne dają przy tworzeniu postaci łącznie najwyżej tyle PD. */
+/** Cechy negatywne dają przy tworzeniu postaci łącznie najwyżej tyle PD (podręcznik); świat i postać mogą to zmienić. */
 export const LIMIT_PD_NEGATYWNYCH = 50;
 
 /** Rodzaje cech liczone jako Zdolności; każdy inny (plemienna, pozytywna, nieznany) to Cecha. */
@@ -388,11 +388,16 @@ export function pdZPowtorzonych(przedmioty = []) {
  * @param {number} [o.mnoznik]  mnożnik kosztu poziomu typu
  * @param {object[]} [o.efekty]  efekty atutów: zmiany kosztu rozwoju (efekt `kosztRozwoju`)
  * @param {object[]} [o.treningi]  zniżki z Treningu (flaga `treningi`, rabatyTreningu); pozycja dostaje `trening`
- * @returns {{grupy: {klucz: string, razem: number, pozycje: object[]}[], razem: number, negatywne: number, powtorzone: number}}
- *   `negatywne`: PD, które dodają cechy negatywne (z limitem); `powtorzone`: PD z zasady domowej o powtórzonej
+ * @param {number} [o.limitNegatywnych]  limit cech negatywnych: PD albo sztuki, zależnie od `trybNegatywnych`
+ * @param {"pd"|"sztuki"|"brak"} [o.trybNegatywnych]  tylko „pd” obcina PD; ponad liczbę sztuk kreator ostrzega
+ * @returns {{grupy: {klucz: string, razem: number, pozycje: object[]}[], razem: number, negatywne: number,
+ *   negatywneRazem: number, negatywneSztuk: number, przepada: number, powtorzone: number}}
+ *   `negatywne`: PD, które dodają cechy negatywne (z limitem); `negatywneRazem`: ich suma bez limitu; `negatywneSztuk`:
+ *   ile cech daje PD; `przepada`: PD ponad limit; `powtorzone`: PD z zasady domowej o powtórzonej
  *   umiejętności startowej (pdZPowtorzonych)
  */
-export function kosztPostaci({ atrybuty = {}, umiejetnosci = {}, przedmioty = [], mnoznik = MNOZNIK_TYPU, efekty = [], treningi = [] } = {}) {
+export function kosztPostaci({ atrybuty = {}, umiejetnosci = {}, przedmioty = [], mnoznik = MNOZNIK_TYPU, efekty = [], treningi = [],
+  limitNegatywnych = LIMIT_PD_NEGATYWNYCH, trybNegatywnych = "pd" } = {}) {
   const lista = [...przedmioty];
   const zmiany = zmianyKosztu(efekty);
   const startowe = poziomyStartowe(lista);
@@ -422,9 +427,11 @@ export function kosztPostaci({ atrybuty = {}, umiejetnosci = {}, przedmioty = []
   const grupy = Object.entries(pozycje).map(([klucz, p]) => ({
     klucz, razem: p.reduce((s, x) => s + x.koszt, 0), pozycje: p.filter(x => x.koszt)
   }));
-  const negatywne = cechy.filter(i => i.system.rodzaj === "negatywna").reduce((s, i) => s + Math.abs(i.system.koszt), 0);
-  return { grupy, razem: grupy.reduce((s, g) => s + g.razem, 0), negatywne: Math.min(LIMIT_PD_NEGATYWNYCH, negatywne),
-    powtorzone: pdZPowtorzonych(lista) };
+  const zNegatywnych = cechy.filter(i => i.system.rodzaj === "negatywna").map(i => Math.abs(i.system.koszt)).filter(Boolean);
+  const negatywneRazem = zNegatywnych.reduce((s, koszt) => s + koszt, 0);
+  const negatywne = trybNegatywnych === "pd" ? Math.min(limitNegatywnych, negatywneRazem) : negatywneRazem;
+  return { grupy, razem: grupy.reduce((s, g) => s + g.razem, 0), negatywne, negatywneRazem, negatywneSztuk: zNegatywnych.length,
+    przepada: negatywneRazem - negatywne, powtorzone: pdZPowtorzonych(lista) };
 }
 
 /** Stan poziomu na karcie: osiągnięty, następny (do kupienia) albo dalszy. */

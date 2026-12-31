@@ -6,14 +6,20 @@
  */
 import { czekajaceWybory } from "./plemie.mjs";
 import { zakupy } from "./zakupy.mjs";
+import { LIMIT_PD_NEGATYWNYCH } from "./rozwoj.mjs";
 import { postacDoWymagan, sprawdzWymagania } from "./wymagania.mjs";
+
+/** Co liczy limit atutów: wydane PD, liczbę sztuk (bez darmowych) albo nic. Sama liczba 0 znaczy zero, a nie „bez limitu”. */
+export const TRYBY_LIMITU = ["pd", "sztuki", "brak"];
 
 /**
  * Wartości początkowe ustawień świata i pól postaci. Wspólny limit, najwyższy atrybut i poziom typu są z podręcznika,
  * limity Cech i Zdolności oraz liczba archetypów to ustalenia grupy.
  */
 export const TWORZENIE_DOMYSLNE = {
-  pdStart: 200, limitCech: 50, limitZdolnosci: 50, limitAtutow: 50, maxAtrybut: 3, maxPoziomTypu: 1, maxArchetypow: 2
+  pdStart: 200, limitCech: 50, limitZdolnosci: 50, limitAtutow: 50, limitNegatywnych: LIMIT_PD_NEGATYWNYCH,
+  trybCech: "pd", trybZdolnosci: "pd", trybAtutow: "pd", trybNegatywnych: "pd",
+  maxAtrybut: 3, maxPoziomTypu: 1, maxArchetypow: 2
 };
 
 /** Pole postaci (ścieżka w `system`) → ustawienie świata, z którego bierze je nowa postać. */
@@ -22,6 +28,11 @@ export const USTAWIENIA_TWORZENIA = {
   "tworzenie.limitCech": "limitCech",
   "tworzenie.limitZdolnosci": "limitZdolnosci",
   "tworzenie.limitAtutow": "limitAtutow",
+  "tworzenie.limitNegatywnych": "limitNegatywnych",
+  "tworzenie.trybCech": "trybCech",
+  "tworzenie.trybZdolnosci": "trybZdolnosci",
+  "tworzenie.trybAtutow": "trybAtutow",
+  "tworzenie.trybNegatywnych": "trybNegatywnych",
   "tworzenie.maxAtrybut": "maxAtrybut",
   "tworzenie.maxPoziomTypu": "maxPoziomTypu",
   "tworzenie.maxArchetypow": "maxArchetypow"
@@ -30,15 +41,32 @@ export const USTAWIENIA_TWORZENIA = {
 export const MAX_ATRYBUT_TWORZENIA = TWORZENIE_DOMYSLNE.maxAtrybut;
 export const MAX_POZIOM_TYPU_TWORZENIA = TWORZENIE_DOMYSLNE.maxPoziomTypu;
 
-/** Sumy grup atutów z limitami: Cechy, Zdolności i wszystkie razem. */
+/** Czy suma przekracza limit w tym trybie. */
+const ponadLimit = ({ pd, sztuk, limit, tryb }) => tryb !== "brak" && (tryb === "sztuki" ? sztuk : pd) > limit;
+
+/**
+ * Sumy grup atutów z limitami: Cechy, Zdolności i wszystkie razem. `suma` to wydane PD, `sztuk` liczba atutów, za które
+ * postać zapłaciła (darmowe się nie liczą), `tryb` mówi, którą z nich porównuje się z limitem.
+ */
 export function sumyAtutow(koszty, limity) {
-  const razem = klucz => koszty.find(g => g.klucz === klucz)?.razem ?? 0;
-  const cechy = razem("cechy"), zdolnosci = razem("zdolnosci");
+  const grupa = klucz => koszty.find(g => g.klucz === klucz);
+  const pd = klucz => grupa(klucz)?.razem ?? 0, sztuk = klucz => grupa(klucz)?.pozycje?.length ?? 0;
   return [
-    { klucz: "cechy", suma: cechy, limit: limity.limitCech },
-    { klucz: "zdolnosci", suma: zdolnosci, limit: limity.limitZdolnosci },
-    { klucz: "atuty", suma: cechy + zdolnosci, limit: limity.limitAtutow }
-  ].map(x => ({ ...x, przekroczony: x.suma > x.limit }));
+    { klucz: "cechy", suma: pd("cechy"), sztuk: sztuk("cechy"), limit: limity.limitCech, tryb: limity.trybCech ?? "pd" },
+    { klucz: "zdolnosci", suma: pd("zdolnosci"), sztuk: sztuk("zdolnosci"), limit: limity.limitZdolnosci, tryb: limity.trybZdolnosci ?? "pd" },
+    { klucz: "atuty", suma: pd("cechy") + pd("zdolnosci"), sztuk: sztuk("cechy") + sztuk("zdolnosci"), limit: limity.limitAtutow, tryb: limity.trybAtutow ?? "pd" }
+  ].map(x => ({ ...x, przekroczony: ponadLimit({ ...x, pd: x.suma }) }));
+}
+
+/**
+ * Cechy negatywne i ich limit. W trybie „pd” nadwyżka przepada, w trybie „sztuki” wszystkie dają PD, a za duża liczba
+ * tylko ostrzega.
+ * @param {{negatywneRazem?: number, negatywneSztuk?: number, przepada?: number}} pd  z kosztPostaci
+ */
+export function sumaNegatywnych(pd, limity) {
+  const x = { suma: pd.negatywneRazem ?? 0, sztuk: pd.negatywneSztuk ?? 0, przepada: pd.przepada ?? 0,
+    limit: limity.limitNegatywnych ?? LIMIT_PD_NEGATYWNYCH, tryb: limity.trybNegatywnych ?? "pd" };
+  return { ...x, przekroczony: ponadLimit({ ...x, pd: x.suma }) };
 }
 
 /**
@@ -80,8 +108,8 @@ export function liczbaArchetypow(przedmioty) {
 /**
  * Uwagi do postaci w trakcie tworzenia.
  * @param {object} o
- * @param {{wartosc: number, koszty: object[]}} o.pd   wyliczone PD postaci
- * @param {object} o.limity                           limitCech, limitZdolnosci, limitAtutow, maxAtrybut, maxPoziomTypu, maxArchetypow
+ * @param {{wartosc: number, koszty: object[], negatywneRazem?: number, negatywneSztuk?: number, przepada?: number}} o.pd  wyliczone PD postaci
+ * @param {object} o.limity                           limity z ich trybami (TWORZENIE_DOMYSLNE), maxAtrybut, maxPoziomTypu, maxArchetypow
  * @param {Record<string, {wartosc: number}>} o.atrybuty
  * @param {Record<string, {poziom: number}>} o.umiejetnosci
  * @param {Record<string, {atrybut: string}>} o.definicje  umiejętność → jej atrybut (config.UMIEJETNOSCI)
@@ -102,8 +130,14 @@ export function uwagiTworzenia({ pd, limity, atrybuty, umiejetnosci, definicje, 
   const { suma: wydatki, limit: limitZakupow, przekroczony } = zakupy(lista);
   if (przekroczony) uwagi.push({ klucz: "zakupy", suma: wydatki, limit: limitZakupow });
   if (pd.wartosc < 0) uwagi.push({ klucz: "pd", ile: -pd.wartosc });
-  for (const { klucz, suma, limit, przekroczony } of sumyAtutow(pd.koszty, limity)) {
-    if (przekroczony) uwagi.push({ klucz: "limit", grupa: klucz, suma, limit });
+  for (const { klucz, suma, sztuk, limit, tryb, przekroczony } of sumyAtutow(pd.koszty, limity)) {
+    if (!przekroczony) continue;
+    uwagi.push(tryb === "sztuki" ? { klucz: "limitSztuk", grupa: klucz, suma: sztuk, limit } : { klucz: "limit", grupa: klucz, suma, limit });
+  }
+  const negatywne = sumaNegatywnych(pd, limity);
+  if (negatywne.przekroczony) {
+    uwagi.push(negatywne.tryb === "sztuki" ? { klucz: "limitSztuk", grupa: "negatywne", suma: negatywne.sztuk, limit: negatywne.limit }
+      : { klucz: "przepada", suma: negatywne.suma, limit: negatywne.limit, ile: negatywne.przepada });
   }
   const braki = brakiPoziomow({ atrybuty, umiejetnosci, definicje, maxAtrybut: limity.maxAtrybut ?? MAX_ATRYBUT_TWORZENIA });
   for (const k of Object.keys(atrybuty)) uwagi.push(...braki.atrybuty[k]);

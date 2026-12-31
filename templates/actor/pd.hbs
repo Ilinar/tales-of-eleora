@@ -10,6 +10,7 @@
       <label>{{localize "EL.PD.start"}} <input type="number" name="system.pd.start" value="{{s.pd.start}}"></label>
       <label>{{localize "EL.PD.bonus"}} <input type="number" name="system.pd.bonus" value="{{s.pd.bonus}}"></label>
       <span data-tooltip="EL.PD.negatywneOpis">{{localize "EL.PD.negatywne"}}: <strong>{{s.pd.negatywne}}</strong></span>
+      {{#if s.pd.przepada}}<span class="przekroczone" data-tooltip="EL.PD.przepadaOpis">{{localize "EL.PD.przepada" ile=s.pd.przepada}}</span>{{/if}}
     </div>
     {{#if edytowalny}}<div class="przyciski"><button type="button" data-action="wykup" data-tooltip="EL.Wykup.przyciskOpis"><i class="fa-solid fa-cart-shopping"></i> {{localize "EL.Wykup.tytul"}}</button></div>{{/if}}
     {{> "systems/tales-of-eleora/templates/actor/czesci/znizki.hbs"}}

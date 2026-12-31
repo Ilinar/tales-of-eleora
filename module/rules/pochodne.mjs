@@ -222,6 +222,8 @@ export function policzPochodne(s, p = {}) {
   pd.poprawki = suma(pd.rozchody);
   pd.wydane = n(p.rozwoj?.razem) + pd.poprawki;
   pd.negatywne = n(p.rozwoj?.negatywne);
+  // Bez limitu: do ostrzeżeń w kreatorze i na zakładce Doświadczenie (rules/tworzenie.mjs → sumaNegatywnych).
+  for (const k of ["negatywneRazem", "negatywneSztuk", "przepada"]) pd[k] = n(p.rozwoj?.[k]);
   // Zasada domowa: PD zamiast powtórzonej umiejętności startowej (rules/rozwoj.mjs → pdZPowtorzonych).
   pd.powtorzone = n(p.rozwoj?.powtorzone);
   pd.max = n(pd.start) + pd.negatywne + pd.powtorzone + n(pd.bonus) + pd.zdobyte;

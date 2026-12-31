@@ -159,7 +159,7 @@ do 0 od obrażeń Fizycznych od razu ginie.
   i stan. Każdą grupę na zakładce Doświadczenie można rozwinąć. Umiejętności startowe z plemienia i stanu są darmowe.
 - **Ręczne poprawki** obok zmieniają tylko liczbę wydanych PD, np. „trening z mistrzem” −20. Tak samo wpisuje się na razie
   naukę słów magii i atuty, które zmieniają koszt rozwoju.
-- Cechy negatywne same dodają PD, łącznie najwyżej 50. Atut, który postać dostała za darmo (np. Rzemiosło Mieszczanina),
+- Cechy negatywne same dodają PD, łącznie najwyżej tyle, ile pozwala limit (na start 50). Atut, który postać dostała za darmo (np. Rzemiosło Mieszczanina),
   powinien mieć wpisany koszt 0. Nowa postać ma 200 PD na start. Karta nie blokuje wydania większej liczby PD.
 - **Archetyp i typ zawierają zdolności.** Każda zdolność z osiągniętego poziomu jest na postaci osobnym przedmiotem
   z opisem i efektami. Na zakładce Archetyp nadal widać ją przy jej poziomie; ołówek otwiera ją do edycji, a przełącznik

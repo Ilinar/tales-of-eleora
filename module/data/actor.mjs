@@ -11,7 +11,7 @@ import { skryptyAtutow } from "../rules/skrypty.mjs";
 import { stanPamieci, dodajLiczby, zPamieci } from "../rules/pamiec.mjs";
 import { metryWRundzie } from "../rules/zdarzenia-akcji.mjs";
 import { kosztPostaci, MNOZNIK_TYPU, FLAGA_TRENINGI } from "../rules/rozwoj.mjs";
-import { TWORZENIE_DOMYSLNE } from "../rules/tworzenie.mjs";
+import { TWORZENIE_DOMYSLNE, TRYBY_LIMITU } from "../rules/tworzenie.mjs";
 import { migrujCelowanie } from "../rules/celowanie.mjs";
 import { obrazeniaImprowizowanej } from "../rules/bron.mjs";
 import { liczbaSerii } from "../rules/sprawcy.mjs";
@@ -22,6 +22,8 @@ const f = foundry.data.fields;
 const liczba = (initial = 0, opcje = {}) => new f.NumberField({ required: true, nullable: false, integer: true, initial, ...opcje });
 const ulamek = (initial = 0) => new f.NumberField({ required: true, nullable: false, initial });
 const tekst = (initial = "") => new f.StringField({ required: true, blank: true, initial });
+/** Tryb limitu atutów: PD, liczba sztuk albo bez limitu (rules/tworzenie.mjs). */
+const trybLimitu = () => new f.StringField({ required: true, blank: false, initial: "pd", choices: TRYBY_LIMITU });
 /** Lista nazwanych bonusów {nazwa, wartosc}, jak sloty „+ Dodaj bonus” w Roll20. */
 const bonusy = () => new f.ArrayField(new f.SchemaField({ nazwa: tekst(), wartosc: liczba() }));
 /** Trucizna na broni albo dłoni (rules/trucizny.mjs): id receptury postaci, nazwa trucizny i dawki, które zostały. */
@@ -81,11 +83,13 @@ export class PostacData extends foundry.abstract.TypeDataModel {
           cena: liczba(0, { min: 0 }), znizka: liczba(0, { min: 0 }), wiadomosc: tekst()
         }))
       }),
-      // Limity PD na atuty w kreatorze; nowa postać bierze je (i PD na start) z ustawień świata (documents/actor.mjs).
+      // Limity na atuty w kreatorze: liczba PD albo sztuk, zależnie od trybu; nowa postać bierze je (i PD na start) z ustawień świata (documents/actor.mjs).
       tworzenie: new f.SchemaField({
         limitCech: liczba(TWORZENIE_DOMYSLNE.limitCech, { min: 0 }),
         limitZdolnosci: liczba(TWORZENIE_DOMYSLNE.limitZdolnosci, { min: 0 }),
         limitAtutow: liczba(TWORZENIE_DOMYSLNE.limitAtutow, { min: 0 }),
+        limitNegatywnych: liczba(TWORZENIE_DOMYSLNE.limitNegatywnych, { min: 0 }),
+        trybCech: trybLimitu(), trybZdolnosci: trybLimitu(), trybAtutow: trybLimitu(), trybNegatywnych: trybLimitu(),
         // Najwyższy atrybut, poziom typu i liczba archetypów przy tworzeniu (kreator tylko ostrzega).
         maxAtrybut: liczba(TWORZENIE_DOMYSLNE.maxAtrybut, { min: 0 }),
         maxPoziomTypu: liczba(TWORZENIE_DOMYSLNE.maxPoziomTypu, { min: 0 }),
@@ -302,7 +306,8 @@ export class PostacData extends foundry.abstract.TypeDataModel {
     const rozwoj = kosztPostaci({
       atrybuty: this.atrybuty, umiejetnosci: this.umiejetnosci, przedmioty: this.parent?.items ?? [], efekty: przedmioty.atuty ?? [],
       treningi: this.parent?.flags?.[SYSTEM_ID]?.[FLAGA_TRENINGI] ?? [],
-      mnoznik: Number(game.settings.get(SYSTEM_ID, "kosztPoziomuTypu")) || MNOZNIK_TYPU
+      mnoznik: Number(game.settings.get(SYSTEM_ID, "kosztPoziomuTypu")) || MNOZNIK_TYPU,
+      limitNegatywnych: this.tworzenie.limitNegatywnych, trybNegatywnych: this.tworzenie.trybNegatywnych
     });
     policzPochodne(this, { ...przedmioty, rozwoj });
   }

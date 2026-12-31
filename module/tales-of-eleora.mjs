@@ -41,7 +41,7 @@ import { zarejestrujZnakReakcji } from "./walka/znak-reakcji.mjs";
 import { zarejestrujOsaczenie } from "./walka/osaczenie.mjs";
 import { zarejestrujNastawienie, poprawNastawienie } from "./postac/nastawienie.mjs";
 import { zarejestrujKosciZnacznikow, poprawKosciZnacznikow } from "./postac/kosci-znacznikow.mjs";
-import { TWORZENIE_DOMYSLNE } from "./rules/tworzenie.mjs";
+import { TWORZENIE_DOMYSLNE, TRYBY_LIMITU } from "./rules/tworzenie.mjs";
 import * as testy from "./walka/testy.mjs";
 import * as atak from "./walka/atak.mjs";
 
@@ -136,7 +136,9 @@ Hooks.once("init", () => {
     game.settings.register(SYSTEM_ID, klucz, {
       name: `EL.Ustawienia.${klucz}`, hint: `EL.Ustawienia.${klucz}Opis`,
       scope: "world", config: true, default: wartosc,
-      type: new foundry.data.fields.NumberField({ required: true, nullable: false, integer: true, min: 0, initial: wartosc })
+      ...(typeof wartosc === "string"
+        ? { type: String, choices: Object.fromEntries(TRYBY_LIMITU.map(t => [t, `EL.Kreator.tryb.${t}`])) }
+        : { type: new foundry.data.fields.NumberField({ required: true, nullable: false, integer: true, min: 0, initial: wartosc }) })
     });
   }
   game.settings.register(SYSTEM_ID, "stanyNaKoniecTury", {

@@ -21,6 +21,9 @@
 .eleora.kreator-postaci .tozsamosc [data-action] { cursor: pointer; }
 .eleora.kreator-postaci .tozsamosc label { flex: 1; }
 .eleora.kreator-postaci .pola-punktow label { display: flex; justify-content: space-between; align-items: center; gap: 1rem; max-width: 420px; margin-bottom: 0.3rem; }
+.eleora.kreator-postaci .limit-atutow { display: flex; align-items: center; gap: 0.5rem; max-width: 560px; margin-bottom: 0.3rem; }
+.eleora.kreator-postaci .pola-punktow .limit-atutow label { flex: 1; margin: 0; max-width: none; }
+.eleora.kreator-postaci .limit-atutow select { flex: 0 0 9em; width: 9em; }
 .eleora.kreator-postaci .pola-punktow input { width: 4.5em; flex: 0 0 auto; }
 .eleora.kreator-postaci .info { font-size: 0.85em; font-weight: normal; color: var(--el-szary); }
 .eleora.kreator-postaci .lista-przedmiotow li { display: flex; align-items: center; gap: 0.4rem; }

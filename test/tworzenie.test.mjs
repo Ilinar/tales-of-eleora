@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { sumyAtutow, uwagiTworzenia, niewydanePd, dopiszNiewydane, brakiPoziomow, liczbaArchetypow, TWORZENIE_DOMYSLNE, USTAWIENIA_TWORZENIA } from "../module/rules/tworzenie.mjs";
+import { sumyAtutow, sumaNegatywnych, uwagiTworzenia, niewydanePd, dopiszNiewydane, brakiPoziomow, liczbaArchetypow, TWORZENIE_DOMYSLNE, USTAWIENIA_TWORZENIA } from "../module/rules/tworzenie.mjs";
 import { kosztPostaci } from "../module/rules/rozwoj.mjs";
 import { UMIEJETNOSCI } from "../module/config.mjs";
 
@@ -38,6 +38,36 @@ test("limity zmienione na postaci", () => {
   const koszty = kosztPostaci({ przedmioty: [cecha("pozytywna", 30), cecha("bojowa", 30)] }).grupy;
   assert.deepEqual(sumyAtutow(koszty, { limitCech: 20, limitZdolnosci: 30, limitAtutow: 100 }).map(x => [x.suma, x.przekroczony]),
     [[30, true], [30, false], [60, false]]);
+});
+
+test("limit w sztukach liczy tylko atuty z kosztem, 0 to zero, a „brak” niczego nie ogranicza", () => {
+  const przedmioty = [cecha("pozytywna", 30), cecha("pozytywna", 60), cecha("pozytywna", 0), cecha("bojowa", 10)];
+  const { grupy } = kosztPostaci({ przedmioty });
+  const l = zmiany => sumyAtutow(grupy, { ...TWORZENIE_DOMYSLNE, ...zmiany }).map(x => x.przekroczony);
+  assert.deepEqual(l({}), [true, false, true]);
+  assert.deepEqual(l({ trybCech: "sztuki", limitCech: 2, trybAtutow: "brak" }), [false, false, false]);
+  assert.deepEqual(l({ trybCech: "sztuki", limitCech: 1, trybZdolnosci: "sztuki", limitZdolnosci: 0, trybAtutow: "sztuki", limitAtutow: 3 }), [true, true, false]);
+  assert.deepEqual(l({ limitCech: 0, limitZdolnosci: 0, limitAtutow: 0 }), [true, true, true]);
+  assert.deepEqual(uwagi({ przedmioty: [...komplet, ...przedmioty], limity: { ...TWORZENIE_DOMYSLNE, trybCech: "sztuki", limitCech: 1, trybAtutow: "brak" } }),
+    [{ klucz: "limitSztuk", grupa: "cechy", suma: 2, limit: 1 }]);
+});
+
+test("cechy negatywne: PD ponad limit przepadają, w sztukach i bez limitu wszystkie dają PD", () => {
+  const przedmioty = [cecha("negatywna", 20), cecha("negatywna", 40), cecha("negatywna", 0)];
+  const licz = zmiany => {
+    const limity = { ...TWORZENIE_DOMYSLNE, ...zmiany };
+    const pd = kosztPostaci({ przedmioty, limitNegatywnych: limity.limitNegatywnych, trybNegatywnych: limity.trybNegatywnych });
+    return [pd.negatywne, pd.przepada, sumaNegatywnych(pd, limity).przekroczony];
+  };
+  assert.deepEqual(licz({}), [50, 10, true]);
+  assert.deepEqual(licz({ limitNegatywnych: 60 }), [60, 0, false]);
+  assert.deepEqual(licz({ limitNegatywnych: 0 }), [0, 60, true]);
+  assert.deepEqual(licz({ trybNegatywnych: "sztuki", limitNegatywnych: 2 }), [60, 0, false]);
+  assert.deepEqual(licz({ trybNegatywnych: "sztuki", limitNegatywnych: 1 }), [60, 0, true]);
+  assert.deepEqual(licz({ trybNegatywnych: "brak", limitNegatywnych: 0 }), [60, 0, false]);
+  const pd = { wartosc: 0, ...kosztPostaci({ przedmioty }) };
+  assert.deepEqual(uwagiTworzenia({ pd: { ...pd, koszty: pd.grupy }, limity: TWORZENIE_DOMYSLNE, atrybuty: {}, umiejetnosci: {}, definicje: UMIEJETNOSCI, przedmioty: komplet }),
+    [{ klucz: "przepada", suma: 60, limit: 50, ile: 10 }]);
 });
 
 test("uwagi: braki, PD, atrybuty, umiejętności, poziom typu", () => {

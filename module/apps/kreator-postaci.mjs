@@ -5,7 +5,7 @@
  */
 import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, RODZAJE_CECH } from "../config.mjs";
 import { kosztArchetypu, kosztAtrybutu, kosztUmiejetnosci, poziomyStartowe, grupaCechy, zmianyKosztu, pdZaPowtorzona } from "../rules/rozwoj.mjs";
-import { sumyAtutow, uwagiTworzenia, niewydanePd, dopiszNiewydane, brakiPoziomow } from "../rules/tworzenie.mjs";
+import { sumyAtutow, sumaNegatywnych, TRYBY_LIMITU, uwagiTworzenia, niewydanePd, dopiszNiewydane, brakiPoziomow } from "../rules/tworzenie.mjs";
 import { znaneDoWymagan, sprawdzaczWymagan, opisBrakuPoziomu, odnosnikiWymagan } from "../postac/wymagania.mjs";
 import { archetypyPostaci, listaWyboru, listaPoczatku, dodajZListy, opisUmiejetnosci, zapytajOPoczatekStanu, dokonczWyborPlemienia, bezRzeczyStanu,
   powtorzoneNaPostaci, rozstrzygnijPowtorzonaStartowa } from "../postac/rozwoj.mjs";
@@ -30,6 +30,9 @@ const GRUPY_EKWIPUNKU = {
   // Rzeczy bez ceny (niezwykła broń, artefakty, insygnia, wierzchowce): tylko za zgodą MG. Bez broni naturalnej z mutacji.
   bezCeny: { pack: ["bron", "pancerze", "przedmioty"], typy: ["bron", "pancerz", "tarcza", "przedmiot"], bezCeny: true }
 };
+
+/** Limity atutów w kroku „Punkty”: końcówki pól `limit…` i `tryb…` (rules/tworzenie.mjs). */
+const LIMITY_ATUTOW = ["Cech", "Zdolnosci", "Atutow", "Negatywnych"];
 
 /** Grupy kroku „Atuty” i rodzaj, z którym powstaje własny atut. */
 const GRUPY_ATUTOW = { cechy: "pozytywna", zdolnosci: "bojowa", negatywne: "negatywna" };
@@ -132,22 +135,43 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
       case "atrybuty": return { atrybuty: this.#atrybuty() };
       case "ekwipunek": return this.#ekwipunek();
       case "koniec": return this.#koniec();
+      case "punkty": return this.#limity();
       default: return {};
     }
+  }
+
+  /** Limity atutów w kroku „Punkty”: liczba i to, co ona liczy (PD, sztuki albo bez limitu). */
+  #limity() {
+    const t = this.document.system.tworzenie;
+    return {
+      opcjeTrybu: Object.fromEntries(TRYBY_LIMITU.map(k => [k, L(`EL.Kreator.tryb.${k}`)])),
+      limityAtutow: LIMITY_ATUTOW.map(k => ({ etykieta: `EL.Kreator.limit${k}`, pole: `limit${k}`, limit: t[`limit${k}`],
+        poleTrybu: `tryb${k}`, tryb: t[`tryb${k}`], bezLimitu: t[`tryb${k}`] === "brak" }))
+    };
+  }
+
+  /** Napis w podsumowaniu: „30 / 50”, „2 / 3 szt.” albo „30 (bez limitu)”. */
+  #sumaZLimitem({ suma, sztuk, limit, tryb }) {
+    if (tryb === "pd") return `${suma} / ${limit}`;
+    return F(`EL.Kreator.zTrybem.${tryb}`, { suma, sztuk, limit });
   }
 
   /** PD w podziale jak na karcie z Roll20 (skąd się wzięły) i wydatki według grup, atuty z limitami. */
   #budzet() {
     const { pd, tworzenie } = this.document.system;
     const grupa = klucz => ({ nazwa: L(`EL.PD.grupa.${klucz}`), suma: pd.koszty.find(g => g.klucz === klucz)?.razem ?? 0 });
+    const negatywne = sumaNegatywnych(pd, tworzenie);
     return {
       zrodla: [["start", pd.start], ["negatywne", pd.negatywne], ...(pd.powtorzone ? [["powtorzone", pd.powtorzone]] : []),
         ["bonus", pd.bonus], ["zdobyte", pd.zdobyte]]
         .map(([k, ile]) => ({ nazwa: L(`EL.Kreator.zrodlo.${k}`), ile })),
+      negatywne: negatywne.przekroczony ? (negatywne.tryb === "sztuki"
+        ? F("EL.Kreator.uwaga.limitSztuk", { grupa: L("EL.Kreator.suma.negatywne"), suma: negatywne.sztuk, limit: negatywne.limit })
+        : F("EL.Kreator.uwaga.przepada", { suma: negatywne.suma, limit: negatywne.limit, ile: negatywne.przepada })) : "",
       wydatki: [
         ...["stan", "archetypy", "typy"].map(grupa),
         ...sumyAtutow(pd.koszty, tworzenie).map(x => ({
-          nazwa: L(`EL.Kreator.suma.${x.klucz}`), suma: x.suma, limit: x.limit, zLimitem: true, przekroczony: x.przekroczony, wspolny: x.klucz === "atuty"
+          nazwa: L(`EL.Kreator.suma.${x.klucz}`), suma: this.#sumaZLimitem(x), przekroczony: x.przekroczony, wspolny: x.klucz === "atuty"
         })),
         ...["atrybuty", "umiejetnosci"].map(grupa),
         ...(pd.poprawki ? [{ nazwa: L("EL.PD.poprawki"), suma: pd.poprawki }] : [])
@@ -312,6 +336,8 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
       zakupy: u => F("EL.Kreator.uwaga.zakupy", { suma: formatCeny(u.suma), limit: formatCeny(u.limit) }),
       pd: u => F("EL.Kreator.uwaga.pd", u),
       limit: u => F("EL.Kreator.uwaga.limit", { ...u, grupa: L(`EL.Kreator.suma.${u.grupa}`) }),
+      limitSztuk: u => F("EL.Kreator.uwaga.limitSztuk", { ...u, grupa: L(`EL.Kreator.suma.${u.grupa}`) }),
+      przepada: u => F("EL.Kreator.uwaga.przepada", u),
       atrybut: u => F("EL.Kreator.uwaga.atrybut", { ...u, nazwa: L(ATRYBUTY[u.atrybut].etykieta) }),
       podniesienie: u => F("EL.Kreator.uwaga.podniesienie", { ...u, nazwa: L(ATRYBUTY[u.atrybut].etykieta) }),
       umiejetnosc: u => F("EL.Kreator.uwaga.umiejetnosc", { ...u, nazwa: L(UMIEJETNOSCI[u.umiejetnosc].etykieta) }),
