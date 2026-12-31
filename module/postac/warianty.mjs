@@ -73,7 +73,7 @@ async function wybierzWariant(item, przedrostek, opcje) {
         name: nazwa, "system.warianty": "", "system.opis": opisWlasnegoWariantu(item.system.opis),
         ...(koszt === null ? {} : { "system.koszt": koszt })
       });
-      if (koszt === null) ui.notifications.info(F("EL.Warianty.ustawKoszt", { nazwa }));
+      if (koszt === null && !opcje.eleoraZaDarmo) ui.notifications.info(F("EL.Warianty.ustawKoszt", { nazwa }));
       wybrane.push(nazwa);
       return;
     }

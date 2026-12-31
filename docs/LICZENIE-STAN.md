@@ -5,7 +5,7 @@ wszystko, co mógł policzyć z danych, które ma: sprawdza warunki, zapisuje zd
 nowe rodzaje efektów. Wybory przy wątpliwościach są w `docs/DO-DECYZJI.md`, a pytania o zasady
 w `docs/PYTANIA-DO-AUTORA.md`.
 
-Poniżej są dopiski, których system nie przejmie (razem 324), bo brakuje mu danych albo decyzja należy do gracza lub
+Poniżej są dopiski, których system nie przejmie (razem 319), bo brakuje mu danych albo decyzja należy do gracza lub
 MG. Przy zmianie zasad albo nowym kodzie warto do nich wrócić. Gdy któryś zrobisz, usuń go stąd i popraw liczbę
 w nagłówku grupy.
 
@@ -45,11 +45,11 @@ Dzika magia: Ognista Ścieżka (podpalone pola wybiera gracz po drodze, a system
 
 Medyk Bojowy: Wsparcie (4), Wichrzyciel: Podtrzymanie (5), Bestia Ognista Salamandra: Płonąca Skóra (pole „płonie” to przełącznik na karcie bez czasu trwania; 3 tury liczy MG).
 
-### Poza walką, w kreatorze albo w czasie fabularnym (34)
+### Poza walką, w kreatorze albo w czasie fabularnym (29)
 
 Archetypy i typy (10): Archetyp Władca Bestii: Trening Towarzysza (3, 6 i 9), Mistrz Stada: Wspólny Trening (6) (atrybuty towarzysza podnosi się raz, przy awansie: gracz wpisuje je na karcie towarzysza, a karta sama jest zapisem wyboru), Archetyp Alchemik: Receptura testowa (1), Lirnik: Muzyka Liry (1), Minstrel: Pieśń (2), Karmazynowi Magowie: Projekcje Pętające (1), Wolni Magowie: Nowe Słowo (4), Wolni Magowie: Wyzwolona Magia (6).
 
-Atuty z kreatora (4): Dziecko Dziczy, Dziecko Ulicy, Licencjonowany Mag, Mieszaniec. Rzemiosło (4): Aptekarz, Ślusarz, Zielarz, Skryba. Inne atuty (10): Forma Podróżna, Bezsenność, Jak na psie…, Medyk z powołania, Młodość, Nałóg, Zaszczytne Blizny: Pręgi po Batogu, Mentor, Osowiały, Czekota: Bruzda. Plemiona (2): Luborianie, Panorianie. Przedmioty (2): Magiczna Księga, Modlitewnik. Zasady (2): Czas wolny, Opieka Medyczna.
+Rzemiosło (3): Aptekarz, Ślusarz, Zielarz. Inne atuty (10): Forma Podróżna, Bezsenność, Jak na psie…, Medyk z powołania, Młodość, Nałóg, Zaszczytne Blizny: Pręgi po Batogu, Mentor, Osowiały, Czekota: Bruzda. Plemiona (2): Luborianie, Panorianie. Przedmioty (2): Magiczna Księga, Modlitewnik. Zasady (2): Czas wolny, Opieka Medyczna.
 
 ### Cecha fabularna (18)
 

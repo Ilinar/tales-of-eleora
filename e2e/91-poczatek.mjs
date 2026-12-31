@@ -1,4 +1,4 @@
-import { przegladarka, zaloguj, Raport, nowaPostac, az, eq, motyw, czekaj, OUT } from "./pom.mjs";
+import { przegladarka, zaloguj, Raport, zamknijWybor, nowaPostac, az, eq, motyw, czekaj, OUT } from "./pom.mjs";
 const R = new Raport(), b = await przegladarka();
 const p = await zaloguj(b, "Gamemaster");
 process.on("uncaughtException", async e => { console.log(String(e).slice(0, 1500)); await p.screenshot({ path: OUT + "awaria.png" }).catch(() => {}); console.log(p.bledy); process.exit(1); });
@@ -23,7 +23,7 @@ const jest = async (nazwa, oczek, n = N) => { const w = await az(async () => { c
 const KM = ["Nóż", "Ubiór Kmiecia", "Zestaw Podróżny"], SZ = ["Nóż", "Sygnet Rodowy", "Szabla", "Ubiór Szlachcica", "Zestaw Podróżny"];
 
 await nowaPostac(p, N);
-await dodaj("plemiona", "Szlachta"); await stanTak();
+await dodaj("plemiona", "Szlachta"); await stanTak(); await zamknijWybor(p, "Specjalizacja w Broni");
 await jest("Szlachta: ekwipunek i 1 Gryf", { g: 100, r: SZ, limit: 2000 });
 const start = await stan();
 await dodaj("atuty", "Bękart"); await jest("Bękart: majątek kmiecia", { g: 20, r: KM, limit: 500, suma: 0 });

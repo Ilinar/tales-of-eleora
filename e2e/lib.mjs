@@ -123,6 +123,14 @@ export async function arkusz(page, nazwa) {
 }
 
 /** Kliknij przycisk w ostatnim otwartym oknie dialogowym (DialogV2). Zwraca treść okna. */
+/** Zamknij okno wyboru darmowego atutu (Szlachta: Specjalizacja w Broni, Trening Magiczny…), żeby nie przesłaniało następnych pytań. */
+export async function zamknijWybor(page, tytul, { timeout = 8000 } = {}) {
+  const okno = page.locator(".application.dialog", { has: page.locator(".window-title", { hasText: tytul }) }).last();
+  await okno.waitFor({ timeout });
+  await okno.locator("[data-action=close]").first().evaluate(e => e.click());
+  await okno.waitFor({ state: "detached", timeout });
+}
+
 export async function dialog(page, akcja = "yes", { timeout = 8000 } = {}) {
   const okno = page.locator(".application.dialog:not(.eleora-okno-testu):not(:has(.eleora-okno-testu))").last();
   await okno.waitFor({ timeout });

@@ -1005,10 +1005,6 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   mówi o tym linijka „Dostępne działania”, a system nie blokuje. Inna możliwość: ukryć przyciski przy niskim
   Intelekcie. Zmiana: `templates/actor/bestia.hbs`.
 
-- **Przedmiot z kompendium albo innej karty zmienia miejsce tylko po upuszczeniu na „Schowek”.** W innych ramkach zostaje
-  przy miejscu ze swojego opisu, żeby płaszcz upuszczony przypadkiem na „Podręczny” nie stracił Splendoru. Rzeczy z tej samej
-  karty przenoszą się wszędzie. Broń, pancerz i tarcza nie mają jeszcze miejsca w schowku. Inna możliwość: zawsze
-  ramka, na którą upuszczono. Zmiana: `_onDropItem` w `module/apps/arkusz-postaci.mjs`.
 - **Brudne Sztuczki po reakcji:** okno ataku pokazuje wszystkie cztery efekty, a wybrany jest zaznaczony, żeby gracz mógł jeszcze
   zmienić zdanie. Shift+klik wybiera Odepchnięcie bez pytania. Atak bronią nie zużywa przygotowanej sztuczki, bo dotyczy ona ataku bez
   broni. Inna możliwość: tylko wybrany efekt. Zmiana: `wierszeBrudnychSztuczek` w `module/rules/reakcje-bojowe.mjs`.
@@ -1016,6 +1012,18 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   Zmiana: `wierszeAtaku` w `module/walka/atak.mjs`.
 - **Poza walką system nie liczy Reakcji Bojowych**, bo nie wie, kiedy zaczyna się tura: gracz wpisuje liczbę w oknie ataku. Każdy atak,
   także Okazyjny, zaczyna liczenie od nowa. Zmiana: `zapiszZdarzenia` w `module/rules/pamiec.mjs`.
+- **Cechy negatywne przy „liczbie sztuk” i „bez limitu” dają wszystkie swoje PD.** Za dużo sztuk tylko świeci na czerwono. Inna
+  możliwość: PD dają tylko cechy w limicie. Zmiana: `kosztPostaci` w `module/rules/rozwoj.mjs`.
+- **Każdy limit ma jedną liczbę**, która znaczy PD albo sztuki, zależnie od wyboru obok. Po zmianie „PD” na „liczba sztuk” zostaje
+  więc 50 i trzeba ją poprawić. Inna możliwość: osobna liczba dla PD i dla sztuk. Zmiana: `TWORZENIE_DOMYSLNE`
+  w `module/rules/tworzenie.mjs`.
+- **Darmowe zaklęcie na zbyt wysokim poziomie wolno wybrać**, a lista tylko ostrzega, bo atrybuty rozdaje się często później. Inna
+  możliwość: ukryć takie zaklęcia. Zmiana: `listaZaklec` w `module/postac/rozwoj.mjs`.
+- **Darmowy atut znika razem z tym, co go dało**, także u gotowej postaci; zaklęcia i Słowa Mocy znikają tylko w trakcie
+  tworzenia. Atut kupiony wcześniej za PD staje się darmowy, a po usunięciu stanu znów kosztuje tyle co przedtem. Zmiana:
+  `uzgodnijDarmowe` w `module/postac/rozwoj.mjs`.
+- **Bliźniacze Szkoły i Bliźniacze Drogi** też same dodają swoje dwa atuty za 0 PD, tak jak Rzemiosło: Skryba. Zmiana: pole
+  `poczatek` w `content/atuty/blizniacze-szkoly.md` i `blizniacze-drogi.md`.
 
 ## Liczenie: zdarzenia magii
 

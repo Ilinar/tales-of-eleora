@@ -3,7 +3,7 @@
 // Rozproszenie, Taniec Wiły, druga tura Królowej Kikimor, tabela ran (nogi), Maść z Zakrzypu.
 // Konta: Gamemaster i Gracz. Własna scena „T8P Scena” i aktorzy z prefiksem „T8P ”; na końcu Arena znowu aktywna.
 // Uruchomienie: node 102-poprawki.mjs [wyrażenie: tylko kroki o pasującej nazwie; „przygotuj” trzeba dopasować też]
-import { przegladarka, zaloguj, Raport, kosci, arkusz, OUT, czekaj, az, kartaId, rzut, li, klik, cel, zKompendium, rzucWOknie, T, MOD } from "./pom.mjs";
+import { przegladarka, zaloguj, Raport, zamknijWybor, kosci, arkusz, OUT, czekaj, az, kartaId, rzut, li, klik, cel, zKompendium, rzucWOknie, T, MOD } from "./pom.mjs";
 import * as P from "./t8-pomoc.mjs";
 
 const R = new Raport(), b = await przegladarka(), [mg, gr] = await Promise.all([zaloguj(b, "Gamemaster"), zaloguj(b, "Gracz")]);
@@ -233,12 +233,15 @@ await krok("Trening Magiczny zabiera umiejętności Szlachty i oddaje je po usun
   await okno.locator("select[name=umiejetnosc]").selectOption("bronCiezka");
   const ekw = okno.locator("input[name=ekwipunek]"); if (await ekw.count()) await ekw.uncheck();
   await okno.locator("button[data-action=yes]").click();
+  await zamknijWybor(gr, "Specjalizacja w Broni");
   let u = await az(async () => { const u = await umiejetnosci(gr, SZL, K); return K.every(k => u[k] === 2) && u; }) || await umiejetnosci(gr, SZL, K);
   R.ok("Szlachta: Sterowanie 2, Etykieta 2 i wybrana Broń Ciężka 2", K.every(k => u[k] === 2), u);
   await utworz(gr, SZL, [tm], true);
+  await zamknijWybor(gr, "Specjalizacja Magiczna");
   u = await az(async () => { const u = await umiejetnosci(gr, SZL, K); return K.every(k => u[k] === 0) && u; }) || await umiejetnosci(gr, SZL, K);
   R.ok("tworzona postać: Trening Magiczny bez pytania zeruje Sterowanie, Etykietę i Broń Ciężką", K.every(k => u[k] === 0), u);
   await gr.evaluate(n => { const a = game.actors.getName(n); a.items.getName("Trening Magiczny").delete(); }, SZL);
+  await zamknijWybor(gr, "Specjalizacja w Broni");
   u = await az(async () => { const u = await umiejetnosci(gr, SZL, K); return K.every(k => u[k] === 2) && u; }) || await umiejetnosci(gr, SZL, K);
   R.ok("po usunięciu Treningu Magicznego umiejętności wracają do 2", K.every(k => u[k] === 2), u);
   await gr.evaluate(n => game.actors.getName(n).update({ "system.tworzenie.zakonczone": true }), SZL); await czekaj(400);
@@ -247,6 +250,7 @@ await krok("Trening Magiczny zabiera umiejętności Szlachty i oddaje je po usun
   const tekst = (await dl.innerText()).replace(/\s+/g, " ");
   R.ok("gotowa postać: okno pyta i mówi, że umiejętności od stanu przestaną być darmowe", /Umiejętności od stanu przestaną być darmowe/.test(tekst) && /Sterowanie 2/.test(tekst), tekst.slice(0, 300));
   await dl.locator("button[data-action=yes]").click();
+  await zamknijWybor(gr, "Specjalizacja Magiczna");
   u = await az(async () => { const u = await umiejetnosci(gr, SZL, K); return K.every(k => u[k] === 0) && u; }) || await umiejetnosci(gr, SZL, K);
   R.ok("gotowa postać po „Tak”: umiejętności od stanu wracają do 0", K.every(k => u[k] === 0), u);
 });

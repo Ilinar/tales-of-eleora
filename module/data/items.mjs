@@ -6,6 +6,8 @@ import { KONIEC_EFEKTU, domyslnyKoniec } from "../rules/efekty-czasowe.mjs";
 import { JEDNORAZOWE } from "../rules/znaczniki.mjs";
 import { RODZAJE_BRONI, TRWANIE_EFEKTU } from "../config.mjs";
 import { migrujTarcze } from "../rules/pochodne.mjs";
+import { darmowyAtut, czekaNaAtut } from "../rules/darmowe.mjs";
+import { znacznikPoczatku } from "../rules/plemie.mjs";
 import { parsujBudowe, rodzajSlowa } from "../rules/arkana.mjs";
 
 const f = foundry.data.fields;
@@ -264,7 +266,15 @@ const poczatek = () => new f.SchemaField({
   umiejetnosci: umiejetnosciStartowe(),
   daje: nazwyRzeczy(), zabiera: nazwyRzeczy(), bezEkwipunku: new f.BooleanField({ initial: false }),
   // Postać traci umiejętności startowe stanu (Trening Magiczny zamiast Treningu Rycerskiego Szlachty).
-  bezUmiejetnosciStanu: new f.BooleanField({ initial: false })
+  bezUmiejetnosciStanu: new f.BooleanField({ initial: false }),
+  // Darmowe atuty, atuty zabrane stanowi i poziomy atrybutów bez kosztu PD.
+  atuty: nazwyRzeczy(), zabieraAtuty: nazwyRzeczy(),
+  atrybuty: new f.ArrayField(new f.SchemaField({ atrybut: tekst("zrecznosc"), poziom: liczba(2, { min: 1 }) })),
+  // Słowa Mocy o tych nazwach i liczba zaklęć, które wybiera gracz (config.ZAKLECIA_POCZATKU; pusta lista rodzajów = każdy).
+  slowa: nazwyRzeczy(), zaklecia: liczba(0, { min: 0 }),
+  rodzajeZaklec: new f.ArrayField(new f.StringField({ required: true, blank: false })),
+  // Mieszaniec: nazwa wyboru w plemieniu, który gracz robi drugi raz, i opcje, których to nie dotyczy.
+  drugiWybor: tekst(), bezOpcji: nazwyRzeczy()
 });
 
 /**
@@ -294,10 +304,24 @@ export class CechaData extends foundry.abstract.TypeDataModel {
   /** Pusty atut i atut z `doNazwy` pytają przy dodaniu do postaci; zamknięcie okna przerywa dodanie. */
   async _preCreate(dane, opcje, user) {
     if ((await super._preCreate(dane, opcje, user)) === false) return false;
-    if (!this.warianty.trim() && !this.doNazwy.trim()) return;
-    // Import w chwili użycia: okna wyboru zależą od kodu postaci, który ładuje modele danych.
-    const { pytajOWariant } = await import("../postac/warianty.mjs");
-    return pytajOWariant(this.parent, opcje, user);
+    if (this.warianty.trim() || this.doNazwy.trim()) {
+      // Import w chwili użycia: okna wyboru zależą od kodu postaci, który ładuje modele danych.
+      const { pytajOWariant } = await import("../postac/warianty.mjs");
+      if ((await pytajOWariant(this.parent, opcje, user)) === false) return false;
+    }
+    // Darmowy atut od stanu albo innego atutu (postac/rozwoj.mjs → dodajDarmowyAtut): na końcu, bo wariant zastępuje
+    // koszt i flagi. Gdy w czasie pytania zniknęło to, co go daje, albo ktoś już go dodał, atut nie powstaje.
+    const znacznik = opcje?.eleoraZaDarmo, przedmioty = this.parent.parent?.items;
+    if (!znacznik) {
+      // Darmowy atut przeciągnięty z innej postaci: tu nic go nie daje, więc znów kosztuje PD.
+      if (przedmioty && darmowyAtut(this.parent) && !przedmioty.has(znacznikPoczatku(this.parent).zrodlo)) {
+        const { zdejmijDarmowy } = await import("../postac/rozwoj.mjs");
+        await zdejmijDarmowy(this.parent);
+      }
+      return;
+    }
+    if (!czekaNaAtut(przedmioty?.get(znacznik.zrodlo), znacznik.wybor, przedmioty)) return false;
+    this.parent.updateSource({ "system.koszt": 0, "flags.tales-of-eleora.odPoczatku": znacznik });
   }
 }
 
@@ -647,7 +671,8 @@ export class StanData extends foundry.abstract.TypeDataModel {
       gryfy: liczba(0, { min: 0 }), grosze: liczba(0, { min: 0 }), limitGryfow: liczba(0, { min: 0 }),
       umiejetnosci: umiejetnosciStartowe(), wyborPoziom: liczba(0, { min: 0 }),
       wyborUmiejetnosci: new f.ArrayField(new f.StringField({ required: true, blank: false })),
-      ekwipunek: new f.ArrayField(new f.StringField({ required: true, blank: true, initial: "" }))
+      ekwipunek: new f.ArrayField(new f.StringField({ required: true, blank: true, initial: "" })),
+      atuty: nazwyRzeczy()                      // darmowe atuty (rules/darmowe.mjs); pusty atut pyta o wariant
     };
   }
 }

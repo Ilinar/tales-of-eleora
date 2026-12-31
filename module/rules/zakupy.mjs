@@ -35,7 +35,8 @@ export function formatCeny(grosze) {
 export function zakupy(przedmioty) {
   const lista = [...przedmioty];
   const stan = lista.find(i => i.type === "stan");
-  const odStanu = stan && (naliczone(stan) || lista.some(i => znacznikPoczatku(i)?.zrodlo === stan.id));
+  // Darmowy atut od stanu nie znaczy, że stan dał też ekwipunek.
+  const odStanu = stan && (naliczone(stan) || lista.some(i => TYPY.includes(i.type) && znacznikPoczatku(i)?.zrodlo === stan.id));
   const wolne = stan && !odStanu ? [...(stan.system.ekwipunek ?? [])] : [];
   const pozycje = [];
   for (const i of lista) {

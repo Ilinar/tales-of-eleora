@@ -1240,3 +1240,9 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
 290. **Obelga i Zagrożenie naraz**: obie dają Urazę i karę do Ataku. Czy kary się dodają? Przyjęte: Uraza liczy się raz, a kary za
      sukcesy z obu Okrzyków się dodają.
 291. **Kołczan**: strona nie podaje jego Ciężaru. Przyjęte: 0.
+
+## Tworzenie postaci
+
+292. **Trening Magiczny**: „tracisz zdolność Trening Rycerski”. Czy postać traci też Sterowanie i Etykietę? Przyjęte: tak, razem
+     z umiejętnością bojową i Specjalizacją w broni.
+293. **Trening Magiczny**: czy Szlachcicowi zostaje Czytanie i Pisanie? Przyjęte: tak.

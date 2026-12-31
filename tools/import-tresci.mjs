@@ -221,14 +221,16 @@ function umiejetnosciDoPliku(v) {
 
 function poczatekDoPliku(p) {
   if (!maPoczatek(p)) return undefined;
-  const daje = lista(p.daje).filter(Boolean), zabiera = lista(p.zabiera).filter(Boolean);
   return {
     ...(p.sakiewka && { sakiewka: p.sakiewka, gryfy: p.gryfy ?? 0, grosze: p.grosze ?? 0 }),
     ...(p.zakupy && { zakupy: p.zakupy, limitGryfow: p.limitGryfow ?? 0 }),
     ...(lista(p.umiejetnosci).length && { umiejetnosci: umiejetnosciDoPliku(p.umiejetnosci) }),
     ...(p.bezEkwipunku && { bezEkwipunku: true }),
     ...(p.bezUmiejetnosciStanu && { bezUmiejetnosciStanu: true }),
-    ...(daje.length && { daje }), ...(zabiera.length && { zabiera })
+    ...Object.fromEntries(["daje", "zabiera", "atuty", "zabieraAtuty", "slowa"].map(k => [k, lista(p[k]).filter(Boolean)]).filter(([, v]) => v.length)),
+    ...(lista(p.atrybuty).length && { atrybuty: Object.fromEntries(p.atrybuty.map(a => [a.atrybut, a.poziom])) }),
+    ...(p.zaklecia > 0 && { zaklecia: p.zaklecia, ...(lista(p.rodzajeZaklec).length && { rodzajeZaklec: p.rodzajeZaklec }) }),
+    ...(p.drugiWybor && { drugiWybor: p.drugiWybor, ...(lista(p.bezOpcji).filter(Boolean).length && { bezOpcji: p.bezOpcji.filter(Boolean) }) })
   };
 }
 

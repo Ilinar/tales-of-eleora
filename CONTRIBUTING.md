@@ -913,6 +913,7 @@ Stan (`stan`): `koszt` (PD), `gryfy` i `grosze` (sakiewka na start), `limitGryfo
 postaci) i `ekwipunek` (lista nazw z kompendiów, np. `["Nóż", "Zestaw Podróżny"]`). Umiejętności startowe wpisuje się
 w `umiejetnosci`, jak w plemieniu. Jeśli gracz wybiera jeszcze jedną, `wyborPoziom` podaje jej poziom,
 a `wyborUmiejetnosci` listę do wyboru, np. `[perswazja, blef]` (bez tego pola może wybrać dowolną).
+`atuty` to lista atutów za 0 PD, np. `["Czytanie i Pisanie", "Specjalizacja w Broni"]`. Przy atucie z wariantami system pyta, który.
 Umiejętności startowe plemienia i stanu nie kosztują PD.
 
 Plemię może mieć też `efekty` dla stałych premii z cech plemiennych, jak atut, bez `odPoziomu` (wzór:
@@ -1692,9 +1693,19 @@ poczatek:
   zabiera: ["Nóż"]         # tylko rzeczy od stanu i plemienia; kupione i wybrane przez gracza zostają
   bezEkwipunku: true       # postać traci cały ekwipunek od stanu
   bezUmiejetnosciStanu: true  # umiejętności od stanu nie są darmowe (Trening Magiczny zamiast Treningu Rycerskiego)
+  atuty: ["Czytanie i Pisanie"]            # te atuty postać dostaje za 0 PD; przy atucie z wariantami system pyta, który
+  zabieraAtuty: ["Specjalizacja w Broni"]  # tylko darmowe atuty od stanu
+  atrybuty:                # ten poziom atrybutu nie kosztuje PD
+    zrecznosc: 2
+  slowa: ["Ogień", "Woda"] # te Słowa Mocy postać dostaje od razu
+  zaklecia: 3              # tyle zaklęć wybiera gracz
+  rodzajeZaklec: [slowo, emanacja, wezwanie]  # z czego wybiera; bez tego pola ze wszystkich trzech
+  drugiWybor: Pochodzenie  # gracz drugi raz wybiera cechę plemienia z tej grupy (Mieszaniec)
+  bezOpcji: ["Ławica (Starorzeczny)"]      # tej cechy nie można wtedy wziąć, a kto ją ma, nie dostaje pytania
 ```
 
-Wpisz tylko te pola, których atut potrzebuje. Gotowe wzory: `atuty/bogaty.md`, `atuty/bekart.md`, `atuty/szabla-po-dziadku.md`, `atuty/trening-magiczny.md`.
+Wpisz tylko te pola, których atut potrzebuje. Gotowe wzory: `atuty/bogaty.md`, `atuty/bekart.md`, `atuty/szabla-po-dziadku.md`, `atuty/trening-magiczny.md`,
+`atuty/mieszaniec.md`. Budowanie zgłosi nazwę atutu albo słowa, której nie ma w kompendium.
 Gdy kilka atutów ustawia kwotę, liczy się najniższa, a potem dodają się kwoty z „dodaj”.
 
 Jeśli atut robi coś, czego te rodzaje nie obejmują, zostaw go bez efektów i opisz działanie słowami. Gdy takich

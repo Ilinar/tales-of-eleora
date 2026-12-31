@@ -1,4 +1,4 @@
-import { przegladarka, zaloguj, Raport, arkusz, OUT, czekaj, az, eq, dialog, zKompendium } from "./pom.mjs";
+import { przegladarka, zaloguj, Raport, zamknijWybor, arkusz, OUT, czekaj, az, eq, dialog, zKompendium } from "./pom.mjs";
 const R = new Raport(), b = await przegladarka(), p = await zaloguj(b, "Gracz2"), N = "T7 Rozwój";
 const TYLKO = process.argv[2]; const krok = async (n, f) => { if (TYLKO && !new RegExp(TYLKO).test(n)) return; try { await f(); } catch (e) { R.ok(n, false, e.message.slice(0, 400)); await p.screenshot({ path: OUT + `73-${n}.png` }); } };
 const d = () => p.evaluate(n => { const a = game.actors.getName(n), s = a.system, u = s.umiejetnosci; return { wyd: s.pd.wydane, zost: s.pd.wartosc, spl: s.splendor?.wartosc ?? s.splendor, sak: { ...s.sakiewka }, um: Object.fromEntries(Object.entries(u).filter(([, x]) => x.poziom).map(([k, x]) => [k, x.poziom])), bon: Object.values(u).flatMap(x => x.bonusy.map(b => b.nazwa)), it: a.items.map(i => `${i.type}:${i.name}`) }; }, N);
@@ -16,7 +16,7 @@ await krok("stan", async () => {
   const w0 = (await d()).wyd; await wybierz("stan", "Kmieć"); const o = p.locator(".application.dialog").last(); await o.locator("select[name=umiejetnosc]").selectOption("medycyna"); await dialog(p, "yes"); let s = await az(async () => { const x = await d(); return x.um.medycyna && x.sak.grosze === 20 && x; });
   R.ok("Kmieć: Natura, Zwierzęta i wybrana na 2, PD bez zmian, sakiewka", s?.um.natura === 2 && s.um.zwierzeta === 2 && s.um.medycyna === 2 && s.wyd === w0 && s.it.length > 2, [w0, s]);
   await p.evaluate(async n => { const a = game.actors.getName(n); await a.deleteEmbeddedDocuments("Item", a.items.filter(i => i.type === "stan").map(i => i.id)); }, N); await czekaj(700);
-  const sp = (await d()).spl; await wybierz("stan", "Szlachta"); await dialog(p, "yes"); s = await az(async () => { const x = await d(); return x.sak.gryfy === 1 && x; }); const ma = r => s?.it.some(x => r.test(x));
+  const sp = (await d()).spl; await wybierz("stan", "Szlachta"); await dialog(p, "yes"); await zamknijWybor(p, "Specjalizacja w Broni"); s = await az(async () => { const x = await d(); return x.sak.gryfy === 1 && x; }); const ma = r => s?.it.some(x => r.test(x));
   R.ok("Szlachta: ekwipunek, 1 G, Splendor +4, 60 PD", ma(/Ubiór Szlachcica/i) && ma(/Sygnet/i) && ma(/Zestaw Podróżny/i) && ma(/Nóż/i) && ma(/Szabla/i) && s.spl - sp === 4 && s.wyd - w0 === 60, [sp, w0, s]);
 });
 await krok("wydane PD", async () => {

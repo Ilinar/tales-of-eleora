@@ -63,11 +63,12 @@ export function zmianyKosztu(efekty = []) {
 }
 
 /**
- * Łączny koszt atrybutu: 10 × każdy nowy poziom, Wola 20 ×. Poziom 1 postać ma za darmo.
+ * Łączny koszt atrybutu: 10 × każdy nowy poziom, Wola 20 ×. Poziom 1 postać ma za darmo, a z atutu czasem wyższy
+ * (`startowy`: Dziecko Ulicy zaczyna ze Zręcznością 2).
  * @param {{dodatek?: number, mnoznik?: number}} [zmiana]  z atutów (zmianyKosztu().atrybuty[klucz])
  */
-export function kosztAtrybutu(klucz, poziom, { dodatek = 0, mnoznik = 0 } = {}) {
-  return kosztPoziomow(1, poziom, mnoznik || (klucz === "wola" ? 20 : 10), dodatek);
+export function kosztAtrybutu(klucz, poziom, { dodatek = 0, mnoznik = 0, startowy = 1 } = {}) {
+  return kosztPoziomow(Math.max(1, startowy), poziom, mnoznik || (klucz === "wola" ? 20 : 10), dodatek);
 }
 
 /**
@@ -90,7 +91,10 @@ export function kosztUmiejetnosci(poziom, startowy = 0, { nowa = 0 } = {}) {
 export function kosztPoziomu(rodzaj, klucz, poziom, { zmiany = zmianyKosztu(), startowy = 0 } = {}) {
   const p = poziomN(poziom);
   if (p < 1) return 0;
-  if (rodzaj === "atrybut") return kosztAtrybutu(klucz, p, zmiany.atrybuty[klucz]) - kosztAtrybutu(klucz, p - 1, zmiany.atrybuty[klucz]);
+  if (rodzaj === "atrybut") {
+    const z = { ...zmiany.atrybuty[klucz], startowy };
+    return kosztAtrybutu(klucz, p, z) - kosztAtrybutu(klucz, p - 1, z);
+  }
   const nowa = { nowa: zmiany.nowaUmiejetnosc };
   return kosztUmiejetnosci(p, startowy, nowa) - kosztUmiejetnosci(p - 1, startowy, nowa);
 }
@@ -266,11 +270,12 @@ export function grupaCechy(rodzaj) {
 }
 
 /**
- * Darmowe poziomy umiejętności z plemienia, stanu i atutów (tych, które są już naliczone na karcie).
+ * Darmowe poziomy umiejętności z plemienia, stanu i atutów (tych, które są już naliczone na karcie), a z atutów także
+ * atrybutów (Dziecko Dziczy: Intuicja 2); klucze atrybutów i umiejętności się nie powtarzają.
  * Gdy kilka źródeł daje tę samą umiejętność, liczy się wyższy poziom. Naliczony atut z `bezUmiejetnosciStanu`
  * (Trening Magiczny) zabiera umiejętności stanu.
  * @param {Iterable<{type: string, system: object, flags?: object}>} przedmioty
- * @returns {Record<string, number>} umiejętność → poziom
+ * @returns {Record<string, number>} umiejętność albo atrybut → poziom
  */
 export function poziomyStartowe(przedmioty) {
   const wynik = {};
@@ -280,6 +285,7 @@ export function poziomyStartowe(przedmioty) {
     if (bezStanu && i.type === "stan") continue;
     const zrodlo = i.type === "cecha" ? naliczonyPoczatek(i) : ["plemie", "stan"].includes(i.type) ? i.system : null;
     for (const u of zrodlo?.umiejetnosci ?? []) wynik[u.umiejetnosc] = Math.max(wynik[u.umiejetnosc] ?? 0, u.poziom);
+    for (const a of zrodlo?.atrybuty ?? []) wynik[a.atrybut] = Math.max(wynik[a.atrybut] ?? 0, a.poziom);
   }
   return wynik;
 }
@@ -298,6 +304,16 @@ export function cofnijStartowe(umiejetnosci, stare, inne = {}, kupione = {}) {
   for (const { umiejetnosc: k, poziom } of stare) {
     const nowy = Math.max(inne[k] ?? 0, kupione[k] ?? 0);
     if (umiejetnosci[k]?.poziom === poziom && nowy < poziom) wynik[k] = nowy;
+  }
+  return wynik;
+}
+
+/** Tak samo dla atrybutów startowych z atutu: bez innego źródła wraca poziom kupiony albo 1. */
+export function cofnijAtrybuty(atrybuty, stare, inne = {}, kupione = {}) {
+  const wynik = {};
+  for (const { atrybut: k, poziom } of stare ?? []) {
+    const nowy = Math.max(1, inne[k] ?? 0, kupione[k] ?? 0);
+    if (atrybuty[k]?.wartosc === poziom && nowy < poziom) wynik[k] = nowy;
   }
   return wynik;
 }
@@ -413,7 +429,7 @@ export function kosztPostaci({ atrybuty = {}, umiejetnosci = {}, przedmioty = []
   const atuty = grupa => cechy.filter(i => grupaCechy(i.system.rodzaj) === grupa).map(i => ({ nazwa: i.name, koszt: i.system.koszt }));
   const pozycje = {
     atrybuty: Object.entries(atrybuty).map(([klucz, a]) => zTreningiem({ klucz, poziom: a.wartosc,
-      koszt: kosztAtrybutu(klucz, a.wartosc, zmiany.atrybuty[klucz]) }, trening.atrybut[klucz])),
+      koszt: kosztAtrybutu(klucz, a.wartosc, { ...zmiany.atrybuty[klucz], startowy: startowe[klucz] }) }, trening.atrybut[klucz])),
     // Darmowe poziomy (Trening Bojowy, Wzrost Mocy) zmniejszają koszt umiejętności (rabatyDarmowychPoziomow),
     // a zniżki z Treningu koszt atrybutów i umiejętności (rabatyTreningu).
     umiejetnosci: Object.entries(umiejetnosci).map(([klucz, u]) => zTreningiem({ klucz, poziom: u.poziom,

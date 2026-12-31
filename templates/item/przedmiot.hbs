@@ -388,6 +388,15 @@
       <a data-action="usunWpis" data-sciezka="system.ekwipunek" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
     </div>
     {{/each}}
+    <h4>{{localize "EL.Poczatek.atuty"}} <a class="dodaj" data-action="dodajWpis" data-sciezka="system.atuty" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h4>
+    <p class="wskazowka">{{localize "EL.Poczatek.atutyOpis"}}</p>
+    {{#each s.atuty}}
+    <div class="wpis">
+      <input type="text" name="system.atuty.{{@index}}" value="{{this}}" list="{{@root.idListyAtutow}}" placeholder="{{localize 'EL.Poczatek.nazwaAtutu'}}">
+      <a data-action="usunWpis" data-sciezka="system.atuty" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
+    </div>
+    {{/each}}
+    <datalist id="{{idListyAtutow}}">{{#each nazwyAtutow}}<option value="{{this}}"></option>{{/each}}</datalist>
     {{/if}}
 
     {{#if ekwipunekPrzedmiotu}}

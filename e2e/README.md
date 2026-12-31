@@ -118,6 +118,7 @@ go nie stawia. Pozostałe mogą wymagać drobnych poprawek przy pierwszym użyci
 | `320-wygoda` | klik w wiersz okna testu, pozycje bez pola liczby, „Skąd te obrażenia”, rozwijane wpisy PD, Celowanie bestii, przeciąganie do schowka | MG, Gracz |
 | `321-reakcje` | Brudne Sztuczki postaci i bestii, Unieruchomienie z broni, liczenie Reakcji Bojowych od ostatniego ataku, Falująca Zasłona | MG, Gracz |
 | `322-zasady` | zasady zmienione na stronie: Uraza z Obelgi, dwa takie same Okrzyki, znaczniki Inspiracji i Osłabienia, Przerażenie, Oprawca, Wieczny Sztandar, Specjalizacja w Broni Uniwersalnej, Kołczan | MG, Gracz |
+| `323-tworzenie` | darmowe atuty Szlachty i Mieszczanina, Trening Magiczny z zaklęciami, atrybuty z atutów, Krąg Żywiołów, drugie Pochodzenie Mieszańca, tryby limitów i przepadające PD, bez mapy | MG, Gracz |
 | `297-obszary-ksztalty` | Trójząb, Gwiazda, Błyskawica, Dłoń Bryzara, obszary iluzji, Emanacje z kilku części (Szpony Śmierci, Pęknięcie, Odpady, Moczary), kształty na heksach i bez siatki, pola obszaru w oknie przedmiotu; cały trwa ponad 15 minut, więc uruchamiaj po kilka kroków i na końcu „sprzątanie” | MG, Gracz |
 
 Pomocniki: `lib.mjs` (logowanie, kości, czat), `pom.mjs` (menu prawego przycisku, czekanie na stan), `pomoc-*.mjs`

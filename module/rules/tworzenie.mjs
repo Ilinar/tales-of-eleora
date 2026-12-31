@@ -7,6 +7,7 @@
 import { czekajaceWybory } from "./plemie.mjs";
 import { zakupy } from "./zakupy.mjs";
 import { LIMIT_PD_NEGATYWNYCH } from "./rozwoj.mjs";
+import { czekajaceDarmowe } from "./darmowe.mjs";
 import { postacDoWymagan, sprawdzWymagania } from "./wymagania.mjs";
 
 /** Co liczy limit atutów: wydane PD, liczbę sztuk (bez darmowych) albo nic. Sama liczba 0 znaczy zero, a nie „bez limitu”. */
@@ -126,6 +127,11 @@ export function uwagiTworzenia({ pd, limity, atrybuty, umiejetnosci, definicje, 
   for (const i of lista) if (i.type === "stan" && i.system.wyborPoziom > 0) uwagi.push({ klucz: "wybor", nazwa: i.name, poziom: i.system.wyborPoziom });
   for (const i of lista) {
     if (i.type === "plemie") for (const w of czekajaceWybory(i, lista)) uwagi.push({ klucz: "wyborPlemienia", plemie: i.name, nazwa: w.nazwa });
+  }
+  for (const i of lista) {
+    if (i.type !== "stan" && i.type !== "cecha") continue;
+    const { atuty, zaklecia } = czekajaceDarmowe(i, lista);
+    if (atuty.length || zaklecia) uwagi.push({ klucz: "darmowe", nazwa: i.name, typ: i.type, atuty, zaklecia });
   }
   const { suma: wydatki, limit: limitZakupow, przekroczony } = zakupy(lista);
   if (przekroczony) uwagi.push({ klucz: "zakupy", suma: wydatki, limit: limitZakupow });

@@ -6,6 +6,8 @@ gryfy: 0
 grosze: 50
 limitGryfow: 10
 ekwipunek: ["Ubiór Mieszczanina","Pieczęć Gildii","Zestaw Podróżny","Nóż"]
+# Rzemiosło bez kosztu PD: okno pyta które, a atut daje swoją umiejętność na 2 poziomie.
+atuty: ["Rzemiosło"]
 # Żyłka do interesów: jedna umiejętność przypisana do Charyzmy na 2 poziomie.
 wyborPoziom: 2
 wyborUmiejetnosci: [perswazja, obrzadki, blef, zastraszanie, handel]

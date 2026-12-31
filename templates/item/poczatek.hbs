@@ -24,19 +24,37 @@
     <a data-action="usunWpis" data-sciezka="system.poczatek.umiejetnosci" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
   </div>
   {{/each}}
+  <h4>{{localize "EL.Poczatek.atrybuty"}} <a class="dodaj" data-action="dodajWpis" data-sciezka="system.poczatek.atrybuty" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h4>
+  {{#each s.poczatek.atrybuty}}
+  <div class="wpis">
+    <select name="system.poczatek.atrybuty.{{@index}}.atrybut">{{selectOptions @root.opcjeAtrybutow selected=atrybut}}</select>
+    <input type="number" name="system.poczatek.atrybuty.{{@index}}.poziom" value="{{poziom}}" min="1">
+    <a data-action="usunWpis" data-sciezka="system.poczatek.atrybuty" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
+  </div>
+  {{/each}}
   {{#each listyPoczatku}}
-  <div class="lista-rzeczy" data-upusc="{{sciezka}}">
+  <div class="lista-rzeczy" {{#unless bezUpuszczania}}data-upusc="{{sciezka}}"{{/unless}}>
     <h4>{{localize etykieta}} <a class="dodaj" data-action="dodajWpis" data-sciezka="{{sciezka}}" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h4>
     <p class="wskazowka">{{localize wskazowka}}</p>
     {{#each rzeczy}}
     <div class="wpis">
-      <input type="text" name="{{../sciezka}}.{{@index}}" value="{{this}}" list="{{@root.idListyRzeczy}}" placeholder="{{localize 'EL.Poczatek.nazwaRzeczy'}}">
+      <input type="text" name="{{../sciezka}}.{{@index}}" value="{{this}}" {{#if ../podpowiedzi}}list="{{../podpowiedzi}}"{{/if}} placeholder="{{localize ../nazwaPola}}">
       <a data-action="usunWpis" data-sciezka="{{../sciezka}}" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
     </div>
     {{/each}}
   </div>
   {{/each}}
   <datalist id="{{idListyRzeczy}}">{{#each nazwyRzeczy}}<option value="{{this}}"></option>{{/each}}</datalist>
+  <datalist id="{{idListyAtutow}}">{{#each nazwyAtutow}}<option value="{{this}}"></option>{{/each}}</datalist>
+  <div class="wpis">
+    <label data-tooltip="EL.Poczatek.zakleciaOpis">{{localize "EL.Poczatek.zaklecia"}} <input type="number" name="system.poczatek.zaklecia" value="{{s.poczatek.zaklecia}}" min="0"></label>
+    {{#if s.poczatek.zaklecia}}
+    <multi-checkbox class="rodzaje" name="system.poczatek.rodzajeZaklec">{{selectOptions opcjeZaklecPoczatku selected=s.poczatek.rodzajeZaklec}}</multi-checkbox>
+    {{/if}}
+  </div>
+  <div class="wpis">
+    <label data-tooltip="EL.Poczatek.drugiWyborOpis">{{localize "EL.Poczatek.drugiWybor"}} <input type="text" name="system.poczatek.drugiWybor" value="{{s.poczatek.drugiWybor}}"></label>
+  </div>
   <div class="wpis">
     <label><input type="checkbox" name="system.poczatek.bezEkwipunku" {{checked s.poczatek.bezEkwipunku}}> {{localize "EL.Poczatek.bezEkwipunku"}}</label>
     <label data-tooltip="EL.Poczatek.bezUmiejetnosciStanuOpis"><input type="checkbox" name="system.poczatek.bezUmiejetnosciStanu" {{checked s.poczatek.bezUmiejetnosciStanu}}> {{localize "EL.Poczatek.bezUmiejetnosciStanu"}}</label>

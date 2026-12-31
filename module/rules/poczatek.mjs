@@ -27,11 +27,13 @@ export function naliczonyPoczatek(item) {
 /** Porównanie nazw tak samo jak przy szukaniu w kompendiach (bez wielkości liter). */
 export const taSamaNazwa = (a, b) => String(a ?? "").trim().localeCompare(String(b ?? "").trim(), "pl", { sensitivity: "base" }) === 0;
 
-const niepuste = lista => (lista ?? []).filter(x => x?.trim());
+/** Nazwy z listy bez pustych wierszy; stara kopia pola `poczatek` może nie mieć tej listy. */
+export const niepuste = lista => (lista ?? []).filter(x => x?.trim());
 
 /** Czy atut coś daje albo zabiera na początku gry. */
 export const maPoczatek = p => !!p && !!(p.sakiewka || p.zakupy || p.bezEkwipunku || p.bezUmiejetnosciStanu || p.umiejetnosci?.length
-  || niepuste(p.daje).length || niepuste(p.zabiera).length);
+  || p.atrybuty?.length || p.zaklecia > 0 || p.drugiWybor?.trim()
+  || ["daje", "zabiera", "atuty", "zabieraAtuty", "slowa"].some(k => niepuste(p[k]).length));
 
 /** Kwota po zmianach [{ tryb, ile }]: najniższe „ustaw” zamiast podstawy, potem suma „dodaj”; nie mniej niż 0. */
 function poZmianach(podstawa, zmiany) {

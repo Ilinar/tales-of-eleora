@@ -12,7 +12,7 @@ import { KONIEC_EFEKTU, domyslnyKoniec, BEZ_LICZBY, maCzasowy } from "../module/
 import { JEDNORAZOWE, JEDNORAZOWE_BEZ_EFEKTOW } from "../module/rules/znaczniki.mjs";
 import {
   ATRYBUTY, UMIEJETNOSCI, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW,
-  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, ATAKI_REAKCJI, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, RODZAJE_STALE, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, WYMAGANIA_CELU, TRYBY_POCZATKU,
+  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, ATAKI_REAKCJI, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, RODZAJE_STALE, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, WYMAGANIA_CELU, TRYBY_POCZATKU, ZAKLECIA_POCZATKU,
   SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, ZASOBY, CELE_OBRONY_PULI, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
   CELOWANIE_BEZ_LICZBY, CELOWANIE_W_ATAKU, KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO,
   LICZNIKI_ZDARZEN, zaKazdeTylkoZPamieci, maGdyPolozenia, TYPY_OBRAZEN_NAKLADANYCH, GRUPY_SLOW, FOLDER_FORMUL, RODZAJE_ZAKLEC, FOLDERY_WIARY,
@@ -72,7 +72,7 @@ export const POLA = {
     skrypty: { typ: "skryptyPoziomow" }, warunki: { typ: "warunkiPoziomow" }, przedmioty: { typ: "przedmiotyPoziomow" } },
   plemie: { jezyki: tekst, umiejetnosci: { typ: "umiejetnosci" }, premie: { typ: "premie" }, efekty: { typ: "efekty", plemie: true },
     ekwipunek: { typ: "nazwy" }, wyborEkwipunku: { typ: "wyborEkwipunku" }, recepturyPoziom: liczba },
-  stan: { koszt: liczba, gryfy: liczba, grosze: liczba, limitGryfow: liczba, ekwipunek: { typ: "nazwy" },
+  stan: { koszt: liczba, gryfy: liczba, grosze: liczba, limitGryfow: liczba, ekwipunek: { typ: "nazwy" }, atuty: { typ: "nazwy" },
     umiejetnosci: { typ: "umiejetnosci" }, wyborPoziom: liczba, wyborUmiejetnosci: lista(UMIEJETNOSCI) },
   // „obszar” (słowo, modlitwa, Litania, Emanacja, Pieśń, zaklęcie): kształt i rozmiar obszaru na mapie (sprawdzObszar).
   // „skutkiObszaru” (te typy i receptura): karta w czacie dla postaci w obszarze (sprawdzSkutkiObszaru).
@@ -220,6 +220,14 @@ function sprawdzPole(klucz, def, wartosc) {
         return { umiejetnosc: u, poziom: sprawdzPole(`${klucz}.${u}`, liczba, poziom) };
       });
     }
+    case "atrybuty":
+      // „atrybuty:” i pod spodem wcięte „  zrecznosc: 2” → [{ atrybut, poziom }]
+      if (typeof wartosc !== "object" || Array.isArray(wartosc)) throw new Error(`pole „${klucz}” musi mieć pod sobą wcięte wiersze, np. „  zrecznosc: 2”`);
+      return Object.entries(wartosc).map(([atrybut, poziom]) => {
+        if (!Object.hasOwn(ATRYBUTY, atrybut)) throw new Error(`${klucz}: nieznany atrybut „${atrybut}”. Dozwolone: ${Object.keys(ATRYBUTY).join(", ")}`);
+        if (!Number.isInteger(poziom) || poziom < 1) throw new Error(`${klucz}.${atrybut} musi być liczbą całkowitą, co najmniej 1`);
+        return { atrybut, poziom };
+      });
     case "premie": {
       // lista { umiejetnosc, nazwa, wartosc }: premie do zaznaczenia w oknie testu
       if (!Array.isArray(wartosc)) throw new Error(`pole „${klucz}” musi być listą: każda pozycja zaczyna się od „- umiejetnosc: …”`);
@@ -633,7 +641,9 @@ function sprawdzEfekty(lista, def = {}) {
 const tryb = { typ: "wybor", opcje: TRYBY_POCZATKU };
 const POLA_POCZATKU = {
   sakiewka: tryb, gryfy: liczba, grosze: liczba, zakupy: tryb, limitGryfow: liczba, umiejetnosci: { typ: "umiejetnosci" },
-  daje: { typ: "nazwy" }, zabiera: { typ: "nazwy" }, bezEkwipunku: { typ: "tak/nie" }, bezUmiejetnosciStanu: { typ: "tak/nie" }
+  daje: { typ: "nazwy" }, zabiera: { typ: "nazwy" }, bezEkwipunku: { typ: "tak/nie" }, bezUmiejetnosciStanu: { typ: "tak/nie" },
+  atuty: { typ: "nazwy" }, zabieraAtuty: { typ: "nazwy" }, atrybuty: { typ: "atrybuty" }, slowa: { typ: "nazwy" },
+  zaklecia: liczba, rodzajeZaklec: lista(ZAKLECIA_POCZATKU), drugiWybor: tekst, bezOpcji: { typ: "nazwy" }
 };
 
 /** Co atut daje albo zabiera na początku gry (pole „poczatek”, module/rules/poczatek.mjs). */
@@ -647,6 +657,9 @@ function sprawdzPoczatek(wartosc) {
   for (const k of ["gryfy", "grosze", "limitGryfow"]) {
     if (k in wynik && !Number.isInteger(wynik[k])) throw new Error(`pole „poczatek.${k}” musi być liczbą całkowitą`);
   }
+  if ("zaklecia" in wynik && (!Number.isInteger(wynik.zaklecia) || wynik.zaklecia < 1)) throw new Error("pole „poczatek.zaklecia” musi być liczbą całkowitą, co najmniej 1");
+  if (wynik.rodzajeZaklec && !wynik.zaklecia) throw new Error("poczatek: przy „rodzajeZaklec” podaj też „zaklecia”, czyli ile ich gracz wybiera");
+  if (wynik.bezOpcji && !wynik.drugiWybor) throw new Error("poczatek: „bezOpcji” działa tylko razem z „drugiWybor”");
   for (const [pole, kwoty] of [["sakiewka", ["gryfy", "grosze"]], ["zakupy", ["limitGryfow"]]]) {
     const kwota = kwoty.find(k => k in wynik);
     if (kwota && !wynik[pole]) throw new Error(`poczatek: przy „${kwota}” podaj też „${pole}: dodaj” albo „${pole}: ustaw”`);

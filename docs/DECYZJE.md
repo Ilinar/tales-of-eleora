@@ -87,8 +87,12 @@ Gdy decyzja się zmienia, przepisz ją tutaj na nowo. Starej wersji nie zostawia
 
 ## Tworzenie i rozwój postaci
 
-- Trzy limity PD: Cechy, Zdolności i wspólny. Każdy na start 50. PD na start (200) i limity ustawia MG dla świata,
-  a w kreatorze może je zmienić dla jednej postaci i gracz, i MG.
+- Cztery limity: Cechy, Zdolności, wspólny i cechy negatywne. Każdy na start 50 PD. Przy każdym wybiera się „PD”, „liczba
+  sztuk” albo „bez limitu”; 0 znaczy zero, a nie brak limitu. PD na start (200) i limity ustawia MG dla świata, a w kreatorze
+  może je zmienić dla jednej postaci i gracz, i MG. Darmowe atuty nie liczą się ani do PD, ani do sztuk.
+- Gdy cechy negatywne dają więcej PD, niż pozwala limit, nadwyżka przepada, a kreator i karta piszą, ile.
+- Szlachta daje bez kosztu PD Czytanie i Pisanie oraz Specjalizację w wybranym rodzaju broni, a Mieszczanin wybrane Rzemiosło
+  z jego umiejętnością. Trening Magiczny zabiera Specjalizację w broni, daje Specjalizację Magiczną i pyta o 3 zaklęcia.
 - „Stwórz postać” na liście aktorów tworzy własną postać i otwiera kreator. Za gracza bez uprawnienia tworzy ją MG, który
   jest w grze. Zwykłe „Utwórz aktora” otwiera kartę bez kreatora.
 - Każdy wybór w kreatorze od razu zapisuje się na karcie. Niewydane PD przepadają po zakończeniu; można to odznaczyć.
@@ -96,6 +100,8 @@ Gdy decyzja się zmienia, przepisz ją tutaj na nowo. Starej wersji nie zostawia
   i zaklęcia dodaje się plusem na karcie.
 - Szkoła Proporca kosztuje 30 PD, a technika „Tylko Włócznia” 20 PD, choć strona podaje inaczej.
 - Plemię daje cechy i przedmioty bez kosztu PD, ale nie daje broni. Trofeum z narodzin działa zawsze i nie liczy się do trzech noszonych.
+- Przedmiot z kompendium albo innej karty trafia do schowka tylko po upuszczeniu na „Schowek”. W innych ramkach zostaje przy
+  miejscu ze swojego opisu. Rzeczy z tej samej karty przenoszą się wszędzie.
 - Zakupy liczą się do limitu ze stanu, także rzeczy dodane ręcznie. Sakiewka jest osobno.
 - Atut może na początku gry dać albo zabrać pieniądze, rzeczy i umiejętności. U gotowej postaci system najpierw pyta.
 - Poziom typu kosztuje 10 × nowy poziom, z opcją 5 × w ustawieniach. Archetyp ma poziom swojego typu. Zmiana typu w tym

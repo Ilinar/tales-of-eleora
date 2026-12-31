@@ -220,15 +220,27 @@ function sprawdzTypy(lista, bledy) {
 
 /**
  * Ekwipunek plemienia, stanu i atutu trafia na postać po nazwie, więc każda nazwa musi być w treści. Opcja wyboru
- * w plemieniu może być też atutem (darmowy Brawurowy Popis).
+ * w plemieniu może być też atutem (darmowy Brawurowy Popis). Tak samo darmowe atuty stanu i atutu, Słowa Mocy z atutu
+ * oraz wybór w plemieniu, który atut powtarza (Mieszaniec).
  */
 function sprawdzEkwipunek(dokumenty, bledy) {
   const nazwy = new Set(["przedmioty", "bron", "pancerze"].flatMap(p => (dokumenty[p] ?? []).map(d => d.name)));
   const atuty = new Set((dokumenty.atuty ?? []).map(d => d.name));
+  const slowa = new Set((dokumenty.arkana ?? []).filter(d => d.type === "slowo").map(d => d.name));
+  const wybory = (dokumenty.plemiona ?? []).flatMap(d => d.system.wybory ?? []);
   for (const d of [...(dokumenty.plemiona ?? []), ...(dokumenty.atuty ?? [])]) {
     const { ekwipunek = [], wyborEkwipunku = [], poczatek = {} } = d.system;
     for (const n of [...ekwipunek, ...(poczatek.daje ?? []), ...(poczatek.zabiera ?? [])]) {
       if (!nazwy.has(n)) bledy.push(`„${d.name}”: nie ma przedmiotu, broni ani pancerza o nazwie „${n}”`);
+    }
+    for (const n of [...(d.system.atuty ?? []), ...(poczatek.atuty ?? []), ...(poczatek.zabieraAtuty ?? [])]) {
+      if (!atuty.has(n)) bledy.push(`„${d.name}”: nie ma atutu o nazwie „${n}”`);
+    }
+    for (const n of poczatek.slowa ?? []) if (!slowa.has(n)) bledy.push(`„${d.name}”: nie ma Słowa Mocy o nazwie „${n}”`);
+    if (poczatek.drugiWybor) {
+      const wybor = wybory.find(w => w.nazwa === poczatek.drugiWybor);
+      if (!wybor) bledy.push(`„${d.name}”: żadne plemię nie ma wyboru „${poczatek.drugiWybor}”`);
+      for (const n of poczatek.bezOpcji ?? []) if (wybor && !wybor.opcje.some(o => o.nazwa === n)) bledy.push(`„${d.name}”: wybór „${wybor.nazwa}” nie ma opcji „${n}”`);
     }
     for (const n of wyborEkwipunku.flatMap(w => w.opcje)) {
       if (!nazwy.has(n) && !atuty.has(n)) bledy.push(`„${d.name}”: nie ma przedmiotu, broni, pancerza ani atutu o nazwie „${n}”`);

@@ -7,9 +7,10 @@ import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, RODZAJE_CECH } from "../config.mjs";
 import { kosztArchetypu, kosztAtrybutu, kosztUmiejetnosci, poziomyStartowe, grupaCechy, zmianyKosztu, pdZaPowtorzona } from "../rules/rozwoj.mjs";
 import { sumyAtutow, sumaNegatywnych, TRYBY_LIMITU, uwagiTworzenia, niewydanePd, dopiszNiewydane, brakiPoziomow } from "../rules/tworzenie.mjs";
 import { znaneDoWymagan, sprawdzaczWymagan, opisBrakuPoziomu, odnosnikiWymagan } from "../postac/wymagania.mjs";
-import { archetypyPostaci, listaWyboru, listaPoczatku, dodajZListy, opisUmiejetnosci, zapytajOPoczatekStanu, dokonczWyborPlemienia, bezRzeczyStanu,
+import { archetypyPostaci, listaWyboru, listaPoczatku, dodajZListy, opisUmiejetnosci, zapytajOPoczatekStanu, dokonczWyborPlemienia, dokonczDarmowe, bezRzeczyStanu,
   powtorzoneNaPostaci, rozstrzygnijPowtorzonaStartowa } from "../postac/rozwoj.mjs";
 import { czekajaceWybory, znacznikPoczatku } from "../rules/plemie.mjs";
+import { czekajaceDarmowe } from "../rules/darmowe.mjs";
 import { ukryjWarianty, wariantyPustego, kosztGrupy, czyPusty } from "../rules/warianty.mjs";
 import { zakupy, parsujCene, formatCeny } from "../rules/zakupy.mjs";
 
@@ -50,6 +51,7 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
       wybierz: KreatorPostaci.#wybierz,
       poczatekStanu: KreatorPostaci.#poczatekStanu,
       wyborPlemienia: KreatorPostaci.#wyborPlemienia,
+      wyborDarmowych: KreatorPostaci.#wyborDarmowych,
       powtorzona: KreatorPostaci.#powtorzona,
       dodajRzecz: KreatorPostaci.#dodajRzecz,
       dodajAtut: KreatorPostaci.#dodajAtut,
@@ -184,12 +186,22 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
     return this.document.items.filter(i => i.type === typ);
   }
 
+  /** Czego gracz nie wybrał jeszcze od tego stanu albo atutu: „Specjalizacja w Broni, zaklęcia (2)”; pusty tekst = wszystko jest. */
+  #doDokonczenia(item) {
+    return this.#opisDarmowych(czekajaceDarmowe(item, this.document.items));
+  }
+
+  #opisDarmowych({ atuty, zaklecia }) {
+    return [...atuty, ...(zaklecia ? [F("EL.Kreator.zakleciaDoWyboru", { ile: zaklecia })] : [])].join(", ");
+  }
+
   async #poczatek(typ) {
     const lista = await this.#lista(typ, () => listaPoczatku(typ));
     const wybrany = this.#posiadane(typ)[0] ?? null;
     return {
       poczatek: typ, wybrany, zKosztem: typ === "stan", pustaLista: !lista.length,
       doWyboruZeStanu: typ === "stan" && this.isEditable && wybrany?.system.wyborPoziom > 0,
+      doWyboruDarmowych: typ === "stan" && this.isEditable && wybrany ? this.#doDokonczenia(wybrany) : "",
       doWyboruZPlemienia: typ === "plemie" && this.isEditable && !!wybrany && czekajaceWybory(wybrany, this.document.items).length > 0,
       // Zasada domowa (ustawienie świata): plemię i stan dają tę samą umiejętność (odpowiedzi graczy, gracze 13).
       powtorzone: this.isEditable ? powtorzoneNaPostaci(this.document).map(w => ({
@@ -200,18 +212,20 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
           { wartosc: "", nazwa: F("EL.Kreator.powtorzone.pd", { pd: pdZaPowtorzona(w.poziom) }) }
         ]
       })) : [],
-      odPlemienia: typ === "plemie" && wybrany
-        ? this.document.items.filter(i => znacznikPoczatku(i)?.zrodlo === wybrany.id).map(i => ({ id: i.id, nazwa: i.name, img: i.img, doZmiany: this.isEditable && !!znacznikPoczatku(i).wybor })) : [],
+      odPoczatkuNaglowek: typ === "stan" ? "EL.Kreator.odStanu" : "EL.Kreator.odPlemienia",
+      // Od stanu tylko atuty: jego ekwipunek jest w kroku „Ekwipunek”.
+      odPlemienia: wybrany
+        ? this.document.items.filter(i => znacznikPoczatku(i)?.zrodlo === wybrany.id && (typ === "plemie" || i.type === "cecha")).map(i => ({ id: i.id, nazwa: i.name, img: i.img, doZmiany: this.isEditable && !!znacznikPoczatku(i).wybor })) : [],
       lista: lista.filter(x => x.nazwa !== wybrany?.name).map(x => ({ ...x, daje: this.#coDaje(x.system) })),
       opisWybranego: wybrany ? await foundry.applications.ux.TextEditor.implementation.enrichHTML(wybrany.system.opis, { relativeTo: wybrany }) : ""
     };
   }
 
   /** Krótko, co daje plemię albo stan: umiejętności startowe, przedmioty plemienia, rzeczy do wyboru, limit zakupów. */
-  #coDaje({ umiejetnosci = [], wyborPoziom = 0, limitGryfow = 0, ekwipunek = [], wybory = [], wyborEkwipunku = [], recepturyPoziom = 0, koszt }) {
+  #coDaje({ umiejetnosci = [], wyborPoziom = 0, limitGryfow = 0, ekwipunek = [], atuty = [], wybory = [], wyborEkwipunku = [], recepturyPoziom = 0, koszt }) {
     const doWyboru = [...wybory, ...wyborEkwipunku.filter(w => !w.gdy)].map(w => w.nazwa).join(", ");
     return [
-      opisUmiejetnosci(umiejetnosci),
+      opisUmiejetnosci(umiejetnosci), atuty.filter(Boolean).join(", "),
       koszt === undefined ? ekwipunek.join(", ") : "", // koszt ma tylko stan, a jego ekwipunek pokazuje osobne okno
       recepturyPoziom ? F("EL.Kreator.daje.receptury", { poziom: recepturyPoziom }) : "",
       doWyboru ? F("EL.Kreator.daje.doWyboru", { lista: doWyboru }) : "",
@@ -255,11 +269,15 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
       ...reszta, koszt: Math.abs(system.koszt ?? 0), wymagania: odnosniki(system.wymagania), rodzaj: L(RODZAJE_CECH[system.rodzaj] ?? RODZAJE_CECH.pozytywna),
       niespelnione: system.wymagania ? niespelnione(system.wymagania) : ""
     });
-    // Cechy od plemienia nic nie kosztują i są w kroku „Plemię”.
-    const posiadane = this.#posiadane("cecha").filter(i => i.system.rodzaj !== "akcja" && !znacznikPoczatku(i));
-    const nazwy = new Set(posiadane.map(i => i.name));
+    // Cechy od plemienia i stanu nic nie kosztują i są w krokach „Plemię” i „Stan”. Na liście do dodania też ich nie ma.
+    const cechy = this.#posiadane("cecha").filter(i => i.system.rodzaj !== "akcja");
+    const odPoczatku = i => ["plemie", "stan"].includes(this.document.items.get(znacznikPoczatku(i)?.zrodlo)?.type);
+    // Wyjątek: Rzemiosło: Skryba od stanu, gdy brakuje atutu, który daje. Inaczej nie byłoby gdzie dokończyć wyboru.
+    const posiadane = cechy.filter(i => !odPoczatku(i) || this.#doDokonczenia(i));
+    const odAtutu = id => this.document.items.filter(i => znacznikPoczatku(i)?.zrodlo === id).map(i => i.name).join(", ");
+    const nazwy = new Set(cechy.map(i => i.name));
     // Atut z dopiskiem w nazwie („Mentor (Siła)”) poznajemy po wpisie kompendium, z którego powstał.
-    const zrodla = new Set(posiadane.map(i => i._stats?.compendiumSource).filter(Boolean));
+    const zrodla = new Set(cechy.map(i => i._stats?.compendiumSource).filter(Boolean));
     // Pusty atut zamiast swoich wariantów (rules/warianty.mjs); jego koszt to zakres kosztów wariantów.
     const wolne = ukryjWarianty(lista).filter(x => x.system.rodzaj !== "akcja" && !nazwy.has(x.nazwa) && !zrodla.has(x.uuid))
       .map(x => czyPusty(x) ? { ...x, kosztTekst: kosztGrupy(wariantyPustego(lista, x)) } : x);
@@ -269,7 +287,7 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
       grupyAtutow: Object.keys(GRUPY_ATUTOW).map(klucz => ({
         klucz, nazwa: L(`EL.Kreator.atuty.${klucz}`), negatywne: klucz === "negatywne",
         posiadane: posiadane.filter(i => grupaCechy(i.system.rodzaj) === klucz)
-          .map(i => opisz(i.system, { id: i.id, nazwa: i.name, img: i.img })).sort(porownaj),
+          .map(i => opisz(i.system, { id: i.id, nazwa: i.name, img: i.img, daje: odAtutu(i.id), doDokonczenia: this.isEditable ? this.#doDokonczenia(i) : "" })).sort(porownaj),
         lista: wolne.filter(x => grupaCechy(x.system.rodzaj) === klucz).map(x => opisz(x.system, x))
           .filter(x => !this.#ukryjNiedostepne || !x.niespelnione).sort(porownaj)
       }))
@@ -286,9 +304,9 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
     const zmiany = zmianyKosztu(s.atuty ?? []);
     return Object.entries(ATRYBUTY).map(([klucz, def]) => {
       const { wartosc } = s.atrybuty[klucz];
-      const z = zmiany.atrybuty[klucz];
+      const z = zmiany.atrybuty[klucz], start = startowe[klucz] ?? 1;
       return {
-        klucz, nazwa: L(def.etykieta), poziom: wartosc, minimum: wartosc <= 1, ponad: braki.atrybuty[klucz].length > 0, powod: powod(braki.atrybuty[klucz]),
+        klucz, nazwa: L(def.etykieta), poziom: wartosc, start: start > 1 ? start : 0, minimum: wartosc <= start, ponad: braki.atrybuty[klucz].length > 0, powod: powod(braki.atrybuty[klucz]),
         koszt: kosztAtrybutu(klucz, wartosc + 1, z) - kosztAtrybutu(klucz, wartosc, z),
         umiejetnosci: Object.entries(UMIEJETNOSCI).filter(([, u]) => u.atrybut === klucz).map(([k, u]) => {
           const { poziom } = s.umiejetnosci[k], start = startowe[k] ?? 0;
@@ -333,6 +351,7 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
       brak: u => L(`EL.Kreator.uwaga.brak.${u.typ}`),
       wybor: u => F("EL.Kreator.uwaga.wybor", u),
       wyborPlemienia: u => F("EL.Kreator.uwaga.wyborPlemienia", u),
+      darmowe: u => F(`EL.Kreator.uwaga.darmowe.${u.typ}`, { nazwa: u.nazwa, lista: this.#opisDarmowych(u) }),
       zakupy: u => F("EL.Kreator.uwaga.zakupy", { suma: formatCeny(u.suma), limit: formatCeny(u.limit) }),
       pd: u => F("EL.Kreator.uwaga.pd", u),
       limit: u => F("EL.Kreator.uwaga.limit", { ...u, grupa: L(`EL.Kreator.suma.${u.grupa}`) }),
@@ -444,6 +463,12 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
     if (this.isEditable && plemie) return dokonczWyborPlemienia(this.document, plemie);
   }
 
+  /** Jeszcze raz pytania o darmowe atuty i zaklęcia od stanu albo atutu. */
+  static #wyborDarmowych(ev, el) {
+    const item = this.document.items.get(el.dataset.itemId);
+    if (this.isEditable && item) return dokonczDarmowe(this.document, item);
+  }
+
   /** Zasada domowa: zamiast powtórzonej umiejętności startowej inna umiejętność albo PD (wybór z listy obok przycisku). */
   static #powtorzona(ev, el) {
     if (!this.isEditable) return;
@@ -499,14 +524,14 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
     });
   }
 
-  /** Plus i minus przy atrybucie (nie niżej niż 1) i umiejętności (nie niżej niż poziom startowy). */
+  /** Plus i minus przy atrybucie i umiejętności, nie niżej niż poziom startowy (atrybut bez niego: 1). */
   static #poziom(ev, el) {
     const { atrybut, umiejetnosc } = el.dataset;
     const zmiana = Number(el.dataset.zmiana);
     return this.#poKolei(() => {
       const zrodlo = this.document._source.system;
       const teraz = atrybut ? zrodlo.atrybuty[atrybut].wartosc : zrodlo.umiejetnosci[umiejetnosc].poziom;
-      const minimum = atrybut ? 1 : poziomyStartowe(this.document.items)[umiejetnosc] ?? 0;
+      const minimum = poziomyStartowe(this.document.items)[atrybut || umiejetnosc] ?? (atrybut ? 1 : 0);
       if (zmiana < 0 && teraz <= minimum) return;
       const pole = atrybut ? `system.atrybuty.${atrybut}.wartosc` : `system.umiejetnosci.${umiejetnosc}.poziom`;
       return this.document.update({ [pole]: teraz + zmiana });

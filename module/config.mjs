@@ -1314,6 +1314,16 @@ export const zaKazdeTylkoZPamieci = e => e.rodzaj === "statystyka";
 export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
 
 /**
+ * Zaklęcia, których gracz może nauczyć się na początku gry (pole `rodzajeZaklec` atutu): kompendium, typ przedmiotu
+ * i atrybut, który musi mieć poziom co najmniej równy poziomowi zaklęcia.
+ */
+export const ZAKLECIA_POCZATKU = {
+  slowo:    { pack: "arkana",      typ: "slowo",    atrybut: "intelekt", etykieta: "EL.Poczatek.rodzajZaklecia.slowo" },
+  emanacja: { pack: "dzika-magia", typ: "emanacja", atrybut: "intuicja", etykieta: "EL.Poczatek.rodzajZaklecia.emanacja" },
+  wezwanie: { pack: "wiara",       typ: "modlitwa", atrybut: "charyzma", etykieta: "EL.Poczatek.rodzajZaklecia.wezwanie" }
+};
+
+/**
  * Rodzaje ataku dla pola `atak` w efektach „bron” i „stan” (rules/atuty.mjs, pasujeDoAtaku); „okazyjny”: Atak Okazyjny,
  * „celowanie”: atak, który zużywa Celowanie (Szkoła Orła).
  */

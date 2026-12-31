@@ -150,6 +150,18 @@ test("atut z pieniędzmi i rzeczami wraca z Foundry bez zmian, a pusty nie zosta
   assert.equal("poczatek" in czytaj(dir, "atuty/pusty.md").system, false);
 });
 
+test("darmowe atuty, atrybuty i zaklęcia z atutu i stanu wracają z Foundry bez zmian", t => {
+  const dir = katalog(t);
+  const poczatek = { atuty: ["Czytanie i Pisanie"], zabieraAtuty: ["Specjalizacja w Broni"], atrybuty: [{ atrybut: "intuicja", poziom: 2 }], slowa: ["Ogień"],
+    zaklecia: 3, rodzajeZaklec: ["slowo", "wezwanie"], drugiWybor: "Pochodzenie", bezOpcji: ["Ławica (Starorzeczny)"] };
+  const atut = { name: "Darmowy", type: "cecha", system: { opis: "", rodzaj: "pozytywna", koszt: 10, efekty: [], czasowy: czasowy(), poczatek: { ...poczatek, atuty: ["Czytanie i Pisanie", ""] } } };
+  const stan = { name: "Próbny Stan", type: "stan", system: { opis: "", koszt: 10, umiejetnosci: [], ekwipunek: [], atuty: ["Rzemiosło", ""] } };
+  const r = importuj(eksport(atut, stan), { tresc: dir });
+  assert.deepEqual(r.bledy, []);
+  assert.deepEqual(czytaj(dir, "atuty/darmowy.md").system.poczatek, poczatek);
+  assert.deepEqual(czytaj(dir, r.zapisane.find(s => s.includes("stany"))).system.atuty, ["Rzemiosło"]);
+});
+
 test("pole czasowy w pliku: błędy po polsku", () => {
   const plik = c => dokument("okrzyki/x.md", { naglowek: { typ: "okrzyk", nazwa: "X", czasowy: c }, opis: "" });
   // Okrzyk bez „koniec” trwa do końca rundy: do początku następnej tury krzyczącego.

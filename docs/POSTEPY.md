@@ -153,14 +153,15 @@ do 0 od obrażeń Fizycznych od razu ginie.
 - Po dodaniu **plemienia** postać od razu dostaje umiejętności startowe (podnoszą się tylko niższe), cechy plemienne, przedmioty
   i premie plemienia jako nazwane premie do zaznaczenia w oknie testu (np. „Dzieci Morza: sterowanie statkiem”).
 - Po dodaniu **stanu** system proponuje umiejętności startowe (jedną wybiera gracz), startowy ekwipunek z kompendiów
-  i sakiewkę. W trakcie tworzenia postaci zmiana stanu zabiera ekwipunek i sakiewkę poprzedniego. Później zostają, chyba że zaznaczycie to pole w oknie. Splendor wynika z ubioru,
+  i sakiewkę. Szlachta dostaje też za 0 PD Czytanie i Pisanie oraz Specjalizację w wybranej broni, a Mieszczanin wybrane
+  Rzemiosło z jego umiejętnością. W trakcie tworzenia postaci zmiana stanu zabiera ekwipunek i sakiewkę poprzedniego. Później zostają, chyba że zaznaczycie to pole w oknie. Splendor wynika z ubioru,
   Pieczęci Gildii i Sygnetu Rodowego.
 - **Wydane PD liczą się same** z tego, co jest na karcie: atrybuty, umiejętności, atuty i cechy, archetypy, poziomy typów
   i stan. Każdą grupę na zakładce Doświadczenie można rozwinąć. Umiejętności startowe z plemienia i stanu są darmowe.
 - **Ręczne poprawki** obok zmieniają tylko liczbę wydanych PD, np. „trening z mistrzem” −20. Tak samo wpisuje się na razie
   naukę słów magii i atuty, które zmieniają koszt rozwoju.
-- Cechy negatywne same dodają PD, łącznie najwyżej tyle, ile pozwala limit (na start 50). Atut, który postać dostała za darmo (np. Rzemiosło Mieszczanina),
-  powinien mieć wpisany koszt 0. Nowa postać ma 200 PD na start. Karta nie blokuje wydania większej liczby PD.
+- Cechy negatywne same dodają PD, łącznie najwyżej tyle, ile pozwala limit (na start 50). Atut, który MG daje postaci
+  za darmo, powinien mieć wpisany koszt 0. Nowa postać ma 200 PD na start. Karta nie blokuje wydania większej liczby PD.
 - **Archetyp i typ zawierają zdolności.** Każda zdolność z osiągniętego poziomu jest na postaci osobnym przedmiotem
   z opisem i efektami. Na zakładce Archetyp nadal widać ją przy jej poziomie; ołówek otwiera ją do edycji, a przełącznik
   wyłącza jej efekty. Gdy poziom spadnie, zdolność znika z karty, a zmiany zostają w archetypie. Usunięcie archetypu albo
@@ -1342,7 +1343,7 @@ usuńcie je i przeciągnijcie jeszcze raz z kompendium. Wyjątkiem są tarcze: p
 - [ ] Szkoła Dębu: atak szablą Bronią Ciężką rzuca Siłą + Broń Ciężka. Tak samo broń Uniwersalna użyta jako Ciężka
       i broń Krótka z Walką Wręcz: okno ataku pisze „Siła zamiast atrybutu broni”.
 - [ ] Trening Magiczny u Szlachty: postać traci cały Trening Rycerski, także Sterowanie i Etykietę; po usunięciu atutu
-      umiejętności wracają.
+      umiejętności wracają. Zmieniło się też to, co atut daje: patrz „Tworzenie postaci: darmowe atuty i limity”.
 - [ ] Leorianin w kreatorze: po wybraniu plemienia system pyta o darmowy Brawurowy Popis, a ten trafia na kartę za 0 PD.
       To samo przy Rzeczniaku leorskiego pochodzenia. Gotowa postać Leorianina dostaje pytanie po „Dokończ wybór”.
 - [ ] Rozproszenie (Rozpraszający Krzyk Gryfa): następny atak na Rozproszoną postać nie pozwala na Unik ani Parowanie
@@ -1779,6 +1780,24 @@ Okrzyki, typy Herolda i Specjalizację, które są już na karcie, dodajcie jesz
       Wzmocnienia, a od 10 pierwszy taki atak w turze nie zużywa Reakcji.
 - [ ] **Chorąży**: po Przygotowaniu Okrzyk na Sztandar wraca kartą na początku następnej tury.
 - [ ] **Kołczan** jest w kompendium przedmiotów, a opis pływania, wspinaczki i niszczenia przedmiotów w kompendium zasad.
+
+### Tworzenie postaci: darmowe atuty i limity (do sprawdzenia przy stole)
+
+Tych rzeczy nikt jeszcze nie sprawdził w Foundry. Gotowe postacie same się nie zmienią.
+
+- [ ] Szlachta: po wybraniu stanu na karcie jest Czytanie i Pisanie, a okno pyta o rodzaj broni do Specjalizacji. Oba atuty kosztują
+      0 PD. Po zmianie na Kmiecia znikają.
+- [ ] Mieszczanin: okno pyta o Rzemiosło, a karta dostaje jego umiejętność na 2 poziomie. Przy Skrybie dochodzi Czytanie i Pisanie.
+- [ ] Trening Magiczny u Szlachty: Specjalizacja w broni znika, okno pyta o Specjalizację Magiczną i trzy razy o zaklęcie. Przy
+      zaklęciu na zbyt wysokim poziomie jest ostrzeżenie. Po usunięciu atutu wraca pytanie o broń.
+- [ ] Zamknijcie jedno z tych okien. W kreatorze jest przycisk „Dokończ wybór”, a w podsumowaniu uwaga, czego brakuje.
+- [ ] Dziecko Dziczy ustawia Intuicję 2, a Dziecko Ulicy Zręczność 2, bez kosztu PD. Trzeci poziom kosztuje tyle co zawsze.
+- [ ] Mieszaniec u Rzeczniaka: okno pyta o drugie Pochodzenie, bez Starorzecznego i bez tego, które postać ma.
+- [ ] Licencjonowany Mag pyta o 3 Słowa Mocy, Licencjonowany Bard o 3 Emanacje. Krąg Żywiołów dodaje cztery słowa żywiołów,
+      a Bliźniacze Szkoły i Bliźniacze Drogi swoje dwa atuty.
+- [ ] Limity w pierwszym kroku kreatora: ustawcie „liczba sztuk”, potem „bez limitu”. Darmowe atuty nie liczą się do limitu.
+- [ ] Cechy negatywne za 60 PD przy limicie 50: kreator i zakładka Doświadczenie piszą, że przepada 10 PD.
+- [ ] Ustawienia systemu: zmieńcie rodzaj limitu dla świata. Nowa postać go ma, a stara zostaje przy swoim.
 
 ### Czego automat nie sprawdził (do sprawdzenia przy stole)
 

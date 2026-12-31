@@ -1,7 +1,7 @@
 /** Arkusz przedmiotu: broń, pancerz, tarcza, przedmiot, cecha, zdolność, archetyp, typ, plemię, stan (jeden szablon z sekcjami zależnymi od typu). */
 import {
   SYSTEM_ID, ATRYBUTY, SILA_UNIERUCHOMIENIA, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW,
-  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, ATAKI_REAKCJI, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU, SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, maGdyPolozenia, ZASOBY, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
+  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, ATAKI_REAKCJI, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU, ZAKLECIA_POCZATKU, SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, maGdyPolozenia, ZASOBY, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
   KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO, TYPY_OBRAZEN_NAKLADANYCH, GRUPY_SLOW, RODZAJE_ZAKLEC, RODZAJE_MODLITW, RODZAJE_LITANII, EMOCJE, EMOCJE_PODSTAWOWE,
   FORMY_MAGII, GRUPY_ZAWEZENIA, maZawezenieZaklec, KSZTALTY_ZAKLEC, DLA_KOGO_OBSZAR, OBSZARY, GRUPY_DARMOWEGO_POZIOMU, CELE_ULGI_Z_NAZWA
 } from "../config.mjs";
@@ -13,7 +13,7 @@ import { maZdolnosc } from "../rules/rozwoj.mjs";
 import { maCzasowy, BEZ_LICZBY, KONIEC_EFEKTU, bezLiczby as efektBezLiczby } from "../rules/efekty-czasowe.mjs";
 import { scal, zmianaPola } from "../rules/sciezki.mjs";
 import { maPoczatek } from "../rules/poczatek.mjs";
-import { TYPY_RZECZY, nazwyRzeczy, znajdzWKompendiach } from "../postac/rozwoj.mjs";
+import { TYPY_RZECZY, nazwyRzeczy, nazwyAtutow, znajdzWKompendiach } from "../postac/rozwoj.mjs";
 import { odnosnikiWymagan } from "../postac/wymagania.mjs";
 import { opcjeTestow } from "../walka/spor.mjs";
 
@@ -183,14 +183,26 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
     return Object.fromEntries([...new Set([item.system.archetyp, ...nazwy])].map(n => [n, n || game.i18n.localize("EL.Brak")]));
   }
 
-  /** Część „Na początku gry” atutu: pieniądze, kwota na zakupy i listy rzeczy z podpowiedziami nazw. */
+  /** Podpowiedzi nazw atutów w oknie stanu i atutu. */
+  #podpowiedziAtutow() {
+    return { idListyAtutow: `${this.id}-atuty`, nazwyAtutow: nazwyAtutow() };
+  }
+
+  /** Część „Na początku gry” atutu: pieniądze, kwota na zakupy, listy rzeczy i atutów z podpowiedziami nazw, zaklęcia. */
   #poczatek() {
     const p = this.document.system.poczatek;
-    const lista = pole => ({ sciezka: `system.poczatek.${pole}`, etykieta: `EL.Poczatek.${pole}`, wskazowka: `EL.Poczatek.${pole}Opis`, rzeczy: p[pole] });
+    const lista = pole => ({ sciezka: `system.poczatek.${pole}`, etykieta: `EL.Poczatek.${pole}`, wskazowka: `EL.Poczatek.${pole}Opis`, rzeczy: p[pole],
+      podpowiedzi: `${this.id}-rzeczy`, nazwaPola: "EL.Poczatek.nazwaRzeczy" });
+    // Atuty, Słowa i opcje plemienia tylko się wpisuje: przeciąganie przyjmuje same przedmioty.
+    const wpisywane = (pole, nazwaPola, podpowiedzi = "") => ({ ...lista(pole), podpowiedzi, nazwaPola, bezUpuszczania: true });
+    const atuty = pole => wpisywane(pole, "EL.Poczatek.nazwaAtutu", `${this.id}-atuty`);
     return {
+      ...this.#podpowiedziAtutow(),
+      opcjeZaklecPoczatku: opcje(ZAKLECIA_POCZATKU, v => v.etykieta),
       maPoczatek: maPoczatek(p),
       opcjePoczatku: Object.fromEntries(["", ...TRYBY_POCZATKU].map(k => [k, game.i18n.localize(`EL.Poczatek.tryb.${k || "bezZmian"}`)])),
-      listyPoczatku: [lista("daje"), lista("zabiera")],
+      listyPoczatku: [lista("daje"), lista("zabiera"), atuty("atuty"), atuty("zabieraAtuty"), wpisywane("slowa", "EL.Poczatek.nazwaSlowa"),
+        ...(p.drugiWybor ? [wpisywane("bezOpcji", "EL.Poczatek.nazwaOpcji")] : [])],
       idListyRzeczy: `${this.id}-rzeczy`, nazwyRzeczy: nazwyRzeczy()
     };
   }
@@ -200,7 +212,7 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
     const item = this.document;
     const czysty = html => foundry.utils.cleanHTML(html ?? "");
     const bojowe = Object.fromEntries(UMIEJETNOSCI_BOJOWE.map(k => [k, UMIEJETNOSCI[k]]));
-    return Object.assign(ctx, item.type === "cecha" ? this.#poczatek() : {}, {
+    return Object.assign(ctx, item.type === "cecha" ? this.#poczatek() : item.type === "stan" ? this.#podpowiedziAtutow() : {}, {
       item, s: item.system, typ: item.type, edytowalny: this.isEditable,
       // Pod polem „Wymagania”: te same wymagania z odnośnikami do opisów.
       wymaganiaOdnosniki: item.system.wymagania ? (await odnosnikiWymagan({ tylkoOdnosniki: true }))(item.system.wymagania) : "",

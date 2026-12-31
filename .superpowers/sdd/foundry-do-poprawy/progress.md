@@ -1,16 +1,16 @@
 # Postęp: uwagi „Foundry do poprawy”
 
-Zrobione etapy: 1, 2 i 3 (testy i przegląd są, próby w Foundry jeszcze nie było; skrypty `e2e/320-wygoda.mjs`, `e2e/321-reakcje.mjs` i `e2e/322-zasady.mjs`). Następny: etap 4, po zgodzie Ilinara. Różnice między stroną a systemem: `docs/ROZNICE-WALKA.md`, czekają na przejrzenie.
+Zrobione etapy: 1, 2, 3 i 4 (testy i przegląd są, próby w Foundry jeszcze nie było; skrypty `e2e/320-wygoda.mjs`, `e2e/321-reakcje.mjs`, `e2e/322-zasady.mjs` i `e2e/323-tworzenie.mjs`). Następny: etap 5, po zgodzie Ilinara. Różnice między stroną a systemem: `docs/ROZNICE-WALKA.md`, czekają na przejrzenie.
 
 Decyzje Ilinara i zakres każdego etapu są niżej.
 
 **Gdzie zacząć w następnych etapach** (numery wierszy mogły się przesunąć)
 - Zapisana kopia strony zasad leży poza gitem w `tmp/foundry-do-poprawy/strona/` (postać, walka, tworzenie; `.txt` do czytania).
-- Etap 4: `StanData` nie ma pola na atuty; `LIMIT_PD_NEGATYWNYCH` jest w `module/rules/rozwoj.mjs` (ok. 257 i 426), limity
-  w `module/data/actor.mjs:86-88`, kreator w `kreator-postaci.mjs` (ok. 149, 235, 314, 448), testy `test/rozwoj.test.mjs:48-69`.
-  Liczba 0 nie może znaczyć „bez limitu”.
 - Etap 5: `uzgodnijZdolnosci` w `module/postac/rozwoj.mjs` (wywołanie w `module/tales-of-eleora.mjs`, ok. 220) i `_stats.compendiumSource`. Lista „Odśwież” ma objąć też Trofeum
-  z Niedźwiedzia, Sprawności Bojowe, Falującą Zasłonę i Gryfa z etapu 2 oraz okrzyki, typy Herolda i Specjalizację z bronią Uniwersalną z etapu 3.
+  z Niedźwiedzia, Sprawności Bojowe, Falującą Zasłonę i Gryfa z etapu 2 oraz okrzyki, typy Herolda i Specjalizację z bronią Uniwersalną z etapu 3,
+  a z etapu 4 stany Szlachta i Mieszczanin (pole `atuty`) i atuty z nowymi polami `poczatek`: Trening Magiczny, Rzemiosło: Skryba, Dziecko
+  Dziczy, Dziecko Ulicy, Mieszaniec, Licencjonowany Mag, Licencjonowany Bard, Krąg Żywiołów, Bliźniacze Szkoły, Bliźniacze Drogi.
+  Darmowe atuty dodaje `uzgodnijDarmowe` w `module/postac/rozwoj.mjs`, a co naliczono, mówi flaga `naliczone` na atucie.
 - Etap 6: ciężar w `module/data/actor.mjs` (ok. 205-220), `amunicja` w `module/data/items.mjs` (ok. 177). Strona: 3 bronie i 3 rzeczy
   użytkowe, każda dodatkowa +1 Ciężaru; Kołczan kosztuje 1 G i mieści 20 pocisków.
 

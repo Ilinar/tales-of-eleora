@@ -6,6 +6,8 @@ gryfy: 1
 grosze: 0
 limitGryfow: 20
 ekwipunek: ["Ubiór Szlachcica","Sygnet Rodowy","Zestaw Podróżny","Nóż","Szabla"]
+# Trening Rycerski: te atuty postać ma bez kosztu PD. Przy Specjalizacji okno pyta o rodzaj broni.
+atuty: ["Czytanie i Pisanie","Specjalizacja w Broni"]
 umiejetnosci:
   sterowanie: 2
   etykieta: 2
