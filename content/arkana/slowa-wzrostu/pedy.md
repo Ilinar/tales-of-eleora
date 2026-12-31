@@ -17,6 +17,6 @@ Na wszystkich polach sąsiadujących z utworzonymi przez ciebie Konarami wyrasta
 
 **Wzmocnienie:** Każde wzmocnienie zwiększa siłę Unieruchomienia o 2.
 
-*W Foundry: zaznacz postacie na polach obok Konarów i kliknij „Nałóż” na karcie efektów formuły: dostają stan Unieruchomienia z Siłą 2 i 2 więcej za każde Wzmocnienie. Siła zapisuje się w stanie i widać ją w opisie efektu na karcie postaci. Test Zwinności Unieruchomionej postaci (Wyzwolenie) bierze ją jako Trudność, a pod wynikiem jest „Nałóż”: po udanym teście zdejmuje Unieruchomienie, po nieudanym obniża Siłę o liczbę sukcesów.*
+*W Foundry: zaznacz postacie na polach obok Konarów i kliknij „Nałóż” na karcie efektów formuły: dostają stan Unieruchomienia z Siłą 2 i 2 więcej za każde Wzmocnienie. Siła zapisuje się w stanie i widać ją w opisie efektu na karcie postaci. Test Zwinności Unieruchomionej postaci (Wyzwolenie) bierze ją jako Trudność, a pod wynikiem jest przycisk: po udanym teście „Zdejmij” usuwa Unieruchomienie, a po nieudanym „Zapisz niższą Trudność” obniża Siłę o liczbę sukcesów.*
 
 Źródło: Postać, część „Magia Arkanów”.

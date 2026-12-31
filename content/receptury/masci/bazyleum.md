@@ -16,4 +16,4 @@ Ta maść, będąca efektem długiego procesu zagęszczania Jadu Bazyliszka za p
 
 Narzędzia: Kociołek<br>Reagenty: Torebka Jadowa Bazyliszka, Destylat z Zakrzypu
 
-*W Foundry: kliknij „Nałóż” przy posmarowanej postaci na karcie receptury w czacie: dostaje Unieruchomienie na 3 poziomie z Siłą 4 na 3 tury. Siła zapisuje się w stanie i widać ją w opisie efektu na karcie postaci. Test Zwinności Unieruchomionej postaci (Wyzwolenie) bierze ją jako Trudność, a pod wynikiem jest „Nałóż”: po udanym teście zdejmuje Unieruchomienie, po nieudanym obniża Siłę o liczbę sukcesów. Stabilizację Krwawiących i Nieprzytomnych zaznacz ręcznie.*
+*W Foundry: kliknij „Nałóż” przy posmarowanej postaci na karcie receptury w czacie: dostaje Unieruchomienie na 3 poziomie z Siłą 4 na 3 tury. Siła zapisuje się w stanie i widać ją w opisie efektu na karcie postaci. Test Zwinności Unieruchomionej postaci (Wyzwolenie) bierze ją jako Trudność, a pod wynikiem jest przycisk: po udanym teście „Zdejmij” usuwa Unieruchomienie, a po nieudanym „Zapisz niższą Trudność” obniża Siłę o liczbę sukcesów. Stabilizację Krwawiących i Nieprzytomnych zaznacz ręcznie.*

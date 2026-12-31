@@ -23,7 +23,7 @@ import { kosztZWierszy } from "../rules/ulgi.mjs";
 import { wierszeUlg, zapiszDzialanie } from "./ulgi.mjs";
 import { zdarzenieReakcji } from "../rules/zdarzenia-akcji.mjs";
 import { nadpobudliwosc } from "./zdarzenia-akcji.mjs";
-import { ramkiWyzwolenia } from "../rules/efekty-rodzaje.mjs";
+
 import { znacznikiJednorazowe, wierszZnacznikaTestu, zuzywaZnacznikTestu } from "../rules/znaczniki.mjs";
 
 /** Modyfikator grupy atrybutu (Fizyczny/Psychiczny). */
@@ -207,6 +207,8 @@ export async function przeprowadzTest(aktor, { tytul, podtytul = "", wiersze, sz
   if (!wybor) return null;
   const zuzyteZnaczniki = zuzywaZnacznikTestu(wybor.wiersze) ? znaczniki : [];
   const testCiagly = ciagly ?? (wybor.ciagly ? aktor.items.get(wybor.ciagly) ?? null : null);
+  // Trudność z okna przed ulgami z atutów: od niej liczy się Wyzwolenie (walka/wyzwolenie.mjs).
+  wybor.pelnaTrudnosc = wybor.trudnosc;
   wybor.trudnosc = trudnoscPoAtutach(wybor.trudnosc, wybor.wiersze);
   // Warunki zaznaczone w oknie (obrona warunkowa, właściwości ataku, bonusy, atuty „nie zawsze”): na kartę czatu.
   const warunki = gotowyWybor?.warunki ?? wybor.wiersze.filter((w, i) => w.aktywne && wiersze[i]?.aktywne === false && !w.bezWarunku).map(w => w.nazwa);
@@ -350,24 +352,21 @@ export function wierszeStatystyki(aktor, klucz) {
  * `reakcja` nadpisuje zużycie Reakcji (Wyzwolenie z listy), `podtytul` to klucz tłumaczenia. `ulgi`: czym jest
  * działanie dla efektów „ulga” (Odskok z listy akcji: `{cel: "akcja", nazwa}`); okno dostaje pozycje kosztu, a po rzucie
  * działanie trafia do pamięci walki (które to w walce). `trudnosc`: domyślna Trudność w oknie (Trzecie Oko: Hart 2).
- * `spor: false`: zwykły test także przy wskazanych celach (Odskok z karty ataku obszarowego).
+ * `spor: false`: zwykły test także przy wskazanych celach (Odskok z karty ataku obszarowego). `nakladanie`: ramki
+ * z przyciskami pod wynikiem, `przedRzutem` jak w przeprowadzTest (Wyzwolenie, walka/wyzwolenie.mjs).
  */
-export async function testStatystyki(aktor, klucz, { szybki = false, reakcja = null, podtytul = "", ulgi = [], uwaga = "", trudnosc = 0, spor = true } = {}) {
+export async function testStatystyki(aktor, klucz, { szybki = false, reakcja = null, podtytul = "", ulgi = [], uwaga = "", trudnosc = 0, spor = true,
+  nakladanie = null, przedRzutem = null } = {}) {
   const def = STATYSTYKI_TESTU[klucz];
   if (!def) return null;
   const naReakcje = !!(reakcja ?? def.reakcja);
   const co = naReakcje ? ulgi ?? [] : [];
-  // Wyzwolenie z Unieruchomienia o znanej Sile (zapisanej w efekcie czasowym): Siła to Trudność, a pod wynikiem są
-  // przyciski „Nałóż”: zdjęcie stanu po udanym teście albo obniżenie Siły o sukcesy po nieudanym.
-  const sila = klucz === "zwinnosc" ? aktor.silaUnieruchomienia ?? 0 : 0;
-  const wyzwolenie = sila > 0 ? { domyslnaTrudnosc: sila } : trudnosc > 0 ? { domyslnaTrudnosc: trudnosc } : {};
-  const nakladanie = sila > 0 ? { nakladanie: ramkiWyzwolenia({ uuid: aktor.uuid, nazwa: aktor.name, img: aktor.img,
-    tytul: game.i18n.localize("EL.Sila.wyzwolenie"), tytulPorazki: game.i18n.localize("EL.Sila.wyzwoleniePorazka") }) } : {};
+
   const wynik = await przeprowadzTest(aktor, {
     tytul: game.i18n.localize(def.etykieta), podtytul: podtytul ? game.i18n.localize(podtytul) : "",
     wiersze: [...wierszeStatystyki(aktor, klucz), ...(co.length ? wierszeUlg(aktor, co, "reakcja") : [])],
     szybki, spor: spor ? kluczTestu({ statystyka: klucz }) : null, doliczCiagly: true, uwaga,
-    ...wyzwolenie, dodatki: { test: { statystyka: klucz }, ...nakladanie }, dzialanie: naReakcje ? zdarzenieReakcji(reakcjaStatystyki(klucz)) : null
+    domyslnaTrudnosc: trudnosc, przedRzutem, dodatki: { test: { statystyka: klucz }, ...(nakladanie ? { nakladanie } : {}) }, dzialanie: naReakcje ? zdarzenieReakcji(reakcjaStatystyki(klucz)) : null
   });
   if (wynik && naReakcje) {
     const { koszt } = kosztZWierszy(wynik.wybor?.wiersze ?? [], "reakcja");

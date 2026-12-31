@@ -19,13 +19,17 @@ import { metryZJednostekSceny } from "../rules/polozenie.mjs";
 import { klucznikWRece } from "../rules/bron.mjs";
 import { kluczDzialania } from "../rules/zdarzenia-akcji.mjs";
 import { zdarzenieBojowe } from "../rules/reakcje-bojowe.mjs";
-import { dodajSprawce } from "../rules/sprawcy.mjs";
 import { zapisZmian, odwrocenie, cofnijCelowanie, opisCofniecia } from "../rules/cofanie.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
-import { konczySieZeStanem, odpornoscNaStan, silaUnieruchomienia, planZmianySily } from "../rules/efekty-rodzaje.mjs";
+import { konczySieZeStanem, odpornoscNaStan } from "../rules/efekty-rodzaje.mjs";
+import { wspolnaTrudnosc, dodajZrodlo, przytnijZrodla, zrodlaZFlag, sprawcyZeZrodel, grupyStanu, planZdjecia, planTrudnosci, nazwaIluzji } from "../rules/wyzwolenie.mjs";
 
 /** Zdarzenie pamięci walki za każdy położony znacznik Celowania (WARUNKI_GDY.dwaZnacznikiCelowania). */
 const ZDARZENIE_ZNACZNIKA = "znacznikCelowania";
+
+/** Kto nałożył efekt czasowy, gdy jego stan tego nie zapisał: właściciel przedmiotu, z którego jest, albo używający. */
+const sprawcaEfektu = item => [fromUuidSync(item.system.klucz || "", { strict: false })?.parent, fromUuidSync(item.system.uzywajacy || "", { strict: false })]
+  .find(a => a?.documentName === "Actor") ?? null;
 
 export class EleoraActor extends Actor {
 
@@ -105,9 +109,61 @@ export class EleoraActor extends Actor {
     return this.effects.find(e => e.statuses.has(id) && !e.getFlag(SYSTEM_ID, "efekt"));
   }
 
+  /** Źródła stanu nałożonego osobno: [{ sprawca: uuid świata, ile: poziomów, sila }] (rules/wyzwolenie.mjs). */
+  #zrodlaOsobnego(efekt) {
+    return zrodlaZFlag(efekt?.getFlag(SYSTEM_ID, "zrodla"), efekt?.getFlag(SYSTEM_ID, "sprawcy"));
+  }
+
   /** Kto nałożył stan nałożony osobno ({ uuid świata: ile poziomów }; rules/sprawcy.mjs); pusto, gdy nie wiadomo. */
   sprawcyStanu(id) {
-    return this.efektStanu(id)?.getFlag(SYSTEM_ID, "sprawcy") ?? {};
+    return sprawcyZeZrodel(this.#zrodlaOsobnego(this.efektStanu(id)));
+  }
+
+  /** Skąd postać ma ten stan, razem osobno i z efektów czasowych: dane dla rules/wyzwolenie.mjs. */
+  #daneStanu(id) {
+    const efekt = this.efektStanu(id);
+    return {
+      osobny: efekt ? { poziom: EleoraActor.poziomEfektu(efekt), zrodla: this.#zrodlaOsobnego(efekt) } : null,
+      efekty: this.items.filter(i => i.type === "efekt").map(i => {
+        const autor = sprawcaEfektu(i);
+        return { id: i.id, sprawca: autor ? uuidSwiata(autor) : "", system: i.system.toObject() };
+      })
+    };
+  }
+
+  /** Kto trzyma postać w tym stanie i z jaką Trudnością Wyzwolenia, od najsilniejszego: [{ sprawca, sila }], 0 = nieznana. */
+  grupyStanu(id) {
+    return this.maStan(id) ? grupyStanu(id, this.#daneStanu(id)) : [];
+  }
+
+  /** Siła Unieruchomienia tego, kto trzyma najmocniej (0: nieznana albo postać nie jest Unieruchomiona). */
+  get silaUnieruchomienia() {
+    return this.grupyStanu("unieruchomienie")[0]?.sila ?? 0;
+  }
+
+  /** Udane Wyzwolenie: znika wszystko, co w tym stanie nałożył ten sprawca (Przerażenie i Szał: cały stan). */
+  async wyzwolSpod(id, sprawca = "") {
+    const plan = planZdjecia(id, this.#daneStanu(id), sprawca);
+    if (!plan.osobny && !plan.efekty.length) return false;
+    if (plan.osobny) await this.#ustawOsobny(id, plan.osobny.poziom, { zrodla: plan.osobny.zrodla });
+    for (const e of plan.efekty) await this.#zmienStanEfektu(this.items.get(e.id), id, 0);
+    return true;
+  }
+
+  /**
+   * Nieudane Wyzwolenie: Trudność spod tego sprawcy spada o `ile` (`trudnosc`: Trudność podana w oknie, gdy inna niż
+   * zapamiętana). Trudność 0: postać się wyzwala.
+   * @returns {Promise<{przed: number, po: number}|null>}  null: nie ma czego obniżyć albo Trudność nieznana
+   */
+  async zmienTrudnosc(id, sprawca = "", { ile = 0, trudnosc = 0 } = {}) {
+    const plan = planTrudnosci(id, this.#daneStanu(id), sprawca, { ile, trudnosc });
+    if (!plan) return null;
+    if (plan.po <= 0) await this.wyzwolSpod(id, sprawca);
+    else {
+      if (plan.osobny) await this.#ustawOsobny(id, plan.osobny.poziom, { zrodla: plan.osobny.zrodla });
+      if (plan.efekty.length) await this.updateEmbeddedDocuments("Item", plan.efekty.map(e => ({ _id: e.id, "system.stany": e.stany })));
+    }
+    return { przed: plan.przed, po: plan.po };
   }
 
   /** Efekty czasowe, które dają ten stan: { id przedmiotu, poziom, tury }. */
@@ -144,13 +200,21 @@ export class EleoraActor extends Actor {
     return p;
   }
 
-  /** Stan nałożony osobno (ręcznie, przez walkę albo obrażenia): ustaw poziom, 0 usuwa. */
-  async #ustawOsobny(id, p, { auto = false, autor = "", ile = 0 } = {}) {
+  /**
+   * Stan nałożony osobno (ręcznie, przez walkę albo obrażenia): ustaw poziom, 0 usuwa. `autor`, `ile`, `sila`: kto dokłada
+   * ile poziomów i z jaką Trudnością Wyzwolenia; `zrodla`: gotowa lista źródeł.
+   */
+  async #ustawOsobny(id, p, { auto = false, autor = "", ile = 0, sila = 0, zrodla = null } = {}) {
     const efekt = this.efektStanu(id);
     if (p <= 0) return efekt?.delete();
     const flagi = { [`flags.${SYSTEM_ID}.poziom`]: p };
-    // Kto nałożył ile poziomów (rules/sprawcy.mjs): Wystawienie, Alfa, Uścisk Raka.
-    if (autor && ile > 0) flagi[`flags.${SYSTEM_ID}.sprawcy`] = dodajSprawce(efekt?.getFlag(SYSTEM_ID, "sprawcy") ?? {}, autor, ile);
+    // Kto nałożył ile poziomów i z jaką Siłą (rules/wyzwolenie.mjs): Wyzwolenie, Wystawienie, Alfa, Uścisk Raka. Lista, a nie
+    // mapa: Foundry rozbija w zapisie klucze z kropką, a uuid ma kropki. Nowe Przerażenie i Szał mają znów pełną Trudność.
+    const byly = this.#zrodlaOsobnego(efekt);
+    const nowe = zrodla ?? (ile > 0 && (autor || sila > 0 || wspolnaTrudnosc(id))
+      ? dodajZrodlo(wspolnaTrudnosc(id) ? byly.map(z => ({ ...z, sila })) : byly, { sprawca: autor, ile, sila })
+      : ile > 0 ? byly : przytnijZrodla(byly, p));
+    if (nowe.length || byly.length) flagi[`flags.${SYSTEM_ID}.zrodla`] = nowe;
     // Stan nałożony automatycznie przez walkę (np. Zaskoczenie przed pierwszą turą) walka też sama zdejmie.
     if (auto && !efekt) flagi[`flags.${SYSTEM_ID}.auto`] = true;
     if (efekt) {
@@ -274,10 +338,11 @@ export class EleoraActor extends Actor {
    * `otrzymany`: stan przychodzi z zewnątrz (nie np. Podpalenie rosnące na koniec tury), więc liczą się atuty
    * `pierwszyStan`. Poziomy, które przepadły przez atut, też liczą się jako nałożone.
    * Stan otrzymany, na który postać ma odporność (efekt `odpornoscNaStan`), nie wchodzi; czat o tym pisze. `reczny`:
-   * zmiana z HUD żetonu, decyzja MG, więc odporność jej nie zatrzymuje.
+   * zmiana z HUD żetonu, decyzja MG, więc odporność jej nie zatrzymuje. `autor`: uuid świata tego, kto nałożył, `sila`:
+   * Trudność Wyzwolenia (0: nieznana albo zwykła).
    * @returns {Promise<number|false>} nowy poziom; false, gdy Krwawienia nie da się już nałożyć
    */
-  async zmienStan(id, zmiana, { otrzymany = true, autor = "", reczny = false } = {}) {
+  async zmienStan(id, zmiana, { otrzymany = true, autor = "", reczny = false, sila = 0 } = {}) {
     if (otrzymany && !reczny && zmiana > 0 && await this.odpornyNa(id)) return this.stany[id] ?? 0;
     // Pierwsze poziomy stanu w walce mogą przepaść (Zaszczytne Blizny); Krwawienie sprawdza nalozKrwawienie.
     if (otrzymany && id !== "krwawienie" && zmiana > 0) {
@@ -288,7 +353,7 @@ export class EleoraActor extends Actor {
       // Nowy stan nakłada się osobno, nawet gdy taki sam daje już efekt czasowy: zostaje, kiedy tamten minie.
       if (!STANY[id]) return 0;
       const efekt = this.efektStanu(id);
-      await this.#ustawOsobny(id, Math.min(STANY[id].max, (efekt ? EleoraActor.poziomEfektu(efekt) : 0) + zmiana), { autor, ile: zmiana });
+      await this.#ustawOsobny(id, Math.min(STANY[id].max, (efekt ? EleoraActor.poziomEfektu(efekt) : 0) + zmiana), { autor, ile: zmiana, sila });
       if (id === "zmeczenie" && this.stany.zmeczenie >= 5) await this.#omdlejZeZmeczenia();
       return this.stany[id] ?? 0;
     }
@@ -443,11 +508,14 @@ export class EleoraActor extends Actor {
    */
   migawka() {
     const z = this.system.zdrowie ?? {};
-    const osobne = {};
+    const osobne = {}, osobneZrodla = {};
     for (const id of Object.keys(STANY)) {
       if (id === "krwawienie") continue;
       const efekt = this.efektStanu(id);
-      if (efekt) osobne[id] = EleoraActor.poziomEfektu(efekt);
+      if (!efekt) continue;
+      osobne[id] = EleoraActor.poziomEfektu(efekt);
+      const zrodla = this.#zrodlaOsobnego(efekt);
+      if (zrodla.length) osobneZrodla[id] = zrodla.map(({ sprawca, ile, sila }) => ({ sprawca, ile, sila }));
     }
     const efekty = {};
     for (const i of this.items) if (i.type === "efekt") efekty[i.id] = i.toObject();
@@ -455,7 +523,7 @@ export class EleoraActor extends Actor {
     return {
       max: z.max ?? 0,
       fizyczne: z.fizyczne ?? 0, obuchowe: z.obuchowe ?? 0, zatrucie: this.system.zatrucie?.wartosc ?? 0, magia: z.magia ?? 0,
-      osobne, zmeczenie: this.stany.zmeczenie ?? 0, krwawienia: this.krwawienia.map(k => k.id),
+      osobne, osobneZrodla, zmeczenie: this.stany.zmeczenie ?? 0, krwawienia: this.krwawienia.map(k => k.id),
       krwawieniaDane: Object.fromEntries(this.krwawienia.map(k => [k.id, { poziom: k.poziom, tury: k.tury }])), efekty,
       umierajacy: !!this.umierajacy, krwawienieUmierania: this.umierajacy?.krwawienie ?? null,
       martwy: !!this.statuses?.has("martwy"),
@@ -509,6 +577,14 @@ export class EleoraActor extends Actor {
       const efekt = this.efektStanu(id);
       if ((efekt ? EleoraActor.poziomEfektu(efekt) : 0) !== p) await krok("stany", () => this.#ustawOsobny(id, p));
     }
+    // Kto nałożył stan i jaka jest Trudność Wyzwolenia: jak przed kliknięciem.
+    for (const [id, zrodla] of Object.entries(o.zrodla)) {
+      const efekt = this.efektStanu(id);
+      if (efekt) await krok("stany", () => this.#ustawOsobny(id, EleoraActor.poziomEfektu(efekt), { zrodla }));
+    }
+    const iluzje = Object.entries(o.iluzje).filter(([id]) => this.items.has(id))
+      .map(([id, t]) => ({ _id: id, name: nazwaIluzji(this.items.get(id).name, t), [`flags.${SYSTEM_ID}.trudnoscIluzji`]: t }));
+    if (iluzje.length) await krok("efekty", () => this.updateEmbeddedDocuments("Item", iluzje));
     if (o.zdejmijNieprzytomnosc) await krok("nieprzytomnosc", () => this.#ustawOsobny("nieprzytomnosc", 0));
     const krwawienia = o.usunKrwawienia.filter(id => this.effects.has(id));
     if (krwawienia.length) await krok("krwawienie", () => this.deleteEmbeddedDocuments("ActiveEffect", krwawienia));
@@ -944,24 +1020,6 @@ export class EleoraActor extends Actor {
     return true;
   }
 
-  /** Siła Unieruchomienia z efektów czasowych postaci (0: nieznana; rules/efekty-rodzaje.mjs → silaUnieruchomienia). */
-  get silaUnieruchomienia() {
-    return this.maStan("unieruchomienie") ? silaUnieruchomienia(this.items.filter(i => i.type === "efekt")) : 0;
-  }
-
-  /**
-   * Zmień Siłę Unieruchomienia o `zmiana` (Wyzwolenie: −sukcesy, Pętanie: +Siła). Siła 0 albo mniej: postać się wyzwala,
-   * stan znika ze wszystkich źródeł.
-   * @returns {Promise<{przed: number, po: number}|null>}  null: żaden efekt nie zna Siły
-   */
-  async zmienSileUnieruchomienia(zmiana) {
-    if (!this.maStan("unieruchomienie")) return null;
-    const plan = planZmianySily(this.items.filter(i => i.type === "efekt"), zmiana);
-    if (!plan) return null;
-    if (plan.po <= 0) await this.ustawStan("unieruchomienie", 0);
-    else if (plan.zmiany.length) await this.updateEmbeddedDocuments("Item", plan.zmiany.map(z => ({ _id: z.id, "system.stany": z.stany })));
-    return { przed: plan.przed, po: Math.max(0, plan.po) };
-  }
 
   async #pominPierwszyStan(id, poziom) {
     const w = pierwszyStan(this.system.atuty ?? [], this.pamiec, id, poziom);

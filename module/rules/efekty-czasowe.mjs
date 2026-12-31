@@ -467,9 +467,10 @@ export const zdrowieSpadloDoZera = (przed, po) => Number(przed) > 0 && Number.is
 /** Lista stanów efektu po ustawieniu jednego z nich na podany poziom (0 = bez tego stanu). */
 export function zmienListeStanow(stany = [], stan, poziom) {
   const reszta = stany.filter(s => s.stan !== stan);
-  // Siła Unieruchomienia zostaje przy zmianie poziomu.
-  const sila = Number(stany.find(s => s.stan === stan)?.sila) || 0;
-  return poziom > 0 ? [...reszta, { stan, poziom, ...(sila > 0 ? { sila } : {}) }] : reszta;
+  // Siła Unieruchomienia, sprawca i znacznik `bezPoziomu` zostają przy zmianie poziomu.
+  const { sila, sprawca, bezPoziomu } = stany.find(s => s.stan === stan) ?? {};
+  return poziom > 0 ? [...reszta, { stan, poziom, ...(Number(sila) > 0 ? { sila: Number(sila) } : {}), ...(sprawca ? { sprawca } : {}),
+    ...(bezPoziomu ? { bezPoziomu } : {}) }] : reszta;
 }
 
 /**

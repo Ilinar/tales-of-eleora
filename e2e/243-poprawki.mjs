@@ -383,7 +383,7 @@ await krok("A13 Litania Walki z Olbrzymami: darmowy Atak Okazyjny liczy się jak
   if (!b) return;
   const przed = await stan(mg, POD);
   await kosci(mg, TRAF);
-  await mg.evaluate(id => { const x = [...document.querySelectorAll(`.chat-log li[data-message-id="${id}"] button`)].find(b => /Okazyjn/.test(b.textContent)); x?.click(); }, a.id);
+  await mg.evaluate(id => { const x = [...document.querySelectorAll(`.chat-log li[data-message-id="${id}"] button`)].find(b => /Darmowy Atak Okazyjny/.test(b.textContent)); x?.click(); }, a.id);
   const o = okno(mg); await o.waitFor({ timeout: 8000 }); await czekaj(500);
   const tytul = await o.evaluate(el => el.querySelector(".window-title")?.textContent.trim());
   const n0 = await ileW(mg);

@@ -279,7 +279,7 @@ await krok("B10 Petarda Uklejcowa: karta wybuchu ze strefami i Siłą strefy w s
   const widoczne = await mg.evaluate(id => [...document.querySelectorAll(`.chat-log li[data-message-id="${id}"] .eleora-nakladanie .zastosowano, .chat-log li[data-message-id="${id}"] .eleora-nakladanie .napis`)].filter(e => e.offsetParent).map(e => e.textContent.trim()), m.id);
   R.ok("Petarda: przed kliknięciem nikt nie ma Unieruchomienia i nie widać napisów „Nałożono”", przed.every(x => !x[1]) && !widoczne.length, { przed, widoczne });
   R.ok("Petarda: osobne „Nałóż” dla stref", r.length >= 2 && r.every(x => x.przyciski.length), r.map(x => [x.nazwa, x.opis.slice(0, 80), x.przyciski.map(b => b.t)]));
-  const b = r.flatMap(x => x.przyciski.map(p => ({ ramka: x.nazwa, t: p.t }))).find(p => p.t.includes(WROG) && !p.t.includes(WROG2));
+  const b = r.flatMap(x => x.przyciski.map(p => ({ ramka: x.nazwa, t: p.t }))).find(p => /Nałóż/.test(p.t) && p.t.includes(WROG) && !p.t.includes(WROG2));
   if (b) {
     await wRamce(mg, m.id, b.ramka, b.t);
     const sila = await az(async () => { const v = await mg.evaluate(n => game.actors.getName(n).silaUnieruchomienia, WROG); return v > 0 ? v : null; }, 5000);

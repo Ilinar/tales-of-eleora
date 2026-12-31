@@ -2,18 +2,13 @@
  * Kto nałożył stan i kto kogo Powalił (pamięć walki). Bez globali Foundry: zapis robią documents/actor.mjs
  * (sprawcy w stanie), czat/karty.mjs i walka/pamiec.mjs (Powalenia z karty ataku, Seria) oraz walka/sprawcy.mjs (Łowy).
  *
- * Sprawcy stanu: { uuid: ile poziomów }, we fladze ikony stanu nałożonego osobno (Unieruchomienie z karty ataku psa).
+ * Sprawcy stanu: { uuid: ile poziomów } ze źródeł zapisanych w ikonie stanu nałożonego osobno (rules/wyzwolenie.mjs;
+ * Unieruchomienie z karty ataku psa).
  * Seria (Snajper): { atak: id karty ostatniego ataku, liczba: Powalenia w Serii, zAtaku: Powalenia z tej karty }.
  */
 
 const n = v => Math.max(0, Math.floor(Number(v) || 0));
 
-/** Sprawcy po nałożeniu `ile` poziomów przez `autor` (bez autora bez zmian). */
-export function dodajSprawce(sprawcy = {}, autor = "", ile = 1) {
-  const wynik = { ...(sprawcy ?? {}) };
-  if (autor && n(ile) > 0) wynik[autor] = n(wynik[autor]) + n(ile);
-  return wynik;
-}
 
 /** Ile z `poziom` poziomów stanu nałożył ten sprawca (nie więcej, niż stan ma teraz). */
 export const poziomyOd = (sprawcy = {}, autor = "", poziom = 0) => Math.min(n(sprawcy?.[autor]), n(poziom));

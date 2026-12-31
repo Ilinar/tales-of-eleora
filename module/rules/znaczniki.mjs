@@ -45,7 +45,7 @@ export const zuzywaZnacznikTestu = (wiersze = []) => {
 
 /**
  * Czy użycie pozycji listy akcji zdejmuje jednorazowy znacznik: pozycja pochodzi z efektu z `jednorazowy: uzycie`,
- * a działanie się odbyło (null albo false to zamknięte okno). Wyzwolenie bez przycisku Hart albo Zwinność tylko
+ * a działanie się odbyło (null albo false to zamknięte okno). Wyzwolenie bez przycisku Hart, Zwinność albo Percepcja tylko
  * pokazuje opis, więc znacznika nie zdejmuje.
  * @param {{type?: string, system?: {jednorazowy?: string}}|null} item  przedmiot pozycji
  * @param {*} wynik     wynik działania
@@ -54,7 +54,7 @@ export const zuzywaZnacznikTestu = (wiersze = []) => {
 export function zdejmujePoUzyciu(item, wynik, { wywolanie = null, wariant = null } = {}) {
   if (item?.type !== "efekt" || item.system?.jednorazowy !== "uzycie") return false;
   if (wynik === null || wynik === false || wynik === undefined) return false;
-  if (wywolanie === "wyzwolenie" && !["hart", "zwinnosc"].includes(wariant)) return false;
+  if (wywolanie === "wyzwolenie" && !["hart", "zwinnosc", "percepcja"].includes(wariant)) return false;
   return true;
 }
 

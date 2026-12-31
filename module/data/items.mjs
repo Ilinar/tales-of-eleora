@@ -550,11 +550,13 @@ export class EfektData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       opis: html(), aktywna: new f.BooleanField({ initial: true }), efekty: efekty(),
-      // `sila`: Siła Unieruchomienia tego źródła (0 = nieznana; rules/efekty-rodzaje.mjs → silaUnieruchomienia).
+      // `sila`: Siła Unieruchomienia tego źródła (0 = nieznana; rules/wyzwolenie.mjs), a przy Przerażeniu
+      // i Szale Trudność Hartu (0 = zwykła). `sprawca`: uuid świata tego, kto nałożył stan (`uzywajacy` bywa kimś innym:
+      // postacią, której tura odlicza efekt).
       // `bezPoziomu`: wpis nie dodaje poziomu do tego stanu z innych efektów, tylko go podtrzymuje (Pętanie na już
       // Unieruchomionym: rośnie Siła, nie poziom; rules/efekty-czasowe.mjs → sumaStanow).
       stany: new f.ArrayField(new f.SchemaField({ stan: tekst("oszolomienie"), poziom: liczba(1, { min: 1 }), sila: liczba(0, { min: 0 }),
-        bezPoziomu: new f.BooleanField({ initial: false }) })),
+        sprawca: tekst(), bezPoziomu: new f.BooleanField({ initial: false }) })),
       tury: liczba(1, { min: 0 }), swiezy: new f.BooleanField({ initial: false }), zrodlo: tekst(), klucz: tekst(),
       koniec: koniec(), uzywajacy: tekst(),
       // Do końca zaklęcia albo walki używającego (config.TRWANIE_EFEKTU) i stan, z którym efekt znika (rules/efekty-rodzaje.mjs).

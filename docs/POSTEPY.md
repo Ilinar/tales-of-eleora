@@ -211,8 +211,8 @@ Przygotowanie, Zasłona, Celowanie, Atak Okazyjny, Unik, Dobycie, Wyzwolenie…,
 - Zdolności ataku (np. „Jedno Kłucie”, Atak Okazyjny) otwierają okno ataku; przy kilku broniach okno pyta o broń.
   Atak Okazyjny zużywa Reakcję, nie Akcję.
 - Przygotowanie, Zasłona, Celowanie, Unik, Parowanie, Odskok i Bieg z listy działają jak dotychczasowe przyciski.
-- Wyzwolenie ma obok nazwy dwa przyciski: **Hart** (efekty na umysł) i **Zwinność** (Unieruchomienie). Każdy rzuca
-  test tej statystyki i zużywa Reakcję. Klik w samą nazwę pokazuje opis w czacie (np. przy Iluzji, test Percepcji).
+- Wyzwolenie ma obok nazwy trzy przyciski: **Hart** (efekty na umysł), **Zwinność** (Unieruchomienie) i **Percepcja**
+  (Iluzja). Każdy rzuca test i zużywa Reakcję. Klik w samą nazwę pokazuje opis w czacie.
 - Shift+klik: bez okien (Akcja, pierwsza broń w ręku).
 
 ### Bronie (poprawki z 17 grudnia, sprawdzone automatem)
@@ -387,8 +387,8 @@ Na karcie postaci (zakładka Bitwa) i bestii nałożone stany są zawsze na gór
 są w zwiniętej liście „Wszystkie stany”: po kliknięciu + stan przechodzi na górę, a po zejściu do zera wraca na listę.
 
 **Oślepienie według nowych zasad** (lista zmian z grudnia 2026): nie ma już kar do kości. Oślepiony broniący się
-przed atakiem z niesąsiedniego pola jest traktowany jak Zaskoczony: nie ma Uniku ani Parowania, a atak zadaje
-+1 obrażenie. Oślepiony atakujący cel, z którym nie sąsiaduje, dostaje ostrzeżenie (atak się nie blokuje).
+przed atakiem z niesąsiedniego pola jest traktowany jak Zaskoczony: nie ma Uniku ani Parowania, a gdy nie ma też wolnej
+Reakcji, dostaje +1 obrażenie. Oślepiony atakujący cel, z którym nie sąsiaduje, dostaje ostrzeżenie (atak się nie blokuje).
 Sąsiedztwo liczy się z pozycji żetonów w chwili ataku. Szarża nie daje już kości za przebyte metry, więc zniknęła
 z okna ataku.
 
@@ -800,7 +800,7 @@ leczącego, Trującego Rzygu, Języka Płomieni, Oliwy, Pyłu, Miny i Wzbicia Gr
   Kliknięcie ikony na karcie i w HUD działa dalej, żeby MG mógł poprawić stan ręcznie.
 - **Siła Unieruchomienia:** Słowa i Projekcje Pętające, Pędy, Stój, Bazyleum, Petarda Uklejcowa i inne zapisują
   w Unieruchomieniu Siłę, którą widać na karcie efektu. Test Zwinności Unieruchomionego ma tę Trudność, a jego karta
-  ma przyciski „Wyzwolenie” i „Nieudane wyzwolenie” (Siła maleje o sukcesy, przy 0 stan znika). Pętanie i Poprawa
+  ma przycisk „Zdejmij” albo „Zapisz niższą Trudność” (Siła maleje o sukcesy, przy 0 stan znika). Pętanie i Poprawa
   Chwytu na już Unieruchomionym podnoszą Siłę.
 - **Koncentracja i inne:** Maści z Korzenia Życia i z Wszechleka podnoszą Koncentrację, Niepojęty Majestacie ją
   zabiera. Animusz dodaje obrażenia broni i zaklęć, Lojalność daje Pancerz i Odporność co najmniej równe liczbie,
@@ -936,7 +936,7 @@ Te rozstrzygnięcia są wpisane w system. Jeśli przy stole coś działa inaczej
   obrażeń, ile wynosi suma poziomów, ale najwyżej 3. Czwarte Krwawienie się nie nakłada i nie odnawia czasu poprzednich.
 - Tamowanie Krwawienia: Trudność 2, +1 za każde kolejne Krwawienie. Jeden udany test tamuje wszystkie Krwawienia:
   przycisk „Zatamuj” w ramce „Efekty czasowe” usuwa je naraz.
-- Zaskoczony cel dostaje +1 do obrażeń.
+- Zaskoczony cel bez wolnej Reakcji dostaje +1 do obrażeń.
 - Bonus do Inicjatywy (np. z mikstury) dodaje się do wyniku rzutu, jak na Roll20, a nie do liczby kości.
 - Remis w ataku wygrywa atakujący (trafienie z Przebiciem 0). Wyjątek: 0 sukcesów ataku na 0 obrony to chybienie.
 - Pula Obrony przytomnej postaci to zawsze co najmniej 2 kości, choćby modyfikatory i stany schodziły niżej
@@ -1742,7 +1742,7 @@ Tak samo działa krytyczna porażka w walce, czyli rzut bez żadnego sukcesu: pr
   był przedtem. Sprawdźcie też obronę i test sporny: wynik ma się zmienić także na karcie ataku.
 - **Zmień cel na wskazany:** wskażcie klawiszem T właściwy żeton i kliknijcie prawym przyciskiem kartę ataku albo testu
   spornego. Rzut zostaje, a nowy cel się broni. Po zadaniu obrażeń trzeba je najpierw cofnąć.
-- **Zaskoczony:** napis jest przy celu od razu po ataku, a przy obrażeniach widać +1 za Zaskoczenie.
+- **Zaskoczony:** napis jest przy celu od razu po ataku, a gdy cel nie ma wolnej Reakcji, przy obrażeniach widać +1 za Zaskoczenie.
 - **Taniec Ostrzy, Szkoła Dębu i podobne atuty:** okno pokazuje od razu nową umiejętność zamiast zwykłej. Po odznaczeniu
   pozycji atutu wraca zwykły rzut.
 - **Pocisk:** okno Alokacji samo dodaje kość za każde Wzmocnienie Pocisku.
@@ -1780,6 +1780,16 @@ Okrzyki, typy Herolda i Specjalizację, które są już na karcie, dodajcie jesz
       Wzmocnienia, a od 10 pierwszy taki atak w turze nie zużywa Reakcji.
 - [ ] **Chorąży**: po Przygotowaniu Okrzyk na Sztandar wraca kartą na początku następnej tury.
 - [ ] **Kołczan** jest w kompendium przedmiotów, a opis pływania, wspinaczki i niszczenia przedmiotów w kompendium zasad.
+
+### Zaskoczenie, Ruch i Wyzwolenie (do sprawdzenia przy stole)
+
+- [ ] **Zaskoczony** z wolną Reakcją nie dostaje dodatkowego obrażenia. Po wydaniu Reakcji dostaje.
+- [ ] **Ruch** na karcie postaci i bestii maleje o 1 m za każde Zmrożenie, a przy Powaleniu wynosi 1 m. Dymek podaje Ruch bez stanów.
+- [ ] **Przerażenie i Szał**: po udanym Wyzwoleniu Hartem jest przycisk „Zdejmij”, a po nieudanym „Zapisz niższą Trudność”.
+      Następne okno testu ma już nową liczbę.
+- [ ] **Iluzja**: wpiszcie Trudność przy Wyzwoleniu Percepcją. Po porażce i kliknięciu postać ma wpis „Iluzja” z niższą Trudnością.
+- [ ] **Dwie postacie trzymają jedną**: okno pyta, komu się wyrywacie, a Unieruchomienie od drugiej zostaje.
+- [ ] Prawy klik na napisie po kliknięciu przywraca stan i poprzednią Trudność.
 
 ### Tworzenie postaci: darmowe atuty i limity (do sprawdzenia przy stole)
 

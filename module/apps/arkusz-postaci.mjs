@@ -15,6 +15,7 @@ import { inkantujSlowo, zacznijFormule, zakonczFormule, daneSekcjiArkanow } from
 import { inkantujModlitwe, doksologia, wywolanie, daneSekcjiWiary, maWiare } from "../walka/wiara.mjs";
 import { skupienieMocy, wyladowanieMocy, rozladowanieMocy, oczyszczenie, wybuchReczny, inkantujPiesn, daneSekcjiEmocji, maEmocje } from "../walka/emocje.mjs";
 import { testUmiejetnosci, testAtrybutu, testSpecjalny, testStatystyki, odpoczynek, testCiagly } from "../walka/testy.mjs";
+import { wyzwolenie } from "../walka/wyzwolenie.mjs";
 import { nazwaTestu } from "../walka/spor.mjs";
 import { stanKartyCiaglego } from "../rules/ciagly.mjs";
 import { podroz } from "../walka/podroz.mjs";
@@ -411,9 +412,10 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       wlaczona: (z.wywolanie === "magiczneGesty" && s.magia?.gestyGotowe) || warunekPozycji(z) === true,
       ...(warunekPozycji(z) === true ? { opisTekst: `${game.i18n.format("EL.ZdarzeniaAkcji.warunekSpelniony", { warunek: L(WARUNKI_GDY[z.gdy].etykieta) })} ${dopisekWarunku(aktor, z)} ${z.opisTekst ?? ""}` } : {}),
       ulubiona: klucze.includes(z.klucz),
-      // Wyzwolenie: osobne przyciski rzutu Hartu i Zwinności (zużywają Reakcję).
+      // Wyzwolenie: osobne przyciski rzutu Hartu, Zwinności i Percepcji (zużywają Reakcję).
       warianty: z.wywolanie === "wyzwolenie"
-        ? [{ klucz: "hart", nazwa: L("EL.Hart.nazwa") }, { klucz: "zwinnosc", nazwa: L("EL.Zwinnosc.nazwa") }] : null
+        ? [{ klucz: "hart", nazwa: L("EL.Hart.nazwa") }, { klucz: "zwinnosc", nazwa: L("EL.Zwinnosc.nazwa") },
+          { klucz: "percepcja", nazwa: L("EL.Umiejetnosc.percepcja") }] : null
     }));
     // Przypięte stoją na górze bez filtra i nie powtarzają się niżej.
     const { ulubione, reszta } = rozdzielUlubione(wszystkie, klucze);
@@ -641,6 +643,9 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
 
   static #testStatystyki(ev, el) {
+    // Zwinność Unieruchomionej postaci to próba wyrwania się, z Trudnością i przyciskami, ale bez Reakcji (tę zabiera lista).
+    if (el.dataset.klucz === "zwinnosc" && this.document.maStan("unieruchomienie"))
+      return wyzwolenie(this.document, "zwinnosc", { szybki: ev.shiftKey, reakcja: false, podtytul: "", spor: true });
     return testStatystyki(this.document, el.dataset.klucz, { szybki: ev.shiftKey });
   }
 

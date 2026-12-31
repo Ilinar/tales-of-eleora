@@ -17,7 +17,7 @@ Tych zasad nie zmieniamy bez decyzji Ilinara. Źródła: `docs/DECYZJE.md` i `do
 | Na Inicjatywę rzuca się „tyloma kośćmi, ile wynosi poziom Inicjatywy (z uwzględnieniem modyfikatorów)”. | Kości daje Intuicja, a modyfikatory dodają się do wyniku. |
 | Atak chybia, „jeśli wyrzucisz więcej sukcesów niż przeciwnik”. | Remis wygrywa atakujący, ale przy 0 do 0 atak chybia. |
 | Kto nie miał jeszcze tury, jest traktowany jak Zaskoczony. | Działa po włączeniu w ustawieniach świata. Domyślnie jest wyłączone. |
-| Zaskoczony bez wolnej reakcji dostaje o 1 obrażenie więcej. | Zaskoczony zawsze dostaje o 1 obrażenie więcej. System nie sprawdza reakcji. |
+
 
 ## System tego nie liczy: pilnuje gracz albo MG
 
@@ -26,16 +26,15 @@ Zasada jest w kompendium. Przy każdej pozycji można poprosić, żeby system ro
 - **Jeden Atak każdą bronią w turze.** Drugiego ataku tą samą bronią system nie zauważa. Ostrzega tylko przy drugim Ataku
   Okazyjnym tą samą bronią.
 - **Zajęte ręce przy Interakcji** (kara 3 kości do końca tury): karę wpisuje się w oknie testu.
-- **Ruch przy Zmrożeniu (o 1 m mniej za każde) i Powaleniu (1 m):** liczba Ruchu na karcie się nie zmienia.
+
 - **Unieruchomiona postać** może przesunąć żeton. Nie rusza się też sama razem z tym, kto ją trzyma.
 - **Paraliż** nie zeruje Akcji i Reakcji.
 - **Szał nie chroni przed Przerażeniem:** da się nałożyć oba stany. Ataku na najbliższą postać i końca Szału bez Ataku też
   pilnuje gracz.
-- **Udane Wyzwolenie Hartem** nie zdejmuje samo Przerażenia ani Szału. Stan zdejmuje się ręcznie.
+- **Wyzwolenie spod zaklęć Umysłu bez Przerażenia i Szału** (np. Urok, Prawda): Trudności i końca zaklęcia pilnuje MG.
+- **Iluzja:** Trudność pierwszej próby wpisuje się w oknie. System pamięta ją dopiero po nieudanym teście.
 - **Wyczerpanie** nie jest osobnym stanem do nałożenia. System liczy je jako Zmęczenie i zdejmuje sam tylko po Dzikim Ruchu.
-- **Nieudane Wyzwolenie Hartem albo Percepcją** nie obniża zapamiętanej Trudności. Robi to tylko Wyzwolenie z Unieruchomienia.
-- **Kilka Unieruchomień od różnych postaci:** udane Wyzwolenie zdejmuje wszystkie. Strona mówi tak tylko o Unieruchomieniach
-  z jednego źródła.
+
 - **Pływanie, wspinaczka, jazda i Trudny Teren:** testy rzuca się z karty, a metry liczy gracz.
 - **Ciemność:** pozycję w oknie testu zaznacza gracz. System nie sprawdza światła na mapie.
 - **Upadek, tonięcie i zderzenie po Wymuszonym Poruszaniu:** obrażenia wpisuje się ręcznie.

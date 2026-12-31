@@ -731,7 +731,7 @@ const POLA_OBRAZEN = ["typ", "wartosc", "rosnie", "nieuniknione", "naPoziom", "z
  * „podnies”: lista stanów celu podnoszonych o poziom przy nałożeniu: stan (z STANY albo „posiadane”: każda Przypadłość
  * celu z poziomami), poziom, rosnie.
  * Przy stanie unieruchomienie: „sila” (Siła Unieruchomienia zapisana w stanie), „silaRosnie” (tyle Siły za każde „Ile
- * razy”) i „silaDodaj: true” (cel już Unieruchomiony: Siła rośnie zamiast nowego stanu). Przy krwawienie: „podnosi: true”
+ * razy”; oba pola także przy przerazenie i szal: Trudność Wyzwolenia Hartem) i „silaDodaj: true” (cel już Unieruchomiony: Siła rośnie zamiast nowego stanu). Przy krwawienie: „podnosi: true”
  * (podnosi Krwawienie, które cel już ma, zamiast nowego).
  * „skrypty”: lista skryptów (SKRYPTY_ATUTOW), które działają u celu, dopóki trwa efekt. Przy obrażeniach „pozycja”:
  * pozycja listy akcji, po której ta pozycja się liczy (dwie Komendy jednego poziomu).
@@ -760,7 +760,9 @@ function sprawdzCzasowy(wartosc, def = {}) {
     const rosnie = s.rosnie !== undefined && sprawdzPole(`${gdzie}: rosnie`, { typ: "tak/nie" }, s.rosnie);
     const sila = s.silaUnieruchomienia !== undefined && silaUnieruchomienia(gdzie, s.stan, s.silaUnieruchomienia);
     // Siła zapisana w stanie (Pędy, Łańcuch): liczba, rośnie za Wzmocnienie, a przy Unieruchomionym celu się dodaje.
-    for (const k of ["sila", "silaRosnie", "silaDodaj"]) if (s[k] !== undefined && s.stan !== "unieruchomienie") throw new Error(`${gdzie}: „${k}” działa tylko przy stanie unieruchomienie`);
+    // Przy przerażeniu i szale „sila” to Trudność Wyzwolenia Hartem inna niż zwykła (Rozdrażnienie, Niebezpieczeństwo).
+    for (const k of ["sila", "silaRosnie"]) if (s[k] !== undefined && STANY[s.stan].koniec !== "wyzwolenie") throw new Error(`${gdzie}: „${k}” działa tylko przy stanach unieruchomienie, przerazenie i szal`);
+    if (s.silaDodaj !== undefined && s.stan !== "unieruchomienie") throw new Error(`${gdzie}: „silaDodaj” działa tylko przy stanie unieruchomienie`);
     if ((s.sila !== undefined || s.silaRosnie !== undefined) && s.silaUnieruchomienia !== undefined) throw new Error(`${gdzie}: podaj „sila” albo „silaUnieruchomienia”, nie oba`);
     const silaLiczba = s.sila === undefined ? 0 : calkowita(`${gdzie}: „sila”`, s.sila, 0);
     const silaRosnie = s.silaRosnie === undefined ? 0 : calkowita(`${gdzie}: „silaRosnie”`, s.silaRosnie, 0);

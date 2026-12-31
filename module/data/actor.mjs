@@ -280,7 +280,8 @@ export class PostacData extends foundry.abstract.TypeDataModel {
     ...przedmioty.filter(i => i.type === "efekt" && i.system.aktywna !== false)
       .flatMap(i => (i.system.skrypty ?? []).map(skrypt => ({ name: i.name, id: i.id, system: { skrypt } })))]);
     // Premia Instrumentu do Koncentracji Barda (Muzyka Duszy): najlepszy noszony Instrument albo głos z Pieśniarzem.
-    this._policz({ pancerze, tarcze, ciezar, splendor, atuty: this.atuty, lzy: liczbaLez(przedmioty), instrument: premiaInstrumentu(przedmioty) });
+    this._policz({ pancerze, tarcze, ciezar, splendor, atuty: this.atuty, lzy: liczbaLez(przedmioty), instrument: premiaInstrumentu(przedmioty),
+      stany: this.parent?.stany ?? {} });
   }
 
   /**

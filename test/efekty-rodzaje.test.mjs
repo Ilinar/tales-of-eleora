@@ -174,21 +174,6 @@ test("odporność na stan: stan z listy, negatywne bez stanów pozytywnych, źr�
   assert.equal(odpornoscNaStan(atuty, "nieznany"), null);
 });
 
-test("Siła Unieruchomienia: najwyższa ze źródeł, spadek obniża źródła ponad nową Siłę, wzrost podnosi najsilniejsze", async () => {
-  const { silaUnieruchomienia, planZmianySily } = await import("../module/rules/efekty-rodzaje.mjs");
-  const ef = (id, sila, aktywna = true) => ({ id, system: { aktywna, stany: [{ stan: "unieruchomienie", poziom: 1, sila }] } });
-  const efekty = [ef("a", 4), ef("b", 6), ef("c", 9, false), { id: "d", system: { stany: [{ stan: "oslabienie", poziom: 1 }] } }];
-  assert.equal(silaUnieruchomienia(efekty), 6, "wyłączony efekt się nie liczy");
-  const spadek = planZmianySily(efekty, -3);
-  assert.equal(spadek.przed, 6);
-  assert.equal(spadek.po, 3);
-  assert.deepEqual(spadek.zmiany.map(z => [z.id, z.stany[0].sila]), [["a", 3], ["b", 3]]);
-  const wzrost = planZmianySily(efekty, 2);
-  assert.deepEqual(wzrost.zmiany.map(z => [z.id, z.stany[0].sila]), [["b", 8]]);
-  assert.equal(planZmianySily(efekty, -10).po, -4, "Siła 0 i mniej: postać się wyzwala");
-  assert.equal(planZmianySily([ef("x", 0)], -1), null, "Siła nieznana");
-});
-
 test("Siła w efekcie nakładanym: rośnie o silaRosnie za każdy raz, zostaje przy zmianie listy stanów", async () => {
   const { zmienListeStanow, stanyPoNalozeniu } = await import("../module/rules/efekty-czasowe.mjs");
   const d = { efekty: [], stany: [{ stan: "unieruchomienie", poziom: 1, sila: 2, silaRosnie: 2, silaDodaj: true }] };
@@ -238,8 +223,8 @@ test("Pancerz i Odporność z efektów: co najmniej jak rzucającego, bez nich w
   assert.equal(ziemia.pancerz.wartosc, 3);
 });
 
-test("obrażenia zaklęć z premią, utrata Koncentracji i ramki Wyzwolenia", async () => {
-  const { obrazeniaZPremia, premiaObrazenZaklec, utrataKoncentracji, ramkiWyzwolenia } = await import("../module/rules/efekty-rodzaje.mjs");
+test("obrażenia zaklęć z premią i utrata Koncentracji", async () => {
+  const { obrazeniaZPremia, premiaObrazenZaklec, utrataKoncentracji } = await import("../module/rules/efekty-rodzaje.mjs");
   assert.equal(premiaObrazenZaklec([e("obrazeniaZaklec", "wszystkie", 2), e("obrazeniaZaklec", "wszystkie", 1, { zawsze: false })]), 2);
   assert.deepEqual(obrazeniaZPremia([{ typ: "leczenie", wartosc: 2 }, { typ: "fizyczne", wartosc: 3 }], 2),
     [{ typ: "leczenie", wartosc: 2 }, { typ: "fizyczne", wartosc: 5 }]);
@@ -247,12 +232,6 @@ test("obrażenia zaklęć z premią, utrata Koncentracji i ramki Wyzwolenia", as
   assert.equal(utrataKoncentracji(3, 5), 3, "Koncentracja nie spada poniżej 0");
   assert.equal(utrataKoncentracji(4, 2), 2);
   assert.equal(utrataKoncentracji(-1, 2), 0);
-  const [udany, porazka] = ramkiWyzwolenia({ uuid: "A", nazwa: "Ola", tytul: "W", tytulPorazki: "P" });
-  assert.deepEqual(udany.zdejmij, [{ stan: "unieruchomienie", poziom: 0 }]);
-  assert.deepEqual(udany.cele, [{ aktor: "A", nazwa: "Ola" }]);
-  assert.equal(porazka.poPorazce, true);
-  assert.equal(porazka.zmianaSily, "sukcesy");
-  assert.notEqual(udany.klucz, porazka.klucz);
 });
 
 test("cofanie utraty Koncentracji: wartość sprzed kliknięcia, tylko gdy nikt jej od tego czasu nie zmienił", () => {
@@ -299,34 +278,26 @@ test("koniec Unieruchomienia: Siła zapisana w stanie ma pierwszeństwo przed ź
 });
 
 test("Siła dodana do Unieruchomienia trafia do nowego wpisu, więc nie znika z krótszym źródłem", async () => {
-  const { dodanieSily, silaUnieruchomienia } = await import("../module/rules/efekty-rodzaje.mjs");
+  const { dodanieSily } = await import("../module/rules/efekty-rodzaje.mjs");
   const nic = [{ stan: "unieruchomienie", poziom: 1, sila: 3, silaDodaj: true }];
   const d = dodanieSily(nic, 4);
   assert.deepEqual([d.przed, d.po], [4, 7]);
   assert.equal(d.stan, nic[0]);
-  // Bazyleum (Siła 4, 3 tury) minęło: zostaje wpis Nici z całą Siłą.
-  assert.equal(silaUnieruchomienia([{ system: { stany: [{ stan: "unieruchomienie", poziom: 1, sila: d.po }] } }]), 7);
   assert.equal(dodanieSily(nic, 0), null);
   assert.equal(dodanieSily([{ stan: "unieruchomienie", poziom: 1, sila: 3 }], 4), null);
 });
 
 test("Pętanie na już Unieruchomionym: rośnie Siła, poziom stanu zostaje", async () => {
   const { sumaStanow } = await import("../module/rules/efekty-czasowe.mjs");
-  const { silaUnieruchomienia, planZmianySily } = await import("../module/rules/efekty-rodzaje.mjs");
   const lancuch = { stany: [{ stan: "unieruchomienie", poziom: 1, sila: 6 }] };
   const petanie = { stany: [{ stan: "unieruchomienie", poziom: 1, sila: 8, bezPoziomu: true }] };
   const oba = sumaStanow([lancuch, petanie], STANY);
   assert.equal(Math.max(oba.suma.unieruchomienie ?? 0, oba.minimum.unieruchomienie ?? 0), 1);
-  assert.equal(silaUnieruchomienia([{ system: lancuch }, { system: petanie }]), 8);
   // Łańcuch zdjęty: Pętanie trzyma stan z całą Siłą.
   const sam = sumaStanow([petanie], STANY);
   assert.deepEqual([sam.suma.unieruchomienie, sam.minimum.unieruchomienie], [undefined, 1]);
   // Zwykłe dwa źródła dalej się sumują.
   assert.equal(sumaStanow([lancuch, lancuch], STANY).suma.unieruchomienie, 2);
-  // Wyzwolenie obniża Siłę i zostawia znacznik wpisu.
-  const plan = planZmianySily([{ id: "a", system: lancuch }, { id: "b", system: petanie }], -3);
-  assert.equal(plan.po, 5);
-  assert.equal(plan.zmiany.find(z => z.id === "b").stany[0].bezPoziomu, true);
 });
 
 test("trwanie do końca zaklęcia: liczy się tylko zaklęcie, z którego jest efekt", async () => {

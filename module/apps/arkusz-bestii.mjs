@@ -41,8 +41,9 @@ export class ArkuszBestii extends ArkuszPostaci {
       }
     }
     // Pozycja z podstawowych akcji (kompendium „akcje”); przypięta gwiazdką jest w ulubionych.
-    const brudneSztuczki = [...ctx.zdolnosciUlubione, ...ctx.zdolnosciPodstawowe].flatMap(k => k.lista)
-      .find(z => z.grupa === "podstawowe" && z.nazwa === BRUDNE_SZTUCZKI) ?? null;
+    const podstawowe = [...ctx.zdolnosciUlubione, ...ctx.zdolnosciPodstawowe].flatMap(k => k.lista).filter(z => z.grupa === "podstawowe");
+    const brudneSztuczki = podstawowe.find(z => z.nazwa === BRUDNE_SZTUCZKI) ?? null;
+    const wyzwolenie = podstawowe.find(z => z.wywolanie === "wyzwolenie") ?? null;
     const wszystkieCechy = ctx.cechy.flatMap(c => c.lista).map(i => ({
       ...i, zdolnosci: (pozycje.get(i.id) ?? []).map(z => ({ ...z, wlasnaNazwa: z.nazwa !== i.name }))
     }));
@@ -61,7 +62,7 @@ export class ArkuszBestii extends ArkuszPostaci {
       }),
       cechyBestii: wszystkieCechy.filter(i => i.system.rodzaj !== "akcja"),
       akcjeBestii: wszystkieCechy.filter(i => i.system.rodzaj === "akcja"),
-      brudneSztuczki,
+      brudneSztuczki, wyzwolenie,
       dzialania: L(DZIALANIA_BESTII[s.bestia.dzialaniaPoziom]),
       wzorAtaku: `${L(ATRYBUTY.sila.etykieta)} + ${L(ATRYBUTY.zrecznosc.etykieta)}`
     });

@@ -234,7 +234,7 @@
         {{> "systems/tales-of-eleora/templates/actor/czesci/bonusy.hbs" sciezka="system.zatrucie.bonusy" lista=s.zatrucie.bonusy}}
         {{> "systems/tales-of-eleora/templates/actor/czesci/atrybuty.hbs" sciezka="system.zatrucie.atrybuty" lista=s.zatrucie.atrybuty opcje=opcjeAtrybutow}}
       </details>
-      <div class="stat"><label>{{localize "EL.Ruch.nazwa"}}</label><span class="wyliczone">{{s.ruch.wartosc}} m</span></div>
+      <div class="stat"><label>{{localize "EL.Ruch.nazwa"}}</label><span class="wyliczone"{{#if (ne s.ruch.wartosc s.ruch.bezStanow)}} data-tooltip="{{localize 'EL.Ruch.stanyOpis' ile=s.ruch.bezStanow}}"{{/if}}>{{s.ruch.wartosc}} m</span></div>
       <details data-id="ruch"><summary>{{localize "EL.Szczegoly"}}</summary>
         <div class="stat"><label>{{localize "EL.Ruch.sposob"}}</label><select name="system.ruch.sposob">{{selectOptions opcjeRuchu selected=s.ruch.sposob}}</select></div>
         <div class="stat"><label>{{localize "EL.Ruch.bonusAtrybut"}}</label><select name="system.ruch.atrybut">{{selectOptions opcjeAtrybutowZBrakiem selected=s.ruch.atrybut}}</select></div>

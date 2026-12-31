@@ -1157,8 +1157,9 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 
 ## Liczenie: powalenia i unieruchomienia
 
-- **Kto nałożył stan**: stan nałożony przyciskiem na karcie ataku zapisuje we fladze `sprawcy`, kto ile poziomów nałożył
-  (uuid świata atakującego). Stan nałożony ręcznie z HUD-u żetonu, z efektu albo z okna stanu nie ma sprawcy. Inne
+- **Kto nałożył stan**: stan nałożony przyciskiem na karcie ataku zapisuje we fladze `zrodla`, kto ile poziomów nałożył
+  (uuid świata atakującego) i z jaką Siłą, a stan z efektu ma `sprawca` we wpisie efektu. Stan nałożony ręcznie z HUD-u
+  żetonu albo z okna stanu nie ma sprawcy. Inne
   możliwości: pytać przy nakładaniu ręcznym, kto nałożył. Zmiana: `#ustawOsobny` w `module/documents/actor.mjs`,
   `zadajZKarty` w `module/czat/karty.mjs`.
 - **Łowy** liczą różnych przeciwników, którzy dostali Powalenie w tej rundzie, od kogokolwiek, także Powalenie nałożone
@@ -1541,23 +1542,37 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 
 ## Liczenie: Siła Unieruchomienia
 
-- **Siła leży w stanie efektu** (pole `sila` przy Unieruchomieniu w efekcie na postaci). Gdy kilka efektów
-  unieruchamia postać, liczy się najwyższa Siła. Inna możliwość: suma Sił. Zmiana: `silaUnieruchomienia`
-  w `module/rules/efekty-rodzaje.mjs`.
+- **Każda trzymająca postać ma własną Siłę.** Gdy ta sama postać nałożyła kilka Unieruchomień, liczy się najwyższa Siła,
+  a stan nałożony z menu żetonu to osobne, nieznane źródło. Inna możliwość: suma Sił. Zmiana: `grupyStanu`
+  w `module/rules/wyzwolenie.mjs`.
 - **Źródło bez liczby zapisuje Siłę unieruchamiającego** (jego pulę Siły w chwili nałożenia), a „przebicia” zapisuje
   Przebicia ataku. „Według opisu” nie zapisuje nic i Siły pilnuje MG. Zmiana: `silaStanu`
   w `module/walka/efekty-czasowe.mjs`.
-- **Wyzwolenie z Unieruchomienia to test Zwinności**: przy znanej Sile okno testu ma ją jako Trudność, a pod wynikiem
-  jest „Nałóż”. Udany test zdejmuje Unieruchomienie w całości (wszystkie poziomy ze wszystkich źródeł), nieudany obniża
-  Siłę o liczbę sukcesów. Test Hartu (Wyzwolenie z Przerażenia i Szału) tego nie robi. Zmiana: `testStatystyki`
-  w `module/walka/testy.mjs`, `ramkiWyzwolenia` w `module/rules/efekty-rodzaje.mjs`.
-- **Siła 0 wyzwala postać**: gdy nieudane Wyzwolenia zbiją Siłę do 0, Unieruchomienie znika. Inna możliwość: Siła 0
-  znaczy, że następny test Wyzwolenia ma Trudność 0. Zmiana: `zmienSileUnieruchomienia`
-  w `module/documents/actor.mjs`.
-- **Spadek Siły obniża każde źródło ponad nową Siłę.** Wzrost (Pętanie, Poprawa Chwytu, Nić Zwątpienia) zapisuje
-  całą Siłę (dotychczasową i dodaną) w nowym efekcie, więc gdy starsze, krótsze źródło minie (Bazyleum), dodana Siła
-  zostaje do końca efektu, który ją dodał. Gdy żaden efekt celu nie zna Siły (stan z menu żetonu), nowy efekt wchodzi
-  z własną Siłą. Zmiana: `planZmianySily` i `dodanieSily` w `module/rules/efekty-rodzaje.mjs`.
+- **Okno wyboru przed Wyzwoleniem**: gdy trzyma kilka postaci albo postać ma naraz Przerażenie i Szał, gracz wybiera, spod
+  czego się wyrywa. Zamknięte okno nie zużywa Reakcji, a Shift wybiera najtrudniejsze bez pytania. Inna możliwość: zawsze
+  najtrudniejsze. Zmiana: `wyzwolenie` w `module/walka/wyzwolenie.mjs`.
+- **Trudność 0 wyzwala postać**: gdy nieudane Wyzwolenia zbiją Trudność do 0, stan znika. Inna możliwość: następny test ma
+  Trudność 0. Zmiana: `zmienTrudnosc` w `module/documents/actor.mjs`.
+- **Przerażenie i Szał mają jedną Trudność**, niezależnie od liczby źródeł, i udany test zdejmuje cały stan. Ponowne nałożenie
+  ustawia Trudność od nowa. Inna możliwość: osobna Trudność dla każdego źródła. Zmiana: `wspolnaTrudnosc`
+  w `module/rules/wyzwolenie.mjs`.
+- **Iluzja jest na karcie wpisem „Iluzja (Trudność 2)”** wśród efektów czasowych. Powstaje dopiero po nieudanym Wyzwoleniu
+  Percepcją, bo wcześniej system nie wie, że postać widzi Iluzję. Inna możliwość: nowy stan. Zmiana: `poTescieWyzwolenia`
+  w `module/walka/efekty-czasowe.mjs`.
+- **Podniesienie Unieruchomienia, Przerażenia albo Szału (Przeklinający Wrogów) nie zmienia Trudności** ani nie dodaje nowej
+  trzymającej postaci: poziom rośnie u tej, która trzyma najmocniej. Inna możliwość: rzucający trzyma osobno. Zmiana:
+  `podniesStany` w `module/walka/efekty-czasowe.mjs`.
+- **Percepcja przy Wyzwoleniu wystarcza, żeby uwolnić się od Iluzji**, tak jak mówi rozdział „Walka”. Rozdział „Postać” każe
+  potem zdać jeszcze Hart (pytanie 295 do autora). Zmiana: dopiski „W Foundry” w `content/arkana/projekcje-iluzji/`.
+- **Upojenie**: dodatkowa Akcja znika razem z Szałem. Zmiana: `trwaZeStanem` w pliku Emanacji.
+- **Zaciskające się więzy** działają tylko wtedy, gdy postać wyrywa się magowi z tą zdolnością, a **Ostatni Rozkaz** nie działa
+  przy Percepcji. Zmiana: `poWyzwoleniu` w `module/walka/zdarzenia-magii.mjs`.
+- **Trudność wpisana w oknie zastępuje zapisaną**: przycisk po porażce odejmuje sukcesy od liczby z okna, przed ulgami z atutów.
+  Zmiana: `przedRzutem` w `module/walka/wyzwolenie.mjs`.
+- **Pętanie, Poprawa Chwytu i Nić Zwątpienia** wzmacniają Unieruchomienie tej samej postaci, a gdy ona celu nie trzyma,
+  najsilniejsze. Nowy efekt zapisuje całą Siłę (dotychczasową i dodaną), więc gdy starsze, krótsze źródło minie (Bazyleum),
+  dodana Siła zostaje. Gdy Siła jest nieznana (stan z menu żetonu), nowy efekt wchodzi z własną. Zmiana: `dodanieSily`
+  w `module/rules/efekty-rodzaje.mjs` i `nalozZmiany` w `module/walka/efekty-czasowe.mjs`.
 - **Petarda Uklejcowa** zapisuje Siłę strefy przez pole `wybuch.razy` (6, 5, 4) i `silaRosnie: 1`. Zmiana: plik
   petardy.
 
@@ -1914,5 +1929,5 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   którą zdolność tylko wzmacnia. Zmiana: `content/okrzyki/trafna-obelga.md`.
 - **Przerażenie**: na początku tury obok źródła i po ruchu, który kończy się obok niego, czat przypomina o zasadzie. System
   żetonu nie cofa. Na mapie z heksami przypomnienia po ruchu nie ma. Zmiana: `module/walka/polozenie-tury.mjs` i `polozenie-ruchu.mjs`.
-- **Wyzwolenie Hartem** ma w oknie od razu Trudność stanu: 2 przy Przerażeniu, 3 przy Szale, a przy obu 3. Gracz może ją
-  zmienić. Zmiana: `trudnoscWyzwolenia` w `module/rules/koniec-stanu.mjs`.
+- **Wyzwolenie Hartem** ma w oknie od razu Trudność stanu: 2 przy Przerażeniu, 3 przy Szale albo tę, którą podaje zaklęcie.
+  Gracz może ją zmienić. Zmiana: `wyzwolenie` przy stanach w `module/config.mjs`, `sila` w pliku zaklęcia.

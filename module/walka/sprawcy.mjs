@@ -9,22 +9,24 @@ import { wykonaj } from "../czat/socket.mjs";
 import { zdarzeniePowalonego, limitUsciskuRaka } from "../rules/sprawcy.mjs";
 import { zdarzenieUzycia } from "../rules/pamiec.mjs";
 import { uuidSwiata } from "../rules/towarzysze.mjs";
+import { NIEZNANY_SPRAWCA } from "../rules/wyzwolenie.mjs";
 import { wrogieZetony, wrogieNaScenie, zetonWWalce } from "./polozenie.mjs";
 
 const F = (k, d) => game.i18n.format(k, d);
 
 /**
  * Od kogo postać ma ten stan: uuid świata bez powtórzeń. Efekt czasowy („Nałóż”) zna przedmiot, z którego jest (`klucz`),
- * więc także jego właściciela; stan z karty ataku ma zapisanych sprawców. Stan nałożony ręcznie nie zna źródła: pusto.
+ * więc także jego właściciela, a nowszy zapisuje sprawcę w samym stanie; stan z karty ataku ma zapisanych sprawców. Stan nałożony ręcznie nie zna źródła: pusto.
  * @param {Actor} aktor
  * @param {string} id  klucz config.STANY
  * @returns {string[]}
  */
 export function zrodlaStanu(aktor, id) {
-  const zEfektow = (aktor?.items ?? []).filter(i => i.type === "efekt" && i.system.aktywna !== false && (i.system.stany ?? []).some(s => s.stan === id && s.poziom > 0))
-    .map(i => fromUuidSync(i.system.klucz || "", { strict: false })?.parent ?? fromUuidSync(i.system.uzywajacy || "", { strict: false }))
+  const efekty = (aktor?.items ?? []).filter(i => i.type === "efekt" && i.system.aktywna !== false && (i.system.stany ?? []).some(s => s.stan === id && s.poziom > 0));
+  const zapisany = i => i.system.stany.find(s => s.stan === id && s.poziom > 0 && s.sprawca && s.sprawca !== NIEZNANY_SPRAWCA)?.sprawca;
+  const zEfektow = efekty.filter(i => !zapisany(i)).map(i => fromUuidSync(i.system.klucz || "", { strict: false })?.parent ?? fromUuidSync(i.system.uzywajacy || "", { strict: false }))
     .filter(a => a?.documentName === "Actor").map(uuidSwiata);
-  return [...new Set([...zEfektow, ...Object.keys(aktor?.sprawcyStanu?.(id) ?? {})])];
+  return [...new Set([...efekty.map(zapisany).filter(Boolean), ...zEfektow, ...Object.keys(aktor?.sprawcyStanu?.(id) ?? {})])];
 }
 
 /** Ikona stanu Powalenie na postaci (ręcznie, z karty albo z efektu czasowego): zapis u jej przeciwników z Łowami. */

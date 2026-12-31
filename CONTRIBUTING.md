@@ -659,12 +659,12 @@ nałożenie i przywraca zdjęte stany. Efekt może mieć samo `zdejmij`.
 (każdy stan z poziomami, który cel ma, poza Inspiracją, Szałem, Flankowaniem i Osaczeniem; Przeklinający Wrogów), `poziom` (bez tego pola: 1) i `rosnie` (+1 za każde
 Wzmocnienie). Stanu, którego cel nie ma, `podnies` nie dodaje. Efekt może mieć samo `podnies`.
 
-Siła Unieruchomienia (tylko w stanie `unieruchomienie`): `sila` to liczba zapisana w stanie (Bazyleum: 4), `silaRosnie`
+Siła Unieruchomienia (w stanie `unieruchomienie`): `sila` to liczba zapisana w stanie (Bazyleum: 4), `silaRosnie`
 dodaje tyle za każde Wzmocnienie, a `silaDodaj: true` sprawia, że u celu, który już jest Unieruchomiony, Siła rośnie
 o tę liczbę, a nowy efekt zapisuje całą Siłę (Pętanie, Poprawa Chwytu). Bez `sila` stan dostaje Siłę tego, kto nakłada; nie łącz
-`sila` z polem `silaUnieruchomienia`. Gdy postać ma Siłę Unieruchomienia, test Zwinności ma tę Trudność, a karta testu
-pokazuje przyciski „Wyzwolenie” (sukces: zdejmuje stan) i „Nieudane wyzwolenie” (Siła maleje o liczbę sukcesów, przy 0
-stan znika).
+`sila` z polem `silaUnieruchomienia`. Przy stanach `przerazenie` i `szal` `sila` i `silaRosnie` to Trudność Wyzwolenia Hartem;
+bez nich jest zwykła (Przerażenie 2, Szał 3). Okno testu Wyzwolenia ma zapisaną Trudność, a karta testu przycisk: po
+sukcesie zdejmuje stan, po porażce obniża Trudność o liczbę sukcesów (przy 0 stan znika).
 
 Efekt `odpornoscNaStan` (w atucie i w `czasowy`) sprawia, że postać nie dostaje tego stanu z „Nałóż”, ataków i końca
 tury, a czat to pisze (`negatywne`: wszystkie stany poza Inspiracją). Ręczne kliknięcie ikony na karcie i w HUD działa

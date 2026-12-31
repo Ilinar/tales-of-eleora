@@ -67,6 +67,17 @@ export function zaslonaPrzeciwWObronie(zaslona = {}, atakujacy = null) {
 
 const suma = lista => (lista ?? []).reduce((s, x) => s + n(typeof x === "object" ? x.wartosc : x), 0);
 
+/**
+ * Ruch w metrach po stanach: Zmrożenie odejmuje 1 m za każde nałożenie (nie poniżej 0), Powalenie zostawia najwyżej 1 m.
+ * @param {number} ruch
+ * @param {{zmrozenie?: number, powalenie?: number}} [stany]  stan → poziom
+ */
+export function ruchZeStanami(ruch, stany = {}) {
+  const zmrozenie = n(stany?.zmrozenie);
+  const poZmrozeniu = zmrozenie > 0 ? Math.max(Math.min(0, ruch), ruch - zmrozenie) : ruch;
+  return n(stany?.powalenie) > 0 ? Math.min(1, poZmrozeniu) : poZmrozeniu;
+}
+
 /** Bazy Zdrowia z listy „Sposób naliczania Zdrowia”. */
 export function bazaZdrowia(sposob, pule) {
   switch (sposob) {
@@ -82,7 +93,8 @@ export function bazaZdrowia(sposob, pule) {
  * @param {object} [p] przedmioty: pancerze (założone), tarcze (używane), ciezar (suma ciężaru przedmiotów
  *                     liczonych do obciążenia), splendor (suma z ubioru i ozdób), atuty (efekty aktywnych
  *                     atutów z rules/atuty.efektyAtutow), rozwoj (wynik rules/rozwoj.kosztPostaci), lzy (liczba Łez Svara,
- *                     rules/heroizm.liczbaLez), instrument (premia Instrumentu Barda, rules/bard.premiaInstrumentu)
+ *                     rules/heroizm.liczbaLez), instrument (premia Instrumentu Barda, rules/bard.premiaInstrumentu),
+ *                     stany (stan → poziom: Zmrożenie i Powalenie zmniejszają Ruch)
  * @returns {object}   ten sam `s` z dopisanymi wartościami
  */
 export function policzPochodne(s, p = {}) {
@@ -161,7 +173,8 @@ export function policzPochodne(s, p = {}) {
 
   // Prędkość: 3 m albo atrybut, + atrybut bonusowy + bonusy.
   const bazaRuchu = s.ruch.sposob in pule ? pule[s.ruch.sposob] : 3;
-  s.ruch.wartosc = bazaRuchu + (pule[s.ruch.atrybut] ?? 0) + suma(s.ruch.bonusy) + za("ruch");
+  s.ruch.bezStanow = bazaRuchu + (pule[s.ruch.atrybut] ?? 0) + suma(s.ruch.bonusy) + za("ruch");
+  s.ruch.wartosc = ruchZeStanami(s.ruch.bezStanow, p.stany);
 
   // Ciężar: własny + przedmioty (bez schowka).
   // Atuty mogą zmniejszyć ciężar wyposażenia (statystyka „ciezar”, wartość ujemna), ale nie poniżej 0.

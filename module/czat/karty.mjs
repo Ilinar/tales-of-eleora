@@ -6,7 +6,7 @@
 import { SYSTEM_ID, CZESCI_CIALA } from "../config.mjs";
 import { ocenTest, odmianaSukcesow, zmienLiczbeKosci } from "../rules/wynik.mjs";
 import { efektOkrzyku } from "../rules/magia.mjs";
-import { rozstrzygnijAtak, rozstrzygnijSpor } from "../rules/starcie.mjs";
+import { rozstrzygnijAtak, rozstrzygnijSpor, premiaZaskoczenia } from "../rules/starcie.mjs";
 import { policzObrazenia, stanyZBroni, stanyZAtutow, polaczStany, penetracjaZPrzebic, skladnikiObrazen } from "../rules/obrazenia.mjs";
 import { cechyBroni } from "../rules/bron.mjs";
 import { preparatyCelu, obrazeniaKontry, atakiOkazyjne, skutkiTrafien, obrazeniaKietlicza, stanyPrzyPudle, zatrucieZaFizyczne, kopiaPeka } from "../rules/skrypty.mjs";
@@ -28,6 +28,7 @@ import { zmienWynikAkcji } from "../rules/dziennik-okna.mjs";
 import { opcjaPostaci, kupPoziom, cofnijZakup, potwierdzZakup, poprawCeneZakupu, zakupPonizej } from "../postac/wykup.mjs";
 import { wynikiWobecCelu } from "../rules/celowanie.mjs";
 import { opisKoncaStanu, silaPostaci } from "./koniec-stanu.mjs";
+import { koniecStanu } from "../rules/koniec-stanu.mjs";
 
 const SZABLON = `systems/${SYSTEM_ID}/templates/czat/karta.hbs`;
 
@@ -131,9 +132,9 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
     bazowe: zerujBron ? 0 : b.obrazenia + (e.premiaBroni ?? 0),
     przebicie: przebicieObrazen,
     // Premia dla jednego celu karty (Zamach z Rosnącą Siłą: drugi cel).
-    premia: (e.premiaObrazen ?? 0) + pierwszy + (e.premiaCelow?.[nrCelu] ?? 0) + (o.zaskoczony ? 1 : 0)
+    premia: (e.premiaObrazen ?? 0) + pierwszy + (e.premiaCelow?.[nrCelu] ?? 0) + premiaZaskoczenia(o)
   });
-  const skladniki = skladnikiObrazen({ bron: b.obrazenia, zerujBron, przebicie: przebicieObrazen, efekty: e, pierwszy, drugiCel: e.premiaCelow?.[nrCelu], zaskoczony: o.zaskoczony });
+  const skladniki = skladnikiObrazen({ bron: b.obrazenia, zerujBron, przebicie: przebicieObrazen, efekty: e, pierwszy, drugiCel: e.premiaCelow?.[nrCelu], zaskoczony: premiaZaskoczenia(o) > 0 });
   const obrazenia = [glowne];
   if (!zerujBron && b.drugiTyp && b.drugieObrazenia > 0) obrazenia.push(policzObrazenia({ ...wspolne, nadwyzka: 0, typ: b.drugiTyp, bazowe: b.drugieObrazenia }));
   // Wyrwanie: osobne obrażenia Fizyczne (1 za każdy zużyty poziom Celowania); Pancerz zmniejsza je osobno, bez
@@ -414,8 +415,9 @@ function kontekst(karta) {
         const wynik = wynikCelu(karta, cel, ocena);
         // Cel 2+ ataku jednym testem: kości z Celowania pierwszego celu się nie liczą (odpowiedzi graczy, gracze 3).
         const bezKosci = i > 0 && !(cel.linia && karta.atak.efekty?.linia) ? karta.wyniki.length - wynikiWobecCelu(karta.wyniki, karta.atak.kosciCelowania, i).length : 0;
-        // Zaskoczony: po obronie stan z chwili obrony (od niego zależy +1 obrażenie), wcześniej z chwili ataku.
+        // Zaskoczony: po obronie stan z chwili obrony, wcześniej z chwili ataku. +1 obrażenie tylko bez wolnej Reakcji.
         const zaskoczony = !cel.linia && !!(cel.obrona ?? cel).zaskoczony;
+        const zaZaskoczenie = cel.linia ? 0 : premiaZaskoczenia(cel.obrona);
         return {
           ...cel, i, wynik, zaskoczony,
           bezKosciCelowania: bezKosci ? game.i18n.format("EL.Karta.bezKosciCelowania", { ile: bezKosci, sukcesy: ocenKarte(karta, i).sukcesy }) : "",
@@ -424,11 +426,11 @@ function kontekst(karta) {
           obrazeniaOpis: wynik?.obrazenia?.map((o, nr) => ({
             ...o,
             // Pierwsza pozycja trafienia to główne obrażenia: tylko do nich dochodzi +1 za Zaskoczenie (wynikCelu).
-            zZaskoczenia: zaskoczony && wynik.trafienie && nr === 0,
+            zZaskoczenia: zaZaskoczenie > 0 && wynik.trafienie && nr === 0,
             nazwa: game.i18n.localize(`EL.Obrazenia.${o.typDocelowy}`),
             // Osobna pozycja z atutu (Wyrwanie): podpis przed liczbą.
             zrodloNazwa: o.zrodlo ? game.i18n.localize(`EL.Karta.zrodloObrazen.${o.zrodlo}`) : "",
-            bazoweOpis: o.surowe - (o.zNadwyzki ?? 0) - (o.dodatekAtutu ?? 0) - (zaskoczony && wynik.trafienie && nr === 0 ? 1 : 0),
+            bazoweOpis: o.surowe - (o.zNadwyzki ?? 0) - (o.dodatekAtutu ?? 0) - (wynik.trafienie && nr === 0 ? zaZaskoczenie : 0),
             redukcjaNazwa: o.typ === "fizyczne" ? "EL.Pancerz.nazwa" : "EL.Odpornosc"
           })),
           skladnikiOpis: opisSkladnikow(wynik),
@@ -746,13 +748,16 @@ export async function zadajZKarty({ wiadomosc, cel, stan = null, samo = false },
   if (!zajety) return;
   const { karta, c } = zajety;
   const wynik = wynikCelu(karta, c);
-  const poziom = wynik.stany?.find(s => s.id === stan)?.poziom ?? 1;
+  const wpisStanu = wynik.stany?.find(s => s.id === stan);
+  const poziom = wpisStanu?.poziom ?? 1;
   const przytomny = !aktor.maStan("nieprzytomnosc");
   // Sprawca stanu (rules/sprawcy.mjs): kto Unieruchomił (Wystawienie, Alfa, Uścisk Raka).
   const atakujacy = karta.aktor ? fromUuidSync(karta.aktor, { strict: false }) : null;
   const { zmiany, wynik: nowyPoziom } = await aktor.zapiszZmiany(async () => {
     // Stan z broni: tyle poziomów, ile wynika z broni i atutów (np. 3 Krwawienia).
-    if (stan) return aktor.zmienStan(stan, poziom, { autor: atakujacy ? uuidSwiata(atakujacy) : "" });
+    // Unieruchomienie zapisuje też swoją Siłę: Trudność Wyzwolenia spod tej postaci (rules/wyzwolenie.mjs).
+    if (stan) return aktor.zmienStan(stan, poziom, { autor: atakujacy ? uuidSwiata(atakujacy) : "",
+      sila: koniecStanu(stan, { ...wpisStanu, silaAtakujacego: silaPostaci(karta.aktor) }).sila?.wartosc ?? 0 });
     await aktor.zadajObrazenia(wynik.obrazenia, { zrodlo: karta.atak.bron.nazwa, miejsce: karta.atak.miejsce });
   });
   // Czwarte Krwawienie się nie nakłada: przycisk zostaje do użycia.

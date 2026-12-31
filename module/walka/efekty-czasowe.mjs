@@ -33,6 +33,8 @@ import { normalizuj } from "../rules/arkana.mjs";
 import { EMOCJE, MAGIA, LECZENIA, ZDEJMOWANIE, SKRYPTY_ATUTOW } from "../config.mjs";
 import { inicjatywaPoObnizeniu } from "../rules/inicjatywa.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
+import { uuidSwiata } from "../rules/towarzysze.mjs";
+import { nazwaIluzji, NIEZNANY_SPRAWCA } from "../rules/wyzwolenie.mjs";
 import { nalozeniaZPol, efektObszaru } from "../rules/obszary.mjs";
 import { polaPostaciZKarty, obszaryKarty, postacieWObszarze, polozonoObszar, flagaRegionu } from "./obszary.mjs";
 import { OBSZARY_ZAKLEC } from "../rules/obszary-skutki.mjs";
@@ -223,6 +225,8 @@ function opisStanu({ stan, poziom, tury, sila = 0 }) {
   const nazwa = L(`EL.Stan.${stan}.nazwa`);
   // Unieruchomienie z zapisaną Siłą (Trudność Wyzwolenia): „Unieruchomienie (Siła 4)”.
   if (stan === "unieruchomienie" && Number(sila) > 0) return F("EL.Efekt.stanZSila", { stan: poziom > 1 ? `${nazwa} ${poziom}` : nazwa, ile: sila });
+  // Przerażenie i Szał z inną Trudnością niż zwykła (zaklęcie, nieudane Wyzwolenie): „Przerażenie (Trudność 1)”.
+  if (["przerazenie", "szal"].includes(stan) && Number(sila) > 0) return F("EL.Efekt.stanZTrudnoscia", { stan: nazwa, ile: sila });
   if (stan !== "krwawienie") return poziom > 1 ? `${nazwa} (${poziom})` : nazwa;
   const k = daneKrwawienia({ poziom, tury });
   return `${nazwa} (${k.poziom}), ${opisTur(k.tury)}`;
@@ -251,7 +255,8 @@ function opisObrazen(lista = []) {
 
 /** Co nakłada przedmiot, słowami: obrażenia, efekty i stany ze wspólnym czasem, potem Krwawienia. */
 function opisNakladania(d, krwawienia = d.stany.filter(krwawi)) {
-  const obrazenia = [opisObrazen(d.obrazenia), opisZdejmowania(d.zdejmij), opisPodnoszenia(d.podnies), opisZmianySily(d.zmianaSily)].filter(Boolean).join("; ");
+  if (d.wyzwolenie && d.poPorazce) return opisZmianyTrudnosci(d);
+  const obrazenia = [opisObrazen(d.obrazenia), opisZdejmowania(d.zdejmij), opisPodnoszenia(d.podnies)].filter(Boolean).join("; ");
   const wspolne = [opisEfektow(d.efekty), opisStanow(stanyZEfektem(d))].filter(Boolean);
   // Przed kliknięciem „Nałóż” nie wiadomo, czyja tura odliczy `turaBiezaca`: opis mówi „na koniec bieżącej tury”.
   let czas = d.koniec === "turaBiezaca" && !d.liczy && d.tury > 0 ? `${opisTur(d.tury)} (${L("EL.Efekt.koniecOpcja.turaBiezaca")})`
@@ -273,11 +278,11 @@ function opisPodnoszenia(lista = []) {
   return czesci.length ? F("EL.Podnies.opis", { stany: czesci.join(", ") }) : "";
 }
 
-/** Zmiana Siły Unieruchomienia słowami (Wyzwolenie po nieudanym teście: „Siła Unieruchomienia −2”). */
-function opisZmianySily(zmiana) {
-  const ile = Number(zmiana);
-  if (!Number.isFinite(ile) || !ile) return "";
-  return F("EL.Sila.opis", { ile: `${ile < 0 ? "−" : "+"}${Math.abs(ile)}` });
+/** Nieudane Wyzwolenie słowami: „Trudność niższa o 2”, a gdy liczy się Trudność z okna: „następna próba ma Trudność 2”. */
+function opisZmianyTrudnosci(d) {
+  const ile = Math.abs(Number(d.zmianaSily) || 0), trudnosc = Number(d.wyzwolenie?.trudnosc) || 0;
+  if (!trudnosc) return F("EL.Wyzwolenie.opis", { ile });
+  return trudnosc > ile ? F("EL.Wyzwolenie.opisZOkna", { trudnosc: trudnosc - ile }) : L("EL.Wyzwolenie.opisWolny");
 }
 
 /** Zdejmowane stany słowami: „zdejmuje: Krwawienie, Zmrożenie −2, 1 wybraną Przypadłość, efekty mikstur”. */
@@ -326,9 +331,15 @@ const daneZWiadomosci = message =>
 
 /** Czy po przeliczeniu nie zostało nic do nałożenia (efekty, stany, obrażenia i leczenie). */
 const pustyEfekt = d => {
+  // Nieudane Wyzwolenie bez sukcesów nic nie obniża, chyba że trzeba zapamiętać Trudność podaną w oknie. Nieznanej
+  // Trudności nie ma od czego odjąć. Udane zawsze ma co zdjąć.
+  if (d.wyzwolenie) {
+    if (!d.poPorazce || d.wyzwolenie.trudnosc > 0) return false;
+    return !(Number(d.zmianaSily) || 0) || (d.wyzwolenie.stan === "iluzja" && !d.wyzwolenie.wpis);
+  }
   const o = obrazeniaNakladane(d.obrazenia);
   return !d.efekty?.length && !d.stany?.length && !o.obrazenia.length && !o.leczenie && !o.leczenia.length && !d.zdejmij?.length && !bezEfektow(d)
-    && !(d.podnies ?? []).some(x => x.poziom > 0) && !(Number(d.zmianaSily) || 0);
+    && !(d.podnies ?? []).some(x => x.poziom > 0);
 };
 /** Efekt, który działa bez liczb: znacznik (Łaska, Szepty) albo jednorazowy znacznik testu lub obrony. */
 // Skrypty efektu (`czasowy.skrypty`, Litanie) też zostawiają wpis na postaci: działają, dopóki trwa efekt.
@@ -342,10 +353,12 @@ const bezEfektow = d => !!(d.znacznik || d.jednorazowy === "test" || d.jednorazo
  * @returns {{dane: object, razy: number|null, reczny: boolean, znany: boolean, klucz: string, pusty: boolean}}
  */
 function przeliczDlaCelu(message, d, nr, cel, reczne = null) {
-  // Wyzwolenie po porażce (walka/testy.mjs): Siła Unieruchomienia spada o sukcesy nieudanego testu.
+  // Wyzwolenie po porażce (walka/wyzwolenie.mjs): Trudność spada o sukcesy nieudanego testu. Karta sprzed pola
+  // `wyzwolenie` dotyczy Unieruchomienia: liczy się ten, kto trzyma najmocniej (sprawca null).
   if (d.zmianaSily === "sukcesy") {
     const karta = message?.getFlag(SYSTEM_ID, "karta");
-    d = { ...d, zmianaSily: -(karta ? ocenKarte(karta).sukcesy ?? 0 : 0) };
+    d = { ...d, wyzwolenie: d.wyzwolenie ?? { stan: "unieruchomienie", sprawca: null, wpis: "", trudnosc: 0 },
+      zmianaSily: -(karta ? ocenKarte(karta).sukcesy ?? 0 : 0) };
   }
   // Unieruchomienie o Sile równej Przebiciom: opis końca stanu podaje Przebicia ataku na ten cel.
   const silaZPrzebic = stanyZEfektem(d).some(s => s.silaUnieruchomienia === "przebicia");
@@ -560,10 +573,10 @@ async function nalozNaAktora(message, { cel, nr, samo = false }, { dane, klucz: 
   const d = tatuaze.length && cel === d0.aktor && d0.zatrucieTatuazu > 0
     ? { ...d0, obrazenia: obrazeniaPoTatuazu(d0.obrazenia, d0.zatrucieTatuazu) } : d0;
   // Zapis zmian celu (efekt, stany, Krwawienia, obrażenia i leczenie) do cofnięcia prawym klikiem (czat/cofanie.mjs).
-  const { zmiany, wynik: nalozony } = await aktor.zapiszZmiany(() => nalozZmiany(message, aktor, d, { samo, ponownie }), { zdjecie: !!(d.zdejmij?.length || d.zmianaSily) });
+  const { zmiany, wynik: nalozony } = await aktor.zapiszZmiany(() => nalozZmiany(message, aktor, d, { samo, ponownie }), { zdjecie: !!(d.zdejmij?.length || d.wyzwolenie) });
   if (!nalozony) return false;
   await zapiszZastosowanie(message, { klucz: `efekt:${kluczWiadomosci}`, rodzaj: "efekt", kto: nadawca, aktor, zmiany,
-    dane: { cel, nr, klucz: kluczWiadomosci }, opis: F("EL.Karta.stanNalozony", { stan: d.nazwa }) });
+    dane: { cel, nr, klucz: kluczWiadomosci }, opis: d.napis ?? F("EL.Karta.stanNalozony", { stan: d.nazwa }) });
   await wykonaj("nalozono", { wiadomosc: message.id, klucz: kluczWiadomosci }, message.isOwner);
   // Nieustająca Radość (Mnich 10): Emanacja wpłynęła na sojusznika, więc rzucający odzyskuje 2 punkty Mocy.
   if (!ponownie) await nieustajacaRadosc(d, aktor);
@@ -625,6 +638,7 @@ async function nieustajacaRadosc(d, cel) {
 
 /** Zmiany na celu przy nałożeniu efektu. Zwraca, czy coś nałożono (Krwawienie ponad limit się nie liczy). */
 async function nalozZmiany(message, aktor, d, { samo, ponownie }) {
+  if (d.wyzwolenie) return poTescieWyzwolenia(message, aktor, d, samo && message.whisper.length ? [...message.whisper] : null);
   // Poziomy stanów celu sprzed nałożenia: obrażenia zależne od stanu celu (rules/efekty-czasowe.mjs → obrazeniaDlaCelu).
   const poziomyPrzed = { ...aktor.stany };
   // Ten sam efekt drugi raz (z innej wiadomości): liczy się od nowa, a stany z poziomami, które znikają same
@@ -642,18 +656,21 @@ async function nalozZmiany(message, aktor, d, { samo, ponownie }) {
   if (!ponownie) for (const id of odporne) await aktor.odpornyNa(id);
   // Siła Unieruchomienia (Trudność Wyzwolenia) zapisana w stanie efektu (actor.silaUnieruchomienia).
   const sila = s => silaStanu(s, d);
-  // silaDodaj: cel już Unieruchomiony, więc Siła rośnie (Pętanie, Poprawa Chwytu, Nić Zwątpienia). Nowy wpis dostaje całą
-  // Siłę (dotychczasową i dodaną), bo Siła to najwyższa liczba ze źródeł: gdy starsze źródło minie, dodana Siła zostaje
-  // z tym efektem. Wpis ma `bezPoziomu`: poziom stanu się nie podnosi (actor.stany). Gdy żaden efekt celu nie zna Siły,
-  // stan wchodzi zwykle, z własną Siłą.
-  const silaPrzed = ponownie ? 0 : aktor.silaUnieruchomienia;
-  const dodanaSila = dodanieSily(stanyZEfektem(d).filter(s => !odporne.has(s.stan)), silaPrzed, sila);
+  // silaDodaj: cel już Unieruchomiony, więc Siła rośnie (Pętanie, Poprawa Chwytu, Nić Zwątpienia). Wzmacnia Unieruchomienie
+  // tej samej postaci, a gdy ona celu nie trzyma, najsilniejsze; nowy wpis należy wtedy do tego, kto trzyma, więc jedno
+  // Wyzwolenie zdejmuje oba. Wpis dostaje całą Siłę (dotychczasową i dodaną), bo Siła jednej postaci to najwyższa liczba
+  // z jej źródeł: gdy starsze źródło minie, dodana Siła zostaje z tym efektem. `bezPoziomu`: poziom stanu się nie podnosi
+  // (actor.stany). Gdy Siła jest nieznana, stan wchodzi zwykle, z własną Siłą.
+  const nakladajacy = d.aktor ? fromUuidSync(d.aktor, { strict: false }) : null;
+  const sprawca = nakladajacy ? uuidSwiata(nakladajacy) : "";
+  const trzymaja = ponownie ? [] : aktor.grupyStanu("unieruchomienie");
+  const trzyma = trzymaja.find(g => g.sprawca === sprawca) ?? trzymaja[0];
+  const dodanaSila = dodanieSily(stanyZEfektem(d).filter(s => !odporne.has(s.stan)), trzyma?.sila ?? 0, sila);
   const doDodania = dodanaSila?.stan ?? null;
   const stany = stanyPoNalozeniu(stanyZEfektem(d).filter(s => !odporne.has(s.stan))
-    .map(s => ({ stan: s.stan, poziom: s.poziom, ...(s === doDodania ? { sila: dodanaSila.po, bezPoziomu: true } : sila(s) > 0 ? { sila: sila(s) } : {}) })),
+    .map(s => ({ stan: s.stan, poziom: s.poziom, sprawca: s === doDodania ? trzyma.sprawca || NIEZNANY_SPRAWCA : sprawca, ...(s === doDodania ? { sila: dodanaSila.po, bezPoziomu: true } : sila(s) > 0 ? { sila: sila(s) } : {}) })),
     ponownie || (takiSam && !takiSam.sumuje) ? [] : stareEfekty.map(i => i.system), STANY);
-  // Zmiana Siły bez nowego stanu (Wyzwolenie po porażce): null, gdy żaden efekt celu nie zna Siły.
-  const zmianaSily = !ponownie && Number(d.zmianaSily) ? await aktor.zmienSileUnieruchomienia(Number(d.zmianaSily)) : null;
+
   // Podniesienie poziomów stanów celu (Przeklinający Wrogów): jak każdy otrzymany stan, więc odporność też działa.
   const podniesione = ponownie ? [] : await podniesStany(aktor, d);
   // Znacznik (Łaska, Szepty, źródło kart na początku tury) i jednorazowy znacznik: wpis efektu bez stanów i efektów.
@@ -696,18 +713,13 @@ async function nalozZmiany(message, aktor, d, { samo, ponownie }) {
   }
   const e = foundry.utils.escapeHTML;
   const ukryte = samo && message.whisper.length ? [...message.whisper] : null;
-  if (dodanaSila || zmianaSily) {
-    const w = dodanaSila ?? zmianaSily;
-    await naCzat(F(w.po > 0 ? "EL.Sila.czat" : "EL.Sila.wyzwolony", { nazwa: e(aktor.name), efekt: e(d.nazwa), przed: w.przed, po: w.po }), { aktor, whisper: ukryte });
-  } else if (!ponownie && Number(d.zmianaSily)) {
-    await naCzat(F("EL.Sila.nieznana", { nazwa: e(aktor.name), efekt: e(d.nazwa), ile: Math.abs(Number(d.zmianaSily)) }), { aktor, whisper: ukryte });
-  }
+  if (dodanaSila) await naCzat(F("EL.Sila.czat", { nazwa: e(aktor.name), efekt: e(d.nazwa), przed: dodanaSila.przed, po: dodanaSila.po }), { aktor, whisper: ukryte });
   if (podniesione.length) await naCzat(F("EL.Podnies.czat", { nazwa: e(aktor.name), efekt: e(d.nazwa), stany: e(podniesione.join(", ")) }), { aktor, whisper: ukryte });
-  const cosZmienione = dodanaSila || Number(d.zmianaSily) || podniesione.length || odporne.size;
+  const cosZmienione = dodanaSila || podniesione.length || odporne.size;
   if (!maWpis && !krwawienia.length && !zadane && !zdjete.length && !ponownie && !cosZmienione) return false;
   if (maWpis || krwawienia.length) {
     // Obrażenia mają własny komunikat (aktor.zadajObrazenia, Magiczne Leczenie).
-    await naCzat(F("EL.Efekt.czat", { nazwa: e(aktor.name), efekt: e(d.nazwa), opis: e(opisNakladania({ ...d, obrazenia: [], podnies: [], zmianaSily: 0,
+    await naCzat(F("EL.Efekt.czat", { nazwa: e(aktor.name), efekt: e(d.nazwa), opis: e(opisNakladania({ ...d, obrazenia: [], podnies: [],
       // Bez stanów, na które cel jest odporny, i bez Siły dodanej do istniejącego Unieruchomienia (mają własny komunikat).
       stany: d.stany.filter(s => !odporne.has(s.stan) && !(dodanaSila && s === doDodania)) }, krwawienia)) }),
       // Samoczynnie po rzucie ukrytym: komunikat widzą tylko ci, którzy widzą rzut.
@@ -722,10 +734,54 @@ async function nalozZmiany(message, aktor, d, { samo, ponownie }) {
 }
 
 /**
+ * Przycisk pod testem Wyzwolenia (rules/wyzwolenie.mjs → ramkiWyzwolenia): po udanym znika to, spod czego postać się
+ * wyrywała, po nieudanym spada Trudność następnej próby. Trudność 0: postać się wyzwala.
+ * @param {string[]|null} whisper  dla kogo komunikat (null: dla wszystkich)
+ * @returns {Promise<boolean>}  false: nic się nie zmieniło, przycisk zostaje
+ */
+async function poTescieWyzwolenia(message, aktor, d, whisper = null) {
+  const { stan, wpis, trudnosc } = d.wyzwolenie, iluzja = stan === "iluzja";
+  const sprawca = d.wyzwolenie.sprawca ?? aktor.grupyStanu(stan)[0]?.sprawca ?? "";
+  const ile = d.poPorazce ? Math.abs(Number(d.zmianaSily) || 0) : 0;
+  const item = iluzja ? wpisIluzji(message, aktor, wpis) : null;
+  let wynik;
+  if (!d.poPorazce) {
+    wynik = iluzja ? !!await item?.delete() : await aktor.wyzwolSpod(stan, sprawca);
+  } else if (iluzja) {
+    const przed = Number(trudnosc) || Number(item?.getFlag(SYSTEM_ID, "trudnoscIluzji")) || 0;
+    const po = Math.max(0, przed - ile);
+    wynik = przed ? { przed, po } : null;
+    if (przed && item) await (po > 0 ? item.update({ name: nazwaIluzji(item.name, po), [`flags.${SYSTEM_ID}.trudnoscIluzji`]: po }) : item.delete());
+    else if (po > 0) await aktor.createEmbeddedDocuments("Item", [{ name: nazwaIluzji(L("EL.Wyzwolenie.iluzja"), po), type: "efekt", img: IKONA_ILUZJI,
+      system: { efekty: [], stany: [], tury: 0, koniec: "turaCelu", zrodlo: L("EL.Hart.wyzwolenie"), aktywna: true },
+      // Karta, która zapisała wpis: znajdzie go, gdy jej wynik zmieni się na udany (Kość Heroizmu).
+      flags: { [SYSTEM_ID]: { trudnoscIluzji: po, iluzjaZKarty: message.id } } }]);
+  } else wynik = await aktor.zmienTrudnosc(stan, sprawca, { ile, trudnosc });
+  const dane = { nazwa: esc(aktor.name), stan: esc(iluzja ? L("EL.Wyzwolenie.iluzja") : L(`EL.Stan.${stan}.nazwa`)), od: esc(opisSprawcy(stan, sprawca)) };
+  const klucz = !wynik ? "brak" : !d.poPorazce || wynik.po <= 0 ? "wolny" : "nizsza";
+  await naCzat(F(`EL.Wyzwolenie.${klucz}`, { ...dane, przed: wynik?.przed ?? 0, po: wynik?.po ?? 0 }), { aktor, whisper });
+  return !!wynik;
+}
+
+/** Wpis „Iluzja” na postaci: ten, od którego był test, albo zapisany po pierwszej próbie z tej karty. */
+const wpisIluzji = (message, aktor, id) => aktor?.items.get(id)
+  ?? aktor?.items.find(i => i.type === "efekt" && i.getFlag(SYSTEM_ID, "iluzjaZKarty") === message.id) ?? null;
+
+const IKONA_ILUZJI = "icons/svg/eye.svg";
+
+/** „ (Gryf)” przy Unieruchomieniu od znanej postaci, inaczej pusto. */
+const opisSprawcy = (stan, sprawca) => {
+  const nazwa = stan === "unieruchomienie" && nazwaAktora(sprawca);
+  return nazwa ? ` (${nazwa})` : "";
+};
+
+/**
  * Siła Unieruchomienia nakładanego stanu: liczba z treści (`sila`, po pomnożeniu), Przebicia ataku („przebicia”) albo
- * Siła używającego (źródło jej nie podaje). „opis”: Siłę zna tylko opis, więc 0 (pamięta ją MG).
+ * Siła używającego (źródło jej nie podaje). „opis”: Siłę zna tylko opis, więc 0 (pamięta ją MG). Przy Przerażeniu i Szale
+ * Trudność Hartu z treści (0: zwykła).
  */
 function silaStanu(s, d) {
+  if (["przerazenie", "szal"].includes(s.stan)) return Math.max(0, Number(s.sila) || 0);
   if (s.stan !== "unieruchomienie") return 0;
   if (Number(s.sila) > 0) return Number(s.sila);
   if (s.silaUnieruchomienia === "opis") return 0;
@@ -739,7 +795,9 @@ async function podniesStany(aktor, d) {
   const opisy = [];
   for (const [id, ile] of Object.entries(planPodnoszenia(d.podnies, aktor.stany))) {
     const przed = aktor.stany[id] ?? 0;
-    await aktor.zmienStan(id, ile, { otrzymany: true, autor: d.aktor ?? "" });
+    // Stan do Wyzwolenia rośnie u tego, kto trzyma najmocniej, i Trudność się nie zmienia: nikt nowy postaci nie trzyma.
+    const trzyma = STANY[id]?.koniec === "wyzwolenie" ? aktor.grupyStanu(id)[0] : null;
+    await aktor.zmienStan(id, ile, { otrzymany: true, autor: trzyma ? trzyma.sprawca : d.aktor ?? "", sila: trzyma?.sila ?? 0 });
     const po = aktor.stany[id] ?? 0;
     if (po > przed) opisy.push(`${L(`EL.Stan.${id}.nazwa`)} ${przed} → ${po}`);
   }
@@ -966,7 +1024,7 @@ function stanKarty(message, d) {
   if (!karta) return zAtakuSpelniony(d) ? { zdany: true, cele: d.cele } : { zdany: false, cele: [] };
   const ocena = ocenKarte(karta);
   // mimoPorazki: efekt działa niezależnie od wyniku testu (rzut preparatem w miejsce spada zawsze, tylko się odchyla).
-  // poPorazce: efekt nieudanego testu (Wyzwolenie obniża Siłę Unieruchomienia o sukcesy porażki).
+  // poPorazce: efekt nieudanego testu (Wyzwolenie obniża Trudność o sukcesy porażki).
   // Okrzyk bez wymaganych sukcesów (`wymagane: 0`, Tam!) działa także bez sukcesu, bo zasady nie każą rzucać.
   const zdanyTest = karta.atak || d.mimoPorazki || karta.okrzyk?.wymagane === 0 ? true : d.poPorazce ? !ocena.zdany : ocena.zdany;
   // Efekt na samego używającego bez względu na wynik (Okrzyk Obronny na karcie Okrzyku): bez sporu i Zaliczeń.
@@ -977,6 +1035,8 @@ function stanKarty(message, d) {
   const bezZaliczen = karta.okrzyk?.wymagane > 0 && !karta.okrzyk.przebicia && !efektOkrzyku(ocena.sukcesy, karta.okrzyk.wymagane);
   const zdany = zdanyTest && !bezZaliczen;
   if (!zdanyTest) return { zdany, cele: [] };
+  // Udana próba z Iluzją, której postać nie ma zapisanej: nie ma czego zdjąć, więc bez przycisku.
+  if (d.wyzwolenie?.stan === "iluzja" && !d.poPorazce && !d.wyzwolenie.wpis && !wpisIluzji(message, fromUuidSync(d.aktor, { strict: false }), "")) return { zdany: false, cele: [] };
   const spor = karta.spor?.cele.map(c => ({
     aktor: c.aktor, wygrany: !!c.odpowiedz && rozstrzygnijSpor({ inicjator: ocena.sukcesy, przeciwnik: c.odpowiedz.sukcesy }).wygrywa === "inicjator"
   }));
@@ -1018,6 +1078,8 @@ async function nalozSamo(message) {
   for (const [nr, d] of daneZWiadomosci(message).entries()) {
     // Sam opis wysłany na czat to jeszcze nie użycie (karty Arkanów i Wiary mają znacznik `uzycie`).
     if (!karta && !d.uzycie) continue;
+    // Wyzwolenie bez podanej Trudności: czy test się udał, wie człowiek.
+    if (d.wyzwolenie?.nieznana) continue;
     if (czekaNaObszar(d, obszar)) continue;
     for (const c of stanKarty(message, d).cele) {
       if (czekaNaOdskok(obszarowy, c.aktor, { ramka: d, obszar })) continue;
@@ -1264,7 +1326,7 @@ function ramkaNakladania(message, html, d, nr) {
   // bez przycisków).
   const pokazOpis = () => {
     let tekst;
-    if (!rosnacy && !silaZPrzebic) tekst = opisNakladania(d);
+    if (!rosnacy && !silaZPrzebic) tekst = opisNakladania(d.zmianaSily ? dlaCelu("").dane : d);
     else if (poCelach && cele.length) tekst = cele.map(c => `${c.nazwa} (${opisNakladania(dlaCelu(c.aktor).dane)})`).join("; ");
     else tekst = opisNakladania(dlaCelu("").dane);
     opisTekst.textContent = tekst ? `: ${tekst}` : "";
@@ -1313,7 +1375,7 @@ function ramkaNakladania(message, html, d, nr) {
     if (napis) przyciski.append(napis);
   };
   for (const c of cele) {
-    if (uzywa || wlasciciel(c.aktor)) dodaj(F("EL.Efekt.nalozNa", { nazwa: c.nazwa }), () => naCel(c.aktor), c.aktor, F("EL.Efekt.nalozonoNa", { nazwa: c.nazwa }));
+    if (uzywa || wlasciciel(c.aktor)) dodaj(d.przycisk ?? F("EL.Efekt.nalozNa", { nazwa: c.nazwa }), () => naCel(c.aktor), c.aktor, d.napis ?? F("EL.Efekt.nalozonoNa", { nazwa: c.nazwa }));
   }
   if (zaznaczone) {
     dodaj(L("EL.Efekt.nalozZaznaczone"), async () => {
@@ -1329,7 +1391,7 @@ function ramkaNakladania(message, html, d, nr) {
   // Nałożone bez własnego przycisku (na zaznaczone cele, samoczynnie, z obszaru): też napis, który cofa prawy klik.
   for (const w of wpisy) {
     if (zNapisem.has(w.dane?.cel) || wpisCelu(w.dane?.cel) !== w) continue;
-    przyciski.append(utworzNapis(message, F("EL.Efekt.nalozonoNa", { nazwa: w.nazwa }), w.klucz));
+    przyciski.append(utworzNapis(message, d.napis ?? F("EL.Efekt.nalozonoNa", { nazwa: w.nazwa }), w.klucz));
   }
   pokazOpis();
   (html.querySelector(".message-content") ?? html).append(div);

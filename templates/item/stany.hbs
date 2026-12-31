@@ -1,10 +1,13 @@
 {{!-- Lista stanów do wyboru (stan, poziom; Krwawienie także tury). sciezka: gdzie leży pole „stany”, opcje: stany do wyboru.
-     silaLiczba: Siła Unieruchomienia zapisana w stanie; sila: także skąd Siła, wzrost za „Ile razy” i dodawanie (efekt nakładany). --}}
+     silaLiczba: Siła Unieruchomienia (przy Przerażeniu i Szale Trudność Hartu) zapisana w stanie; sila: także skąd Siła, wzrost za „Ile razy” i dodawanie (efekt nakładany). --}}
 <h4>{{localize "EL.Efekt.stany"}} <a class="dodaj" data-action="dodajWpis" data-sciezka="{{sciezka}}.stany" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h4>
 {{#each stany}}
 <div class="wpis">
   <select name="{{../sciezka}}.stany.{{@index}}.stan">{{selectOptions ../opcje selected=stan}}</select>
   <input type="number" name="{{../sciezka}}.stany.{{@index}}.poziom" value="{{poziom}}" min="1" data-tooltip="{{#if (eq stan 'krwawienie')}}EL.Krwawienie.poziomOpis{{else}}EL.Efekt.poziomStanu{{/if}}"{{#if (eq stan "krwawienie")}} max="3"{{/if}}>
+  {{#if sprawca}}<input type="hidden" name="{{../sciezka}}.stany.{{@index}}.sprawca" value="{{sprawca}}">{{/if}}
+  {{#if (or (eq stan "przerazenie") (eq stan "szal"))}}{{#if (or ../sila ../silaLiczba)}}<label data-tooltip="EL.Efekt.trudnoscHartuOpis">{{localize "EL.Efekt.trudnoscHartu"}} <input type="number" name="{{../sciezka}}.stany.{{@index}}.sila" value="{{sila}}" min="0"></label>{{/if}}
+  {{#if ../sila}}<label data-tooltip="EL.Efekt.trudnoscRosnieOpis">{{localize "EL.Efekt.trudnoscRosnie"}} <input type="number" name="{{../sciezka}}.stany.{{@index}}.silaRosnie" value="{{silaRosnie}}" min="0"></label>{{/if}}{{/if}}
   {{#if bezPoziomu}}<input type="hidden" name="{{../sciezka}}.stany.{{@index}}.bezPoziomu" value="true">{{/if}}
   {{#if (eq stan "krwawienie")}}<label data-tooltip="EL.Krwawienie.turyOpis">{{localize "EL.Krwawienie.tury"}} <input type="number" name="{{../sciezka}}.stany.{{@index}}.tury" value="{{tury}}" min="1"></label>{{/if}}
   {{#if ../sila}}{{#if (eq stan "unieruchomienie")}}<label data-tooltip="EL.KoniecStanu.zrodloOpis">{{localize "EL.KoniecStanu.zrodlo"}} <select name="{{../sciezka}}.stany.{{@index}}.silaUnieruchomienia">{{selectOptions @root.opcjeSilyUnieruchomienia selected=silaUnieruchomienia}}</select></label>{{/if}}{{/if}}

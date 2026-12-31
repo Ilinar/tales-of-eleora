@@ -30,7 +30,11 @@ Gdy decyzja się zmienia, przepisz ją tutaj na nowo. Starej wersji nie zostawia
 - W trybie progu modyfikatory i stany zmieniają próg tak samo, jak w trybie spornym zmieniają liczbę kości.
 - Drugi rodzaj obrażeń nazywa się **Obuchowe**, choć strona pisze „Ogłuszające”.
 - Obuchowe zadane Oszołomionemu najpierw zmniejsza Odporność, a potem liczą się jako Fizyczne.
-- Zaskoczony cel dostaje +1 obrażenie; system nie sprawdza, czy miał wolną reakcję.
+- Zaskoczony cel dostaje +1 obrażenie tylko wtedy, gdy w chwili obrony nie ma wolnej Reakcji. Tak samo każdy, kto broni się jak
+  Zaskoczony (Rozproszony, Oślepiony atakowany z daleka, cel Ataku z Zaskoczenia).
+- Zmrożenie zmniejsza Ruch na karcie o 1 m za każde nałożenie, a przy Powaleniu Ruch to najwyżej 1 m.
+- Udane Wyzwolenie zdejmuje przyciskiem na czacie Unieruchomienia od jednej postaci, Przerażenie albo Szał. Nieudane, także
+  Hartem i Percepcją, obniża zapisaną Trudność o liczbę sukcesów.
 - Broń bez podanego typu zadaje obrażenia Obuchowe, gdy jest Obuchowa i nie jest Sieczna ani Kolna. W innych
   przypadkach Fizyczne.
 - Krwawienie nakłada się najwyżej 3 razy, każde z własnym poziomem i czasem. Razem zadają najwyżej 3 obrażenia na koniec tury.

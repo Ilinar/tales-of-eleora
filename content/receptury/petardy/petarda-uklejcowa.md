@@ -18,4 +18,4 @@ Ta petarda Unieruchamia wszystkich w zasięgu z Siłą:<br>1 – 6<br>2 – 5<br
 
 Narzędzia: Kociołek<br>Reagenty: 2x Czarny Proch, 4x Łodyga Uklejca
 
-*W Foundry: po położeniu obszaru karta wybuchu wypisuje, kto stoi w której strefie, i ma osobne „Nałóż” Unieruchomienia dla każdej strefy, z Siłą tej strefy. Siła zapisuje się w stanie i widać ją w opisie efektu na karcie postaci. Test Zwinności Unieruchomionej postaci (Wyzwolenie) bierze ją jako Trudność, a pod wynikiem jest „Nałóż”: po udanym teście zdejmuje Unieruchomienie, po nieudanym obniża Siłę o liczbę sukcesów.*
+*W Foundry: po położeniu obszaru karta wybuchu wypisuje, kto stoi w której strefie, i ma osobne „Nałóż” Unieruchomienia dla każdej strefy, z Siłą tej strefy. Siła zapisuje się w stanie i widać ją w opisie efektu na karcie postaci. Test Zwinności Unieruchomionej postaci (Wyzwolenie) bierze ją jako Trudność, a pod wynikiem jest przycisk: po udanym teście „Zdejmij” usuwa Unieruchomienie, a po nieudanym „Zapisz niższą Trudność” obniża Siłę o liczbę sukcesów.*

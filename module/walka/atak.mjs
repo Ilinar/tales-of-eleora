@@ -1373,7 +1373,7 @@ export function minimumObrony(aktor) {
 /**
  * Stan obrońcy potrzebny do policzenia obrażeń, zapisywany na karcie ataku razem z wynikiem obrony.
  * Oślepiony atakowany z niesąsiedniego pola i Rozproszony przy ataku (`atak`): jak Zaskoczony (bez Uniku i Parowania,
- * +1 obrażenie).
+ * a bez wolnej Reakcji +1 obrażenie: `bezReakcji`, rules/starcie.mjs → premiaZaskoczenia).
  */
 export function migawkaObrony(aktor, reakcja, niesasiedni = false, atak = true, atakujacy = "", zZaskoczenia = false) {
   return {
@@ -1384,6 +1384,7 @@ export function migawkaObrony(aktor, reakcja, niesasiedni = false, atak = true, 
       zaskoczenie: aktor.maStan("zaskoczenie"), oslepienie: aktor.maStan("oslepienie"), niesasiedni,
       rozproszenie: aktor.maStan("rozproszenie"), atak
     }),
+    bezReakcji: !((Number(aktor.system.reakcje?.wartosc) || 0) > 0),
     ochrona: ochronaZAtutow(aktor.system.atuty ?? []),
     // Pancerz przy pierwszym trafieniu w przygotowanej zbroi (Rzemiosło: Garbarz, Płatnerz); zużywa się po zadaniu obrażeń.
     pierwszePancerz: premiaPierwszegoTrafienia(aktor.system.atuty ?? [], "pancerz").wartosc,

@@ -18,6 +18,6 @@ czasowy:
 ---
 Dotknięci Doksologią mogą wykonać darmowe Wyzwolenie.
 
-*W Foundry: przycisk „Doksologia” przy tej Litanii zaczyna test o Trudności 3. Okno testu ostrzega, gdy trzy ostatnie Wezwania nie składają się na tę Litanię. Po udanej Doksologii zaznacz postacie w obszarze Inwokacji i kliknij „Nałóż” na karcie Doksologii: dostają na liście akcji przycisk darmowego Wyzwolenia z wyborem Hartu albo Zwinności. Test nie odejmuje Reakcji, a przycisk znika po rzucie. Nieużyty przycisk znika na początku następnej tury rzucającego.*
+*W Foundry: przycisk „Doksologia” przy tej Litanii zaczyna test o Trudności 3. Okno testu ostrzega, gdy trzy ostatnie Wezwania nie składają się na tę Litanię. Po udanej Doksologii zaznacz postacie w obszarze Inwokacji i kliknij „Nałóż” na karcie Doksologii: dostają na liście akcji przycisk darmowego Wyzwolenia z wyborem Hartu, Zwinności albo Percepcji. Test nie odejmuje Reakcji, a przycisk znika po rzucie. Nieużyty przycisk znika na początku następnej tury rzucającego.*
 
 Źródło: Postać, część „Magia Wiary”.

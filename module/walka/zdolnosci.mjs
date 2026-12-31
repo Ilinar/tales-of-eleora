@@ -31,10 +31,11 @@ import { zdarzenieUzycia } from "../rules/pamiec.mjs";
 import { zdarzeniaDzialania } from "../rules/ulgi.mjs";
 import { wskazaneNieObok, wskazaneDalejNiz, przeciwnicyWIluzjach, wrogieZetony, sasiadujaZetony } from "./polozenie.mjs";
 import { uzyjZdolnosciObszaru } from "./obszary-okrzyki.mjs";
-import { trudnoscWyzwolenia } from "../rules/koniec-stanu.mjs";
+
 import { czyZdolnoscZObszarem, zdolnoscZObszarem, przedAtakiemZObszarem } from "./obszary-zdolnosci.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
-import { zapiszGuslo, poWyzwoleniu, przedPowaleniem } from "./zdarzenia-magii.mjs";
+import { wyzwolenie } from "./wyzwolenie.mjs";
+import { zapiszGuslo, efektyMagow, poWyzwoleniu, przedPowaleniem } from "./zdarzenia-magii.mjs";
 import { jestGuslem } from "../rules/zdarzenia-magii.mjs";
 import { ostrzezenieWarunku, jakUnik, unikPrzypadlosci, dobycie, wyborPostawySowy } from "./zdarzenia-akcji.mjs";
 import { zdarzenieReakcji } from "../rules/zdarzenia-akcji.mjs";
@@ -289,7 +290,7 @@ async function uzyjPozycji(aktor, z, item, { szybki = false, wariant = null } = 
       return zapisz(ok);
     }
     // Pozostałe działania z zasobem (Łzy, Akt Brawury): efekt na postaci i karta z opisem w czacie.
-    case "szal": await zaplac(); await aktor.ustawStan("szal", 1); return zapisz(await kartaZdolnosci(aktor, z, rodzaj, { ulga }));
+    case "szal": await zaplac(); await aktor.zmienStan("szal", 1, { otrzymany: false }); return zapisz(await kartaZdolnosci(aktor, z, rodzaj, { ulga }));
     case "leczenie":
       await zaplac();
       await aktor.modifyTokenAttribute("zdrowie", LECZENIE_DZIALANIA, true);
@@ -382,13 +383,14 @@ async function uzyjPozycji(aktor, z, item, { szybki = false, wariant = null } = 
     // Preparat w walce (Podpalona Broń, Tatuaż Mazari): wybór receptury i efekt na postaci.
     case "preparat": return item && zapisz(await uzyjPreparatu(aktor, item, { koszt: rodzaj, szybki }));
     case "wyzwolenie":
-      // Przyciski Hart / Zwinność; klik w samą nazwę (np. Iluzja, test Percepcji) tylko pokazuje opis.
+      // Przyciski Hart / Zwinność / Percepcja (walka/wyzwolenie.mjs); klik w samą nazwę tylko pokazuje opis.
       // Wyzwolenie spod Łańcucha albo Zaklęcia Umysłu maga: Zaciskające się więzy, Ostatni Rozkaz (walka/zdarzenia-magii.mjs).
-      if (["hart", "zwinnosc"].includes(wariant)) {
+      if (["hart", "zwinnosc", "percepcja"].includes(wariant)) {
         // Darmowe Wyzwolenie (Litania Zrzucenia Kajdanów) nie zużywa Reakcji.
-        const wynik = await testStatystyki(aktor, wariant, { szybki, reakcja: rodzaj !== "darmowa", podtytul: "EL.Hart.wyzwolenie",
-          trudnosc: wariant === "hart" ? trudnoscWyzwolenia(aktor.stany) : 0 });
-        await poWyzwoleniu(aktor, wynik);
+        // Efekty sprzed testu: przy „System nakłada sam” udany test może je zdjąć, zanim ruszą zdolności maga.
+        const przed = efektyMagow(aktor);
+        const wynik = await wyzwolenie(aktor, wariant, { szybki, reakcja: rodzaj !== "darmowa" });
+        await poWyzwoleniu(aktor, wynik, wariant, przed);
         return wynik;
       }
       break;

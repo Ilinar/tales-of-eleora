@@ -9,4 +9,4 @@ skrypt: naglyAtak
 ---
 Twoje Ataki Okazyjne są Atakami z Zaskoczenia.
 
-*W Foundry: okno Ataku Okazyjnego zaznacza samo pozycję „Atak z Zaskoczenia”: cel nie może Unikać ani Parować i dostaje 1 obrażenie więcej. Gracz może ją odznaczyć.*
+*W Foundry: okno Ataku Okazyjnego zaznacza samo pozycję „Atak z Zaskoczenia”: cel nie może Unikać ani Parować, a gdy nie ma wolnej Reakcji, dostaje 1 obrażenie więcej. Gracz może ją odznaczyć.*

@@ -1246,3 +1246,14 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
 292. **Trening Magiczny**: „tracisz zdolność Trening Rycerski”. Czy postać traci też Sterowanie i Etykietę? Przyjęte: tak, razem
      z umiejętnością bojową i Specjalizacją w broni.
 293. **Trening Magiczny**: czy Szlachcicowi zostaje Czytanie i Pisanie? Przyjęte: tak.
+
+## Ruch
+
+294. **Powalenie i Zmrożenie naraz**: Powalenie zmniejsza ruch do 1 metra, a Zmrożenie odejmuje 1 metr od każdego ruchu. Ile wynosi Ruch
+     przy obu? Przyjęte: najwyżej 1 metr, a mniej tylko wtedy, gdy samo Zmrożenie obniża go bardziej.
+
+## Iluzje
+
+295. **Wyzwolenie spod Iluzji**: rozdział „Walka” każe zdać test Percepcji, po którym Iluzja przestaje działać, a rozdział „Postać”
+     mówi, że kto już wie o iluzji, musi jeszcze zdać test Hartu. Który test obniża Trudność i uwalnia? Przyjęte: Percepcja, jak
+     w „Walce”; Hart nie jest potrzebny.

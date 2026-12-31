@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  dodajSprawce, poziomyOd, nalozylKtos, limitUsciskuRaka, zdarzeniePowalenia, zdarzeniePowalonego, seriaPoAtaku, seriaPoPowaleniu, liczbaSerii
+  poziomyOd, nalozylKtos, limitUsciskuRaka, zdarzeniePowalenia, zdarzeniePowalonego, seriaPoAtaku, seriaPoPowaleniu, liczbaSerii
 } from "../module/rules/sprawcy.mjs";
 import {
   drogaZNazwy, tatuazePostaci, aktywowaneTatuaze, liczbaAktywnychTatuazy, atakUstami, ugryzienieZmii, wezDoUst, zuzyjZUst, pelneUsta,
@@ -12,12 +12,7 @@ import { liczbaZPamieci, potrzebujePamieci } from "../module/rules/pamiec.mjs";
 import { ZDOLNOSCI_Z_OBSZAREM } from "../module/rules/obszary-zdolnosci.mjs";
 
 test("sprawcy stanu: kto ile poziomów nałożył i limit Uścisku Raka", () => {
-  let s = dodajSprawce({}, "A", 2);
-  s = dodajSprawce(s, "B", 1);
-  s = dodajSprawce(s, "A", 1);
-  assert.deepEqual(s, { A: 3, B: 1 });
-  assert.deepEqual(dodajSprawce(s, "", 2), s);
-  assert.deepEqual(dodajSprawce(s, "C", 0), s);
+  const s = { A: 3, B: 1 };
   // Stan mógł zmaleć: liczy się najwyżej tyle, ile poziomów stan ma teraz.
   assert.equal(poziomyOd(s, "A", 2), 2);
   assert.equal(poziomyOd(s, "B", 3), 1);

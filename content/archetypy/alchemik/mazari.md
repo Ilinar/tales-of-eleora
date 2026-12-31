@@ -477,7 +477,7 @@ Zawsze gdy aktywujesz Tatuaż Czapli, zasięg twoich Ataków i Ataków Okazyjnyc
 
 Twoje Ataki na przeciwników, z którymi nie sąsiadujesz, są Atakami z Zaskoczenia
 
-*W Foundry: okno ataku wręcz ma pozycję „Atak z Zaskoczenia”. Gdy na mapie cel nie stoi obok ciebie (sięgasz go dłuższą bronią), pozycja jest zaznaczona sama, a cel broni się jak Zaskoczony: bez Uniku i Parowania, a trafienie zadaje 1 obrażenie więcej. Bez żetonów na mapie zaznacz ją sam. Przy ataku dystansowym system tej zdolności nie stosuje; jeśli MG uzna, że działa, połóż celowi stan Zaskoczenie z HUD-u żetonu.*
+*W Foundry: okno ataku wręcz ma pozycję „Atak z Zaskoczenia”. Gdy na mapie cel nie stoi obok ciebie (sięgasz go dłuższą bronią), pozycja jest zaznaczona sama, a cel broni się jak Zaskoczony: bez Uniku i Parowania, a gdy nie ma wolnej Reakcji, dostaje 1 obrażenie więcej. Bez żetonów na mapie zaznacz ją sam. Przy ataku dystansowym system tej zdolności nie stosuje; jeśli MG uzna, że działa, połóż celowi stan Zaskoczenie z HUD-u żetonu.*
 
 ### Poziom 10 – Majestat Czapli
 

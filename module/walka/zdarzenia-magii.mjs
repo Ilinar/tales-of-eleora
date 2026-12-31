@@ -18,6 +18,7 @@ import {
   dopiszAlokacje, trafieniAlokacja, echoWezwania, jestGuslem, trafieniaProjekcja, intencjaPowalenia, obrazeniaWiezow
 } from "../rules/zdarzenia-magii.mjs";
 import { kluczTury, zPamieci, zdarzenieUzycia } from "../rules/pamiec.mjs";
+import { uuidSwiata } from "../rules/towarzysze.mjs";
 import { przyciskiSkutkow } from "../rules/obszary-skutki.mjs";
 import { wrogieZetony, sasiadujaZetony, uzbrojeniObok, zetonAktora } from "./polozenie.mjs";
 import { przypomnijLek } from "./polozenie-tury.mjs";
@@ -370,33 +371,39 @@ export async function zapiszGuslo(aktor, z) {
   await aktor.zapiszZdarzenia([], { wszystkie: true, ostatnie: { gusla } });
 }
 
+/** Efekty innych postaci na tej postaci i poziom jej Unieruchomienia, zapamiętane przed Wyzwoleniem (poWyzwoleniu). */
+export const efektyMagow = aktor => ({ efekty: aktor.items.filter(i => i.type === "efekt" && i.system.uzywajacy), poziom: aktor.stany?.unieruchomienie ?? 1 });
+
 /**
- * Wyzwolenie (rzut Hartu albo Zwinności z listy reakcji) spod efektów maga na tej postaci: Łańcuch maga z Zaciskającymi
- * się więzami daje kartę z „Nałóż” obrażeń (1 nieuniknione Obuchowe za poziom Unieruchomienia) przy każdej próbie;
+ * Wyzwolenie z listy reakcji spod efektów maga na tej postaci: Łańcuch maga z Zaciskającymi się więzami daje kartę
+ * z „Nałóż” obrażeń (1 nieuniknione Obuchowe za poziom Unieruchomienia) przy każdej próbie wyrwania się temu magowi;
  * udane Wyzwolenie spod Zaklęcia Umysłu maga z Ostatnim Rozkazem daje mu kartę i zdarzenie „wyzwolenieSpodZaklecia”
- * (okno Słowa Rozkazu za Reakcję to sprawdza).
+ * (okno Słowa Rozkazu za Reakcję to sprawdza). Percepcja dotyczy Iluzji, więc nie rusza żadnego z nich.
  * @param {Actor} aktor  ten, kto się wyzwala
- * @param {object|null} wynik  wynik testu (null: okno zamknięte)
+ * @param {object|null} wynik  wynik testu (null: okno zamknięte), `spod`: { stan, sprawca } (walka/wyzwolenie.mjs)
+ * @param {"hart"|"zwinnosc"|"percepcja"} wariant
+ * @param {{efekty: Item[], poziom: number}} przed  efektyMagow sprzed testu
  */
-export async function poWyzwoleniu(aktor, wynik) {
-  if (!wynik) return;
+export async function poWyzwoleniu(aktor, wynik, wariant, { efekty, poziom } = efektyMagow(aktor)) {
+  if (!wynik || wariant === "percepcja") return;
   try {
-    const efekty = aktor.items.filter(i => i.type === "efekt" && i.system.uzywajacy);
     const widziani = new Set();
     for (const e of efekty) {
       const mag = fromUuidSync(e.system.uzywajacy, { strict: false });
       if (!mag || mag.uuid === aktor.uuid) continue;
       const zrodlo = e.system.klucz ? fromUuidSync(e.system.klucz, { strict: false }) : null;
       const nazwa = zrodlo?.name ?? e.name;
-      const wiezy = skrypt(mag, "zaciskajaceWiezy");
+      // Zwinność wyrywa z rąk jednej postaci; Hart spod zaklęcia na umysł.
+      const temuMagowi = wariant === "zwinnosc" && (!wynik.spod || wynik.spod.sprawca === uuidSwiata(mag));
+      const wiezy = temuMagowi && skrypt(mag, "zaciskajaceWiezy");
       if (wiezy && norm(nazwa).includes(norm(SLOWO_LANCUCHA)) && !widziani.has(`w:${mag.uuid}`)) {
         widziani.add(`w:${mag.uuid}`);
-        const ile = obrazeniaWiezow(aktor.stany?.unieruchomienie ?? 1) || 1;
+        const ile = obrazeniaWiezow(poziom) || 1;
         const p = przyciskiSkutkow([{ obrazenia: ile, typ: "obuchowe", nieuniknione: true }],
           { cel: { aktor: aktor.uuid, nazwa: aktor.name }, nazwa: wiezy.zrodlo, aktor: mag.uuid, klucz: `${mag.uuid}:wiezy` });
         await naCzat(`<p>${esc(F("EL.ZdarzeniaMagii.wiezy", { nazwa: aktor.name, ile, zrodlo: wiezy.zrodlo }))}</p>`, { aktor: mag, nakladanie: p.nakladanie });
       }
-      const rozkaz = skrypt(mag, "ostatniRozkaz");
+      const rozkaz = (temuMagowi || wariant === "hart") && skrypt(mag, "ostatniRozkaz");
       if (rozkaz && wynik.ocena?.zdany && zrodlo?.system?.rodzajZaklecia === "umyslu" && !widziani.has(`r:${mag.uuid}`)) {
         widziani.add(`r:${mag.uuid}`);
         await naCzat(`<p>${esc(F("EL.ZdarzeniaMagii.rozkaz", { nazwa: aktor.name, mag: mag.name, zaklecie: nazwa, zrodlo: rozkaz.zrodlo }))}</p>`, { aktor: mag });

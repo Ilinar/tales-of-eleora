@@ -12,6 +12,6 @@ Możesz stworzyć do 3 postaci. W obszarze 3 metrów od punktu zaczepienia.
 
 **Wzmocnienie:** Każde wzmocnienie pozwala stworzyć 3 kolejne postacie.
 
-*W Foundry: słowo nie ma przycisku „Nałóż”. Na karcie efektów formuły kliknij „Połóż obszar” i połóż na mapie koło o promieniu 3 metrów, ze środkiem w punkcie zaczepienia. W nim gracz ustawia 3 postacie i 3 więcej za każde Wzmocnienie; nie przemieszczają się. Żeby system liczył je do Flanki i Osaczenia, postaw na mapie ich żetony: postacie z dobytą bronią białą i z tym samym nastawieniem co mag. Bez żetonów zaznacz Flankę w oknie ataku. Trudność iluzji to 3. Kto chce się wyzwolić, najpierw zdaje test Percepcji o tej Trudności albo wchodzi w obszar iluzji, a potem rzuca Wyzwolenie z karty (Hart) przeciw tej samej Trudności; każdy sukces w tym teście obniża ją o 1. Trudności pilnuje MG.*
+*W Foundry: słowo nie ma przycisku „Nałóż”. Na karcie efektów formuły kliknij „Połóż obszar” i połóż na mapie koło o promieniu 3 metrów, ze środkiem w punkcie zaczepienia. W nim gracz ustawia 3 postacie i 3 więcej za każde Wzmocnienie; nie przemieszczają się. Żeby system liczył je do Flanki i Osaczenia, postaw na mapie ich żetony: postacie z dobytą bronią białą i z tym samym nastawieniem co mag. Bez żetonów zaznacz Flankę w oknie ataku. Trudność iluzji to 3. Kto chce się wyzwolić, klika „Percepcja” przy Wyzwoleniu na karcie i wpisuje tę Trudność w oknie testu. Udany test uwalnia go od iluzji, a po nieudanym przycisk pod wynikiem zapisuje na karcie Trudność niższą o liczbę sukcesów.*
 
 Źródło: Postać, część „Magia Arkanów”.

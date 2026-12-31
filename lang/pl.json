@@ -149,7 +149,7 @@
       "przebicieUzyte": "przebicie {ile}",
       "odpornoscZmniejszona": "Odporność mniejsza o {ile}",
       "zaskoczony": "Zaskoczony",
-      "zaskoczonyOpis": "Bez Uniku i Parowania, +1 obrażenie.",
+      "zaskoczonyOpis": "Bez Uniku i Parowania. Gdy cel nie ma wolnej Reakcji, także +1 obrażenie.",
       "zaZaskoczenie": "za Zaskoczenie",
       "skadObrazenia": "Skąd te obrażenia",
       "skladnik": { "bron": "Broń", "przebicia": "Przebicia", "razem": "Premie razem", "pierwszeTrafienie": "Pierwsze trafienie", "drugiCel": "Drugi cel Zamachu", "zaskoczony": "Zaskoczenie", "najmniejZero": "Wyrównanie do 0", "nadwyzka": "Przebicie ponad Pancerz", "atutCelu": "Atut celu" },
@@ -220,6 +220,7 @@
       "zdjeteEfekty": "zdjęte efekty: {efekty}",
       "przywroconeStany": "wracają stany: {stany}",
       "przywroconeEfekty": "wracają efekty: {efekty}",
+      "przywroconaTrudnosc": "wraca poprzednia Trudność Wyzwolenia: {stany}",
       "zyje": "postać znów żyje",
       "celowanie": "Celowanie −{ile}",
       "pamiecZostala": "pamięć walki została bez zmian (zmieniła się od kliknięcia)",
@@ -356,7 +357,7 @@
       "sasiedniePole": "Drzewcowa: cel na sąsiednim polu",
       "zMapy": "z mapy",
       "zZaskoczenia": "Atak z Zaskoczenia",
-      "zZaskoczeniaOpis": "cel broni się jak Zaskoczony (bez Uniku i Parowania, +1 obrażenie)",
+      "zZaskoczeniaOpis": "cel broni się jak Zaskoczony: bez Uniku i Parowania, a gdy nie ma wolnej Reakcji, dostaje 1 obrażenie więcej",
       "opisOsaczenia": "przeciwnicy obok: {ile}",
       "oburacz": "Oburącz (Półtoraręczna)",
       "oburaczOpis": "obrażenia {ile}",
@@ -913,7 +914,8 @@
       "nazwa": "Prędkość",
       "podstawowy": "Podstawowy (3 m)",
       "sposob": "Sposób naliczania",
-      "bonusAtrybut": "Bonus z atrybutu"
+      "bonusAtrybut": "Bonus z atrybutu",
+      "stanyOpis": "Bez stanów: {ile} m. Zmrożenie odejmuje 1 m za każde nałożenie, a przy Powaleniu zostaje najwyżej 1 m."
     },
     "Ciezar": {
       "nazwa": "Ciężar",
@@ -1459,7 +1461,7 @@
       "wywolanieOpis": "Wbudowane działanie uruchamiane kliknięciem. Brak: akcja tylko zużywa koszt i pokazuje opis w czacie.",
       "wywolanie": {
         "atak": "Okno ataku", "przygotowanie": "Przygotowanie (Akcja → Reakcja)", "zaslona": "Zasłona", "zaslonaPrzeciw": "Zasłona przeciw wskazanej postaci", "celowanie": "Celowanie", "oznaczenie": "Oznaczenie (Celowanie z Oznaczeniem)",
-        "unik": "Rzut Obrony z Unikiem", "parowanie": "Rzut Obrony z Parowaniem", "odskok": "Rzut Odskoku", "bieg": "Rzut Biegu", "przeladowanie": "Przeładowanie broni (jedna akcja ładowania)", "wyzwolenie": "Wyzwolenie (rzut Hartu albo Zwinności)",
+        "unik": "Rzut Obrony z Unikiem", "parowanie": "Rzut Obrony z Parowaniem", "odskok": "Rzut Odskoku", "bieg": "Rzut Biegu", "przeladowanie": "Przeładowanie broni (jedna akcja ładowania)", "wyzwolenie": "Wyzwolenie (rzut Hartu, Zwinności albo Percepcji)",
         "magiczneGesty": "Magiczne Gesty",
         "precyzja": "Precyzja (Celowanie i przebicie za Reakcję)", "poteznyAtak": "Potężny Atak (obrażenia za Reakcję)",
         "zamach": "Zamach (następny atak na kilka celów)",
@@ -2495,7 +2497,7 @@
       "nakladanyOpis": "Po użyciu w czacie pojawi się przycisk „Nałóż”. Cel dostanie na karcie osobny wpis, który sam zniknie po podanej liczbie tur razem z nałożonymi stanami. Krwawienie ma własną liczbę tur. Mnożnik atrybutu liczy się z atrybutu rzucającego, a Parowanie i Zasłona z karty tego, kto użył.",
       "wartoscUzywajacego": { "parowanie": "Parowanie używającego", "zaslona": "Zasłona używającego", "zaslonaPolowa": "połowa Zasłony używającego (w górę)",
         "pancerz": "Pancerz używającego", "odpornosc": "Odporność używającego" },
-      "stanZSila": "{stan} (Siła {ile})",
+      "stanZSila": "{stan} (Siła {ile})", "stanZTrudnoscia": "{stan} (Trudność {ile})",
       "odpornosc": "odporność na: {stan}", "coNajmniej": "{cel} co najmniej {ile}", "bezPremii": "bez: {cel}",
       "nazwa": "Nazwa efektu", "nazwaPodpowiedz": "jak przedmiot",
       "tury": "Ile tur trwa",
@@ -2554,6 +2556,8 @@
       "zdejmijOpis": "Stany, które cel traci od razu po kliknięciu „Nałóż”. Poziom 0 zdejmuje cały stan, liczba zdejmuje tyle poziomów. Przy wybranej Przypadłości klikający wybiera stan w okienku. „Efekty mikstur”: znikają efekty mikstur na celu. Prawy klik na napisie „Nałożono” przywraca zdjęte stany.",
       "zdejmijPoziom": "Ile poziomów zdjąć (0: cały stan)",
       "sila": "Siła", "silaOpis": "Siła Unieruchomienia zapisana w stanie: Trudność testu Wyzwolenia. 0: Siła według pola „Siła Unieruchomienia”.",
+      "trudnoscHartu": "Trudność", "trudnoscHartuOpis": "Trudność testu Hartu, który kończy ten stan. 0: zwykła (Przerażenie 2, Szał 3).",
+      "trudnoscRosnie": "Trudność za raz", "trudnoscRosnieOpis": "O tyle rośnie Trudność za każde „Ile razy” (Wzmocnienie, Zaliczenie).",
       "silaRosnie": "Siła za raz", "silaRosnieOpis": "O tyle rośnie Siła za każde „Ile razy” (Wzmocnienie, Zaliczenie).",
       "silaDodaj": "Dodaje Siłę", "silaDodajOpis": "Gdy cel jest już Unieruchomiony, Siła jego Unieruchomienia rośnie o tę liczbę zamiast nowego stanu.",
       "podnies": "Podnoszenie stanów", "podniesOpis": "Stany, które cel dostaje o poziom wyżej od razu po kliknięciu „Nałóż”. „Każda Przypadłość celu”: każdy stan z poziomami, który cel już ma. Odporność celu działa. Prawy klik na napisie „Nałożono” cofa zmianę.",
@@ -2585,11 +2589,23 @@
       "czat": "{nazwa} nie dostaje stanu {stan}: ma na niego odporność ({zrodlo}).", "efekt": "efekt"
     },
     "Sila": {
-      "opis": "Siła Unieruchomienia {ile}",
-      "czat": "{nazwa}: Siła Unieruchomienia {przed} → {po} ({efekt}).",
-      "wyzwolony": "{nazwa} wyzwala się: Siła Unieruchomienia spadła do 0 ({efekt}).",
-      "nieznana": "{nazwa}: żaden efekt nie zapisał Siły Unieruchomienia, więc MG sam obniża ją o {ile} ({efekt}).",
-      "wyzwolenie": "Wyzwolenie z Unieruchomienia", "wyzwoleniePorazka": "Wyzwolenie: niższa Siła Unieruchomienia"
+      "czat": "{nazwa}: Siła Unieruchomienia {przed} → {po} ({efekt})."
+    },
+    "Wyzwolenie": {
+      "tytul": "Wyzwolenie ({nazwa})",
+      "iluzja": "Iluzja", "innaIluzja": "Inna Iluzja",
+      "odKogo": "{stan}: {kto}", "nieznany": "nie wiadomo, kto trzyma",
+      "oknoTytul": "Wyzwolenie: {nazwa}", "oknoOpis": "Spod czego postać się wyrywa?",
+      "opcja": "{nazwa} (Trudność {ile})", "opcjaBez": "{nazwa} (wpiszesz Trudność)", "dalej": "Dalej",
+      "zdejmij": "Zdejmij: {nazwa}", "zdjeto": "Zdjęto: {nazwa}",
+      "obniz": "Zapisz niższą Trudność", "obnizono": "Zapisano niższą Trudność",
+      "opis": "następna próba ma Trudność niższą o {ile}",
+      "opisZOkna": "następna próba ma Trudność {trudnosc}", "opisWolny": "Trudność spada do 0, więc postać się wyzwala",
+      "wolny": "{nazwa} wyzwala się: {stan}{od}.",
+      "nizsza": "{nazwa}: Trudność Wyzwolenia {przed} → {po}, {stan}{od}.",
+      "brak": "{nazwa}: nic się nie zmienia, bo postać już tego nie ma albo Trudność jest nieznana ({stan}{od}).",
+      "uwagaIluzja": "Wpisz Trudność tej Iluzji. Po nieudanym teście system ją zapamięta.",
+      "uwagaSila": "System nie zna Siły tego Unieruchomienia. Wpisz ją jako Trudność."
     },
     "Podnies": {
       "opis": "podnosi: {stany}", "pozycja": "{co} +{ile}", "posiadane": "każdą Przypadłość celu",
@@ -3135,6 +3151,7 @@
       "bronIPancerz": "Naturalna broń i pancerz",
       "brakOkrzykow": "Brak okrzyków. Kliknij +, żeby wybrać okrzyk z listy, albo przeciągnij go z kompendium.",
       "okrzykOpis": "Bestia rzuca na okrzyk tyloma kośćmi, ile ma Ataku.",
+      "wyzwolenieOpis": "Zużywa Reakcję. Hart: Przerażenie i Szał. Zwinność: Unieruchomienie. Percepcja: Iluzja. Pod wynikiem jest przycisk, który zdejmuje efekt albo zapisuje niższą Trudność następnej próby.",
       "brudneSztuczkiOpis": "Zużywa Reakcję i pyta o efekt: Odepchnięcie, Schwytanie, Powalenie albo Oślepienie. Dotyczy następnego ataku bestii."
     },
     "Ustawienia": {
@@ -3151,7 +3168,7 @@
       "reakcjeDlaGraczy": "Gracze widzą reakcje wszystkich",
       "reakcjeDlaGraczyOpis": "Włączone: podczas walki każdy widzi na żetonie i na liście walki, kto ma jeszcze Reakcję, także u przeciwników. Wyłączone: widzi to MG, a gracz tylko na liście walki przy postaciach, które może podglądać.",
       "zaskoczenieNaStart": "Zasada domowa: Zaskoczenie na początku walki",
-      "zaskoczenieNaStartOpis": "Włączone: po rozpoczęciu walki każdy jest Zaskoczony do swojej pierwszej tury, więc szybsi atakują go bez reakcji obronnej i z +1 obrażeniem. Wyłączone: nikt nie jest Zaskoczony od samego startu. Tura Zaskoczenia, którą MG włącza w trackerze, działa w obu przypadkach.",
+      "zaskoczenieNaStartOpis": "Włączone: po rozpoczęciu walki każdy jest Zaskoczony do swojej pierwszej tury, więc szybsi atakują go bez reakcji obronnej, a gdy nie ma wolnej Reakcji, z +1 obrażeniem. Wyłączone: nikt nie jest Zaskoczony od samego startu. Tura Zaskoczenia, którą MG włącza w trackerze, działa w obu przypadkach.",
       "krytycznySukces": "Krytyczny sukces",
       "krytycznySukcesOpis": "Opcjonalna zasada: sukces na wszystkich kościach jest krytycznym sukcesem.",
       "stanyNaKoniecTury": "Obrażenia ze stanów na koniec tury",

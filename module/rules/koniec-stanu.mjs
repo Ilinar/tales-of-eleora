@@ -7,13 +7,6 @@
 import { STANY } from "../config.mjs";
 
 /**
- * Trudność Wyzwolenia Hartem ze stanów postaci: Przerażenie 2, Szał 3 (config.STANY → `wyzwolenie`), najwyższa z nich;
- * 0, gdy postać nie ma takiego stanu. To podpowiedź w oknie testu: zaklęcie może mieć własną Trudność.
- * @param {Record<string, number>} stany  stan → poziom
- */
-export const trudnoscWyzwolenia = (stany = {}) => Math.max(0, ...Object.entries(stany).filter(([, p]) => p > 0).map(([id]) => STANY[id]?.wyzwolenie ?? 0));
-
-/**
  * Koniec stanu i (przy Unieruchomieniu) skąd jest jego Siła.
  * @param {string} id  klucz stanu (config.STANY)
  * @param {{silaUnieruchomienia?: string, przebicie?: number|null, silaAtakujacego?: number|null}} [o]

@@ -55,7 +55,7 @@ export function sasiedniePola(a, b) {
 }
 
 /**
- * Czy obrońca jest traktowany jak Zaskoczony (bez Uniku i Parowania, +1 obrażenie):
+ * Czy obrońca jest traktowany jak Zaskoczony (bez Uniku i Parowania, a bez wolnej Reakcji +1 obrażenie):
  * - Oślepiony cel atakowany z niesąsiedniego pola (lista zmian zasad, grudzień 2026);
  * - Rozproszony przy następnym ataku na niego (podręcznik, „Rozproszenie”). W teście spornym bez ataku (`atak: false`)
  *   Rozproszenie nie działa. Znacznik zużywa ten atak (walka/atak.mjs → zuzyjRozproszenie).
@@ -63,3 +63,11 @@ export function sasiedniePola(a, b) {
 export function zaskoczonyWObronie({ zaskoczenie = false, oslepienie = false, niesasiedni = false, rozproszenie = false, atak = true }) {
   return zaskoczenie || (oslepienie && niesasiedni) || (rozproszenie && atak);
 }
+
+/**
+ * „Jeśli Zaskoczona postać nie posiada wolnej reakcji, ataki przeciw niej zadają dodatkowy punkt Obrażeń” (strona,
+ * „Zaskoczenie”). Migawka obrony bez pola `bezReakcji` jest sprzed tej zasady: premia zostaje, żeby wynik się nie zmienił.
+ * @param {{zaskoczony?: boolean, bezReakcji?: boolean}|null} obrona
+ * @returns {0|1}
+ */
+export const premiaZaskoczenia = obrona => obrona?.zaskoczony && obrona.bezReakcji !== false ? 1 : 0;

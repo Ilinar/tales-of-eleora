@@ -208,6 +208,8 @@ await krok("podmiana celu", async () => {
 
 await krok("Zaskoczony", async () => {
   await zeruj(mg, ...WSZYSCY); await stan(W1, "zaskoczenie", true); await cel(gr, W1);
+  // +1 obrażenie dostaje tylko Zaskoczony bez wolnej Reakcji.
+  await mg.evaluate(n => canvas.tokens.placeables.find(t => t.name === n).actor.update({ "system.reakcje.wartosc": 0 }), W1);
   const id = await atak(gr, SZE, 4);
   R.ok("napis od razu po ataku", await az(async () => await li(gr, id).locator(".znacznik.zaskoczony").count() === 1), (await widok(gr, id)).slice(0, 400));
   await bron(mg, id, "obrona", 0);

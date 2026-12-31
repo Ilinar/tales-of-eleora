@@ -314,7 +314,7 @@ await krok("4.4 Bazyleum: Siła 4, test Zwinności z Trudnością 4, nieudane Wy
   const test = async (k, gracz = false) => {
     const p = gracz ? gr : mg;
     await kosci(p, k);
-    await p.evaluate(async ([n, MOD]) => { const { testStatystyki } = await import(MOD + "walka/testy.mjs"); window.__t = testStatystyki(game.actors.getName(n), "zwinnosc").catch(e => console.error(e)); }, [PAC, MOD]);
+    await p.evaluate(async ([n, MOD]) => { const { wyzwolenie } = await import(MOD + "walka/wyzwolenie.mjs"); window.__t = wyzwolenie(game.actors.getName(n), "zwinnosc", { reakcja: false }).catch(e => console.error(e)); }, [PAC, MOD]);
     const o = okno(p); await o.waitFor({ timeout: 8000 }); await czekaj(400);
     const tr = await o.evaluate(el => Number(el.querySelector("input[name=trudnosc]")?.value));
     const n0 = await ileW(p);
@@ -326,18 +326,18 @@ await krok("4.4 Bazyleum: Siła 4, test Zwinności z Trudnością 4, nieudane Wy
   const t1 = await test(ile(1));
   R.ok("test Zwinności Unieruchomionego: Trudność 4 z Siły", t1.tr === 4, t1);
   const r1 = await ramki(mg, t1.kid);
-  R.ok("nieudany test: ramka „Wyzwolenie: niższa Siła” z przyciskiem", r1.some(r => /niższa Siła/.test(r.nazwa) && r.przyciski.length), r1);
-  await wRamce(mg, t1.kid, r1.find(r => /niższa Siła/.test(r.nazwa))?.nazwa ?? null, "Nałóż");
+  R.ok("nieudany test: przycisk „Zapisz niższą Trudność”", r1.some(r => /^Wyzwolenie/.test(r.nazwa) && r.przyciski.length), r1);
+  await wRamce(mg, t1.kid, null, "Zapisz niższą Trudność");
   s = await sz(mg, PAC);
   R.ok("nieudane Wyzwolenie (1 sukces): Siła 4 → 3", s.sila === 3 && s.stany.unieruchomienie, s);
   const t2 = await test(ile(5), true);
   R.ok("test u gracza: Trudność 3", t2.tr === 3, t2);
   const r2 = await ramki(gr, t2.kid);
-  R.ok("udany test u gracza: ramka „Wyzwolenie z Unieruchomienia” z przyciskiem", r2.some(r => /Wyzwolenie z Unieruchomienia/.test(r.nazwa) && r.przyciski.length), r2);
-  await wRamce(gr, t2.kid, "Wyzwolenie z Unieruchomienia", "Nałóż");
+  R.ok("udany test u gracza: przycisk „Zdejmij”", r2.some(r => /^Wyzwolenie/.test(r.nazwa) && r.przyciski.length), r2);
+  await wRamce(gr, t2.kid, null, "Zdejmij");
   s = await az(async () => { const s = await sz(mg, PAC); return !s.stany.unieruchomienie && s; }, 6000);
   R.ok("udane Wyzwolenie: Unieruchomienie i efekt Bazyleum znikają", !!s && !efekt(s, "Bazyleum"), s ?? await sz(mg, PAC));
-  await prawyKlikNapis(gr, t2.kid, "Nałożono");
+  await prawyKlikNapis(gr, t2.kid, "Zdjęto");
   s = await az(async () => { const s = await sz(mg, PAC); return s.stany.unieruchomienie && s; }, 6000);
   R.ok("cofnięcie Wyzwolenia (gracz, prawy klik): Bazyleum i Unieruchomienie z Siłą 3 wracają", !!s && !!efekt(s, "Bazyleum") && s.sila === 3, s ?? await sz(mg, PAC));
 });

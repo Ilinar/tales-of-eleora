@@ -124,8 +124,15 @@ await krok("Zaciskające się więzy: Wyzwolenie z Łańcucha daje kartę z obra
   await wRamce(mg, id, null, "Nałóż");
   const sw = await az(async () => { const x = await stan(mg, WROG); return x.efekty.some(e => /Łańcuch/.test(e.n)) ? x : null; }, 5000);
   R.ok("Łańcuch: „Nałóż” daje Wrogowi efekt Łańcucha", !!sw, sw ?? await stan(mg, WROG));
+  const nP = await ileW(mg);
+  await uzyj(mg, WROG, { wywolanie: "wyzwolenie", wariant: "percepcja" });
+  await okno(mg).waitFor({ timeout: 8000 }); await czekaj(300);
+  await okno(mg).locator("button[data-action=ok]").click();
+  await mg.evaluate(() => window.__uzycie); await czekaj(1500);
+  const poP = await wiad(mg, nP);
+  R.ok("Zaciskające się więzy: test Percepcji spod Iluzji nie rani", poP.length > 0 && !poP.some(m => /próbuje wyzwolić się z Łańcucha/.test(m.t)), poP.map(m => m.t.slice(0, 80)));
   const n0 = await ileW(mg);
-  const u = await uzyj(mg, WROG, { wywolanie: "wyzwolenie", wariant: "hart" });
+  const u = await uzyj(mg, WROG, { wywolanie: "wyzwolenie", wariant: "zwinnosc" });
   if (u.brak) throw new Error("brak Wyzwolenia na liście: " + u.lista.join(", "));
   const o = okno(mg); await o.waitFor({ timeout: 8000 }); await czekaj(300);
   await kosci(mg, [1, 1, 1, 1, 1, 1]);

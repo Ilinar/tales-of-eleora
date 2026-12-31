@@ -223,49 +223,8 @@ export function odpornoscNaStan(efekty = [], stan = "") {
 /* ---------- Siła Unieruchomienia ---------- */
 
 /**
- * Siła Unieruchomienia z efektów czasowych postaci: najwyższa liczba `sila` przy stanie Unieruchomienie w aktywnych
- * efektach (0: żaden efekt jej nie zna, np. stan z HUD albo z ataku).
- * @param {{id?: string, system: {aktywna?: boolean, stany?: {stan: string, poziom: number, sila?: number}[]}}[]} efekty
- */
-export function silaUnieruchomienia(efekty = []) {
-  let sila = 0;
-  for (const i of efekty ?? []) {
-    if (i?.system?.aktywna === false) continue;
-    for (const s of i?.system?.stany ?? []) if (s?.stan === "unieruchomienie" && n(s.poziom) > 0) sila = Math.max(sila, n(s.sila));
-  }
-  return sila;
-}
-
-/**
- * Zmiana Siły Unieruchomienia (Wyzwolenie: −sukcesy; Pętanie, Poprawa Chwytu: +Siła). Siła to najwyższa liczba ze
- * źródeł; po zmianie źródła powyżej nowej Siły dostają nową wartość, a przy wzroście rośnie najsilniejsze źródło.
- * @returns {{przed: number, po: number, zmiany: {id: string, stany: object[]}[]}|null}  null: żadne źródło nie zna Siły;
- *   `po` ≤ 0 znaczy, że postać się wyzwala (stan znika w całości)
- */
-export function planZmianySily(efekty = [], zmiana = 0) {
-  const przed = silaUnieruchomienia(efekty);
-  if (!(przed > 0)) return null;
-  const po = przed + Math.trunc(n(zmiana));
-  const zmiany = [];
-  let podniesione = false;
-  for (const i of efekty ?? []) {
-    if (i?.system?.aktywna === false) continue;
-    const stany = i?.system?.stany ?? [];
-    let zmienione = false;
-    const nowe = stany.map(s => {
-      if (s?.stan !== "unieruchomienie" || !(n(s.sila) > 0)) return s;
-      if (po < przed && n(s.sila) > po) { zmienione = true; return { ...s, sila: Math.max(0, po) }; }
-      if (po > przed && !podniesione && n(s.sila) === przed) { podniesione = zmienione = true; return { ...s, sila: po }; }
-      return s;
-    });
-    if (zmienione) zmiany.push({ id: i.id, stany: nowe });
-  }
-  return { przed, po, zmiany };
-}
-
-/**
  * Siła dodana do istniejącego Unieruchomienia (stan z `silaDodaj`: Pętanie, Poprawa Chwytu, Nić Zwątpienia). Nowy wpis
- * dostaje całą Siłę, dotychczasową i dodaną: Siła to najwyższa liczba ze źródeł, więc gdy starsze źródło minie (Bazyleum
+ * dostaje całą Siłę, dotychczasową i dodaną: Siła jednej postaci to najwyższa liczba z jej źródeł, więc gdy starsze źródło minie (Bazyleum
  * na 3 tury), dodana Siła zostaje z efektem, który ją dodał.
  * @param {object[]} stany  stany nakładanego efektu
  * @param {number} silaPrzed  Siła Unieruchomienia celu teraz (0: cel nie jest Unieruchomiony albo Siła nieznana)
@@ -386,20 +345,3 @@ export function planPodnoszenia(podnies = [], stany = {}) {
  * @param {number} ile  utrata z efektu
  */
 export const utrataKoncentracji = (koncentracja = 0, ile = 0) => Math.max(0, Math.min(Math.floor(n(ile)), Math.floor(n(koncentracja))));
-
-/* ---------- Wyzwolenie z Unieruchomienia ---------- */
-
-/**
- * Ramki „Nałóż” pod testem Wyzwolenia z Unieruchomienia (walka/testy.mjs): po udanym teście stan znika, po nieudanym
- * Siła Unieruchomienia spada o sukcesy (`zmianaSily: "sukcesy"`, liczy walka/efekty-czasowe.mjs → przeliczDlaCelu).
- * Obie działają tylko na samą postać.
- * @param {{uuid: string, nazwa: string, img?: string, tytul: string, tytulPorazki: string}} o
- */
-export function ramkiWyzwolenia({ uuid, nazwa, img = "", tytul, tytulPorazki }) {
-  const wspolne = { img, aktor: uuid, zrodlo: nazwa, tury: 0, koniec: "turaCelu", liczy: uuid, coIle: 1, efekty: [], stany: [],
-    obrazenia: [], cele: [{ aktor: uuid, nazwa }], tylkoCele: true };
-  return [
-    { ...wspolne, nazwa: tytul, klucz: `wyzwolenie:${uuid}`, zdejmij: [{ stan: "unieruchomienie", poziom: 0 }] },
-    { ...wspolne, nazwa: tytulPorazki, klucz: `wyzwolenie-porazka:${uuid}`, poPorazce: true, zmianaSily: "sukcesy" }
-  ];
-}

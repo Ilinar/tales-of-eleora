@@ -208,7 +208,10 @@ test("pole czasowy: zdejmowanie stanów, trwanie, leczenie rodzajów i wybór at
   assert.deepEqual(sila.system.czasowy.podnies, [{ stan: "posiadane", poziom: 1 }, { stan: "posiadane", poziom: 1, rosnie: true }]);
   const ps = przedmiotNaPlik(daneEksportu([sila]).wpisy[0]);
   assert.deepEqual(doPorownania(dokument("receptury/x.md", rozbierz(ps.tresc))), doPorownania(sila));
-  assert.throws(() => plik({ stany: [{ stan: "oslabienie", sila: 2 }] }), /„sila” działa tylko przy stanie unieruchomienie/);
+  assert.throws(() => plik({ stany: [{ stan: "oslabienie", sila: 2 }] }), /„sila” działa tylko przy stanach unieruchomienie, przerazenie i szal/);
+  assert.throws(() => plik({ stany: [{ stan: "szal", sila: 2, silaDodaj: true }] }), /„silaDodaj” działa tylko przy stanie unieruchomienie/);
+  const szal = plik({ tury: 0, stany: [{ stan: "szal", sila: 1, silaRosnie: 1 }] });
+  assert.deepEqual(doPorownania(dokument("receptury/x.md", rozbierz(przedmiotNaPlik(daneEksportu([szal]).wpisy[0]).tresc))), doPorownania(szal));
   assert.throws(() => plik({ stany: [{ stan: "unieruchomienie", sila: 2, silaUnieruchomienia: "opis" }] }), /nie oba/);
   assert.throws(() => plik({ podnies: [{ stan: "wszystkie" }] }), /podnies, pozycja 1: nieznany stan/);
   assert.equal(plik({ obrazenia: [{ typ: "utrataKoncentracji", wartosc: 1 }] }).system.czasowy.obrazenia[0].typ, "utrataKoncentracji");

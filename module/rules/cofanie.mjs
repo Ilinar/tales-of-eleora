@@ -6,11 +6,13 @@
  * co odwrócić (`odwrocenie`), względem tego, jak postać wygląda teraz.
  *
  * Migawka: { max: Zdrowie maksymalne; fizyczne, obuchowe, zatrucie, magia: liczby; osobne: { id stanu → poziom } (stany
- * nałożone osobno, bez Krwawienia i bez stanów z efektów czasowych); zmeczenie: poziom Zmęczenia ze wszystkich źródeł;
+ * nałożone osobno, bez Krwawienia i bez stanów z efektów czasowych); osobneZrodla: { id stanu → źródła: kto nałożył i Siła,
+ * rules/wyzwolenie.mjs }; zmeczenie: poziom Zmęczenia ze wszystkich źródeł;
  * krwawienia: id efektów Krwawienia; krwawieniaDane: { id → {poziom, tury} }; efekty: { id → dane przedmiotu „efekt” }; umierajacy, martwy: tak/nie;
  * krwawienieUmierania: id Krwawienia, które zaczęło umieranie (albo null); pamiec: tekst albo null; koncentracjaMod: zmiana
  * Koncentracji do końca zaklęcia (system.magia.koncentracjaMod) }.
  */
+import { SYSTEM_ID, STANY } from "../config.mjs";
 import { indeksWpisu } from "./celowanie.mjs";
 
 /** Pule, które zmienia kliknięcie: liczniki obrażeń, tor Zatrucia i Magiczne Leczenie. */
@@ -21,13 +23,33 @@ const OMDLENIE_ZMECZENIA = 5;
 
 const liczba = v => Number(v) || 0;
 
+const zapisZrodel = (zrodla = []) => JSON.stringify((zrodla ?? []).map(z => [z.sprawca ?? "", liczba(z.ile), liczba(z.sila)]));
+const teSameZrodla = (a, b) => zapisZrodel(a) === zapisZrodel(b);
+
+/** Trudność Iluzji zapisana na wpisie „Iluzja” (0: to nie jest taki wpis). */
+const trudnoscIluzji = efekt => liczba(efekt?.flags?.[SYSTEM_ID]?.trudnoscIluzji);
+
+/**
+ * Źródła stanu po cofnięciu: jak przed kliknięciem, a gdy późniejsze kliknięcie zmieniło już tylko Trudność (druga nieudana
+ * próba), każda Trudność wraca o tyle, ile zabrało to kliknięcie. Null: źródła są inne, więc nic nie wraca.
+ */
+function zrodlaPoCofnieciu(stan, obecne = [], { przed = [], po = [] } = {}) {
+  if (teSameZrodla(obecne, po)) return przed;
+  const uklad = lista => zapisZrodel((lista ?? []).map(z => ({ ...z, sila: 0 })));
+  if (uklad(obecne) !== uklad(po) || uklad(przed) !== uklad(po)) return null;
+  const roznice = przed.map((z, i) => liczba(z.sila) === liczba(po[i].sila) ? 0 : (liczba(z.sila) || liczba(STANY[stan]?.wyzwolenie) || NaN) - liczba(po[i].sila));
+  return roznice.some(Number.isNaN) ? null : obecne.map((z, i) => ({ ...z, sila: roznice[i] ? Math.max(1, liczba(z.sila) + roznice[i]) : liczba(z.sila) }));
+}
+
 /**
  * Zapis zmian jednego kliknięcia: różnica dwóch migawek tej samej postaci. Stany liczą się tylko dodane (poziomy
  * w górę), Krwawienia i efekty czasowe po id, Nieprzytomność razem z innymi stanami.
  * `zdjecie`: kliknięcie zdejmuje stany (efekt z polem „zdejmij”, rules/efekty-rodzaje.mjs), więc zapis ma też część
  * `zdjete`: o ile spadły stany nałożone osobno, Krwawienia sprzed zmiany, które zniknęły albo osłabły, i efekty czasowe,
  * którym ubyło stanów (dane sprzed zmiany).
- * @returns {{pule?: object, stany?: object, krwawienia?: string[], noweEfekty?: object[], usunieteEfekty?: object[],
+ * `zrodla`: kto nałożył stan osobny i z jaką Trudnością Wyzwolenia, przed kliknięciem i po nim. `iluzje`: o ile spadła
+ * Trudność na wpisach „Iluzja”.
+ * @returns {{pule?: object, stany?: object, zrodla?: object, krwawienia?: string[], noweEfekty?: object[], usunieteEfekty?: object[],
  *   umieranie?: true, martwy?: true, pamiec?: object, zdjete?: {stany?: object, krwawienia?: object[], efekty?: object[]}}}
  */
 export function zapisZmian(przed = {}, po = {}, { zdjecie = false } = {}) {
@@ -40,6 +62,10 @@ export function zapisZmian(przed = {}, po = {}, { zdjecie = false } = {}) {
     const d = liczba(po.osobne?.[id]) - liczba(przed.osobne?.[id]);
     if (d > 0) (zapis.stany ??= {})[id] = d;
   }
+  for (const id of new Set([...Object.keys(przed.osobneZrodla ?? {}), ...Object.keys(po.osobneZrodla ?? {})])) {
+    const zrodla = { przed: przed.osobneZrodla?.[id] ?? [], po: po.osobneZrodla?.[id] ?? [] };
+    if (!teSameZrodla(zrodla.przed, zrodla.po)) (zapis.zrodla ??= {})[id] = zrodla;
+  }
   const krwawienia = (po.krwawienia ?? []).filter(id => !(przed.krwawienia ?? []).includes(id));
   if (krwawienia.length) zapis.krwawienia = krwawienia;
   const efektyPrzed = przed.efekty ?? {}, efektyPo = po.efekty ?? {};
@@ -47,6 +73,11 @@ export function zapisZmian(przed = {}, po = {}, { zdjecie = false } = {}) {
   const usuniete = Object.keys(efektyPrzed).filter(id => !(id in efektyPo)).map(id => efektyPrzed[id]);
   if (nowe.length) zapis.noweEfekty = nowe;
   if (usuniete.length) zapis.usunieteEfekty = usuniete;
+  // Nieudane Wyzwolenie spod Iluzji: niższa Trudność na tym samym wpisie.
+  for (const id of Object.keys(efektyPo)) {
+    const roznica = id in efektyPrzed ? trudnoscIluzji(efektyPrzed[id]) - trudnoscIluzji(efektyPo[id]) : 0;
+    if (roznica) (zapis.iluzje ??= {})[id] = roznica;
+  }
   // Utrata Koncentracji z efektu (Niepojęty Majestacie): o ile zmienił się koncentracjaMod.
   // Zapis wartości przed i po: cofnięcie działa tylko wtedy, gdy od kliknięcia nikt jej nie zmienił (jak pamięć walki).
   const koncentracja = liczba(po.koncentracjaMod) - liczba(przed.koncentracjaMod);
@@ -128,6 +159,7 @@ const dotykaPrzytomnosci = zapis => ["fizyczne", "obuchowe"].some(k => zapis.pul
  * Co zrobić, żeby cofnąć zapis, gdy postać wygląda teraz tak jak `obecna` (migawka).
  * - pule: nowe wartości (o tyle, ile zmieniło kliknięcie, nie mniej niż 0); zdrowie: Zdrowie po cofnięciu;
  * - stany: nowe poziomy stanów nałożonych osobno (o tyle, ile dodało kliknięcie), bez Nieprzytomności;
+ * - zrodla: kto nałożył stan i Trudność Wyzwolenia (zrodlaPoCofnieciu); iluzje: nowa Trudność wpisów „Iluzja”, które są;
  * - Nieprzytomność, umieranie i śmierć zgadzają się ze Zdrowiem po cofnięciu: przy Zdrowiu powyżej 0 znikają
  *   (Nieprzytomność osobna, nie z Zmęczenia; śmierć tylko ta z tego kliknięcia), a przy 0 i niżej zostają, także gdy
  *   zaczęło je to kliknięcie. Nowego umierania cofanie nie zaczyna; `przypomnij`: cofnięte leczenie zbiło Zdrowie do 0
@@ -144,7 +176,7 @@ const dotykaPrzytomnosci = zapis => ["fizyczne", "obuchowe"].some(k => zapis.pul
  * - koncentracjaMod: wartość sprzed kliknięcia, gdy od kliknięcia nikt jej nie zmienił.
  */
 export function odwrocenie(zapis = {}, obecna = {}) {
-  const wynik = { pule: {}, stany: {}, usunKrwawienia: [], usunEfekty: [], przywrocEfekty: [], przywrocKrwawienia: [], zmienEfekty: [],
+  const wynik = { pule: {}, stany: {}, zrodla: {}, iluzje: {}, usunKrwawienia: [], usunEfekty: [], przywrocEfekty: [], przywrocKrwawienia: [], zmienEfekty: [],
     zdejmijNieprzytomnosc: false, zdejmijUmieranie: false, zdejmijMartwy: false, przypomnij: false };
   for (const [k, d] of Object.entries(zapis.pule ?? {})) wynik.pule[k] = Math.max(0, liczba(obecna[k]) - d);
   // koncentracjaMod bywa ujemny (Inkantacja), więc bez dolnej granicy 0.
@@ -156,6 +188,14 @@ export function odwrocenie(zapis = {}, obecna = {}) {
     if (id === "nieprzytomnosc") continue;
     const jest = liczba(obecna.osobne?.[id]);
     if (jest > 0) wynik.stany[id] = Math.max(0, jest - d);
+  }
+  for (const [id, z] of Object.entries(zapis.zrodla ?? {})) {
+    const zrodla = zrodlaPoCofnieciu(id, obecna.osobneZrodla?.[id], z);
+    if (zrodla) wynik.zrodla[id] = zrodla;
+  }
+  for (const [id, roznica] of Object.entries(zapis.iluzje ?? {})) {
+    const teraz = trudnoscIluzji(obecna.efekty?.[id]);
+    if (teraz) wynik.iluzje[id] = Math.max(1, teraz + roznica);
   }
   const fizyczne = "fizyczne" in wynik.pule ? wynik.pule.fizyczne : liczba(obecna.fizyczne);
   const obuchowe = "obuchowe" in wynik.pule ? wynik.pule.obuchowe : liczba(obecna.obuchowe);
@@ -297,7 +337,11 @@ export function opisCofniecia(o = {}, obecna = {}, zapis = {}, { celowanie = 0 }
     ...((o.przywrocKrwawienia ?? []).length ? ["krwawienie"] : [])];
   const przywroconeEfekty = zapis.zdjete ? [...(o.przywrocEfekty ?? []).map(e => e.name),
     ...(o.zmienEfekty ?? []).map(e => obecna.efekty?.[e.id]?.name)].filter(Boolean) : [];
+  // Sama Trudność Wyzwolenia: stan był i jest, wraca tylko liczba (nieudane Wyzwolenie).
+  const trudnosci = Object.keys(o.zrodla ?? {}).filter(id => liczba(obecna.osobne?.[id]) > 0 && liczba(o.stany?.[id] ?? obecna.osobne[id]) === liczba(obecna.osobne[id]));
+  if (Object.keys(o.iluzje ?? {}).length) trudnosci.push("iluzja");
   return {
+    ...(trudnosci.length && { trudnosci }),
     ...(przywrocone.length && { przywrocone }), ...(przywroconeEfekty.length && { przywroconeEfekty }),
     pule: Object.entries(o.pule ?? {}).map(([typ, v]) => ({ typ, zmiana: v - liczba(obecna[typ]) })).filter(p => p.zmiana),
     stany: [...Object.entries(o.stany ?? {}).filter(([id, p]) => p < liczba(obecna.osobne?.[id])).map(([id]) => id),

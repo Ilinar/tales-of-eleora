@@ -11,7 +11,6 @@ import { celPozaUraza } from "../module/rules/sprawcy.mjs";
 import { znacznikiZostaja } from "../module/rules/efekty-czasowe.mjs";
 import { silaOkrzyku, takiSamOkrzyk } from "../module/rules/okrzyki.mjs";
 import { maObaAtrybuty, zamianyUmiejetnosci } from "../module/rules/bron.mjs";
-import { trudnoscWyzwolenia } from "../module/rules/koniec-stanu.mjs";
 import { poprawkaKosci } from "../module/postac/kosci-znacznikow.mjs";
 
 const TRESC = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "content");
@@ -55,13 +54,6 @@ test("Specjalizacja w Broni Uniwersalnej: oba atrybuty w puli, więc zamiana lic
   const poziomy = { bronLekka: 1, bronCiezka: 3 };
   assert.equal(zamianyUmiejetnosci("bronLekka", ["uniwersalna"], poziomy, o)[0].wartosc, 4);
   assert.equal(zamianyUmiejetnosci("bronLekka", ["uniwersalna"], poziomy, { ...o, obaAtrybuty: true })[0].wartosc, 2);
-});
-
-test("Wyzwolenie Hartem: Przerażenie 2, Szał 3, najwyższa z aktywnych", () => {
-  assert.equal(trudnoscWyzwolenia({ przerazenie: 1 }), 2);
-  assert.equal(trudnoscWyzwolenia({ przerazenie: 1, szal: 1 }), 3);
-  assert.equal(trudnoscWyzwolenia({ szal: 0, powalenie: 1 }), 0);
-  assert.equal(trudnoscWyzwolenia(), 0);
 });
 
 test("jednorazowa poprawka kart: tylko dawne 2 i −2, własnych wartości nie rusza", () => {
