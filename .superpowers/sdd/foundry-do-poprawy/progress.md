@@ -2,7 +2,7 @@
 
 Zrobione etapy: 1–5. W Foundry sprawdzone etapy 4 i 5 (`e2e/323-tworzenie.mjs`, `e2e/324-odswiezanie.mjs`), a etapy 1–3 jeszcze nie (`e2e/320-wygoda.mjs`, `e2e/321-reakcje.mjs`, `e2e/322-zasady.mjs`). Następny: etap 6, po zgodzie Ilinara, od obrazka zakładki do akceptacji. Różnice między stroną a systemem: `docs/ROZNICE-WALKA.md`, czekają na przejrzenie.
 
-**Etap 6 w toku:** obrazek zakładki jest gotowy i czeka na akceptację Ilinara: `tmp/foundry-do-poprawy/ekwipunek/1-zwykla.png` i `2-przeladowana.png`. Źródło: `buduj.mjs` i `ekwipunek.css` w tym samym folderze (style można przenieść do `styles/eleora.css`). Kodu systemu jeszcze nie zmieniano. Decyzje Ilinara: nadliczbowe rzeczy są pod siatką na liście „Ponad limit”, takiej jak „Rzucone”, a licznik pokazuje np. „4 / 3” i dodany Ciężar; mówimy „ponad limit”, nie „ponad miejscami”. „Dobądź” na zakładce zużywa Reakcję. Ikony przedmiotów i receptur są już zmienione (w `content/` i `RODZAJE_RECEPTUR`). Otwarte: czy układ po poprawce zostaje.
+**Etap 6 w toku:** obrazek zakładki jest gotowy i czeka na akceptację Ilinara: `tmp/foundry-do-poprawy/ekwipunek/1-zwykla.png` i `2-przeladowana.png`. Źródło: `buduj.mjs` i `ekwipunek.css` w tym samym folderze (style można przenieść do `styles/eleora.css`). Kodu systemu jeszcze nie zmieniano. Decyzje Ilinara: nadliczbowe rzeczy są pod siatką na liście „Ponad limit”, takiej jak „Rzucone”, a licznik pokazuje np. „4 / 3” i dodany Ciężar; mówimy „ponad limit”, nie „ponad miejscami”. „Dobądź” na zakładce zużywa Reakcję. Kołczan to broń: stoi w Uzbrojeniu i zajmuje miejsce. Pas Stalomiota jest w Uzbrojeniu osobnym pojemnikiem, jak plecak, a każda rzecz w nim zajmuje miejsce użytkowe (tam widać ją wyszarzoną). Przyjęte, do potwierdzenia: sam pas nie zajmuje miejsca, a Pas Alchemika działa odwrotnie (pojemnik w użytkowych, zajmuje miejsca na broń). Ikony przedmiotów i receptur są już zmienione (w `content/` i `RODZAJE_RECEPTUR`). Otwarte: czy układ po poprawce zostaje.
 
 Decyzje Ilinara i zakres każdego etapu są niżej.
 
@@ -149,7 +149,7 @@ osobny przegląd od razu po zrobieniu.
 - **Zestaw Podróżny** rozkłada się na plecak, a w nim koc i zestaw obozowy; na starych kartach robi to przycisk. Nowa postać
   ma więc wolne 2 miejsca użytkowe i 1 w plecaku.
 - **Ubiór, pancerz i ozdoby** nie zajmują miejsc. Schowek zostaje bez ciężaru.
-- **Kołczan:** 20 pocisków, każdy strzał zabiera jeden. Bez kołczanu okno ataku ostrzega. Broń miotana go nie potrzebuje (etap 7).
+- **Kołczan:** zajmuje miejsce na broń, mieści 20 pocisków, każdy strzał zabiera jeden. Bez kołczanu okno ataku ostrzega. Broń miotana go nie potrzebuje (etap 7).
 - **Przygotowanie do etapu 7:** pole `miejsce` broni od razu dopuszcza wartość „rzucona”, żeby nie zmieniać danych dwa razy.
 - Rzeczy przenosi się myszą między wszystkimi miejscami.
 
@@ -158,7 +158,7 @@ pole na zawartość zestawu) i `tools/pola.mjs`, liczenie miejsc jako nowy plik 
 w `prepareDerivedData` w `module/data/actor.mjs`, Dobycie w `module/walka/`. Rzeczy z obecnych kart trafiają
 na wolne miejsca, nic nie znika. Zmiana danych, więc przegląd od razu po zrobieniu.
 
-Przyjęte do odpowiedzi autora: tarcza zajmuje miejsce na uzbrojenie; kołczan nie zajmuje miejsca; przeciążenie nadal tylko
+Przyjęte do odpowiedzi autora: tarcza zajmuje miejsce na uzbrojenie; przeciążenie nadal tylko
 podświetla Ciężar, choć strona liczy nadmiar jako tymczasowe Zmęczenie.
 
 ## Etap 7. Rzucona broń
