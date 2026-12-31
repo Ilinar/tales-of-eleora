@@ -70,14 +70,14 @@ export function wierszeObszaruOkrzyku(aktor) {
   const w = [];
   if (skrypt(aktor, "sztandar")) {
     const wbity = sztandaryPostaci(aktor).some(r => !r.attachment?.token);
-    w.push({ etykieta: "EL.Obszar.Sztandar.naSztandar", wartosc: 0, aktywne: false, obszarOkrzyku: "sztandar",
+    w.push({ etykieta: "EL.Obszar.Sztandar.naSztandar", wartosc: 0, bezLiczby: true, aktywne: false, obszarOkrzyku: "sztandar",
       opis: F(wbity ? "EL.Obszar.Sztandar.naSztandarWbity" : "EL.Obszar.Sztandar.naSztandarOpis", { metry: metryNaPoziom("sztandar", poziomSztandaru(aktor)) }) });
   }
   const piesn = efektPiesni(aktor);
   if (piesn) {
     const dane = piesn.getFlag(SYSTEM_ID, FLAGA_PIESNI);
     const zeton = zetonPiesni(aktor, dane);
-    w.push({ etykieta: "EL.Obszar.Piesn.wiersz", wartosc: 0, aktywne: true, bezWarunku: true, obszarOkrzyku: "piesn",
+    w.push({ etykieta: "EL.Obszar.Piesn.wiersz", wartosc: 0, bezLiczby: true, aktywne: true, bezWarunku: true, obszarOkrzyku: "piesn",
       opis: F("EL.Obszar.Piesn.wierszOpis", { metry: dane.metry, cel: zeton?.name ?? aktor.name }) });
   }
   return w;

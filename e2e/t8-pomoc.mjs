@@ -93,7 +93,7 @@ export const odczytOkna = okno => okno.evaluate(o => ({
   wiersze: [...o.querySelectorAll("table.zrodla tr")].map(tr => {
     const n = tr.querySelector("td.nazwa");
     const pole = tr.querySelector("td.wartosc input");
-    return { nazwa: (n?.firstChild?.textContent ?? "").trim(), opis: n?.querySelector(".opis")?.textContent.trim() ?? "",
+    return { nazwa: (n?.firstChild?.textContent ?? "").trim(), opis: [n?.querySelector(".opis"), tr.querySelector(".premia")].map(e => e?.textContent.trim()).filter(Boolean).join(", "),
       aktywne: !!tr.querySelector("td.cb input")?.checked, wartosc: pole ? Number(pole.value) : null };
   })
 }));

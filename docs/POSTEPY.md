@@ -472,8 +472,8 @@ a cel odpowiada Hartem. Obok „Przygotowania” jest przycisk „Brudne Sztuczk
   Cała droga jest opisana w [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ### Plemię i ekwipunek w kreatorze (sprawdzone automatem w Foundry)
-- **Plemię daje cechy plemienne i przedmioty.** Bereg ma Łzę Svara, Khar Czekotę, Leorianin fajkę, Smołycz Maskę Pylarza,
-  a Maz wszystkie receptury 1 poziomu. Luborianin wybiera łuk i trofeum, Rzeczniak pochodzenie.
+- **Plemię daje cechy plemienne i przedmioty.** Bereg ma Łzę Svara, Leorianin fajkę, Smołycz Maskę Pylarza, a Maz wszystkie
+  receptury 1 poziomu. Luborianin wybiera trofeum, Rzeczniak pochodzenie. Broni plemię nie daje.
 - **Nowy krok „Ekwipunek”.** Pokazuje ceny rzeczy postaci i porównuje sumę z tym, ile pozwala wydać stan.
 - **Przełącznik przy ubiorze i ozdobach.** Zdjęta rzecz nie daje Splendoru ani efektów. Trofeum z narodzin działa zawsze.
 
@@ -1221,8 +1221,8 @@ zgadzają się z tym, jak gracie przy stole.
       „Dodaj to, co daje stan” otwiera to okno ponownie.
 - [ ] Kreator, przebieg: na zakładce Postać kliknijcie „Kreator postaci” i przejdźcie osiem kroków. Suma „Zostało”
       zgadza się z Punktami Doświadczenia na zakładce Doświadczenie.
-- [ ] Kreator, plemię: wybierzcie Beregów, potem Kharów. Cechy Beregów i Łza Svara znikają, a pojawiają się cechy Kharów i Czekota.
-- [ ] Kreator, wybór: weźcie Luborian i zamknijcie okno z łukiem. W kroku „Plemię” jest przycisk „Dokończ wybór”, a w podsumowaniu
+- [ ] Kreator, plemię: wybierzcie Beregów, potem Kharów. Cechy Beregów i Łza Svara znikają, a pojawiają się cechy Kharów. Czekoty nie ma.
+- [ ] Kreator, wybór: weźcie Luborian i zamknijcie okno z trofeum. W kroku „Plemię” jest przycisk „Dokończ wybór”, a w podsumowaniu
       uwaga. Rzeczniak po wybraniu pochodzenia luborskiego wybiera też trofeum.
 - [ ] Kreator, zmiana stanu: weźcie Szlachtę z ekwipunkiem, potem Kmiecia. Szabla i sygnet znikają, a w kroku „Ekwipunek” wydane jest 0 G.
 - [ ] Kreator, ekwipunek: rzeczy od stanu i plemienia są za darmo. Dodajcie coś ponad limit stanu: suma jest czerwona,
@@ -1746,6 +1746,17 @@ Tak samo działa krytyczna porażka w walce, czyli rzut bez żadnego sukcesu: pr
   pozycji atutu wraca zwykły rzut.
 - **Pocisk:** okno Alokacji samo dodaje kość za każde Wzmocnienie Pocisku.
 - **Wymagania atutów** w kreatorze, w oknie przedmiotu i na zakładce Archetyp można kliknąć, żeby przeczytać opis.
+
+### Uwagi z testów wersji 0.16 (do sprawdzenia przy stole)
+
+- [ ] **Okno testu:** kliknijcie nazwę pozycji. Zaznacza się tak samo jak po kliknięciu kwadratu.
+- [ ] **Pozycje bez kości** (np. Trofeum z Niedźwiedzia) nie mają pola liczby. Po prawej stoi „+1 obrażenie”.
+- [ ] **Skąd te obrażenia:** po trafieniu rozwińcie tę linijkę na karcie ataku. Widać broń, Przebicia, każdą premię z nazwą
+      i to, co odjął Pancerz.
+- [ ] **Doświadczenie:** wpis w „Zdobyte doświadczenie” i w „Ręczne poprawki” rozwija się i ma duże pole na opis.
+- [ ] **Bestia:** karta ma ramkę „Celowanie” z przyciskami i listą celów, tak jak postać.
+- [ ] **Ekwipunek:** przeciągnijcie przedmiot z „Podręcznego” do „Schowka” i z powrotem. Ciężar zmienia się od razu.
+- [ ] **Szkoła Proporca** kosztuje 30 PD, a „Tylko Włócznia” 20 PD.
 
 ### Czego automat nie sprawdził (do sprawdzenia przy stole)
 

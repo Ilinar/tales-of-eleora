@@ -161,6 +161,7 @@ Hooks.once("init", () => {
 
   foundry.applications.handlebars.loadTemplates([
     `systems/${SYSTEM_ID}/templates/actor/czesci/bonusy.hbs`,
+    `systems/${SYSTEM_ID}/templates/actor/czesci/celowanie.hbs`,
     `systems/${SYSTEM_ID}/templates/actor/czesci/atrybuty.hbs`,
     `systems/${SYSTEM_ID}/templates/actor/czesci/poziom.hbs`,
     `systems/${SYSTEM_ID}/templates/actor/czesci/akcja-okna.hbs`,

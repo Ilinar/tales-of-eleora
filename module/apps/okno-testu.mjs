@@ -3,18 +3,22 @@
  * dodatkowe kości, Trudność i Wsparcie. Shift+klik na karcie pomija okno.
  */
 import { SYSTEM_ID } from "../config.mjs";
-import { rozstrzygnijZamiany, sumaPuli } from "../rules/pule.mjs";
+import { rozstrzygnijZamiany, sumaPuli, bezKosci, obrazeniaWiersza } from "../rules/pule.mjs";
 import { trudnoscZaklecia } from "../rules/magia.mjs";
 import { policzWiersz, jedenZGrupy, testNiepotrzebny } from "../rules/atuty.mjs";
+import { odmianaSukcesow } from "../rules/wynik.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
 
 const zeZnakiem = v => `${v < 0 ? "−" : "+"}${Math.abs(v)}`;
+
+/** „+1 obrażenie”, „+2 obrażenia”, „−5 obrażeń”. */
+export const napisObrazen = ile => game.i18n.format(`EL.Walka.opisObrazen.${odmianaSukcesow(ile)}`, { ile: zeZnakiem(ile) });
 
 /** Premie wiersza jako tekst: „+1 k6, +2 obrażeń”. `k6: false`: kości bez dopisku „k6” (prawa kolumna okna). */
 function napisPremii(p, { k6 = true } = {}) {
   return [
     p.wartosc && (k6 ? `${zeZnakiem(p.wartosc)} k6` : zeZnakiem(p.wartosc)),
-    p.premiaObrazen && game.i18n.format("EL.Walka.opisObrazen", { ile: p.premiaObrazen }),
+    p.premiaObrazen && napisObrazen(p.premiaObrazen),
     p.premiaPenetracji && game.i18n.format("EL.Walka.opisPrzebicia", { ile: p.premiaPenetracji }),
     p.nadwyzka && game.i18n.format("EL.Walka.opisNadwyzki", { ile: p.nadwyzka })
   ].filter(Boolean).join(", ");
@@ -27,6 +31,14 @@ function opisLiczby({ co, coIle, baza }) {
 
 /** Prawa kolumna wiersza z liczbą: premia po wpisaniu liczby (kości ze znakiem, inne premie słownie), bez premii 0. */
 const wynikLiczby = w => napisPremii(w, { k6: false }) || "0";
+
+/**
+ * Prawa kolumna wiersza bez kości: obrażenia, które dodaje („+1 obrażenie”), albo nic. Opis, który mówi tylko to samo, znika.
+ */
+function wierszBezKosci(w) {
+  const ile = obrazeniaWiersza(w), obrazenia = ile ? napisObrazen(ile) : "";
+  return { bezKosci: true, obrazenia, opis: w.opis === obrazenia ? "" : w.opis };
+}
 
 const { DialogV2 } = foundry.applications.api;
 
@@ -46,7 +58,7 @@ const { DialogV2 } = foundry.applications.api;
  */
 export async function oknoTestu({ tytul, wiersze, trudnosc = true, domyslnaTrudnosc = 0, wsparcie = true, uwaga = "", spor = null, wzmocnienia = null, ciagle = null }) {
   const lista = jedenZGrupy(wiersze).map(w => ({ ...w, aktywne: w.aktywne !== false, nazwa: game.i18n.localize(w.etykieta),
-    ...(w.liczba ? { opisLiczby: opisLiczby(w.liczba), wynik: wynikLiczby(w) } : {}) }));
+    ...(w.liczba ? { opisLiczby: opisLiczby(w.liczba), wynik: wynikLiczby(w) } : bezKosci(w) ? wierszBezKosci(w) : {}) }));
   const ukryte = rozstrzygnijZamiany(lista).map(w => !!w.ukryty);
   const content = await foundry.applications.handlebars.renderTemplate(`systems/${SYSTEM_ID}/templates/okna/test.hbs`, {
     wiersze: lista.map((w, i) => ({ ...w, ukryty: ukryte[i] })), trudnosc, domyslnaTrudnosc, wsparcie, uwaga, spor, wzmocnienia, ciagle, suma: sumaPuli(lista)
@@ -97,6 +109,11 @@ export async function oknoTestu({ tytul, wiersze, trudnosc = true, domyslnaTrudn
         const grupa = ev.target.dataset?.wyklucza;
         if (!grupa || !ev.target.checked) return;
         for (const p of form.querySelectorAll(`input[data-wyklucza="${grupa}"]`)) if (p !== ev.target) p.checked = false;
+      });
+      // Klik w dowolne miejsce wiersza działa jak klik w pole wyboru (oprócz pól do wpisywania).
+      form.querySelector("table.zrodla")?.addEventListener("click", ev => {
+        if (ev.target.closest("input, select, textarea, button, a, label")) return;
+        ev.target.closest("[data-wiersz]")?.querySelector("input[type=checkbox]")?.click();
       });
       form.addEventListener("input", odswiez);
       form.addEventListener("change", odswiez);

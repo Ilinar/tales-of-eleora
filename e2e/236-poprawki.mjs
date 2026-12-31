@@ -327,7 +327,7 @@ await krok("MG na innej scenie: Łowy liczą Powalonych przeciwników", async ()
   await celuj(gr, WROG);
   const o = await oknoAtaku(gr, LOW, "Łuk Krótki");
   const w = wiersz(o, "Łowy");
-  R.ok("MG na innej scenie: po Powaleniu dwóch przeciwników okno gracza ma Łowy +4 obrażeń", /\+4 obrażeń/.test(w?.v ?? ""), { w, wiersze: o.wiersze.map(x => `${x.n}:${x.v}:${x.on}`) });
+  R.ok("MG na innej scenie: po Powaleniu dwóch przeciwników okno gracza ma Łowy +4 obrażenia", /\+4 obrażenia/.test(w?.v ?? ""), { w, wiersze: o.wiersze.map(x => `${x.n}:${x.v}:${x.on}`) });
   await widok(S);
 });
 

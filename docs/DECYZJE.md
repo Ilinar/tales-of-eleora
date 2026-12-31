@@ -94,7 +94,8 @@ Gdy decyzja się zmienia, przepisz ją tutaj na nowo. Starej wersji nie zostawia
 - Każdy wybór w kreatorze od razu zapisuje się na karcie. Niewydane PD przepadają po zakończeniu; można to odznaczyć.
 - „Wykup” za PD podnosi umiejętność, atrybut albo typ o 1 poziom i zapisuje zakup w „Wydane doświadczenie”. Atuty, archetypy
   i zaklęcia dodaje się plusem na karcie.
-- Plemię daje cechy i przedmioty bez kosztu PD. Trofeum z narodzin działa zawsze i nie liczy się do trzech noszonych.
+- Szkoła Proporca kosztuje 30 PD, a technika „Tylko Włócznia” 20 PD, choć strona podaje inaczej.
+- Plemię daje cechy i przedmioty bez kosztu PD, ale nie daje broni. Trofeum z narodzin działa zawsze i nie liczy się do trzech noszonych.
 - Zakupy liczą się do limitu ze stanu, także rzeczy dodane ręcznie. Sakiewka jest osobno.
 - Atut może na początku gry dać albo zabrać pieniądze, rzeczy i umiejętności. U gotowej postaci system najpierw pyta.
 - Poziom typu kosztuje 10 × nowy poziom, z opcją 5 × w ustawieniach. Archetyp ma poziom swojego typu. Zmiana typu w tym

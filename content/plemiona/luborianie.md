@@ -23,8 +23,6 @@ efekty:
   # Polowanie: darmowa Praca raz w tygodniu, test Percepcji albo Zwierząt (okno Pracy).
   - okno: polowanie
 wyborEkwipunku:
-  - nazwa: Łuk
-    opcje: ["Łuk Krótki", "Łuk Długi"]
   - nazwa: Trofeum Przewodnika
     opcje: ["Trofeum z Rysia", "Trofeum z Wilka", "Trofeum z Niedźwiedzia", "Trofeum z Jelenia", "Trofeum z Dzika", "Trofeum z Żubra"]
 ---

@@ -71,6 +71,48 @@ export function policzObrazenia({ typ, bazowe = 0, przebicie = 0, premia = 0, pa
 }
 
 /**
+ * Dopisz do efektów ataku, ile obrażeń dodała zaznaczona pozycja okna i jak się nazywa (lista „Skąd te obrażenia”).
+ * `bron`: premia do obrażeń samej broni (Oburącz), która znika, gdy atak zeruje obrażenia broni.
+ */
+export function dopiszSkladniki(efekty, w) {
+  const nazwa = w.nazwa ?? w.etykieta ?? "";
+  if (w.premiaBroni && !w.zerujBron) (efekty.skladniki ??= []).push({ nazwa, wartosc: w.premiaBroni, bron: true });
+  if (w.premiaObrazen) (efekty.skladniki ??= []).push({ nazwa, wartosc: w.premiaObrazen });
+}
+
+/**
+ * Z czego są główne obrażenia trafienia: broń, Przebicia i każda premia osobno. Pozycja ma `nazwa` (z okna ataku) albo
+ * `klucz` (EL.Karta.skladnik.<klucz>). Premie bez zapisanej nazwy (karty sprzed tej listy) są jedną pozycją „razem”.
+ * @param {object} a
+ * @param {number} a.bron          obrażenia samej broni
+ * @param {boolean} [a.zerujBron]  atak zeruje obrażenia broni
+ * @param {number} a.przebicie     obrażenia z Przebić
+ * @param {object} a.efekty        efekty karty ataku (skladniki, premiaObrazen, premiaBroni)
+ * @param {number} [a.pierwszy]    premia za pierwsze trafienie
+ * @param {number} [a.drugiCel]    premia dla tego celu (Zamach z Rosnącą Siłą)
+ * @param {boolean} [a.zaskoczony]
+ * @returns {{klucz?: string, nazwa?: string, wartosc: number}[]}
+ */
+export function skladnikiObrazen({ bron = 0, zerujBron = false, przebicie = 0, efekty = {}, pierwszy = 0, drugiCel = 0, zaskoczony = false }) {
+  const n = x => Number(x) || 0;
+  const nazwane = (efekty.skladniki ?? []).filter(s => !(s.bron && zerujBron));
+  const wszystkie = n(efekty.premiaObrazen) + (zerujBron ? 0 : n(efekty.premiaBroni));
+  const reszta = wszystkie - nazwane.reduce((a, s) => a + n(s.wartosc), 0);
+  const lista = [
+    { klucz: "bron", wartosc: zerujBron ? 0 : n(bron) },
+    { klucz: "przebicia", wartosc: n(przebicie) },
+    ...nazwane.map(s => ({ nazwa: s.nazwa, wartosc: n(s.wartosc) })),
+    ...(reszta ? [{ klucz: "razem", wartosc: reszta }] : []),
+    ...(n(pierwszy) ? [{ klucz: "pierwszeTrafienie", wartosc: n(pierwszy) }] : []),
+    ...(n(drugiCel) ? [{ klucz: "drugiCel", wartosc: n(drugiCel) }] : []),
+    ...(zaskoczony ? [{ klucz: "zaskoczony", wartosc: 1 }] : [])
+  ];
+  // Obrażenia nie schodzą poniżej 0 (policzObrazenia), więc lista też kończy się na 0.
+  const suma = lista.reduce((a, s) => a + s.wartosc, 0);
+  return suma < 0 ? [...lista, { klucz: "najmniejZero", wartosc: -suma }] : lista;
+}
+
+/**
  * Przebicie Pancerza z efektów liczonych po rzucie (efekt `bron: penetracjaPrzebic`, Czyste Cięcia): każdy wpis daje
  * `wartosc` za każde pełne `coIle` Przebić ataku wobec tego celu.
  * @param {{wartosc: number, coIle: number}[]} lista

@@ -25,12 +25,12 @@ test("treść plemienia: cechy, cechy do wyboru i błędy po polsku", () => {
   assert.throws(() => dokument("plemiona/x.md", { naglowek: { typ: "plemie", nazwa: "X", wyborEkwipunku: [{ nazwa: "T", gdy: "Brak", opcje: ["Nóż"] }] }, opis: "" }), /nie ma cechy do wyboru „Brak”/);
 });
 
-test("Luborianin wybiera łuk i trofeum; Rzeczniak trofeum dopiero po luborskim pochodzeniu", () => {
+test("Luborianin wybiera trofeum i nie dostaje broni, tak samo Khar; Rzeczniak trofeum dopiero po luborskim pochodzeniu", () => {
   const l = plemie("luborianie");
-  const [luk, trofeum] = czekajaceWybory(l, []);
-  assert.deepEqual([luk.nazwa, trofeum.nazwa, trofeum.opcje.length], ["Łuk", "Trofeum Przewodnika", 6]);
-  assert.deepEqual(czekajaceWybory(l, [wybrane(luk, "Łuk Długi")]).map(w => w.nazwa), ["Trofeum Przewodnika"]);
-  assert.deepEqual(czekajaceWybory(l, [wybrane(luk, "Łuk Długi"), wybrane(trofeum, "Trofeum z Wilka")]), []);
+  const [trofeum, ...inne] = czekajaceWybory(l, []);
+  assert.deepEqual([trofeum.nazwa, trofeum.opcje.length, inne.length], ["Trofeum Przewodnika", 6, 0]);
+  assert.deepEqual(czekajaceWybory(l, [wybrane(trofeum, "Trofeum z Wilka")]), []);
+  assert.deepEqual(plemie("kharowie").system.ekwipunek ?? [], []);
 
   const r = plemie("rzeczniacy");
   const [pochodzenie, ...reszta] = czekajaceWybory(r, []);
@@ -78,7 +78,7 @@ test("zakupy: równo z limitem dobrze, ponad limit uwaga w podsumowaniu, bez lim
   assert.deepEqual(uwagi([stan, rzecz("A", "5 G")]), []);
   assert.deepEqual(uwagi([stan, rzecz("A", "5 G"), rzecz("B", "10 g")]), [{ klucz: "zakupy", suma: 510, limit: 500 }]);
   assert.deepEqual(uwagi([rzecz("A", "50 G")]), []);
-  assert.deepEqual(uwagi([plemie("luborianie")]).map(u => [u.klucz, u.nazwa]), [["wyborPlemienia", "Łuk"], ["wyborPlemienia", "Trofeum Przewodnika"]]);
+  assert.deepEqual(uwagi([plemie("luborianie")]).map(u => [u.klucz, u.nazwa]), [["wyborPlemienia", "Trofeum Przewodnika"]]);
 });
 
 test("przedmiot działa, gdy jest noszony; trofeum z narodzin zawsze", () => {

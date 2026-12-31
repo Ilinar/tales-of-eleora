@@ -126,8 +126,8 @@ const okno = async p => {
     uwaga: el.querySelector("p.uwaga")?.textContent.replace(/\s+/g, " ").trim() ?? "",
     trudnosc: el.querySelector("input[name=trudnosc]")?.value ?? null,
     wiersze: [...el.querySelectorAll("table.zrodla tbody tr")].map((tr, i) => {
-      const td = tr.querySelector("td.nazwa"), opis = td?.querySelector(".opis")?.textContent.trim() ?? "";
-      return { i, nazwa: (td?.textContent ?? "").replace(opis, "").replace(/\s+/g, " ").trim(), opis, akt: !!tr.querySelector("input[type=checkbox]")?.checked,
+      const td = tr.querySelector("td.nazwa"), opis = td?.querySelector(".opis")?.textContent.trim() ?? "", premia = tr.querySelector(".premia")?.textContent.trim() ?? "";
+      return { i, nazwa: (td?.textContent ?? "").replace(opis, "").replace(/\s+/g, " ").trim(), opis: [opis, premia].filter(Boolean).join(", "), akt: !!tr.querySelector("input[type=checkbox]")?.checked,
         v: tr.querySelector(`input[name=w${i}v]`)?.value ?? null, n: tr.querySelector(`input[name=w${i}n]`)?.value ?? null };
     })
   }));

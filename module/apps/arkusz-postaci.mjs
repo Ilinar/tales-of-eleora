@@ -523,6 +523,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
 
   _syncPartState(partId, nowy, poprzedni, stan) {
+    // Rozwinięte części otwieramy, zanim Foundry odda kursor: pole w zwiniętej części by go nie przyjęło.
+    for (const d of nowy.querySelectorAll("details[data-id]")) if (this.#otwarte.has(d.dataset.id)) d.open = true;
     super._syncPartState(partId, nowy, poprzedni, stan);
     przywrocEdytory(this, nowy, stan);
   }
@@ -808,9 +810,17 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
 
   static async #usunWpis(ev, el) {
+    // Krzyżyk w nagłówku rozwijanego wpisu: klik nie ma go przy okazji rozwinąć ani zwinąć.
+    ev.preventDefault();
     const sciezka = el.dataset.sciezka;
     const lista = foundry.utils.deepClone(foundry.utils.getProperty(this.document._source, sciezka) ?? []);
-    lista.splice(Number(el.dataset.indeks), 1);
+    const indeks = Number(el.dataset.indeks);
+    lista.splice(indeks, 1);
+    // Rozwinięte wpisy PD pamiętają swój numer: po usunięciu wpisu następne przesuwają się o jeden.
+    const przed = `wpis-${sciezka.split(".").at(-1)}-`;
+    const otwarte = [...this.#otwarte].filter(id => id.startsWith(przed)).map(id => Number(id.slice(przed.length)));
+    for (const i of otwarte) this.#otwarte.delete(`${przed}${i}`);
+    for (const i of otwarte) if (i !== indeks) this.#otwarte.add(`${przed}${i > indeks ? i - 1 : i}`);
     await this.document.update({ [sciezka]: lista });
   }
 
@@ -1218,6 +1228,21 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       token: actor.isToken ? actor.token.uuid : "", aktor: actor.uuid,
       nazwa: actor.isToken ? actor.token.name : actor.name, img: actor.isToken ? actor.token.texture.src : actor.img
     });
+  }
+
+  /**
+   * Przedmiot upuszczony na inną ramkę ekwipunku („Schowek”, „Ubiór”…) zmienia miejsce, a w swojej ramce tylko kolejność.
+   * Rzecz spoza karty trafia do schowka, gdy upuszczono ją na ramkę schowka; w innych ramkach zostaje przy swoim miejscu.
+   */
+  async _onDropItem(event, item) {
+    const miejsce = event.target?.closest?.("[data-ramka-miejsca]")?.dataset.ramkaMiejsca;
+    if (!this.isEditable || item.type !== "przedmiot" || !(miejsce in MIEJSCA_PRZEDMIOTU)) return super._onDropItem(event, item);
+    if (item.parent?.uuid === this.document.uuid) {
+      return item.system.miejsce === miejsce ? super._onDropItem(event, item) : item.update({ "system.miejsce": miejsce });
+    }
+    const nowy = await super._onDropItem(event, item);
+    if (miejsce === "schowek" && nowy && nowy.system.miejsce !== miejsce) await nowy.update({ "system.miejsce": miejsce });
+    return nowy;
   }
 
   /**

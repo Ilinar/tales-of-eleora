@@ -54,7 +54,7 @@ const stan = (p, n) => p.evaluate(([n, T, AKT]) => {
 }, [n, T, AKT]);
 const okno = p => p.locator(".eleora-okno-testu").last();
 const wierszeOkna = o => o.locator(".zrodla tbody tr").evaluateAll(l => l.map(tr => ({ n: tr.querySelector(".nazwa")?.firstChild?.textContent.trim() ?? "",
-  opis: tr.querySelector(".nazwa .opis")?.textContent.trim() ?? "", on: !!tr.querySelector("input[type=checkbox]")?.checked, v: tr.querySelector(".wartosc input")?.value ?? "" })));
+  opis: [...tr.querySelectorAll(".nazwa .opis, .premia")].map(e => e.textContent.trim()).filter(Boolean).join(", "), on: !!tr.querySelector("input[type=checkbox]")?.checked, v: tr.querySelector(".wartosc input")?.value ?? "" })));
 const zamknijOkno = async p => { const o = okno(p); await o.locator("[data-action=close]").first().click().catch(() => {}); await o.waitFor({ state: "detached", timeout: 5000 }).catch(() => {}); };
 /** Karta postaci na zakładce (otwiera, jeśli trzeba). */
 async function otworz(p, n, zak) {

@@ -5,6 +5,17 @@
 import { STANY } from "../config.mjs";
 
 /**
+ * Czy pozycja okna testu nie daje kości (np. samo „+1 obrażenie”): okno nie pokazuje wtedy pola liczby, bo wpisana tam
+ * liczba dodałaby kości. Pozycja z polem „ile razy” (`liczba`) ma własne pole.
+ */
+export const bezKosci = w => !w.liczba && (!!w.bezLiczby
+  || (!Number(w.wartosc) && !!(w.atut || w.premiaObrazen || w.premiaBroni || w.premiaPenetracji || w.nadwyzka)));
+
+/** Ile obrażeń dodaje pozycja okna ataku. Pozycja, która zeruje obrażenia broni, liczy się bez broni. */
+export const obrazeniaWiersza = w => (Number(w.premiaObrazen) || 0) + (Number(w.premiaPierwszego) || 0)
+  + (w.zerujBron ? 0 : Number(w.premiaBroni) || 0);
+
+/**
  * Zamiana umiejętności z atutu (Taniec Ostrzy) w wierszach okna. Pozycja atutu (`zastepuje`: klucz zamiany) to sam
  * przełącznik bez kości. Zaznaczona wyłącza zwykły atrybut i umiejętność (`zastepowany`) i włącza swoje wiersze
  * (`tylkoPrzy`: ten sam klucz), odznaczona odwrotnie. Wyłączone wiersze dostają `ukryty`: okno ich nie pokazuje.

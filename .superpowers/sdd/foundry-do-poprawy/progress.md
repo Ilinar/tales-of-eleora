@@ -1,6 +1,6 @@
 # Postęp: uwagi „Foundry do poprawy”
 
-Zrobione etapy: żaden. Trwa: etap 1.
+Zrobione etapy: 1 (testy i przegląd są, próby w Foundry jeszcze nie było; skrypt `e2e/320-wygoda.mjs`). Następny: etap 2, po zgodzie Ilinara.
 
 Decyzje Ilinara i zakres każdego etapu są niżej.
 

@@ -7,7 +7,7 @@ import { SYSTEM_ID, CZESCI_CIALA } from "../config.mjs";
 import { ocenTest, odmianaSukcesow, zmienLiczbeKosci } from "../rules/wynik.mjs";
 import { efektOkrzyku } from "../rules/magia.mjs";
 import { rozstrzygnijAtak, rozstrzygnijSpor } from "../rules/starcie.mjs";
-import { policzObrazenia, stanyZBroni, stanyZAtutow, polaczStany, penetracjaZPrzebic } from "../rules/obrazenia.mjs";
+import { policzObrazenia, stanyZBroni, stanyZAtutow, polaczStany, penetracjaZPrzebic, skladnikiObrazen } from "../rules/obrazenia.mjs";
 import { cechyBroni } from "../rules/bron.mjs";
 import { preparatyCelu, obrazeniaKontry, atakiOkazyjne, skutkiTrafien, obrazeniaKietlicza, stanyPrzyPudle, zatrucieZaFizyczne, kopiaPeka } from "../rules/skrypty.mjs";
 import { ochronaZAtutow } from "../rules/atuty.mjs";
@@ -132,6 +132,7 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
     // Premia dla jednego celu karty (Zamach z Rosnącą Siłą: drugi cel).
     premia: (e.premiaObrazen ?? 0) + pierwszy + (e.premiaCelow?.[nrCelu] ?? 0) + (o.zaskoczony ? 1 : 0)
   });
+  const skladniki = skladnikiObrazen({ bron: b.obrazenia, zerujBron, przebicie: przebicieObrazen, efekty: e, pierwszy, drugiCel: e.premiaCelow?.[nrCelu], zaskoczony: o.zaskoczony });
   const obrazenia = [glowne];
   if (!zerujBron && b.drugiTyp && b.drugieObrazenia > 0) obrazenia.push(policzObrazenia({ ...wspolne, nadwyzka: 0, typ: b.drugiTyp, bazowe: b.drugieObrazenia }));
   // Wyrwanie: osobne obrażenia Fizyczne (1 za każdy zużyty poziom Celowania); Pancerz zmniejsza je osobno, bez
@@ -159,7 +160,7 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
   const stany = polaczStany(
     stanyZBroni(b.rodzaje, glowne.wynik, b.progStanu, { wszystkie: b.poziomStanu ?? 0, ...(e.poziomyStanow ?? {}) }),
     stanyZAtutow(e.stanyAtutow, { zadane: glowne.wynik, typ: glowne.typDocelowy, przebicie: r.przebicie }), skutki.stany);
-  return { ...r, obrazenia, stany, ...(celowanie ? { celowanie: true } : {}),
+  return { ...r, obrazenia, skladniki, stany, ...(celowanie ? { celowanie: true } : {}),
     // Żabi Skok: Przebicia przesuwają atakującego, a nie cel.
     ...(e.odrzucenie ? { odrzucenie: r.przebicie, ...(e.odrzucenieWlasne ? { odrzucenieWlasne: true } : {}) } : {}), ...(podwojne ? { podwojnePrzebicia: true } : {}), ...zOkazji };
 }
@@ -203,6 +204,19 @@ export const opisaneCechy = bron => cechyBroni(bron).map(c => ({
 }));
 
 const slowoSukces = ile => game.i18n.localize(`EL.Karta.sukces.${odmianaSukcesow(ile)}`);
+
+/** Lista „Skąd te obrażenia” głównej pozycji trafienia: broń, Przebicia i premie, na końcu to, co odjęły Pancerz i atuty celu. */
+function opisSkladnikow(wynik) {
+  if (!wynik?.skladniki) return null;
+  const g = wynik.obrazenia[0], L = k => game.i18n.localize(k);
+  const liczba = v => `${v < 0 ? "−" : "+"}${Math.abs(v)}`;
+  return [
+    ...wynik.skladniki.map(s => ({ nazwa: s.klucz ? L(`EL.Karta.skladnik.${s.klucz}`) : s.nazwa, wartosc: liczba(s.wartosc) })),
+    ...[[L("EL.Karta.skladnik.nadwyzka"), g.zNadwyzki], [L("EL.Karta.skladnik.atutCelu"), g.dodatekAtutu],
+      [L(g.typ === "fizyczne" ? "EL.Pancerz.nazwa" : "EL.Odpornosc"), -g.redukcjaPancerza], [L("EL.Karta.skladnik.atutCelu"), -g.redukcjaAtutu]]
+      .filter(([, v]) => v).map(([nazwa, v]) => ({ nazwa, wartosc: liczba(v) }))
+  ];
+}
 
 /** Napisy karty testu tempa podróży (walka/podroz.mjs): Zmęczenie z drogi, z testu i razem. */
 function kontekstPodrozy(podroz, ocena) {
@@ -416,6 +430,7 @@ function kontekst(karta) {
             bazoweOpis: o.surowe - (o.zNadwyzki ?? 0) - (o.dodatekAtutu ?? 0) - (zaskoczony && wynik.trafienie && nr === 0 ? 1 : 0),
             redukcjaNazwa: o.typ === "fizyczne" ? "EL.Pancerz.nazwa" : "EL.Odpornosc"
           })),
+          skladnikiOpis: opisSkladnikow(wynik),
           stanyOpis: wynik?.stany?.map(s => ({
             id: s.id, poziom: s.poziom, zastosowano: cel.zastosowano?.[s.id],
             nazwa: game.i18n.localize(`EL.Stan.${s.id}.nazwa`) + (s.poziom > 1 ? ` (${s.poziom})` : ""),

@@ -13,6 +13,7 @@ import { truciznaNaBron } from "./trucizny.mjs";
 import { atakuj } from "./atak.mjs";
 import { daneObszaruKarty } from "./obszary.mjs";
 import { zostawMine } from "./obszary-petardy.mjs";
+import { napisObrazen } from "../apps/okno-testu.mjs";
 import { przeprowadzTest, wierszeTestu } from "./testy.mjs";
 import { zdarzenieUzycia, ZDARZENIE_PREPARATU } from "../rules/pamiec.mjs";
 import { recepturyPodReka } from "../rules/obszary-zdolnosci.mjs";
@@ -192,7 +193,7 @@ function wierszWiecejProchu(aktor, rodzaj) {
   if (!wp) return [];
   const uzyte = aktor.licznikZdarzen()(zdarzenieUzycia(NAZWA_WIECEJ_PROCHU), "tura") > 0;
   return [{ etykieta: wp.zrodlo || NAZWA_WIECEJ_PROCHU, wartosc: 0, premiaObrazen: PREMIA_WIECEJ_PROCHU, aktywne: uzyte,
-    opis: F("EL.Walka.opisObrazen", { ile: PREMIA_WIECEJ_PROCHU }) }];
+    opis: napisObrazen(PREMIA_WIECEJ_PROCHU) }];
 }
 const NAZWA_WIECEJ_PROCHU = "Więcej Prochu";
 

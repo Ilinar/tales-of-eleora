@@ -133,7 +133,7 @@ await krok("Łowy: Powalenie przeciwnika w rundzie wpisuje się w pozycję Łowy
   const p = await pamiec(mg, LOW, [["powalony@", "runda"]]);
   const o = await oknoAtaku(mg, LOW, "Łuk Krótki");
   const w = wiersz(o, "Łowy");
-  R.ok("Łowy: przed Powaleniem 0, po Powaleniu dwóch przeciwników pozycja liczy 2 (+4 obrażeń)", (!w0 || Number(w0.v) === 0) && /\+4 obrażeń/.test(w?.v ?? ""),
+  R.ok("Łowy: przed Powaleniem 0, po Powaleniu dwóch przeciwników pozycja liczy 2 (+4 obrażenia)", (!w0 || Number(w0.v) === 0) && /\+4 obrażenia/.test(w?.v ?? ""),
     { w0, w, wiersze: o.wiersze.map(x => `${x.n}:${x.v}:${x.on}`) });
 });
 

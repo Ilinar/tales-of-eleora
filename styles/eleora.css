@@ -271,8 +271,11 @@
 .eleora .poziom-edycja > summary .numer { min-width: 1.4em; text-align: right; }
 .eleora .poziom-edycja > summary input { flex: 1; }
 .eleora .poziom-edycja textarea { width: 100%; }
-.eleora .wpis-pd { display: grid; grid-template-columns: 1fr 4em auto; gap: 0.2rem 0.3rem; margin-bottom: 0.4rem; }
-.eleora .wpis-pd .opis { grid-column: 1 / -1; font-size: 0.85em; }
+.eleora .wpis-pd { margin-bottom: 0.4rem; }
+.eleora .wpis-pd > summary { display: grid; grid-template-columns: 1em 1fr 4em auto; gap: 0.3rem; align-items: center; cursor: pointer; }
+.eleora .wpis-pd > summary::before { content: "\25B8"; font-size: 1.3em; text-align: center; color: var(--el-akcent); }
+.eleora .wpis-pd[open] > summary::before { content: "\25BE"; }
+.eleora .wpis-pd textarea { width: 100%; margin-top: 0.2rem; resize: vertical; }
 
 /* ---------- Arkusz przedmiotu ---------- */
 /* Nagłówek stoi, reszta się przewija: Foundry ucina to, co nie mieści się w oknie. */
@@ -295,7 +298,9 @@
 .eleora-okno-testu .zrodla { width: 100%; border-collapse: collapse; margin: 0; }
 .eleora-okno-testu .zrodla td { padding: 0.1rem 0.2rem; border-bottom: 1px solid var(--el-linia); }
 .eleora-okno-testu .zrodla td.cb { width: 1.6em; }
+.eleora-okno-testu .zrodla tr[data-wiersz] { cursor: pointer; }
 .eleora-okno-testu .zrodla td.wartosc { width: 4em; }
+.eleora-okno-testu .zrodla td.premia { width: auto; white-space: nowrap; text-align: right; font-size: 0.85em; }
 .eleora-okno-testu .zrodla td.wartosc input { width: 3.5em; text-align: center; }
 .eleora-okno-testu .zrodla .opis { font-size: 0.8em; opacity: 0.7; }
 /* Wiersz „za każde…”: liczba do wpisania w opisie, premia po prawej. */

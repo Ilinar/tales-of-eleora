@@ -6,7 +6,7 @@ import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, RODZAJE_BRONI, MIN_KOSCI_OBRONY, LIC
 import { okrzykiNaPostaci, sojusznicyZOkrzykiem, TU_CIE_MAM_OKRZYKI } from "../rules/okrzyki.mjs";
 import { efektyOkrzykow, twojeOkrzyki } from "./okrzyki.mjs";
 import { sumaPuli, zamianyNaPoczatek } from "../rules/pule.mjs";
-import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
+import { oknoTestu, bezOkna, napisObrazen } from "../apps/okno-testu.mjs";
 import { przeprowadzTest, wierszeStanow, modGrupy, wierszeZamianyAtrybutu, wierszeZamianyUmiejetnosci } from "./testy.mjs";
 import { kartaZWiadomosci, zmienKarte, ocenKarte, wynikCelu } from "../czat/karty.mjs";
 import { wierszeKarBroniKrotkiej, poUdanymParowaniu, wierszeTysiacaCiec, wierszeWynikuAtaku, obrazeniaRogow, atakBezCelowania, preparatyPostaci,
@@ -21,6 +21,7 @@ import { wierszePuliZAtutow, celePuliAtaku, zmianyObrazen, ochronaZAtutow, wiers
   poteznyAtakNaTure, wlaczWarunki, celeZamachu, premiaDrugiegoCelu, limitCelowAtaku, osobnyTestNaCel, efektyAtaku, karaCiemnosci, premieStatystyk, jedenZGrupy } from "../rules/atuty.mjs";
 import { sasiedniePola, zaskoczonyWObronie } from "../rules/starcie.mjs";
 import { maRany } from "../rules/rany.mjs";
+import { dopiszSkladniki } from "../rules/obrazenia.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { wierszeUlg, zapiszDzialanie } from "./ulgi.mjs";
@@ -162,7 +163,7 @@ function opisDzialania(w) {
     w.minusOdpornosci && f("EL.Walka.opisOdpornosci", { ile: w.minusOdpornosci })].filter(Boolean).join(", ");
   if (w.penetracjaPrzebic) return f("EL.Walka.opisPrzebiciaZPrzebic", { ile: w.penetracjaPrzebic.wartosc, co: w.penetracjaPrzebic.coIle });
   if (w.nadwyzka) return f("EL.Walka.opisNadwyzki", { ile: w.nadwyzka });
-  if (w.premiaObrazen) return f("EL.Walka.opisObrazen", { ile: w.premiaObrazen });
+  if (w.premiaObrazen) return napisObrazen(w.premiaObrazen);
   if (w.wyrwanie) return f("EL.Walka.opisWyrwania", { ile: w.wyrwanie });
   if (w.ulgaZaciecia) return f("EL.Walka.opisZaciecia", { ile: w.ulgaZaciecia });
   if (w.bezOchrony) return game.i18n.localize("EL.Walka.opisBezOchrony");
@@ -232,11 +233,11 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   // Potężny Atak: połowa Siły zapisana przy reakcji; atut może dać całą Siłę (Specjalizacja w Broni: Dwuręczna).
   const potezny = premiaPoteznegoAtaku(s.atuty ?? [], { zapisana: s.walka.poteznyAtak, sila: s.atrybuty.sila?.pula ?? 0, rodzaje: bron.rodzaje });
   if (potezny.premia) w.push({ etykieta: "EL.Walka.poteznyAtak", wartosc: 0, premiaObrazen: potezny.premia,
-    opis: [game.i18n.format("EL.Walka.opisObrazen", { ile: potezny.premia }), potezny.zrodlo].filter(Boolean).join(", ") });
+    opis: potezny.zrodlo || napisObrazen(potezny.premia) });
   // Zamach (reakcja broni): ten atak obejmuje kilka celów; Rosnąca Siła dokłada obrażenia drugiemu celowi.
   if (s.walka.zamach) {
     const drugi = premiaDrugiegoCelu(s.atuty ?? []);
-    w.push({ etykieta: "EL.Walka.zamach", wartosc: 0, zamach: true, ...(drugi ? { premiaDrugiego: drugi } : {}),
+    w.push({ etykieta: "EL.Walka.zamach", wartosc: 0, bezLiczby: true, zamach: true, ...(drugi ? { premiaDrugiego: drugi } : {}),
       opis: [game.i18n.format("EL.Walka.opisZamachu", { ile: celeZamachu(s.atuty ?? []) }),
         drugi ? game.i18n.format("EL.Walka.opisDrugiegoCelu", { ile: drugi }) : ""].filter(Boolean).join(", ") });
   }
@@ -331,7 +332,7 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   // Więcej Prochu (Saper) przy Broni Palnej: ta sama pozycja +2 obrażeń co przy Petardzie, zaznaczona po tej reakcji w tej turze.
   const prochu = r.includes("palna") ? (s.skrypty ?? []).find(x => x.skrypt === "wiecejProchu") : null;
   if (prochu) w.push({ etykieta: prochu.zrodlo || "Więcej Prochu", wartosc: 0, premiaObrazen: PREMIA_WIECEJ_PROCHU,
-    aktywne: aktor.licznikZdarzen()(zdarzenieUzycia("Więcej Prochu"), "tura") > 0, opis: game.i18n.format("EL.Walka.opisObrazen", { ile: PREMIA_WIECEJ_PROCHU }) });
+    aktywne: aktor.licznikZdarzen()(zdarzenieUzycia("Więcej Prochu"), "tura") > 0, opis: napisObrazen(PREMIA_WIECEJ_PROCHU) });
   // Dwugłos (skrypt broni `podwojnyStrzal`): dwie strzały naraz za dodatkowe Ładowanie. Pozycja do zaznaczenia: drugi raz
   // obrażenia podstawowe broni, a po ataku jedna Akcja więcej (atakuj → zaznaczone `podwojnyStrzal`).
   if (item?.system?.skrypt === "podwojnyStrzal") {
@@ -389,7 +390,7 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   const pierwsze = premiaPierwszegoTrafienia(atuty, "obrazenia");
   // Premia trafia tylko do pierwszego celu karty, któremu zadano obrażenia (czat/karty.mjs, wynikCelu).
   if (pierwsze.wartosc) w.push({ etykieta: "EL.Pamiec.pierwszeTrafienie", wartosc: 0, atut: true, premiaPierwszego: pierwsze.wartosc,
-    pierwszeTrafienie: true, opis: [game.i18n.format("EL.Walka.opisObrazen", { ile: pierwsze.wartosc }), pierwsze.zrodlo].join(", ") });
+    pierwszeTrafienie: true, opis: pierwsze.zrodlo });
   // Tysiąc Cięć (atak z ramki atutu): Intuicja do puli, obrażenia broni 0, +1 za każde wcześniejsze trafienie celu.
   if (zdolnosc?.skrypt === "tysiacCiec") {
     const trafienia = trafieniaTysiacaCiec(cel.aktor ? fromUuidSync(cel.aktor, { strict: false })?.pamiec : null, aktor.uuid);
@@ -1087,7 +1088,7 @@ async function rzutAtaku(wspolne, cele, { szybki = false, polozenie = null, lini
     });
     // Strzały z bliska (Zwiadowca): pozycja okna, zaznaczona, gdy główny cel stoi według mapy nie dalej niż 10 m.
     const bliska = linia.includes("przestrzal") ? skryptPostaci(aktor, "strzalyZBliska") : null;
-    if (bliska) wierszeLinii.push({ etykieta: bliska.zrodlo, wartosc: 0, efekt: "strzalyZBliska",
+    if (bliska) wierszeLinii.push({ etykieta: bliska.zrodlo, wartosc: 0, bezLiczby: true, efekt: "strzalyZBliska",
       aktywne: !!polozenie && polozenie.metry <= STRZALY_Z_BLISKA_METRY,
       opis: game.i18n.format("EL.Atut.skrypty.strzalyZBliskaOpis", { ile: OBRAZENIA_STRZALOW_Z_BLISKA, metry: STRZALY_Z_BLISKA_METRY }) });
   }
@@ -1124,6 +1125,7 @@ async function rzutAtaku(wspolne, cele, { szybki = false, polozenie = null, lini
         // Odsłonienie (Treser): atak towarzysza z flanki daje przycisk „Nałóż” z efektem zdolności właściciela.
         if (w.etykieta === "EL.Walka.flanka" || w.etykieta === "EL.Walka.polFlanka") dodajOdslonienie(aktor, nakladanie);
         if (w.efekt === "typObrazen") efekty.typ = w.typ;
+        dopiszSkladniki(efekty, w);
         efekty.premiaObrazen += w.premiaObrazen ?? 0;
         efekty.premiaBroni += w.premiaBroni ?? 0;
         efekty.premiaPenetracji += w.premiaPenetracji ?? 0;

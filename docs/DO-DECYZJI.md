@@ -1005,6 +1005,11 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   mówi o tym linijka „Dostępne działania”, a system nie blokuje. Inna możliwość: ukryć przyciski przy niskim
   Intelekcie. Zmiana: `templates/actor/bestia.hbs`.
 
+- **Przedmiot z kompendium albo innej karty zmienia miejsce tylko po upuszczeniu na „Schowek”.** W innych ramkach zostaje
+  przy miejscu ze swojego opisu, żeby płaszcz upuszczony przypadkiem na „Podręczny” nie stracił Splendoru. Rzeczy z tej samej
+  karty przenoszą się wszędzie. Broń, pancerz i tarcza nie mają jeszcze miejsca w schowku. Inna możliwość: zawsze
+  ramka, na którą upuszczono. Zmiana: `_onDropItem` w `module/apps/arkusz-postaci.mjs`.
+
 ## Liczenie: zdarzenia magii
 
 - **Karta Ataku Okazyjnego po Inkantacji** powstaje tylko w walce i tylko wtedy, gdy na polu obok żetonu

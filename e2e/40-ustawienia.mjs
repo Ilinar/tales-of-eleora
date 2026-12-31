@@ -20,7 +20,7 @@ R.ok("dopisek „z zasad”", /z zasad: −3/.test(await pole("modDomyslne.przes
 await k.screenshot({ path: OUT + "zmienione.png" });
 await p.evaluate(async n => { const a = game.actors.getName(n); await a.ustawStan("zmeczenie", 2); await a.ustawStan("powalenie", 1); }, N);
 const okno = async (wyw, rzut = false) => { await p.evaluate(wyw, N); const o = p.locator(".eleora-okno-testu").last(); await o.waitFor();
-  const w = await o.locator(".zrodla tr").evaluateAll(l => Object.fromEntries(l.map(t => [t.querySelector(".nazwa").textContent.replace(/\s+/g, " ").trim(), [Number(t.querySelector("[type=number]").value), t.querySelector("[type=checkbox]").checked]])));
+  const w = await o.locator(".zrodla tr").evaluateAll(l => Object.fromEntries(l.map(t => [t.querySelector(".nazwa").textContent.replace(/\s+/g, " ").trim(), [Number(t.querySelector("[type=number]")?.value ?? 0), t.querySelector("[type=checkbox]").checked]])));
   await o.screenshot({ path: OUT + `okno-${Object.keys(w).length}.png` });
   if (rzut) { await o.locator("tr", { hasText: "Oburącz" }).locator("[type=checkbox]").check(); await o.locator("button[data-action=ok]").click(); } else await p.keyboard.press("Escape");
   await o.waitFor({ state: "detached" }).catch(() => {}); await p.waitForTimeout(500); return w; };

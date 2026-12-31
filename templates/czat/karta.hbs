@@ -147,6 +147,12 @@
               <span class="rozbicie">({{bazoweOpis}}{{#if zZaskoczenia}} + 1 {{localize "EL.Karta.zaZaskoczenie"}}{{/if}}{{#if zNadwyzki}} + {{zNadwyzki}} {{localize "EL.Karta.zaPrzebicie"}}{{/if}}{{#if dodatekAtutu}} + {{dodatekAtutu}} {{localize "EL.Karta.atut"}}{{/if}}{{#if redukcjaPancerza}} − {{redukcjaPancerza}} {{localize redukcjaNazwa}}{{/if}}{{#if penetracjaUzyta}}, {{localize "EL.Karta.przebicieUzyte" ile=penetracjaUzyta}}{{/if}}{{#if odpornoscZmniejszona}}, {{localize "EL.Karta.odpornoscZmniejszona" ile=odpornoscZmniejszona}}{{/if}}{{#if redukcjaAtutu}} − {{redukcjaAtutu}} {{localize "EL.Karta.atut"}}{{/if}}{{#if konwersja}}, {{localize "EL.Karta.konwersja"}}{{/if}})</span></li>
             {{/each}}
           </ul>
+          {{#if skladnikiOpis}}
+          <details class="zrodla skladniki">
+            <summary>{{localize "EL.Karta.skadObrazenia"}}</summary>
+            <ul>{{#each skladnikiOpis}}<li><span>{{nazwa}}</span><span>{{wartosc}}</span></li>{{/each}}</ul>
+          </details>
+          {{/if}}
           <div class="przyciski" data-wlasciciel="{{aktor}}">
             {{#if zastosowano.obrazenia}}
               <span class="zastosowano" data-cofnij="atak:{{i}}:obrazenia">{{localize "EL.Karta.obrazeniaZadane"}}</span>

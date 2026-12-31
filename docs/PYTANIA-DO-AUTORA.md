@@ -769,7 +769,8 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
   „1 punkt Pancerza”, Rak razem 2 albo 3 punkty Obrony, Baran zwykły albo darmowy Ruch.
 - **Śluby**: wstęp urywa się na „postaraj się”. **Wykluczenie**: pod opisem stoi osobny akapit „zasady działają
   również w drugą stronę).”, czyli powtórzony koniec zdania.
-- **Tylko Włócznia** nie ma kosztu (Szkoła Proporca kosztuje 20).
+- **Tylko Włócznia** nie ma kosztu, a Szkoła Proporca kosztuje 20. Inne szkoły podają koszt przy szkole i przy technice.
+  Przyjęte (decyzja Ilinara): szkoła 30, technika 20.
 - **Najwierniejsi** ma dwa brzmienia: kara po „każdym udanym użyciu” (Smołycze) i po „każdym użyciu” (Rzeczniacy).
 - **Szkolenie Gwardzisty**: wstęp mówi o nauce walki Pawężą i bronią drzewcową, a działanie to tylko zawieszanie tarczy.
 - **Samoróbka** wymaga „Zdolność – Rusznikarz”, a Rusznikarz to odmiana cechy Rzemiosło.

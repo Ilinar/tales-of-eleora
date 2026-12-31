@@ -115,6 +115,7 @@ go nie stawia. Pozostałe mogą wymagać drobnych poprawek przy pierwszym użyci
 | `295-obszary-emanacje` | obszary Dzikiej Magii: rozmiar bez Przesyceń i z jednym (Popiół, Żar, Kurz, Dzikie Cięcie), Pieśń tylko dla sojuszników, „System nakłada sam” przy obrażeniach | MG, Gracz |
 | `300-uwagi-014` | lewy i prawy klik na A i R, Bieg za Akcję, numery żetonów, znak Reakcji i jego ustawienie, wynik wpisany ręcznie, podmiana celu, „Zaskoczony”, Taniec Ostrzy, kości z Pocisku, odnośniki w wymaganiach | MG, Gracz |
 | `310-okno-wykup` | lista akcji Okna z wynikami, „Powtórz”, poprzednie Okna, zebrane zniżki, wykup z czatu i z karty, cofanie; bez mapy (`BEZMAPY=1`) | MG, Gracz |
+| `320-wygoda` | klik w wiersz okna testu, pozycje bez pola liczby, „Skąd te obrażenia”, rozwijane wpisy PD, Celowanie bestii, przeciąganie do schowka | MG, Gracz |
 | `297-obszary-ksztalty` | Trójząb, Gwiazda, Błyskawica, Dłoń Bryzara, obszary iluzji, Emanacje z kilku części (Szpony Śmierci, Pęknięcie, Odpady, Moczary), kształty na heksach i bez siatki, pola obszaru w oknie przedmiotu; cały trwa ponad 15 minut, więc uruchamiaj po kilka kroków i na końcu „sprzątanie” | MG, Gracz |
 
 Pomocniki: `lib.mjs` (logowanie, kości, czat), `pom.mjs` (menu prawego przycisku, czekanie na stan), `pomoc-*.mjs`

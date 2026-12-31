@@ -151,6 +151,8 @@
       "zaskoczony": "Zaskoczony",
       "zaskoczonyOpis": "Bez Uniku i Parowania, +1 obrażenie.",
       "zaZaskoczenie": "za Zaskoczenie",
+      "skadObrazenia": "Skąd te obrażenia",
+      "skladnik": { "bron": "Broń", "przebicia": "Przebicia", "razem": "Premie razem", "pierwszeTrafienie": "Pierwsze trafienie", "drugiCel": "Drugi cel Zamachu", "zaskoczony": "Zaskoczenie", "najmniejZero": "Wyrównanie do 0", "nadwyzka": "Przebicie ponad Pancerz", "atutCelu": "Atut celu" },
       "zaPrzebicie": "za przebicie ponad Pancerz",
       "miejsce": "Miejsce trafienia",
       "zaciecie": "Broń palna się zacięła (za mało sukcesów). Karta doliczyła dodatkowe Przeładowanie.",
@@ -303,7 +305,7 @@
       "precyzjaOpis": "Reakcja broni Precyzja: następny atak na tego przeciwnika omija tyle punktów Pancerza więcej. Liczbę kości za użycie zmienisz na zakładce Ustawienia: pierwsza to zwykłe Celowanie, następne dochodzą ponad limit +3. Zeruje się po ataku na niego.",
       "poteznyAtak": "Potężny Atak",
       "poteznyAtakOpis": "Reakcja broni Potężny Atak: tyle obrażeń więcej w następnym ataku tej tury (połowa Siły w górę). Zeruje się po ataku i z nową turą.",
-      "opisObrazen": "+{ile} obrażeń",
+      "opisObrazen": { "one": "{ile} obrażenie", "few": "{ile} obrażenia", "many": "{ile} obrażeń", "other": "{ile} obrażenia" },
       "slusznaOdpowiedz": "Atak rośnie do twojej Obrony ({obrona}, z premią z Zasłony)",
       "podwojnyStrzal": "Podwójny strzał: dwie strzały naraz, +{ile} obrażeń podstawowych; system zabierze jedną Akcję więcej (dodatkowe Ładowanie)",
       "podwojnyStrzalNazwa": "{bron}: podwójny strzał",
@@ -2865,7 +2867,8 @@
       },
       "zaCo": "Za co (np. sesja, zadanie)",
       "naCo": "Powód (np. trening z mistrzem)",
-      "szczegoly": "Szczegóły"
+      "szczegoly": "Szczegóły",
+      "rozwin": "Rozwiń, żeby przeczytać albo wpisać szczegóły"
     },
 
     "Stan": {

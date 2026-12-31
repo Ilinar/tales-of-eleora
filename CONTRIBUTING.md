@@ -902,8 +902,6 @@ Plemię może też dać przedmioty i receptury:
 
 ```yaml
 wyborEkwipunku:
-  - nazwa: Łuk
-    opcje: ["Łuk Krótki", "Łuk Długi"]
   - nazwa: Trofeum Przewodnika
     gdy: "Trofeum Przewodnika (Luborianin)"
     opcje: ["Trofeum z Rysia", "Trofeum z Wilka"]

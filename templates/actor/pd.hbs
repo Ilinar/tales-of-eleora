@@ -18,12 +18,14 @@
     <section class="ramka">
       <h3>{{localize "EL.PD.zdobyte"}} ({{s.pd.zdobyte}}) <a class="dodaj" data-action="dodajWpis" data-sciezka="system.pd.przychody"><i class="fa-solid fa-plus"></i></a></h3>
       {{#each s.pd.przychody}}
-      <div class="wpis-pd">
-        <input type="text" name="system.pd.przychody.{{@index}}.nazwa" value="{{nazwa}}" placeholder="{{localize 'EL.PD.zaCo'}}">
-        <input type="number" name="system.pd.przychody.{{@index}}.wartosc" value="{{wartosc}}">
-        <a data-action="usunWpis" data-sciezka="system.pd.przychody" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
-        <input class="opis" type="text" name="system.pd.przychody.{{@index}}.opis" value="{{opis}}" placeholder="{{localize 'EL.PD.szczegoly'}}">
-      </div>
+      <details class="wpis-pd" data-id="wpis-przychody-{{@index}}">
+        <summary data-tooltip="EL.PD.rozwin">
+          <input type="text" name="system.pd.przychody.{{@index}}.nazwa" value="{{nazwa}}" placeholder="{{localize 'EL.PD.zaCo'}}">
+          <input type="number" name="system.pd.przychody.{{@index}}.wartosc" value="{{wartosc}}">
+          <a data-action="usunWpis" data-sciezka="system.pd.przychody" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
+        </summary>
+        <textarea name="system.pd.przychody.{{@index}}.opis" rows="6" placeholder="{{localize 'EL.PD.szczegoly'}}">{{opis}}</textarea>
+      </details>
       {{/each}}
     </section>
     <section class="ramka">
@@ -45,12 +47,14 @@
       <h4>{{localize "EL.PD.poprawki"}} ({{s.pd.poprawki}}) <a class="dodaj" data-action="dodajWpis" data-sciezka="system.pd.rozchody" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h4>
       <p class="wskazowka">{{localize "EL.PD.poprawkiOpis"}}</p>
       {{#each s.pd.rozchody}}
-      <div class="wpis-pd">
-        <input type="text" name="system.pd.rozchody.{{@index}}.nazwa" value="{{nazwa}}" placeholder="{{localize 'EL.PD.naCo'}}">
-        <input type="number" name="system.pd.rozchody.{{@index}}.wartosc" value="{{wartosc}}">
-        <a data-action="usunWpis" data-sciezka="system.pd.rozchody" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
-        <input class="opis" type="text" name="system.pd.rozchody.{{@index}}.opis" value="{{opis}}" placeholder="{{localize 'EL.PD.szczegoly'}}">
-      </div>
+      <details class="wpis-pd" data-id="wpis-rozchody-{{@index}}">
+        <summary data-tooltip="EL.PD.rozwin">
+          <input type="text" name="system.pd.rozchody.{{@index}}.nazwa" value="{{nazwa}}" placeholder="{{localize 'EL.PD.naCo'}}">
+          <input type="number" name="system.pd.rozchody.{{@index}}.wartosc" value="{{wartosc}}">
+          <a data-action="usunWpis" data-sciezka="system.pd.rozchody" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
+        </summary>
+        <textarea name="system.pd.rozchody.{{@index}}.opis" rows="6" placeholder="{{localize 'EL.PD.szczegoly'}}">{{opis}}</textarea>
+      </details>
       {{/each}}
     </section>
   </div>

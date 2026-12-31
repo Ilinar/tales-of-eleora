@@ -154,8 +154,8 @@ await krok("Szpony: +1 do pięści i części ciała, Pięściarz tylko do pię�
     await otworzAtak(gr, SZPONY, bron); const o = await P.oknoTestu(gr); const r = await P.odczytOkna(o); await P.zamknijTesty(gr);
     wynik[bron ?? "pięści"] = { szpony: P.wiersz(r, "Dotknięty Mgłą: Szpony"), piesciarz: P.wiersz(r, "Pięściarz") };
   }
-  const ma = w => !!w?.aktywne && /\+1 obrażeń/.test(w.opis);
-  for (const n of ["pięści", "Kły", "Szczypce", "Niedźwiedzia Łapa"]) R.ok(`Szpony: ${n} mają zaznaczone „+1 obrażeń”`, ma(wynik[n].szpony), wynik[n]);
+  const ma = w => !!w?.aktywne && /\+1 obrażenie/.test(w.opis);
+  for (const n of ["pięści", "Kły", "Szczypce", "Niedźwiedzia Łapa"]) R.ok(`Szpony: ${n} mają zaznaczone „+1 obrażenie”`, ma(wynik[n].szpony), wynik[n]);
   R.ok("Szpony: Miecz nie ma tej pozycji", !wynik.Miecz.szpony, wynik.Miecz);
   R.ok("Pięściarz: jest przy pięściach", ma(wynik["pięści"].piesciarz), wynik["pięści"]);
   R.ok("Pięściarz: nie ma go przy Kłach, Szczypcach, Łapie ani Mieczu", ["Kły", "Szczypce", "Niedźwiedzia Łapa", "Miecz"].every(n => !wynik[n].piesciarz),

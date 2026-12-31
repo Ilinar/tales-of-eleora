@@ -9,8 +9,8 @@
         <td class="wartosc wynik" data-wynik="{{@index}}">{{wynik}}</td>
         {{else}}
         <td class="nazwa">{{nazwa}}{{#if opis}} <span class="opis">{{opis}}</span>{{/if}}</td>
-        {{#if bezLiczby}}
-        <td class="wartosc"></td>
+        {{#if bezKosci}}
+        <td class="wartosc premia">{{obrazenia}}</td>
         {{else}}
         <td class="wartosc"><input type="number" name="w{{@index}}v" value="{{wartosc}}" step="1"></td>
         {{/if}}

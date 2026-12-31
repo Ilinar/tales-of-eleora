@@ -46,6 +46,7 @@
 
     <section class="ramka">
       {{#each przedmioty}}
+      <div class="miejsce-przedmiotow" data-ramka-miejsca="{{klucz}}">
       <h3>{{nazwa}} <a class="dodaj" data-action="itemDodaj" data-typ="przedmiot" data-miejsce="{{klucz}}" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h3>
       <ul class="lista-przedmiotow">
         {{#each lista}}
@@ -58,6 +59,7 @@
         </li>
         {{/each}}
       </ul>
+      </div>
       {{/each}}
       <h3>{{localize "EL.Arkusz.notatki"}}</h3>
       <textarea name="system.notatki.ekwipunek" rows="4">{{s.notatki.ekwipunek}}</textarea>

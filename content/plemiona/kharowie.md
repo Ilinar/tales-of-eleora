@@ -16,7 +16,6 @@ premie:
   - umiejetnosc: blef
     nazwa: "Zbójecka Gęba: napad albo ucieczka"
     wartosc: 2
-ekwipunek: ["Czekota"]
 efekty:
   # Tołhaj: Kradzież w Oknie testem Broni Ciężkiej, Broni Lekkiej, Walki Wręcz albo Alchemii (okno Pracy).
   - okno: kradziezBojowa

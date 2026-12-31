@@ -62,7 +62,7 @@ await krok("Precyzja", async () => {
   const d = gr.locator(".application.dialog:not(.eleora-okno-testu)"); if (await d.count()) await d.last().locator("button[data-action]").first().click().catch(() => {});
   await az(async () => (await akt(gr, G)).R === 0); let wiersze; await kosci(gr, [6, 5, 1]);
   const at = u => rzut(gr, G, () => gr.evaluate(G => { const a = game.actors.getName(G); game.eleora.atak.atakuj(a, a.items.getName("Próbna szabla")); }, G), u);
-  const czyt = async o => { wiersze = await o.locator("tr").evaluateAll(l => l.filter(t => t.querySelector(".nazwa")).map(t => [t.querySelector(".nazwa").textContent.replace(/\s+/g, " ").trim(), Number(t.querySelector("[type=number]").value)])); };
+  const czyt = async o => { wiersze = await o.locator("tr").evaluateAll(l => l.filter(t => t.querySelector(".nazwa")).map(t => [t.querySelector(".nazwa").textContent.replace(/\s+/g, " ").trim(), Number(t.querySelector("[type=number]")?.value ?? 0)])); };
   await at(czyt); const w = n => wiersze.find(([k]) => k.startsWith(n))?.[1]; R.ok("okno ataku: Celowanie +1, Precyzja +2", w("Celowanie") === 1 && w("Precyzja") === 2, wiersze);
   await czekaj(500); await at(czyt); R.ok("po ataku wiersze znikają", !w("Celowanie") && !w("Precyzja"), wiersze.map(x => x[0]));
 });
