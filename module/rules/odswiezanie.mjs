@@ -18,11 +18,11 @@ const RECZNE = "!", NIEZNANE = "?";
 
 /** Pola, które należą do postaci (przełączniki, sztuki, wybory gracza): nie porównujemy ich ani nie zapisujemy. */
 export const STAN_GRACZA = {
-  bron: ["naladowanie", "zacieta", "zalozona", "ataki", "amunicja", "trucizna"],
-  pancerz: ["zalozony"], tarcza: ["uzywana"],
-  przedmiot: ["miejsce", "ilosc", "aktywna", "stale"],
+  bron: ["naladowanie", "zacieta", "miejsce", "zalozona", "ataki", "amunicja", "trucizna"],
+  pancerz: ["zalozony"], tarcza: ["miejsce", "uzywana"],
+  przedmiot: ["miejsce", "ilosc", "aktywna", "stale", "pociski"],
   cecha: ["aktywna", "sytuacja", "doNazwy"],
-  receptura: ["ilosc"], emanacja: ["przypisanyPoziom"], zaklecie: ["wzmocnienia", "mod"], okrzyk: ["zrodlo"],
+  receptura: ["ilosc", "wPlecaku", "wPasie", "wSchowku"], emanacja: ["przypisanyPoziom"], zaklecie: ["wzmocnienia", "mod"], okrzyk: ["zrodlo"],
   typ: ["poziom", "droga", "archetyp"],
   // Umiejętności startowe, premie i sakiewka są już rozliczone na karcie, a gracz mógł je wybrać albo zamienić.
   plemie: ["umiejetnosci", "premie"],

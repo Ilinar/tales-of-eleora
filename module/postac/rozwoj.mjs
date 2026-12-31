@@ -40,6 +40,7 @@ import {
 import { bezCzesci, roznicaPoczatku } from "../rules/odswiezanie.mjs";
 import { darmoweAtuty, darmowyAtut, czekajaceDarmowe, czekajaceZaklecia, zbedneZaklecia, zaNiskiAtrybut, ZNAK_ATUTU, ZNAK_SLOWA, ZNAK_ZAKLECIA } from "../rules/darmowe.mjs";
 import { formatCeny } from "../rules/zakupy.mjs";
+import { nazwaZrodlowa, nazwyZrodlowe, rozlozZestaw, zawartoscZestawu } from "../rules/miejsca.mjs";
 import { brawuraPoZmianieLimitu } from "../rules/heroizm.mjs";
 import { ukryjWarianty, wariantyPustego, kosztGrupy, czyPusty } from "../rules/warianty.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
@@ -481,7 +482,7 @@ async function usunDarmowe(aktor, rzeczy) {
   const zDokupionymi = rzeczy.filter(i => i.system.ilosc > 1);
   if (zDokupionymi.length) {
     await aktor.updateEmbeddedDocuments("Item", zDokupionymi.map(i => ({
-      _id: i.id, "system.ilosc": i.system.ilosc - 1, [`flags.${SYSTEM_ID}.odPoczatku`]: null
+      _id: i.id, "system.ilosc": i.system.ilosc - 1, [`flags.${SYSTEM_ID}.odPoczatku`]: null, [`flags.${SYSTEM_ID}.zestaw`]: null
     })));
   }
   const reszta = rzeczy.filter(i => !zDokupionymi.includes(i));
@@ -493,7 +494,7 @@ function rzeczyDoZabrania(aktor, poczatek) {
   return aktor.items.filter(i => {
     const z = TYPY_RZECZY.includes(i.type) ? znacznikPoczatku(i) : null;
     const zrodlo = z && !z.wybor ? aktor.items.get(z.zrodlo) : null;
-    return ["stan", "plemie"].includes(zrodlo?.type) && zabieraRzecz([poczatek], i.name, zrodlo.type === "stan");
+    return ["stan", "plemie"].includes(zrodlo?.type) && [i.name, nazwaZrodlowa(i)].some(nazwa => zabieraRzecz([poczatek], nazwa, zrodlo.type === "stan"));
   });
 }
 
@@ -896,7 +897,7 @@ async function cofnijSkutki(aktor, item, poczatek, { zmiana = false } = {}) {
   await usunDarmowe(aktor, znikaja);
   await przywrocSlowa(aktor, znikaja);
   for (const zrodlo of [stan, aktor.items.find(i => i.type === "plemie")].filter(Boolean)) {
-    const naKarcie = aktor.items.filter(i => znacznikPoczatku(i)?.zrodlo === zrodlo.id && !znacznikPoczatku(i).wybor).map(i => i.name);
+    const naKarcie = nazwyZrodlowe(aktor.items.filter(i => znacznikPoczatku(i)?.zrodlo === zrodlo.id && !znacznikPoczatku(i).wybor));
     await dodajPoNazwie(aktor, doPrzywrocenia(zrodlo.system.ekwipunek, naKarcie, poczatek, inne, zrodlo.type === "stan"), flagaPoczatku(zrodlo.id));
   }
 }
@@ -963,9 +964,32 @@ async function przedmiotyPoNazwie(nazwy, flags, kompendia = KOMPENDIA_EKWIPUNKU)
   const znalezione = [], brak = [];
   for (const nazwa of nazwy.filter(Boolean)) {
     const doc = await znajdzWKompendiach(nazwa, kompendia);
-    if (doc) znalezione.push(zFlaga(doc, flags)); else brak.push(nazwa);
+    if (!doc) { brak.push(nazwa); continue; }
+    const dane = zFlaga(doc, flags);
+    // Zestaw Podróżny: postać dostaje od razu Plecak i rzeczy w nim.
+    znalezione.push(...(await rozpakowanyZestaw(dane) ?? [dane]));
   }
   return { znalezione, brak };
+}
+
+/**
+ * Dane rzeczy z zestawu (rules/miejsca.mjs → rozlozZestaw) z kompendium. Null: to nie zestaw albo brakuje którejś rzeczy;
+ * wtedy zestaw zostaje na karcie taki, jaki jest, a `brak` (gdy podany) dostaje nazwy brakujących.
+ */
+export async function rozpakowanyZestaw(dane, brak = []) {
+  const nazwy = zawartoscZestawu(dane);
+  if (!nazwy.length) return null;
+  const rzeczy = [];
+  for (const nazwa of nazwy) {
+    const doc = await znajdzWKompendiach(nazwa);
+    if (!doc) brak.push(nazwa);
+    else {
+      const rzecz = doc.toObject();
+      delete rzecz._id;
+      rzeczy.push(rzecz);
+    }
+  }
+  return brak.length ? null : rozlozZestaw(dane, rzeczy, foundry.utils.randomID());
 }
 
 /** Receptury z kompendium na tym poziomie, bez tych, które postać już ma. `ilosc: 0`: zna je, ale nie ma gotowych sztuk. */
@@ -1062,7 +1086,7 @@ async function poStanie(aktor, item, opcje) {
 export function bezRzeczyStanu(aktor, stany) {
   const odAtutu = i => aktor.items.get(znacznikPoczatku(i)?.zrodlo)?.type === "cecha";
   return wGroszach(aktor.system.sakiewka) === sakiewkaPoczatkowa(null, naliczoneAtuty(aktor))
-    && !aktor.items.some(i => !odAtutu(i) && stany.some(s => s.system.ekwipunek.includes(i.name)));
+    && !aktor.items.some(i => !odAtutu(i) && stany.some(s => s.system.ekwipunek.includes(nazwaZrodlowa(i))));
 }
 
 /** Otwarte pytania o plemiona i stany (uuid → okno): drugie okno dodałoby to samo jeszcze raz. */

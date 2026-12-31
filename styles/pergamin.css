@@ -68,6 +68,13 @@
   --el-cien: rgba(43, 33, 24, 0.32);
   --el-linia: rgba(138, 106, 50, 0.45);
   --el-wiersz: rgba(214, 194, 148, 0.45);   /* tło wiersza listy */
+  --el-pasek: rgba(246, 238, 219, 0.55);    /* jasny pasek na pergaminie */
+  --el-puste: rgba(246, 238, 219, 0.3);     /* puste miejsce w Ekwipunku */
+  --el-obwodka: rgba(251, 241, 214, 0.5);   /* jasny brzeg kafelka od środka */
+  --el-obwodka-akcent: rgba(122, 31, 31, 0.28);
+  --el-zloto-tlo: rgba(184, 137, 59, 0.14);
+  --el-ramka-tlo: rgba(138, 106, 50, 0.13); /* plecak, pasy i zajęte miejsca */
+  --el-porazka-tlo: rgba(155, 42, 28, 0.08);
   --el-guzik: linear-gradient(180deg, var(--el-akcent-jasny), var(--el-akcent));
   --el-naglowki: "Eleora Cinzel", Georgia, serif;
   --el-pismo: "Eleora Garamond", Georgia, serif;

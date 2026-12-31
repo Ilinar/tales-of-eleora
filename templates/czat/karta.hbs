@@ -103,6 +103,7 @@
     {{#if atak.nienaladowana}}<p class="ostrzezenie">{{localize "EL.Karta.nienaladowana"}}</p>{{/if}}
     {{#if atak.zaciecie}}<p class="ostrzezenie">{{localize (ifThen atak.zaciecieSledzone "EL.Karta.zaciecie" "EL.Karta.zaciecieBezSledzenia")}}</p>{{/if}}
     {{#if atak.amunicja}}<p>{{localize "EL.Karta.amunicja"}}: {{atak.amunicja}}</p>{{/if}}
+    {{#if atak.pocisk}}<p><span class="pociski-karty" data-cofnij="pocisk">{{atak.pocisk.nazwa}}: {{#if atak.pocisk.oddany}}{{localize "EL.Kolczan.pociskOddany"}}{{else}}{{localize "EL.Kolczan.zostalo" ile=atak.pocisk.zostalo miesci=atak.pocisk.miesci}}{{/if}}</span></p>{{/if}}
   </div>
 
   <ol class="cele">

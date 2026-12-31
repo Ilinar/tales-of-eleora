@@ -538,7 +538,7 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   z karty ataku. Trafienie bez kliknięcia „Zadaj” gracz dolicza sam. Zmiana: `trafieniaWTurze` i `wierszRozjuszenia` w
   `module/walka/magia.mjs`.
 - **Darmowe Dobycie** (Zawsze przygotowany, Wymiana rynsztunku, Bieg Medyka): przycisk wśród darmowych działań,
-  a broń gracz wyjmuje na karcie. Inna możliwość: gracz klika Dobycie i oddaje sobie Reakcję. Zmiana:
+  a broń gracz wyjmuje na karcie, klikając „Dobądź” z Shiftem. Inna możliwość: gracz klika Dobycie i oddaje sobie Reakcję. Zmiana:
   `content/archetypy/wojownik/_archetyp.md`, `kawalerzysta/turak.md`, `alchemik/medyk-bojowy.md`.
 - **Darmowe przesunięcia** (Wycofanie, Zniknąć w Pyle, Cień, Krok w Bok, Szybowanie, Atak Żmii, Pełna Pomoc):
   przyciski darmowych działań, które piszą w czacie; żeton gracz przesuwa sam. Zmiana: pliki typów Alchemika.
@@ -985,6 +985,33 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 
 ## Lista „Foundry do poprawy”
 
+- **Pocisk wraca do Kołczanu po prawym kliku** na napisie „zostało pocisków” na karcie ataku. Cofnięcie obrażeń go nie oddaje.
+  Podwójny strzał i atak na kilka celów zabierają jeden pocisk. Inna możliwość: osobny pocisk na każdy strzał albo cel.
+  Zmiana: `module/walka/kolczan.mjs` i jego wywołanie w `module/walka/atak.mjs`.
+- **Ulgi do Ciężaru nie zmniejszają kary za rzeczy ponad limit.** Inna możliwość: zmniejszają ją jak zwykły Ciężar.
+  Zmiana: `module/rules/pochodne.mjs`.
+- **Do pasa z niepasującą rzeczą**: broń, która nie pasuje do Pasa Stalomiota, i przedmiot, który nie pasuje do Pasa Alchemika,
+  trafiają tam z ostrzeżeniem. Broni do Pasa Alchemika i przedmiotu do Pasa Stalomiota przełożyć się nie da. Inna możliwość:
+  pas odrzuca wszystko, co nie pasuje. Zmiana: `miejscePoUpuszczeniu` w `module/rules/miejsca.mjs`.
+- **Użyty preparat** schodzi najpierw spod ręki, potem z pasa, z plecaka i na końcu ze schowka. Inna możliwość: okno z pytaniem.
+  Zmiana: `podzialSztuk` w `module/rules/miejsca.mjs`.
+- **Przedmiot z kilkoma sztukami** zajmuje tyle miejsc, ile ma sztuk, ale przenosi się i usuwa w całości. Preparat przenosi się po
+  jednej sztuce. Inna możliwość: przedmioty też po sztuce. Zmiana: `przenies` w `module/postac/ekwipunek.mjs`.
+- **Shift+klik na „Dobądź” i „W ręku”** zmienia broń bez Reakcji i bez wpisu na czacie, żeby dało się poprawić pomyłkę.
+  „Podnieś” przy rzuconej broni nie zabiera Reakcji i nie daje broni do ręki. Inna możliwość: „Podnieś” zużywa Interakcję.
+  Zmiana: `dobadz` i `podnies` w `module/postac/ekwipunek.mjs`.
+- **Nowa i przeniesiona rzecz staje na końcu**, więc to ona trafia ponad limit. Kolejność zmienia się, upuszczając rzecz na inną.
+  Inna możliwość: ponad limit trafia najlżejsza. Zmiana: `naKoncu` w `module/postac/ekwipunek.mjs`.
+- **Zdjęty pas** leży w „Na sobie”, a rzeczy z niego wracają na zwykłe miejsca. Pas odłożony do schowka zabiera je ze sobą.
+  Inna możliwość: rzeczy ze schowanego pasa też wracają. Zmiana: `pojemniki` w `module/rules/miejsca.mjs`.
+- **Pancerz jest zawsze w „Na sobie”**, także zdjęty, i do schowka się go nie odkłada. Inna możliwość: schowek także dla pancerzy.
+  Zmiana: `gdzieLezy` w `module/rules/miejsca.mjs`.
+- **„+” przy Uzbrojeniu, „Na sobie” i Schowku** pyta najpierw, co dodać. Inna możliwość: osobne przyciski dla każdego rodzaju.
+  Zmiana: `rzeczDodaj` w `module/apps/arkusz-postaci.mjs`.
+- **Dwie małe listy na zakładce Ekwipunek**: „Nie zajmuje miejsca” (Pięści i broń naturalna) i „Zużyte (ilość 0)”, żeby żadna
+  rzecz nie zniknęła z karty. Inna możliwość: ukryć zużyte. Zmiana: `module/apps/ekwipunek.mjs`.
+- **Zestaw Podróżny dodany „+” albo przeciągnięty z kompendium** zostaje w całości, z przyciskiem „Rozpakuj”. Sam rozkłada się tylko
+  w kreatorze i przy wyborze stanu. Inna możliwość: rozkłada się zawsze. Zmiana: `module/postac/ekwipunek.mjs`.
 - **Osaczenie samo pojawia się tylko w trwającej walce**, u uczestników walki, bo poza nią ikony migałyby przy każdym
   przesunięciu żetonów. Poza walką karę w oknie obrony nadal liczy mapa. Stan nałożony przez system wraca przy
   następnym ruchu, gdy MG zdejmie go ręcznie, a żetony stoją tak samo. Inna możliwość: stan zawsze, także poza walką.

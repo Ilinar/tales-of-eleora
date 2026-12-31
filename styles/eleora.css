@@ -539,3 +539,79 @@ i.eleora-oddanie { margin-left: 0.3em; color: var(--el-uwaga); font-size: 0.85em
 .eleora-odswiez .odswiez-pozycja ul { margin: 0.15rem 0 0 3.6rem; padding: 0; }
 .eleora-odswiez .odswiez-pozycja summary { cursor: pointer; }
 .eleora-odswiez .odswiez-wersje { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+
+/* ---------- Ekwipunek: miejsca na rzeczy (templates/actor/ekwipunek.hbs) ---------- */
+.eleora .zakladka-ekwipunek { container-type: inline-size; }
+.eleora .eq-pasek { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; margin: 2px 4px 10px; padding: 7px 14px; background: var(--el-pasek); border: 1px solid var(--el-linia); border-radius: 4px; }
+.eleora .eq-pasek b, .eleora .eq-etykieta { font-family: var(--el-naglowki); font-size: 12px; font-weight: 700; color: var(--el-akcent); }
+.eleora .eq-pasek .monety { display: flex; gap: 6px; align-items: center; }
+.eleora .eq-pasek .monety label { display: flex; gap: 6px; align-items: center; }
+.eleora .eq-pasek .monety input { width: 46px; }
+.eleora .eq-ciezar .wiersz { display: flex; justify-content: space-between; align-items: baseline; }
+.eleora .eq-ciezar .tor { display: flex; gap: 3px; margin: 3px 0 2px; }
+.eleora .eq-ciezar .tor i { flex: 1; height: 9px; border: 1px solid var(--el-ramka); border-radius: 2px; background: var(--el-pole); }
+.eleora .eq-ciezar .tor i.pelne { background: var(--el-zloto); }
+.eleora .eq-ciezar .tor i.nadmiar { background: var(--el-porazka); border-color: var(--el-porazka); }
+.eleora .eq-ciezar small { font-size: 13px; color: var(--el-szary); }
+.eleora .eq-ciezar .za { color: var(--el-porazka); font-weight: 700; }
+.eleora .eq-kolumny { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: start; }
+.eleora .eq-kolumny .ramka { margin: 6px 0 4px; }
+.eleora .zakladka-ekwipunek .licz { font-size: 13px; color: var(--el-szary); }
+.eleora .zakladka-ekwipunek h3 .licz { margin-left: 4px; }
+.eleora .zakladka-ekwipunek .eq-etykieta .licz { font-size: 12px; color: inherit; }
+.eleora .zakladka-ekwipunek .licz.za { color: var(--el-porazka); }
+
+.eleora .eq-miejsca { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.eleora .eq-miejsce { position: relative; min-width: 0; min-height: 150px; display: flex; flex-direction: column; align-items: center; padding: 8px 5px 6px; text-align: center; background: var(--el-wiersz); border: 1px solid var(--el-ramka); border-radius: 5px; box-shadow: inset 0 0 0 2px var(--el-obwodka); }
+.eleora .eq-miejsce > img { width: 62px; height: 62px; object-fit: contain; border: 1px solid var(--el-ramka); border-radius: 4px; background: var(--el-tlo-2); }
+.eleora .eq-miejsce .nazwa { max-width: 100%; margin-top: 5px; font-weight: 700; line-height: 1.1; overflow-wrap: break-word; cursor: pointer; }
+.eleora .eq-miejsce .info { font-size: 13px; line-height: 1.15; text-wrap: balance; color: var(--el-szary); }
+.eleora .eq-miejsce .stopka { margin-top: auto; padding-top: 5px; }
+.eleora .eq-miejsce.reka { border-color: var(--el-akcent); box-shadow: inset 0 0 0 2px var(--el-obwodka-akcent); background: var(--el-pole); }
+.eleora .eq-miejsce.nieaktywny > :is(img, .nazwa, .info) { opacity: 0.5; }
+.eleora .eq-miejsce.puste { justify-content: center; background: var(--el-puste); border-style: dashed; box-shadow: none; color: var(--el-szary); }
+.eleora .eq-miejsce.puste i { font-size: 26px; opacity: 0.5; margin-bottom: 6px; }
+.eleora .eq-miejsce.zajete { border-style: dashed; box-shadow: none; background: var(--el-ramka-tlo); }
+.eleora .eq-miejsce.zajete > img { opacity: 0.45; }
+.eleora .eq-miejsce.zajete .nazwa { color: var(--el-szary); }
+/* Ikony na kafelku pokazują się po najechaniu, a na ekranie dotykowym widać je zawsze. */
+.eleora .eq-miejsce .narzedzia { position: absolute; top: 5px; right: 5px; display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--el-akcent); opacity: 0; }
+.eleora .eq-miejsce:is(:hover, :focus-within) .narzedzia { opacity: 1; }
+@media (hover: none) { .eleora .eq-miejsce .narzedzia { opacity: 1; } }
+.eleora .eq-znak { display: inline-block; flex: 0 0 auto; padding: 1px 9px; font-family: var(--el-naglowki); font-size: 11px; font-weight: 700; line-height: 17px; border: 1px solid var(--el-zloto); border-radius: 12px; color: var(--el-akcent); background: var(--el-zloto-tlo); white-space: nowrap; }
+.eleora .eq-znak.reka, .eleora .eq-znak.reka:hover { color: var(--el-na-akcencie); background: var(--el-guzik); }
+.eleora .eq-pociski { display: inline-block; width: 84px; height: 8px; border: 1px solid var(--el-ramka); border-radius: 4px; background: var(--el-pole); overflow: hidden; }
+.eleora .eq-pociski i { display: block; height: 100%; background: var(--el-zloto); }
+/* Liczba pocisków wygląda jak napis z podkreśleniem, a po kliknięciu jak zwykłe pole. */
+.eleora.arkusz-postaci .zakladka-ekwipunek input[type="number"].pociski { width: 22px; height: 16px; min-height: 0; padding: 0; font-size: 13px; line-height: 1; text-align: center; color: inherit; background: none; border: none; border-bottom: 1px dashed var(--el-ramka); border-radius: 0; box-shadow: none; }
+.eleora.arkusz-postaci .zakladka-ekwipunek input[type="number"].pociski:focus { background: var(--el-pole); outline: 1px solid var(--el-zloto); }
+
+.eleora .eq-plecak { margin-top: 12px; padding: 7px 8px 8px; background: var(--el-ramka-tlo); border: 1px solid var(--el-ramka); border-radius: 5px; }
+.eleora .eq-plecak .glowka { display: flex; justify-content: space-between; gap: 6px; align-items: baseline; margin-bottom: 6px; }
+.eleora .eq-plecak .glowka [data-action="itemEdytuj"] { cursor: pointer; }
+.eleora .eq-plecak .glowka small { margin-left: auto; font-size: 13px; color: var(--el-szary); }
+.eleora .eq-plecak .glowka .narzedzia { display: flex; gap: 5px; font-size: 12px; }
+.eleora .eq-plecak .glowka .narzedzia a { color: var(--el-akcent); }
+.eleora .eq-plecak .eq-miejsce { min-height: 92px; padding: 6px 4px; }
+.eleora .eq-plecak .eq-miejsce > img { width: 40px; height: 40px; }
+.eleora .eq-plecak .eq-miejsce .nazwa { font-size: 14px; margin-top: 3px; }
+.eleora .eq-plecak .puste i { font-size: 18px; margin-bottom: 3px; }
+.eleora .eq-plecak.ponad { border-color: var(--el-porazka); background: var(--el-porazka-tlo); }
+.eleora .eq-plecak.ponad .eq-etykieta { color: var(--el-porazka); }
+
+.eleora .zakladka-ekwipunek .lista-przedmiotow { margin: 0; }
+.eleora .zakladka-ekwipunek .lista-przedmiotow:empty { min-height: 28px; }
+.eleora .zakladka-ekwipunek .lista-przedmiotow img { width: 26px; height: 26px; object-fit: contain; }
+.eleora .zakladka-ekwipunek .lista-przedmiotow .info { font-size: 13px; }
+.eleora .zakladka-ekwipunek .lista-przedmiotow a { color: var(--el-akcent); }
+.eleora .zakladka-ekwipunek .lista-przedmiotow a.reka { color: var(--el-na-akcencie); }
+.eleora .zakladka-ekwipunek .lista-przedmiotow .plus { font-weight: 700; color: var(--el-porazka); white-space: nowrap; }
+.eleora .zakladka-ekwipunek .lista-przedmiotow .zajete > :is(img, .nazwa) { opacity: 0.6; }
+
+.eleora .eq-notatki { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+.eleora .eq-notatki label { display: block; }
+@container (max-width: 640px) {
+  .eleora .eq-kolumny, .eleora .eq-notatki { grid-template-columns: minmax(0, 1fr); }
+  .eleora .eq-pasek { grid-template-columns: 1fr auto; }
+  .eleora .eq-pasek .eq-ciezar { grid-column: 1 / -1; grid-row: 2; }
+}

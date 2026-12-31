@@ -4,7 +4,7 @@
  * Każda zakładka to osobna część (PART); „Wszystko” pokazuje wszystkie naraz.
  */
 import {
-  SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, STANY, MODYFIKATORY_DOMYSLNE, SPOSOBY_ZDROWIA, TYPY_OBRAZEN, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU,
+  SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, STANY, MODYFIKATORY_DOMYSLNE, SPOSOBY_ZDROWIA, TYPY_OBRAZEN, RODZAJE_CECH,
   UMIEJETNOSCI_MAGII, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR
 } from "../config.mjs";
 import { maSytuacje } from "../rules/atuty.mjs";
@@ -36,6 +36,9 @@ import { moznaNalozyc, trudnoscTamowania } from "../rules/krwawienie.mjs";
 import { daneNakladania, opisEfektow, opisStanow, opisCzasuEfektu } from "../walka/efekty-czasowe.mjs";
 import { KreatorPostaci } from "./kreator-postaci.mjs";
 import { oknoOdswiezania } from "./odswiezanie.mjs";
+import { widokEkwipunku } from "./ekwipunek.mjs";
+import { RAMKI, miejscePoUpuszczeniu, pojemnoscKolczanu } from "../rules/miejsca.mjs";
+import { przenies, dobadz, podnies, rozpakuj, wyrzucSztuke } from "../postac/ekwipunek.mjs";
 import { archetypyPostaci, wolnaNazwaArchetypu, wybierzZListy, wybierzPrzedmiot } from "../postac/rozwoj.mjs";
 import { uuidSwiata, dodajTowarzysza, usunTowarzysza, bezWlasnosci, kosztWiezi, limitTowarzyszy, TRUDNOSC_SFORY } from "../rules/towarzysze.mjs";
 import { ARCHETYP_TOWARZYSZY, FORMY_MAGII, KOMPENDIA_DO_WYBORU, WARUNKI_GDY } from "../config.mjs";
@@ -139,6 +142,11 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       itemUsun: ArkuszPostaci.#itemUsun,
       itemPostuj: ArkuszPostaci.#itemPostuj,
       itemPrzelacz: ArkuszPostaci.#itemPrzelacz,
+      rzeczDodaj: ArkuszPostaci.#rzeczDodaj,
+      rzeczDobadz: ArkuszPostaci.#rzeczDobadz,
+      rzeczPodnies: ArkuszPostaci.#rzeczPodnies,
+      rzeczRozpakuj: ArkuszPostaci.#rzeczRozpakuj,
+      sztukaUsun: ArkuszPostaci.#sztukaUsun,
       darmowyPodnies: ArkuszPostaci.#darmowyPodnies,
       darmowyCofnij: ArkuszPostaci.#darmowyCofnij,
       poziomNaCzat: ArkuszPostaci.#poziomNaCzat,
@@ -220,11 +228,6 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       .map(i => ({ id: i.id, img: i.img, name: i.name, system: i.system,
         sytuacja: sytuacjaPrzy(i), niespelnione: i.system.wymagania ? niespelnione(i.system.wymagania) : "" })) }))
       .filter(c => c.klucz !== "akcja" || c.lista.length);
-    const przedmioty = Object.entries(MIEJSCA_PRZEDMIOTU).map(([k, l]) => ({ klucz: k, nazwa: L(l), lista: typ("przedmiot").filter(i => i.system.miejsce === k).map(i => {
-      // Przełącznik „noszone” tam, gdzie coś zmienia: ubiór i ozdoby (Splendor, trofea) oraz przedmioty z efektami.
-      const przelacznik = k !== "schowek" && !i.system.stale && (k === "ubior" || k === "ozdoba" || i.system.efekty.length > 0);
-      return { id: i.id, name: i.name, img: i.img, system: i.system, przelacznik, zdjety: przelacznik && !i.system.aktywna };
-    }) }));
     // Jeden zapis obrażeń dla każdej broni: „3 + Przebicie Fizyczne”; drugi typ bez Przebicia („, 1 Podpalenie”).
     const F = (k, d) => game.i18n.format(k, d);
     const obrazeniaBroni = b => (b.obrazenia ?? 0) + (b.obrazeniaAtrybut ? s.atrybuty[b.obrazeniaAtrybut]?.pula ?? 0 : 0);
@@ -348,7 +351,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       // Na zakładce Postać tylko w trakcie tworzenia; postać z PD z sesji jest już w grze.
       kreatorNaPostaci: this.isEditable && !s.tworzenie.zakonczone && s.pd.zdobyte <= 0,
       atrybuty, bronie, bronieZalozone, bezBroni, truciznaDloni,
-      brakZalozonej: zwykleBronie.length > 0 && !zwykleBronie.some(b => b.item.system.zalozona), cechy, przedmioty, stany, stanyAktywne, stanyPozostale, zaklecia, trwaZaklecie, arkana, wiara, emocje, sekcjeMagii: !!(arkana || wiara || emocje), receptury,
+      brakZalozonej: zwykleBronie.length > 0 && !zwykleBronie.some(b => b.item.system.zalozona), cechy, stany,
+      ekwipunek: aktor.type === "bestia" ? null : widokEkwipunku(aktor, obrazeniaBroni), stanyAktywne, stanyPozostale, zaklecia, trwaZaklecie, arkana, wiara, emocje, sekcjeMagii: !!(arkana || wiara || emocje), receptury,
       okrzyki,
       opcjeUmiejetnosciMagii: { "": L("EL.Brak"), ...Object.fromEntries(UMIEJETNOSCI_MAGII.map(k => [k, L(UMIEJETNOSCI[k].etykieta)])) },
       ...this.#listaZdolnosci(items),
@@ -556,6 +560,14 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
         const min = Number(el.dataset.min ?? 1), max = Number(el.dataset.max ?? 10);
         const wartosc = el.type === "number" ? Math.max(min, Math.min(max, Number(el.value) || min)) : el.value;
         item?.update({ [el.dataset.poleItemu]: wartosc });
+      });
+    }
+    // Pociski w Kołczanie: liczba na kafelku zapisuje się w przedmiocie.
+    for (const el of this.element.querySelectorAll("[data-pociski]")) {
+      el.addEventListener("change", ev => {
+        ev.stopPropagation();
+        const item = this.document.items.get(el.closest("[data-item-id]").dataset.itemId);
+        item?.update({ "system.pociski": Math.max(0, Math.min(pojemnoscKolczanu(item), Math.floor(Number(el.value) || 0))) });
       });
     }
     // Wyczyszczone pole ustawień znaczy 0. Bez tego schemat wstawiłby po cichu wartość z zasad.
@@ -1033,6 +1045,65 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     if (item) await item.update({ [`system.${pole}`]: !foundry.utils.getProperty(item.system, pole) });
   }
 
+  /* ---------- Ekwipunek (postac/ekwipunek.mjs) ---------- */
+
+  #rzecz(el) {
+    return this.isEditable ? this.document.items.get(el.closest("[data-item-id]")?.dataset.itemId) : null;
+  }
+
+  /** „+” przy ramce, do której pasuje kilka rodzajów rzeczy: najpierw pytanie, co dodać, potem lista z kompendium. */
+  static async #rzeczDodaj(ev, el) {
+    if (!this.isEditable) return;
+    const opcje = {
+      uzbrojenie: { bron: {}, tarcza: {}, kolczanPas: { typ: "przedmiot" } },
+      naSobie: { pancerz: {}, ubior: { typ: "przedmiot", wlasne: "ubior" }, ozdoba: { typ: "przedmiot", wlasne: "ozdoba" } },
+      schowek: { przedmiot: { miejsce: "schowek" }, bron: { miejsce: "schowek" }, tarcza: { miejsce: "schowek" } }
+    }[el.dataset.ramka];
+    const co = await foundry.applications.api.DialogV2.wait(oknoDialogu({
+      window: { title: game.i18n.localize("EL.Ekwipunek.coDodac") }, content: "", rejectClose: false,
+      buttons: Object.keys(opcje).map((k, nr) => ({ action: k, label: game.i18n.localize(`EL.Ekwipunek.dodaj.${k}`), default: !nr }))
+    }));
+    if (!opcje[co]) return;
+    // Rzecz z kompendium zna swoje miejsce; własny wpis trafia do ramki, przy której kliknięto „+”.
+    const { typ = co, miejsce, wlasne } = opcje[co];
+    if (await wybierzPrzedmiot(this.document, typ, { miejsce })) await this.#utworz({ typ, miejsce: miejsce ?? wlasne });
+  }
+
+  /** „Dobądź” i „W ręku”: Dobycie za Reakcję; z Shiftem sama zmiana, bez Reakcji. */
+  static #rzeczDobadz(ev, el) {
+    const item = this.#rzecz(el);
+    if (!item || ArkuszPostaci.#wTrakcie.has(item.uuid)) return;
+    // Szybki drugi klik nie zużyje drugiej Reakcji.
+    ArkuszPostaci.#wTrakcie.add(item.uuid);
+    return dobadz(this.document, item, { bezReakcji: ev.shiftKey }).finally(() => ArkuszPostaci.#wTrakcie.delete(item.uuid));
+  }
+
+  static #rzeczPodnies(ev, el) {
+    const item = this.#rzecz(el);
+    return item && podnies(item);
+  }
+
+  static #rzeczRozpakuj(ev, el) {
+    const item = this.#rzecz(el);
+    if (!item || ArkuszPostaci.#wTrakcie.has(item.uuid)) return;
+    // Szybki drugi klik nie rozpakuje zestawu jeszcze raz.
+    ArkuszPostaci.#wTrakcie.add(item.uuid);
+    return rozpakuj(this.document, item).finally(() => ArkuszPostaci.#wTrakcie.delete(item.uuid));
+  }
+
+  static #wTrakcie = new Set();
+
+  /** Kosz przy preparacie: jedna sztuka, a receptura zostaje. */
+  static async #sztukaUsun(ev, el) {
+    const item = this.#rzecz(el), skad = el.closest("[data-item-id]").dataset.skad;
+    if (!item) return;
+    const ok = await foundry.applications.api.DialogV2.confirm(oknoDialogu({
+      window: { title: game.i18n.localize("EL.Usun") },
+      content: `<p>${game.i18n.format("EL.Ekwipunek.usunSztuke", { nazwa: foundry.utils.escapeHTML(item.name) })}</p>`
+    }));
+    if (ok) await wyrzucSztuke(item, skad);
+  }
+
   /**
    * „Podnieś” przy zdolności z darmowym poziomem (Trening Bojowy, Wzrost Mocy): przy kilku umiejętnościach okno wyboru,
    * potem umiejętność o 1 poziom wyżej, a zdolność zapamiętuje wybór; koszt PD liczy kosztPostaci. Limitu z poziomu
@@ -1242,17 +1313,22 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
 
   /**
-   * Przedmiot upuszczony na inną ramkę ekwipunku („Schowek”, „Ubiór”…) zmienia miejsce, a w swojej ramce tylko kolejność.
+   * Rzecz upuszczona na inną ramkę Ekwipunku zmienia miejsce, a w swojej ramce tylko kolejność (postac/ekwipunek.mjs → przenies).
    * Rzecz spoza karty trafia do schowka, gdy upuszczono ją na ramkę schowka; w innych ramkach zostaje przy swoim miejscu.
    */
   async _onDropItem(event, item) {
-    const miejsce = event.target?.closest?.("[data-ramka-miejsca]")?.dataset.ramkaMiejsca;
-    if (!this.isEditable || item.type !== "przedmiot" || !(miejsce in MIEJSCA_PRZEDMIOTU)) return super._onDropItem(event, item);
+    const ramka = event.target?.closest?.("[data-ramka-miejsca]")?.dataset.ramkaMiejsca;
+    if (!this.isEditable || !RAMKI.includes(ramka) || !["bron", "pancerz", "tarcza", "przedmiot", "receptura"].includes(item.type)) return super._onDropItem(event, item);
     if (item.parent?.uuid === this.document.uuid) {
-      return item.system.miejsce === miejsce ? super._onDropItem(event, item) : item.update({ "system.miejsce": miejsce });
+      const { skad } = foundry.applications.ux.TextEditor.implementation.getDragEventData(event) ?? {};
+      const cel = this.document.items.get(event.target.closest("[data-item-id]")?.dataset.itemId) ?? null;
+      return przenies(this.document, item, ramka, { skad, cel });
     }
     const nowy = await super._onDropItem(event, item);
-    if (miejsce === "schowek" && nowy && nowy.system.miejsce !== miejsce) await nowy.update({ "system.miejsce": miejsce });
+    // Pojedyncza rzecz z rozpakowanego zestawu innej postaci nie liczy się w zakupach jako cały zestaw.
+    if (nowy?.flags?.[SYSTEM_ID]?.zestaw) await nowy.update({ [`flags.${SYSTEM_ID}.zestaw`]: null });
+    const miejsce = ramka === "schowek" && nowy ? miejscePoUpuszczeniu(nowy, ramka) : null;
+    if (miejsce) await nowy.update(nowy.type === "receptura" ? { "system.wSchowku": nowy.system.ilosc, "system.wPasie": 0, "system.wPlecaku": 0 } : { "system.miejsce": miejsce });
     return nowy;
   }
 
@@ -1316,6 +1392,6 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     const li = event.currentTarget.closest?.("[data-item-id]") ?? event.target.closest("[data-item-id]");
     const item = li && this.document.items.get(li.dataset.itemId);
     if (!item) return super._onDragStart(event);
-    event.dataTransfer.setData("text/plain", JSON.stringify(item.toDragData()));
+    event.dataTransfer.setData("text/plain", JSON.stringify({ ...item.toDragData(), ...(li.dataset.skad ? { skad: li.dataset.skad } : {}) }));
   }
 }

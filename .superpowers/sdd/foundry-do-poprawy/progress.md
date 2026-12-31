@@ -1,8 +1,15 @@
 # Postęp: uwagi „Foundry do poprawy”
 
-Zrobione etapy: 1–5. W Foundry sprawdzone etapy 4 i 5 (`e2e/323-tworzenie.mjs`, `e2e/324-odswiezanie.mjs`), a etapy 1–3 jeszcze nie (`e2e/320-wygoda.mjs`, `e2e/321-reakcje.mjs`, `e2e/322-zasady.mjs`). Następny: etap 6, po zgodzie Ilinara, od obrazka zakładki do akceptacji. Różnice między stroną a systemem: `docs/ROZNICE-WALKA.md`, czekają na przejrzenie.
+Zrobione etapy: 1–6. W Foundry sprawdzone etapy 4, 5 i 6 (`e2e/323-tworzenie.mjs`, `e2e/324-odswiezanie.mjs`, `e2e/325-ekwipunek.mjs`). Z etapów 1–3 uruchomiono tylko `e2e/320-wygoda.mjs`: 15 z 17, a kroki a1 i b1 (Trofeum z Niedźwiedzia) trzeba sprawdzić, bo najpewniej nie znają zliczania reakcji z etapu 2. `e2e/321-reakcje.mjs` i `e2e/322-zasady.mjs` jeszcze nie były uruchomione. Następny: etap 7, na polecenie Ilinara. Różnice między stroną a systemem: `docs/ROZNICE-WALKA.md`, czekają na przejrzenie.
 
-**Etap 6 w toku:** Ilinar zaakceptował obrazek zakładki, trwa kod: `tmp/foundry-do-poprawy/ekwipunek/1-zwykla.png` i `2-przeladowana.png`. Źródło: `buduj.mjs` i `ekwipunek.css` w tym samym folderze (style można przenieść do `styles/eleora.css`). Decyzje Ilinara: nadliczbowe rzeczy są pod siatką na liście „Ponad limit”, takiej jak „Rzucone”, a licznik pokazuje np. „4 / 3” i dodany Ciężar; mówimy „ponad limit”, nie „ponad miejscami”. „Dobądź” na zakładce zużywa Reakcję. Kołczan to broń: stoi w Uzbrojeniu i zajmuje miejsce. Pas Stalomiota jest w Uzbrojeniu osobnym pojemnikiem, jak plecak, a każda rzecz w nim zajmuje miejsce użytkowe (tam widać ją wyszarzoną). Sam pas nie zajmuje miejsca (plecak zajmuje), a Pas Alchemika działa odwrotnie (pojemnik w użytkowych, zajmuje miejsca na broń). Ikony przedmiotów i receptur są już zmienione (w `content/` i `RODZAJE_RECEPTUR`).
+**Do sprawdzenia przed wydaniem:**
+- `108-kompendia` nie dochodzi do końca (nie pobiera pliku) i zgłasza 2 błędy w folderach atutów. Przyczyny nikt nie szukał.
+- `73-rozwoj`: krok „poprawka −20” raz przechodzi, raz nie. `91-poczatek`: komunikat „does not exist” w konsoli, gdy rzecz zniknie
+  z karty tuż po dodaniu (`module/postac/odswiezanie.mjs`).
+- Przy ustawieniu „System nakłada sam” jednoczesny zapis gracza i MG na karcie ataku może zgubić znacznik oddania pocisku albo
+  „Nałożono” (`module/walka/kolczan.mjs`, `module/walka/atak.mjs`).
+- Przeciąganie rzeczy prawdziwą myszą sprawdza człowiek.
+- W opisie wydania napisać: na starych kartach z wieloma rzeczami albo dużą ilością (np. Strzały ×20) wzrośnie Ciężar.
 
 Decyzje Ilinara i zakres każdego etapu są niżej.
 
@@ -11,8 +18,8 @@ Decyzje Ilinara i zakres każdego etapu są niżej.
 - „Odśwież z kompendium”: porównanie w `module/rules/odswiezanie.mjs`, zapis w `module/postac/odswiezanie.mjs`. Nowe pole, które należy do gracza
   (np. miejsce broni z etapu 6), trzeba dopisać do `STAN_GRACZA`. Znane ograniczenie: gdy kompendium przeniesie okrzyk na wyższy poziom typu,
   odświeżenie usunie go z karty bez uprzedzenia na liście (na razie takiej zmiany w treści nie ma).
-- Etap 6: ciężar w `module/data/actor.mjs` (ok. 205-220), `amunicja` w `module/data/items.mjs` (ok. 177). Strona: 3 bronie i 3 rzeczy
-  użytkowe, każda dodatkowa +1 Ciężaru; Kołczan kosztuje 1 G i mieści 20 pocisków.
+- Etap 7: wartość „rzucona” w polu `miejsce`, lista „Rzucone” i przycisk „Podnieś” już są (`module/rules/miejsca.mjs`, `podnies`
+  w `module/postac/ekwipunek.mjs`). „Podnieś” na razie nie zużywa Reakcji. Brakuje ustawiania „rzucona” po rzucie i napisu, gdzie broń jest.
 
 ## Context
 
@@ -137,29 +144,7 @@ osobny przegląd od razu po zrobieniu.
 
 ## Etap 6. Ekwipunek jak w grze komputerowej
 
-**Najpierw projekt:** obrazek nowej zakładki w wyglądzie karty, do akceptacji Ilinara. Dopiero potem kod.
-
-- **Uzbrojenie, 3 miejsca** (broń i tarcze). Rzecz w miejscu jest przy postaci, a osobny znak pokazuje, czy jest dobyta.
-- **Przedmioty użytkowe, 3 miejsca.** Każda sztuka preparatu zajmuje jedno. Receptura bez sztuk nie zajmuje nic.
-- **Plecak:** sam zajmuje 1 miejsce użytkowe i daje 3 miejsca w środku. Wyjęcie z niego przypomina o akcji Interakcji.
-- **Ponad limit:** każda następna rzecz daje +1 Ciężaru. System podświetla, nie blokuje.
-- **Pas Stalomiota** wpuszcza broń miotaną i jednoręczne pistolety na miejsca użytkowe, **Pas Alchemika** preparaty na
-  miejsca broni. Liczba rzeczy na jedno takie miejsce to jedna wartość w pliku pasa w `content/przedmioty/`, domyślnie 1.
-  Liczenie miejsc od razu z niej korzysta, a testy sprawdzają też 2 i 3.
-- **Zestaw Podróżny** rozkłada się na plecak, a w nim koc i zestaw obozowy; na starych kartach robi to przycisk. Nowa postać
-  ma więc wolne 2 miejsca użytkowe i 1 w plecaku.
-- **Ubiór, pancerz i ozdoby** nie zajmują miejsc. Schowek zostaje bez ciężaru.
-- **Kołczan:** zajmuje miejsce na broń, mieści 20 pocisków, każdy strzał zabiera jeden. Bez kołczanu okno ataku ostrzega. Broń miotana go nie potrzebuje (etap 7).
-- **Przygotowanie do etapu 7:** pole `miejsce` broni od razu dopuszcza wartość „rzucona”, żeby nie zmieniać danych dwa razy.
-- Rzeczy przenosi się myszą między wszystkimi miejscami.
-
-Pliki: `templates/actor/ekwipunek.hbs`, `styles/eleora.css`, `module/data/items.mjs` (pole `miejsce` dla broni i tarcz,
-pole na zawartość zestawu) i `tools/pola.mjs`, liczenie miejsc jako nowy plik w `module/rules/`, ciężar
-w `prepareDerivedData` w `module/data/actor.mjs`, Dobycie w `module/walka/`. Rzeczy z obecnych kart trafiają
-na wolne miejsca, nic nie znika. Zmiana danych, więc przegląd od razu po zrobieniu.
-
-Przyjęte do odpowiedzi autora: tarcza zajmuje miejsce na uzbrojenie; przeciążenie nadal tylko
-podświetla Ciężar, choć strona liczy nadmiar jako tymczasowe Zmęczenie.
+Zrobiony. Zasady działania: `docs/DECYZJE.md`, wybory do potwierdzenia: `docs/DO-DECYZJI.md`.
 
 ## Etap 7. Rzucona broń
 
@@ -182,8 +167,8 @@ i `bitwa.hbs`.
 3. Uzupełniam `docs/POSTEPY.md`, a przy nowych polach `CONTRIBUTING.md`.
 4. Po etapie mówię, co zrobione, i czekam na polecenie. Commit robię sam, wysyłka i wydanie tylko na prośbę.
 
-Kolejność ma znaczenie: etap 5 stoi po etapach 3 i 4, bo to ich poprawki przenosi na stare karty. Etap 6 jest
-największy i czeka na akceptację obrazka, a etap 7 z niego korzysta. Wydanie: jedno, po wszystkich etapach i pełnej próbie.
+Kolejność ma znaczenie: etap 5 stoi po etapach 3 i 4, bo to ich poprawki przenosi na stare karty. Etap 7 korzysta
+z etapu 6. Wydanie: jedno, po wszystkich etapach i pełnej próbie.
 Gdy Ilinar zechce wydać coś wcześniej, pełna próba zrobionych etapów idzie przed tym wydaniem.
 
 ## Sprawdzenie

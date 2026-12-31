@@ -96,8 +96,8 @@ await krok("e schowek", async () => {
   const uuid = await gr.evaluate(([n, t]) => game.actors.getName(n).items.getName(t).uuid, [LUK, TROFEUM]);
   await upusc("schowek");
   R.ok("e1 ozdoba trafia do schowka", await az(async () => await miejsce() === "schowek"), await miejsce());
-  await czekaj(500); await upusc("ozdoba");
-  R.ok("e2 i wraca do ozdób", await az(async () => await miejsce() === "ozdoba"), await miejsce());
+  await czekaj(500); await upusc("naSobie");
+  R.ok("e2 i wraca na postać", await az(async () => ["ubior", "ozdoba"].includes(await miejsce())), await miejsce());
 });
 
 await krok("sprzątanie", async () => {

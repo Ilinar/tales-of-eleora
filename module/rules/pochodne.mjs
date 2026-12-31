@@ -182,7 +182,17 @@ export function policzPochodne(s, p = {}) {
   // „ciezarPancerza” (Pancerny) zmienia ciężar każdego założonego pancerza osobno, nie poniżej 0.
   const zPancerzy = pancerze.reduce((a, x) => a + Math.max(-n(x.ciezar), za("ciezarPancerza")), 0);
   const wyposazenie = Math.max(0, n(p.ciezar) + zPancerzy + za("ciezar"));
-  s.ciezar.wartosc = Math.round((n(s.ciezar.wlasny) + wyposazenie) * 100) / 100;
+  // Rzeczy ponad limit miejsc (rules/miejsca.mjs) dają po 1 Ciężaru; ulgi dotyczą ciężaru samych rzeczy, więc ich nie zmniejszają.
+  const nadmiar = { bron: n(p.nadmiar?.bron), przedmioty: n(p.nadmiar?.przedmioty), plecak: n(p.nadmiar?.plecak) };
+  const setne = x => Math.round(x * 100) / 100;
+  s.ciezar.wartosc = setne(n(s.ciezar.wlasny) + wyposazenie + nadmiar.bron + nadmiar.przedmioty + nadmiar.plecak);
+  // Z czego składa się Ciężar: suma pozycji to zawsze `wartosc`. „atuty” to tyle, ile ulga naprawdę odjęła.
+  const pancerz = pancerze.reduce((a, x) => a + n(x.ciezar), 0) + zPancerzy;
+  s.ciezar.rozbicie = [
+    ["wlasny", n(s.ciezar.wlasny)], ["pancerz", pancerz], ["tarcza", n(p.niesie?.tarcze)], ["bron", n(p.niesie?.bron)],
+    ["przedmioty", n(p.niesie?.przedmioty)], ["atuty", wyposazenie - n(p.ciezar) - zPancerzy],
+    ["bronPonad", nadmiar.bron], ["przedmiotyPonad", nadmiar.przedmioty], ["plecakPonad", nadmiar.plecak]
+  ].map(([klucz, wartosc]) => ({ klucz, wartosc: setne(wartosc) })).filter(x => x.wartosc);
   s.ciezar.max = Math.round((pule.sila + n(s.ciezar.mod) + za("udzwig")) * 100) / 100;
   s.ciezar.przeciazony = s.ciezar.wartosc > s.ciezar.max;
 

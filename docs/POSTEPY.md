@@ -51,6 +51,9 @@ Gracze niczego nie instalują. Gdy wyjdzie nowa wersja, Foundry pokaże ją jako
   cała karta, a u góry zostaje sam pasek zakładek.
 - Opis postaci, bestii i przedmiotu widać jako zwykły tekst. Ołówek w rogu otwiera edycję, a przycisk
   „Zapisz opis” pod tekstem (albo dyskietka w pasku) zapisuje ją i zamyka. Okno przedmiotu i zaklęcia można przewijać.
+- Zakładka **Ekwipunek** pokazuje miejsca na rzeczy: 3 na uzbrojenie i 3 na przedmioty użytkowe. Każda rzecz ponad limit daje
+  +1 Ciężaru i stoi na czerwonej liście „Ponad limit”. Plecak, Pas Stalomiota i Pas Alchemika mają własne ramki. Rzeczy
+  przeciąga się myszą między ramkami, a Schowek nie ma Ciężaru ani limitu.
 - BN-i używają tej samej karty.
 - Zakładka **Ustawienia**: stałe kary i premie tej postaci, np. przeszkoda −3, ciemność −2, druga broń, flanka, kości
   ze stanów. Po zmianie okna rzutów od razu podpowiadają nową wartość, a przy polu widać, ile jest w zasadach. Przycisk
@@ -216,7 +219,7 @@ Przygotowanie, Zasłona, Celowanie, Atak Okazyjny, Unik, Dobycie, Wyzwolenie…,
 - Shift+klik: bez okien (Akcja, pierwsza broń w ręku).
 
 ### Bronie (poprawki z 17 grudnia, sprawdzone automatem)
-- **Broń w ręku:** w Ekwipunku przy broni jest przełącznik (pięść = w ręku, pudełko = w plecaku). Ramka Ataki na
+- **Broń w ręku:** w Ekwipunku przy broni jest przycisk „Dobądź”, a przy trzymanej „W ręku”. Ramka Ataki na
   zakładce Bitwa, reakcje broni na liście i wybór broni przy ataku z listy biorą tylko broń w ręku. Nowa broń
   i broń na starych postaciach jest w ręku.
 - **Kolna i Palna** przebijały Pancerz już wcześniej, ale karta nie pokazywała tego wprost. Teraz rozbicie obrażeń
@@ -684,6 +687,7 @@ leczącego, Trującego Rzygu, Języka Płomieni, Oliwy, Pyłu, Miny i Wzbicia Gr
   jego broni albo z niego wychodzi; Gwardzista z Mam cię! także przy wejściu w zasięg. Okno Ataku Okazyjnego ostrzega
   przed drugim takim atakiem tą samą bronią w rundzie.
 - **Dobycie** z listy reakcji otwiera okno z bronią i tarczami i przełącza je w Ekwipunku (z Podwójnym Dobyciem dwie).
+  To samo robi „Dobądź” przy broni w Ekwipunku: zużywa Reakcję. Shift+klik poprawia pomyłkę bez Reakcji.
 - **Same się liczą:** Kombinacja po Brudnej Sztuczce atakiem i po Z Bara!, Mocne uderzenia (darmowe Brudne Sztuczki po
   „W drzazgi!”), Przewaga tylko bronią wziętą po Zgarnięciu, Mignięcie jako Unik, Zawsze w ruchu z całej rundy,
   Komendy Bojowe po wybranej akcji, druga Postawa Róży (+1 Pancerza), Nadpobudliwość przy powtórzonym działaniu,
@@ -1065,13 +1069,13 @@ zgadzają się z tym, jak gracie przy stole.
 - [ ] Wpisy dla Podręcznika: okrzyk z karty gracza przeciągnijcie do kompendium świata, kliknijcie kompendium prawym
       przyciskiem i wybierzcie „Zapisz do pliku dla Podręcznika”. Powinien pobrać się plik. Gracz nie ma tego polecenia.
 - [ ] Dodawanie z listy: „+” przy okrzykach, wybierzcie Groźbę, jest na karcie. „+” przy recepturach i w polu „Szukaj”
-      część nazwy: zostają tylko pasujące. „+” przy Schowku: wybrana rzecz trafia do Schowka. „Stwórz własny wpis”
+      część nazwy: zostają tylko pasujące. „+” przy Schowku pyta, co dodać, a wybrana rzecz trafia do Schowka. „Stwórz własny wpis”
       otwiera pusty przedmiot do wypełnienia.
 
 - [ ] Lista akcji i reakcji: typ Cień na poziomie 3 nie ma „Niosący Pył”, po awansie na 4 ma. Dodanie Kuszy dodaje
       „Precyzję” do Reakcji, usunięcie ją zabiera. Klik reakcji zmniejsza Reakcje (poniżej zera: podświetlenie).
       „Przeklęty Dotyk” (Charakternik) pyta o Akcję albo Reakcję. Atak Okazyjny z listy zużywa Reakcję.
-- [ ] Bronie: zdjęcie broni w Ekwipunku chowa ją z ramki Ataki i z listy reakcji. Sztylet w cel z Pancerzem 3:
+- [ ] Bronie: klik „W ręku” w Ekwipunku chowa broń i usuwa ją z ramki Ataki i z listy reakcji. Sztylet w cel z Pancerzem 3:
       karta pokazuje „przebicie 1”. Precyzja Kuszą, potem atak: przebicie 2 i Celowanie +1. Szabla z polem
       „Poziomy stanu” = 3 przy 4+ obrażeniach: „Nałóż: Krwawienie (3)”.
 
@@ -1181,7 +1185,7 @@ zgadzają się z tym, jak gracie przy stole.
       do 0, a premie Beregów znikają. Umiejętność rozwinięta wyżej zostaje.
 - [ ] „Wybierz stan” → Kmieć: pytanie o umiejętność do wyboru. Natura, Zwierzęta i wybrana mają poziom 2, a wydane PD się
       nie zmieniają.
-- [ ] Stan Szlachta: ekwipunek (ubiór, sygnet, zestaw podróżny, nóż, szabla), sakiewka 1 G, Splendor rośnie o 4.
+- [ ] Stan Szlachta: ekwipunek (ubiór, sygnet, Plecak, Koce i Skóry, Zestaw Obozowy, nóż, szabla), sakiewka 1 G, Splendor rośnie o 4.
 - [ ] Zakładka Doświadczenie: Mag 3 + Wojownik 1 + Szlachta = 160 wydanych PD. Siła 3 dodaje 50, Wola 2 dodaje 40.
       Ustawienie ×5 zmienia koszt typów. Poprawka −20 zmniejsza wydane PD o 20. Gdy PD zabraknie, liczba jest czerwona.
 - [ ] Wspieranie: drugi gracz zaznacza swój token i klika „Wesprzyj”. Jego sukcesy dorzucają kości; drugi pomocnik
@@ -1756,7 +1760,7 @@ Tak samo działa krytyczna porażka w walce, czyli rzut bez żadnego sukcesu: pr
       i to, co odjął Pancerz.
 - [ ] **Doświadczenie:** wpis w „Zdobyte doświadczenie” i w „Ręczne poprawki” rozwija się i ma duże pole na opis.
 - [ ] **Bestia:** karta ma ramkę „Celowanie” z przyciskami i listą celów, tak jak postać.
-- [ ] **Ekwipunek:** przeciągnijcie przedmiot z „Podręcznego” do „Schowka” i z powrotem. Ciężar zmienia się od razu.
+- [ ] **Ekwipunek:** przeciągnijcie rzecz z „Przedmiotów użytkowych” do „Schowka” i z powrotem. Ciężar zmienia się od razu.
 - [ ] **Szkoła Proporca** kosztuje 30 PD, a „Tylko Włócznia” 20 PD.
 - [ ] **Brudne Sztuczki** (postać i bestia): przycisk pyta o Odepchnięcie, Schwytanie, Powalenie albo Oślepienie. Zaatakujcie bez
       broni: zostają tylko obrażenia podstawowe, a karta podaje metry albo ma „Nałóż”.
@@ -1779,7 +1783,7 @@ Okrzyki, typy Herolda i Specjalizację, które są już na karcie, dodajcie jesz
 - [ ] **Oprawca**: od 3 poziomu po „Nałóż” z Okrzyku jest karta z Atakiem Okazyjnym, od 6 trafienia w tej turze dają Okrzykowi
       Wzmocnienia, a od 10 pierwszy taki atak w turze nie zużywa Reakcji.
 - [ ] **Chorąży**: po Przygotowaniu Okrzyk na Sztandar wraca kartą na początku następnej tury.
-- [ ] **Kołczan** jest w kompendium przedmiotów, a opis pływania, wspinaczki i niszczenia przedmiotów w kompendium zasad.
+- [ ] **Kołczan** jest w kompendium przedmiotów i liczy pociski, a opis pływania, wspinaczki i niszczenia przedmiotów w kompendium zasad.
 
 ### Zaskoczenie, Ruch i Wyzwolenie (do sprawdzenia przy stole)
 
@@ -1819,6 +1823,22 @@ Postacie z wersji 0.16 dostają nim poprawki. Automat sprawdził go w Foundry na
 - [ ] Szlachcic z 0.16: „Szlachta: na początku gry” dodaje Czytanie i Pisanie i pyta o Specjalizację w Broni. Pieniądze się nie zmieniają.
       Gdy postać ma już taki atut, pozycja jest odznaczona i pisze dlaczego.
 - [ ] Karta bestii ma ten przycisk na dole, a MG ma „Odśwież karty” na liście aktorów.
+
+### Ekwipunek: miejsca na rzeczy (do sprawdzenia przy stole)
+
+Automat sprawdził to w Foundry, oprócz przeciągania prawdziwą myszą. Przed pierwszym użyciem zróbcie kopię świata.
+Na starych kartach może wzrosnąć Ciężar: każda sztuka zajmuje osobne miejsce, więc np. „Strzały” w ilości 20 mocno obciążą
+postać. Pociski trzymajcie w Kołczanie, a zapas w Schowku.
+
+- [ ] Otwórzcie starą postać. Wszystkie rzeczy są na zakładce Ekwipunek, a broń trzymana w ręku nadal ma „W ręku”.
+- [ ] Dodajcie czwartą broń. Przy „Uzbrojenie” jest „4 / 3 · +1 Ciężaru”, a broń stoi pod siatką na liście „Ponad limit”.
+- [ ] Przeciągnijcie rzecz do Plecaka i z powrotem. Przy wyjęciu system przypomina o akcji Interakcji.
+- [ ] Pas Stalomiota: nóż przeciągnięty do pasa zajmuje miejsce na przedmiot użytkowy. Pas Alchemika: mikstura zajmuje miejsce na broń.
+- [ ] „Dobądź” i „W ręku” zużywają Reakcję. Bez Reakcji jest ostrzeżenie, ale broń się zmienia. Shift+klik nie zużywa Reakcji.
+- [ ] Strzelcie z łuku. Z Kołczanu znika jeden pocisk, a karta ataku pisze, ile zostało. Prawy klik na tym napisie oddaje pocisk.
+- [ ] Strzelcie bez Kołczanu albo z pustym. Okno ataku ostrzega. Przy rzucie nożem ostrzeżenia nie ma.
+- [ ] Na starej karcie kliknijcie „Rozpakuj” przy Zestawie Podróżnym. Pojawia się Plecak, a w nim Koce i Skóry i Zestaw Obozowy.
+- [ ] Zmniejszcie okno karty. Obie kolumny układają się jedna pod drugą i nic nie wystaje.
 
 ### Czego automat nie sprawdził (do sprawdzenia przy stole)
 

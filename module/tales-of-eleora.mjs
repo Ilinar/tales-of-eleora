@@ -22,6 +22,8 @@ import { inicjujSocket } from "./czat/socket.mjs";
 import { zarejestrujWyglad } from "./wyglad.mjs";
 import { zarejestrujKarty, podepnijKarte } from "./czat/karty.mjs";
 import { zarejestrujCofanie } from "./czat/cofanie.mjs";
+import { zarejestrujKolczan } from "./walka/kolczan.mjs";
+import { zarejestrujEkwipunek } from "./postac/ekwipunek.mjs";
 import { zarejestrujMenuSporu } from "./czat/menu-sporu.mjs";
 import { podepnijRane } from "./czat/rana.mjs";
 import { wczytajPodstawoweAkcje } from "./walka/zdolnosci.mjs";
@@ -166,6 +168,8 @@ Hooks.once("init", () => {
 
   foundry.applications.handlebars.loadTemplates([
     `systems/${SYSTEM_ID}/templates/actor/czesci/bonusy.hbs`,
+    `systems/${SYSTEM_ID}/templates/actor/czesci/ekwipunek-siatka.hbs`,
+    `systems/${SYSTEM_ID}/templates/actor/czesci/ekwipunek-lista.hbs`,
     `systems/${SYSTEM_ID}/templates/actor/czesci/celowanie.hbs`,
     `systems/${SYSTEM_ID}/templates/actor/czesci/atrybuty.hbs`,
     `systems/${SYSTEM_ID}/templates/actor/czesci/poziom.hbs`,
@@ -192,6 +196,8 @@ Hooks.once("init", () => {
   zarejestrujWyglad();
   zarejestrujKarty();
   zarejestrujCofanie();
+  zarejestrujKolczan();
+  zarejestrujEkwipunek();
   zarejestrujMenuSporu();
   zarejestrujRozwoj();
   zarejestrujEfektyCzasowe();

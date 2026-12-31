@@ -40,7 +40,8 @@ Zasada jest w kompendium. Przy każdej pozycji można poprosić, żeby system ro
 - **Upadek, tonięcie i zderzenie po Wymuszonym Poruszaniu:** obrażenia wpisuje się ręcznie.
 - **Niszczenie przedmiotów:** przedmioty nie mają punktów wytrzymałości.
 - **Oślepiony** nie powinien atakować postaci, które na początku rundy nie stały obok. System sprawdza to w chwili ataku.
-- **Kołczan:** system nie sprawdza jeszcze, czy postać go ma.
+- **Kołczan:** atak bronią dystansową bez Kołczanu z pociskami tylko ostrzega. Każdy atak zabiera jeden pocisk, także Podwójny
+  strzał i atak na kilka celów. Broń z własną liczbą w polu „Amunicja” i bestie Kołczanu nie potrzebują.
 
 ## Strona mówi za mało
 

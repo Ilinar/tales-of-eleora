@@ -1,6 +1,6 @@
 /** Arkusz przedmiotu: broń, pancerz, tarcza, przedmiot, cecha, zdolność, archetyp, typ, plemię, stan (jeden szablon z sekcjami zależnymi od typu). */
 import {
-  SYSTEM_ID, ATRYBUTY, SILA_UNIERUCHOMIENIA, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW,
+  SYSTEM_ID, ATRYBUTY, SILA_UNIERUCHOMIENIA, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_BRONI, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW,
   RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, ATAKI_REAKCJI, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU, ZAKLECIA_POCZATKU, SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, maGdyPolozenia, ZASOBY, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
   KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO, TYPY_OBRAZEN_NAKLADANYCH, GRUPY_SLOW, RODZAJE_ZAKLEC, RODZAJE_MODLITW, RODZAJE_LITANII, EMOCJE, EMOCJE_PODSTAWOWE,
   FORMY_MAGII, GRUPY_ZAWEZENIA, maZawezenieZaklec, KSZTALTY_ZAKLEC, DLA_KOGO_OBSZAR, OBSZARY, GRUPY_DARMOWEGO_POZIOMU, CELE_ULGI_Z_NAZWA
@@ -282,7 +282,7 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       opcjeStanowEfektu: opcjeStanow(Object.keys(STANY).filter(k => k !== "krwawienie")),
       zrodloZdolnosci: item.type === "zdolnosc" ? item.actor?.items.get(item.system.zrodlo)?.name : null,
       opcjeArchetypow: this.#opcjeArchetypow(),
-      opcjeMiejsc: opcje(MIEJSCA_PRZEDMIOTU),
+      opcjeMiejsc: opcje(item.type === "przedmiot" ? MIEJSCA_PRZEDMIOTU : MIEJSCA_BRONI),
       opcjeReceptur: opcje(RODZAJE_RECEPTUR, v => v.etykieta),
       opcjeUmiejetnosciZBrakiem: { "": game.i18n.localize("EL.Bron.samAtrybut"), ...opcje(UMIEJETNOSCI, v => v.etykieta) },
       opcjePrzeciw: { "": game.i18n.localize("EL.Okrzyk.zwykly"), hart: game.i18n.localize("EL.Okrzyk.przeciwHart") },

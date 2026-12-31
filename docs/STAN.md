@@ -25,7 +25,7 @@ Wszystko, co opisuje strona zasad, poza ziołami:
 | Obszary na mapie | pole `obszar` we wpisach | `module/walka/obszary.mjs` |
 | Bestiariusz i Zwierzęcy Towarzysze | `content/bestiariusz/`, `content/archetypy/wladca-bestii/` | `module/walka/towarzysze.mjs`, `module/rules/towarzysze.mjs`, `module/apps/arkusz-bestii.mjs` |
 | Czas wolny, podróż, Oddanie inicjatywy | `content/zasady/`, `content/akcje/` | `module/walka/podroz.mjs`, `module/walka/oddanie.mjs`, `trening.mjs` i `odpoczynek.mjs` w `module/rules/` |
-| Ekwipunek | `content/bron/`, `content/pancerze/`, `content/przedmioty/` | `module/rules/bron.mjs`, `module/rules/zakupy.mjs` |
+| Ekwipunek | `content/bron/`, `content/pancerze/`, `content/przedmioty/` | `module/rules/bron.mjs`, `module/rules/zakupy.mjs`, `module/rules/miejsca.mjs`, `module/postac/ekwipunek.mjs` |
 
 **Jak sprawdzić, czy coś już jest:** porównaj stronę zasad z plikami. Przy każdej pozycji zobaczysz „jest” albo „nowy”.
 

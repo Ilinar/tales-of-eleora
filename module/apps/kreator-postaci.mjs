@@ -8,11 +8,12 @@ import { kosztArchetypu, kosztAtrybutu, kosztUmiejetnosci, poziomyStartowe, grup
 import { sumyAtutow, sumaNegatywnych, TRYBY_LIMITU, uwagiTworzenia, niewydanePd, dopiszNiewydane, brakiPoziomow } from "../rules/tworzenie.mjs";
 import { znaneDoWymagan, sprawdzaczWymagan, opisBrakuPoziomu, odnosnikiWymagan } from "../postac/wymagania.mjs";
 import { archetypyPostaci, listaWyboru, listaPoczatku, dodajZListy, opisUmiejetnosci, zapytajOPoczatekStanu, dokonczWyborPlemienia, dokonczDarmowe, bezRzeczyStanu,
-  powtorzoneNaPostaci, rozstrzygnijPowtorzonaStartowa } from "../postac/rozwoj.mjs";
+  powtorzoneNaPostaci, rozpakowanyZestaw, rozstrzygnijPowtorzonaStartowa } from "../postac/rozwoj.mjs";
 import { czekajaceWybory, znacznikPoczatku } from "../rules/plemie.mjs";
 import { czekajaceDarmowe } from "../rules/darmowe.mjs";
 import { ukryjWarianty, wariantyPustego, kosztGrupy, czyPusty } from "../rules/warianty.mjs";
 import { zakupy, parsujCene, formatCeny } from "../rules/zakupy.mjs";
+import { zestawRzeczy } from "../rules/miejsca.mjs";
 
 const { HandlebarsApplicationMixin, DocumentSheetV2 } = foundry.applications.api;
 const T = `systems/${SYSTEM_ID}/templates/kreator`;
@@ -483,9 +484,13 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
       const item = await fromUuid(el.dataset.uuid);
       if (!item) return;
       const ten = item.type === "przedmiot"
-        && this.document.items.find(i => i.type === "przedmiot" && i.name === item.name && i.system.cena === item.system.cena && !znacznikPoczatku(i));
-      if (ten) await ten.update({ "system.ilosc": ten.system.ilosc + 1 });
-      else await this.document.createEmbeddedDocuments("Item", [game.items.fromCompendium(item)]);
+        && this.document.items.find(i => i.type === "przedmiot" && i.name === item.name && i.system.cena === item.system.cena && !znacznikPoczatku(i) && !zestawRzeczy(i));
+      const dane = game.items.fromCompendium(item);
+      // Zestaw Podróżny rozkłada się od razu; w zakupach zostaje jedną pozycją z ceną zestawu.
+      const zestaw = await rozpakowanyZestaw(dane);
+      if (zestaw) await this.document.createEmbeddedDocuments("Item", zestaw);
+      else if (ten) await ten.update({ "system.ilosc": ten.system.ilosc + 1 });
+      else await this.document.createEmbeddedDocuments("Item", [dane]);
     });
   }
 
@@ -516,6 +521,10 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
       const item = this.document.items.get(el.dataset.itemId);
       if (!item) return;
       const ids = [item.id];
+      // Zestaw to jedna pozycja zakupów, więc znika w całości; dokupiona sztuka rzeczy z zestawu znika sama.
+      const zestaw = el.dataset.zestaw;
+      if (zestaw) ids.push(...this.document.items.filter(i => i !== item && zestawRzeczy(i)?.id === zestaw).map(i => i.id));
+      else if (zestawRzeczy(item)) return item.update({ "system.ilosc": 1 });
       if (item.type === "typ") {
         const archetyp = archetypyPostaci(this.document).find(w => w.typ === item)?.archetyp;
         if (archetyp) ids.push(archetyp.id);

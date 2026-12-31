@@ -15,7 +15,7 @@ export const PIESCI = {
 
 /**
  * Klucznik (broń ze skryptem `klucznik`) w ręku: tylko wtedy Potężny Atak daje razem darmową Precyzję
- * („Gdy korzystasz z Klucznika”). Broń nie ma miejsca w ekwipunku, tylko pole `zalozona`.
+ * („Gdy korzystasz z Klucznika”). Broń w ręku ma pole `zalozona`.
  * @param {{type: string, system?: {skrypt?: string, zalozona?: boolean}}[]} przedmioty  przedmioty postaci
  */
 export const klucznikWRece = przedmioty => przedmioty.some(i => i.type === "bron" && i.system?.skrypt === "klucznik" && i.system?.zalozona !== false);

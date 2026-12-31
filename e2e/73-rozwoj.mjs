@@ -6,7 +6,7 @@ if (!TYLKO) await p.evaluate(async n => { const a = game.actors.getName(n); awai
 const k = await arkusz(p, N);
 const wybierz = async (typ, nazwa) => { await k.locator(`[data-action=itemWybierz][data-typ=${typ}]`).first().click(); const o = p.locator(".eleora-okno-wyboru").last(); await o.waitFor(); const w = o.locator("label", { hasText: nazwa }); R.ok(`${nazwa}: na liście z ikoną opisu`, await w.locator("[data-opis]").count() === 1); if (nazwa === "Kmieć") await o.screenshot({ path: OUT + "73-lista.png" }); await w.locator("input").check(); await o.locator("button[data-action=ok]").click(); await o.waitFor({ state: "detached" }); };
 await krok("plemię", async () => {
-  await wybierz("plemie", "Beregowie"); const t = await dialog(p, "yes"); let s = await az(async () => { const x = await d(); return x.um.plywanie && x; }); R.ok("Beregowie: Pływanie, Handel, Perswazja 1 i premie", /Pływanie/.test(t) && s.um.handel === 1 && s.um.perswazja === 1 && s.bon.length === 3, s);
+  await wybierz("plemie", "Beregowie"); let s = await az(async () => { const x = await d(); return x.um.plywanie && x; }); R.ok("Beregowie: Pływanie, Handel, Perswazja 1 i premie", s.um?.handel === 1 && s.um.perswazja === 1 && s.bon.length === 3, s);
   await p.evaluate(n => game.actors.getName(n).update({ "system.umiejetnosci.perswazja.poziom": 2 }), N); await czekaj(300);
   await wybierz("plemie", "Kharowie"); await dialog(p, "no").catch(() => {}); s = await az(async () => { const x = await d(); return !x.um.plywanie && x; });
   R.ok("Kharowie: Pływanie i Handel 0, premie znikają, Perswazja 2 zostaje", s && !s.um.handel && s.um.perswazja === 2 && !s.bon.some(x => /Morza|Portowe/.test(x)) && s.it.filter(x => /^plemie/.test(x)).length === 1, s);
@@ -17,7 +17,7 @@ await krok("stan", async () => {
   R.ok("Kmieć: Natura, Zwierzęta i wybrana na 2, PD bez zmian, sakiewka", s?.um.natura === 2 && s.um.zwierzeta === 2 && s.um.medycyna === 2 && s.wyd === w0 && s.it.length > 2, [w0, s]);
   await p.evaluate(async n => { const a = game.actors.getName(n); await a.deleteEmbeddedDocuments("Item", a.items.filter(i => i.type === "stan").map(i => i.id)); }, N); await czekaj(700);
   const sp = (await d()).spl; await wybierz("stan", "Szlachta"); await dialog(p, "yes"); await zamknijWybor(p, "Specjalizacja w Broni"); s = await az(async () => { const x = await d(); return x.sak.gryfy === 1 && x; }); const ma = r => s?.it.some(x => r.test(x));
-  R.ok("Szlachta: ekwipunek, 1 G, Splendor +4, 60 PD", ma(/Ubiór Szlachcica/i) && ma(/Sygnet/i) && ma(/Zestaw Podróżny/i) && ma(/Nóż/i) && ma(/Szabla/i) && s.spl - sp === 4 && s.wyd - w0 === 60, [sp, w0, s]);
+  R.ok("Szlachta: ekwipunek, 1 G, Splendor +4, 60 PD", ma(/Ubiór Szlachcica/i) && ma(/Sygnet/i) && ma(/Plecak/i) && ma(/Koce i Skóry/i) && ma(/Zestaw Obozowy/i) && ma(/Nóż/i) && ma(/Szabla/i) && s.spl - sp === 4 && s.wyd - w0 === 60, [sp, w0, s]);
 });
 await krok("wydane PD", async () => {
   const w = async () => (await d()).wyd; const w0 = await w();

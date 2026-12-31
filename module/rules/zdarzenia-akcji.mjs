@@ -2,6 +2,7 @@
  * Akcje i reakcje zapisywane w pamięci walki. Czyste reguły bez globali Foundry;
  * zapis, karty w czacie i ruch żetonów są w walka/zdarzenia-akcji.mjs.
  */
+import { rozlozEkwipunek } from "./miejsca.mjs";
 
 const n = v => Number(v) || 0;
 const norm = s => String(s ?? "").replace(/\s+/g, " ").trim().toLocaleLowerCase("pl");
@@ -123,17 +124,20 @@ export const dodajMetry = (zapis, runda, metry) =>
   ({ runda, metry: Math.round((metryWRundzie(zapis, runda) + Math.max(0, n(metry))) * 10) / 10 });
 
 /**
- * Przedmioty do Dobycia: bronie (bez Pięści i części ciała) i tarcze, założone albo nie. Ile można dobyć jedną reakcją:
+ * Przedmioty do Dobycia: bronie (bez Pięści i części ciała) i tarcze, założone albo nie, także te z plecaka i z pasa;
+ * bez rzeczy ze schowka i rzuconych na ziemię. `gdzie`: gdzie leży rzecz (rules/miejsca.mjs). Ile można dobyć jedną reakcją:
  * 1, z Podwójnym Dobyciem 2 (więcej tylko ostrzega).
  * @param {{id: string, name: string, type: string, system: object}[]} items
+ * @param {{miejscaRzeczy?: boolean}} [o]  false: bestia, której miejsca na rzeczy nie obowiązują
  * `pole`: pole „w ręku” przedmiotu (broń: `zalozona`, tarcza: `uzywana`).
- * @returns {{id: string, nazwa: string, zalozona: boolean, pole: string}[]}
+ * @returns {{id: string, nazwa: string, zalozona: boolean, pole: string, gdzie: string}[]}
  */
-export function przedmiotyDobycia(items = []) {
-  return items.filter(i => (i.type === "bron" && !i.system?.bezBroni && !i.system?.naturalna) || i.type === "tarcza")
+export function przedmiotyDobycia(items = [], { miejscaRzeczy = true } = {}) {
+  const miejsca = miejscaRzeczy ? rozlozEkwipunek(items).miejsca : new Map();
+  return items.filter(i => !["schowek", "rzucone"].includes(miejsca.get(i.id))).filter(i => (i.type === "bron" && !i.system?.bezBroni && !i.system?.naturalna) || i.type === "tarcza")
     .map(i => {
       const pole = i.type === "tarcza" ? "uzywana" : "zalozona";
-      return { id: i.id, nazwa: i.name, zalozona: i.system?.[pole] !== false, pole };
+      return { id: i.id, nazwa: i.name, zalozona: i.system?.[pole] !== false, pole, gdzie: miejsca.get(i.id) ?? "" };
     });
 }
 

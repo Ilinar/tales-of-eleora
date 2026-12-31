@@ -52,7 +52,8 @@ Na co uważać:
 - **Wpis o nazwie, która już jest w `content/`, zostanie pominięty.** Żeby go zastąpić, dodaj na końcu polecenia
   `--nadpisz`. Zastąpi to wszystkie wpisy o powtarzających się nazwach, więc zostaw w kompendium tylko te, które chcesz
   zmienić.
-- **Ilość sztuk i amunicja** zapisują się takie, jakie były na karcie. Sprawdź je w pliku.
+- **Ilość sztuk i amunicja** zapisują się takie, jakie były na karcie. Sprawdź je w pliku. Rzecz z plecaka albo z pasa zapisuje
+  się jako zwykły przedmiot użytkowy.
 - **Własne obrazki się nie przenoszą.** Polecenie wstawia zamiast nich domyślną ikonę, dlatego wybieraj ikony, które są w Foundry.
 - **Zdolności z archetypu albo typu nie przenosi się osobno.** Przeciągnij z karty do kompendium cały archetyp albo typ,
   bo zmiany w zdolności zapisują się także w nim.
@@ -116,7 +117,7 @@ Najprościej skopiować podobny istniejący plik i zmienić wartości.
 `kategoria` (lekka, ciezka, dystansowa), `umiejetnosc` (bronLekka, bronCiezka, walkaWrecz albo pusto = sam atrybut),
 `atrybut` (sila, zrecznosc…), `obrazenia` (liczba), `typObrazen` (fizyczne, obuchowe, podpalenie, krwawienie, zatrucie),
 `drugiTyp` i `drugieObrazenia` (opcjonalnie), `rodzaje` (lista w nawiasach, np. `["kolna", "sieczna"]`), `zasieg`,
-`amunicja`, `przeladowanie` (ile akcji trwa Przeładowanie; pomiń przy broni, której się nie ładuje), `progZaciecia`
+`amunicja` (pomiń przy broni, która bierze pociski z Kołczanu), `przeladowanie` (ile akcji trwa Przeładowanie; pomiń przy broni, której się nie ładuje), `progZaciecia`
 (broń palna; pomiń, gdy próg to 3), `modStaly`,
 `progStanu`, `reakcje` (tekst), `cena`, `ciezar`, `improwizowana` (true/false), `naturalna` (true/false: część ciała
 z mutacji, np. Kły albo Szczypce; atak nią to atak bez broni białej), `laknienie` (true/false: Łaknienie Krwi
@@ -162,6 +163,15 @@ Pancerz: `kategoria` (typ pancerza: `lekki`, `sredni`, `ciezki`), `obrona`, `pan
 Kreator liczy z ceny zakupy. Broń, pancerz i przedmiot bez ceny kreator pokazuje w osobnej grupie „Bez ceny (za zgodą MG)”,
 poza bronią naturalną (`naturalna: true`, np. Kły z mutacji). Cenę, której kreator nie rozumie (np. „2 G za poziom zaklęcia”),
 pokazuje na liście, a po dodaniu prosi gracza o wpisanie kwoty.
+
+Miejsca na rzeczy w zakładce Ekwipunek opisują cztery pola. Większość przedmiotów ich nie potrzebuje.
+- `pojemnik`: `plecak` (3 miejsca w środku), `pasBroni` (na broń miotaną i jednoręczne pistolety), `pasPreparatow`
+  (na preparaty i rzeczy medyczne) albo `kolczan` (20 pocisków, zajmuje miejsce na broń).
+- `naMiejsce`: ile rzeczy z tego pasa mieści się w jednym miejscu, np. `2`. Bez tego pola: jedna.
+  Wzory: `przedmioty/pas-stalomiota.md`, `przedmioty/pas-alchemika.md`.
+- `medyczny: true`: rzecz mieści się w Pasie Alchemika (wzór: `przedmioty/bandaz.md`).
+- `zawartosc`: nazwy rzeczy, na które rozkłada się zestaw (wzór: `przedmioty/zestaw-podrozny.md`). Każda musi mieć wpis
+  w kompendium, a cenę liczy się z zestawu.
 
 Przedmiot może mieć `efekty`, tak samo jak atut (część „Atuty”). Działają, gdy postać go nosi, a w schowku
 nie (wzór: `przedmioty/trofeum-z-zubra.md`). Przy `stale: true` działają zawsze, a na karcie nie ma przełącznika „Noszony”. Przedmiot,

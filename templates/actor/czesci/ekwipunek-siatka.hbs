@@ -1,0 +1,26 @@
+{{!-- Kafelki jednej siatki i puste miejsca (module/apps/ekwipunek.mjs → ramka). --}}
+<div class="eq-miejsca">
+  {{#each kafelki}}
+  <div class="eq-miejsce draggable {{#if reka}}reka{{/if}} {{#if zajete}}zajete{{/if}} {{#if nieaktywna}}nieaktywny{{/if}}" data-item-id="{{id}}" data-skad="{{skad}}">
+    {{#unless zajete}}<span class="narzedzia">
+      {{#if pole}}<a data-action="itemPrzelacz" data-pole="{{pole}}" data-tooltip="{{podpowiedz}}"><i class="fa-solid {{#if wlaczona}}fa-toggle-on{{else}}fa-toggle-off{{/if}}"></i></a>{{/if}}
+      <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
+      <a data-action="{{#if sztuka}}sztukaUsun{{else}}itemUsun{{/if}}" data-tooltip="{{#if sztuka}}EL.Ekwipunek.usunSztukeOpis{{else}}EL.Usun{{/if}}"><i class="fa-solid fa-trash"></i></a>
+    </span>{{/unless}}
+    <img src="{{img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{nazwa}}</span>
+    {{#if kolczan}}<span class="info"><input type="number" class="pociski" data-pociski value="{{kolczan.jest}}" min="0" max="{{kolczan.miesci}}" aria-label="{{localize "EL.Ekwipunek.pociski"}}" {{#unless @root.edytowalny}}disabled{{/unless}}> / {{kolczan.miesci}} {{localize "EL.Ekwipunek.pociskow"}}</span>
+    <span class="stopka"><span class="eq-pociski"><i style="width: {{kolczan.procent}}%"></i></span></span>
+    {{else}}<span class="info">{{info}}</span>{{/if}}
+    {{#if dobywalna}}<span class="stopka"><a class="eq-znak {{#if reka}}reka{{/if}}" data-action="rzeczDobadz" data-tooltip="{{#if reka}}EL.Ekwipunek.schowajOpis{{else}}EL.Ekwipunek.dobadzOpis{{/if}}">{{#if reka}}<i class="fa-solid fa-hand-fist"></i> {{localize "EL.Ekwipunek.wReku"}}{{else}}{{localize "EL.Ekwipunek.dobadz"}}{{/if}}</a></span>{{/if}}
+    {{#if zestaw}}<span class="stopka"><a class="eq-znak" data-action="rzeczRozpakuj" data-tooltip="EL.Ekwipunek.rozpakujOpis">{{localize "EL.Ekwipunek.rozpakuj"}}</a></span>{{/if}}
+  </div>
+  {{/each}}
+  {{#each puste}}
+  <div class="eq-miejsce puste"><i class="fa-solid {{#if maly}}fa-box-open{{else if bron}}fa-shield-halved{{else}}fa-hand-holding{{/if}}"></i><span>{{#if maly}}{{localize "EL.Ekwipunek.wolne"}}{{else}}{{localize "EL.Ekwipunek.wolneMiejsce"}}{{/if}}</span></div>
+  {{/each}}
+</div>
+{{#if ponad.length}}
+<div class="eq-plecak ponad"><span class="eq-etykieta">{{localize "EL.Ekwipunek.ponadLimit"}}</span>
+  {{> "systems/tales-of-eleora/templates/actor/czesci/ekwipunek-lista.hbs" lista=ponad}}
+</div>
+{{/if}}

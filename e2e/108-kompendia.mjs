@@ -198,15 +198,15 @@ await krok("ekwipunek: na karcie we właściwych sekcjach", async () => {
   if (otwarte.length) R.info(`po dodaniu otworzyły się okna: ${JSON.stringify(otwarte)}`);
   await zamknijOkna(mg);
   const k = await arkusz(mg, EK); await k.locator(".zakladki [data-zakladka=ekwipunek]").click(); await czekaj(400);
-  const sekcje = await k.locator(".zakladka-ekwipunek h3").evaluateAll(l => l.map(h => { const ul = h.nextElementSibling?.matches("ul") ? h.nextElementSibling : null; return [h.textContent.trim(), ul ? [...ul.querySelectorAll(".nazwa")].map(x => x.textContent.trim()) : []]; }));
+  // Ramka → nazwy z siatki i z listy „Ponad limit”.
+  const sekcje = await k.locator(".zakladka-ekwipunek section[data-ramka-miejsca]").evaluateAll(l => l.map(s => [s.dataset.ramkaMiejsca, [...s.querySelectorAll(".nazwa")].map(x => x.textContent.trim())]));
   const w = Object.fromEntries(sekcje); const ma = (s, ...n) => n.every(x => (w[s] ?? []).some(y => y.startsWith(x)));
   R.info(`sekcje ekwipunku: ${JSON.stringify(w)}`);
-  R.ok("Broń: Miecz, Czarna Szabla (Niezwykła), Biały Łuk (Artefakt)", ma("Broń", "Miecz", "Czarna Szabla", "Biały Łuk"), w["Broń"]);
-  const pan = Object.keys(w).find(x => /Pancerz/i.test(x)), tar = Object.keys(w).find(x => /Tarcz/i.test(x));
-  R.ok("Pancerze: Kolczuga; Tarcze: Tarcza i Puklerz", ma(pan, "Kolczuga") && ma(tar, "Tarcza", "Puklerz") && !(w[pan] ?? []).includes("Tarcza"), { pan: w[pan], tar: w[tar] });
-  R.ok("Przedmioty podręczne: Długi Płaszcz, Trupi Dech", ma("Przedmioty podręczne", "Długi Płaszcz", "Trupi Dech"), w["Przedmioty podręczne"]);
-  R.ok("Schowek: Koń Panorski i Bryczka (wierzchowiec i pojazd)", ma("Schowek (bez ciężaru)", "Koń Panorski", "Bryczka"), w["Schowek (bez ciężaru)"]);
-  R.ok("Ubiór: Ubiór Szlachcica; Ozdoby: Sygnet Rodowy", ma("Ubiór", "Ubiór Szlachcica") && ma("Ozdoby", "Sygnet Rodowy"), [w["Ubiór"], w["Ozdoby"]]);
+  R.ok("Broń: Miecz, Czarna Szabla (Niezwykła), Biały Łuk (Artefakt)", ma("uzbrojenie", "Miecz", "Czarna Szabla", "Biały Łuk"), w.uzbrojenie);
+  R.ok("Na sobie: Kolczuga; Uzbrojenie: Tarcza i Puklerz", ma("naSobie", "Kolczuga") && ma("uzbrojenie", "Tarcza", "Puklerz") && !w.naSobie.includes("Tarcza"), w);
+  R.ok("Przedmioty użytkowe: Długi Płaszcz, Trupi Dech", ma("podreczny", "Długi Płaszcz", "Trupi Dech"), w.podreczny);
+  R.ok("Schowek: Koń Panorski i Bryczka (wierzchowiec i pojazd)", ma("schowek", "Koń Panorski", "Bryczka"), w.schowek);
+  R.ok("Na sobie: Ubiór Szlachcica i Sygnet Rodowy", ma("naSobie", "Ubiór Szlachcica", "Sygnet Rodowy"), w.naSobie);
   await k.locator(".zakladki [data-zakladka=bitwa]").click(); await czekaj(300);
   await k.locator("[data-action=panelWalki][data-panel=alchemia]").click(); await czekaj(400);
   const alch = await nazwyNaKarcie(k, ".panel.alchemia .nazwa");
@@ -222,12 +222,12 @@ await krok("ekwipunek: na karcie we właściwych sekcjach", async () => {
 
 await krok("ekwipunek: przełącznik „Noszony”", async () => {
   const k = await arkusz(mg, EK); await k.locator(".zakladki [data-zakladka=ekwipunek]").click(); await czekaj(300);
-  const wiersz = n => k.locator(".zakladka-ekwipunek li", { has: mg.locator(".nazwa", { hasText: n }) }).first();
+  const wiersz = n => k.locator(".zakladka-ekwipunek [data-item-id]", { has: mg.locator(".nazwa", { hasText: n }) }).first();
   const prz = n => wiersz(n).locator("[data-action=itemPrzelacz][data-pole=aktywna]");
   const spl = () => mg.evaluate(n => game.actors.getName(n).system.splendor.wartosc, EK);
   R.ok("przełącznik jest przy Sygnecie, Ubiorze i Płaszczu (efekt), nie ma go przy koniu w Schowku",
     await prz("Sygnet Rodowy").count() === 1 && await prz("Ubiór Szlachcica").count() === 1 && await prz("Długi Płaszcz").count() === 1 && await prz("Koń Panorski").count() === 0);
-  const s1 = await spl(); await prz("Sygnet Rodowy").click(); const s2 = await az(async () => { const s = await spl(); return s !== s1 && s; });
+  const s1 = await spl(); await prz("Sygnet Rodowy").evaluate(e => e.click()); const s2 = await az(async () => { const s = await spl(); return s !== s1 && s; });
   R.ok("zdjęty Sygnet Rodowy zabiera 2 Splendoru, wiersz jest wyszarzony", s1 - s2 === 2 && await az(async () => /nieaktywny/.test(await wiersz("Sygnet Rodowy").getAttribute("class"))), [s1, s2]);
   await prz("Sygnet Rodowy").click(); R.ok("ponowne założenie oddaje Splendor", await az(async () => await spl() === s1));
   const wierszeTestu = async () => {
@@ -254,14 +254,15 @@ const wybierz = async (o, nazwa) => { await o.locator("label[data-szukany]").fil
 await krok("listy: karta BN-a", async () => {
   const od = mg.bledy.length; const k = await arkusz(mg, BN);
   await k.locator(".zakladki [data-zakladka=ekwipunek]").click(); await czekaj(300);
-  await k.locator("[data-action=itemDodaj][data-typ=bron]").click(); const o = oknoWyboru(); await o.waitFor();
+  const dodajRzecz = async (ramka, co) => { await k.locator(`[data-action=rzeczDodaj][data-ramka=${ramka}]`).click(); await mg.locator(`.application.dialog button[data-action=${co}]`).last().click(); };
+  await dodajRzecz("uzbrojenie", "bron"); const o = oknoWyboru(); await o.waitFor();
   R.ok("BN, broń: okno wyboru ma pole „Szukaj”", await o.locator("input.eleora-szukaj").count() === 1 && /Wybierz broń/.test(await o.locator(".window-title").innerText().catch(() => "")));
   await szukaj(o, "miecz"); const w = await widoczne(o);
   R.ok("„miecz” zostawia tylko pasujące pozycje", w.length > 0 && w.every(x => /miecz/i.test(x)), w);
   await szukaj(o, "zzqxw"); R.ok("bez trafień: „Nic nie pasuje.” i przycisk „Wybierz” nieaktywny", await o.locator(".nic-nie-pasuje").isVisible() && await o.locator("button[data-action=ok]").isDisabled());
   await szukaj(o, "miecz dwu"); await wybierz(o, "Miecz Dwuręczny");
-  R.ok("wybrany Miecz Dwuręczny jest na karcie BN-a w sekcji Broń", await az(async () => (await nazwyNaKarcie(k, ".zakladka-ekwipunek .lista-przedmiotow .nazwa")).includes("Miecz Dwuręczny")));
-  await k.locator("[data-action=itemDodaj][data-typ=przedmiot][data-miejsce=schowek]").click(); const o2 = oknoWyboru(); await o2.waitFor(); await szukaj(o2, "kon panorski"); await wybierz(o2, "Koń Panorski");
+  R.ok("wybrany Miecz Dwuręczny jest na karcie BN-a w Uzbrojeniu", await az(async () => (await nazwyNaKarcie(k, "[data-ramka-miejsca=uzbrojenie] .nazwa")).includes("Miecz Dwuręczny")));
+  await dodajRzecz("schowek", "przedmiot"); const o2 = oknoWyboru(); await o2.waitFor(); await szukaj(o2, "kon panorski"); await wybierz(o2, "Koń Panorski");
   R.ok("„+” przy Schowku: Koń Panorski trafia do Schowka (wyszukanie bez polskich znaków)", await az(async () => await mg.evaluate(n => game.actors.getName(n).items.getName("Koń Panorski")?.system.miejsce === "schowek", BN)));
   await k.locator(".zakladki [data-zakladka=postac]").click(); await czekaj(300);
   await k.locator("[data-action=itemDodaj][data-typ=cecha][data-rodzaj=bojowa]").click(); const o3 = oknoWyboru(); await o3.waitFor();

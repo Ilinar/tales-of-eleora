@@ -82,7 +82,7 @@
       "opis": "Opis",
       "zapiszOpis": "Zapisz opis",
       "notatki": "Notatki",
-      "notatkiSchowka": "Notatki: schowek",
+      "notatkiSchowka": "Notatki o schowku",
       "cechyIZdolnosci": "Cechy i zdolności",
       "atrybutyIUmiejetnosci": "Atrybuty i Umiejętności",
       "wskazowkaTestu": "Kliknij nazwę, aby rzucić (otwiera okno testu). Shift+klik rzuca od razu. Rozwiń umiejętność, aby dodać nazwane bonusy.",
@@ -388,7 +388,7 @@
       "drugieObrazenia": "Drugie obrażenia",
       "zasieg": "Zasięg",
       "amunicja": "Amunicja",
-      "amunicjaOpis": "Każdy atak odejmuje 1. Zostaw 0, jeśli broń nie używa amunicji.",
+      "amunicjaOpis": "Każdy atak odejmuje 1. Zostaw 0, jeśli broń nie używa amunicji albo bierze pociski z Kołczanu.",
       "modStaly": "Stały modyfikator",
       "ataki": "Ataki",
       "atakiOpis": "Ile razy zaatakowano tą bronią improwizowaną. Po 3 atakach się rozpada.",
@@ -921,7 +921,18 @@
       "nazwa": "Ciężar",
       "max": "Udźwig: Siła + poprawka (pole obok) + atuty",
       "mod": "Poprawka udźwigu (np. atut albo decyzja MG)",
-      "wlasny": "Ciężar własny"
+      "wlasny": "Ciężar własny",
+      "rozbicie": {
+        "wlasny": "własny",
+        "pancerz": "pancerz",
+        "tarcza": "tarcza",
+        "bron": "broń",
+        "przedmioty": "przedmioty",
+        "atuty": "atuty",
+        "bronPonad": "broń ponad limit",
+        "przedmiotyPonad": "przedmioty ponad limit",
+        "plecakPonad": "plecak ponad limit"
+      }
     },
     "Obrona": {
       "nazwa": "Obrona",
@@ -1407,6 +1418,87 @@
       "nazwa": "Splendor",
       "bazowy": "Splendor własny",
       "razem": "Razem z ubiorem i ozdobami"
+    },
+    "Ekwipunek": {
+      "uzytkowe": "Przedmioty użytkowe",
+      "naSobie": "Na sobie",
+      "schowek": "Schowek",
+      "wPlecaku": "W plecaku",
+      "wyjecie": "wyjęcie wymaga Interakcji",
+      "zajmujeUzytkowe": "zajmuje miejsca użytkowe",
+      "zajmujeBron": "zajmuje miejsca na broń",
+      "ponadLimit": "Ponad limit",
+      "plusCiezaru": "+{ile} Ciężaru",
+      "wolneMiejsce": "wolne miejsce",
+      "wolne": "wolne",
+      "zajete": "miejsce zajęte przez pas",
+      "preparat": "preparat",
+      "wSrodku": {
+        "one": "{ile} miejsce w środku",
+        "few": "{ile} miejsca w środku",
+        "many": "{ile} miejsc w środku",
+        "other": "{ile} miejsca w środku"
+      },
+      "obrazenia": {
+        "one": "{ile} obrażenie",
+        "few": "{ile} obrażenia",
+        "many": "{ile} obrażeń",
+        "other": "{ile} obrażenia"
+      },
+      "zasieg": "{ile} m",
+      "rzut": "rzut {ile} m",
+      "pociskow": "pocisków",
+      "pociski": "Ile pocisków jest w Kołczanie",
+      "dobadz": "Dobądź",
+      "dobadzOpis": "Dobycie: broń albo tarcza trafia do ręki, a ty zużywasz Reakcję. Shift+klik: poprawka pomyłki, bez Reakcji.",
+      "wReku": "W ręku",
+      "schowajOpis": "Schowaj: zużywasz Reakcję. Shift+klik: poprawka pomyłki, bez Reakcji.",
+      "dobycie": "Dobycie",
+      "rzucone": "Rzucone",
+      "podnies": "Podnieś",
+      "podniesOpis": "Broń wraca do Uzbrojenia. Reakcji system nie zabiera.",
+      "bezMiejsca": "Nie zajmuje miejsca",
+      "zuzyte": "Zużyte (ilość 0)",
+      "rozpakuj": "Rozpakuj",
+      "rozpakujOpis": "Zestaw zmieni się w swoje rzeczy: Plecak, a w nim resztę.",
+      "rozpakowany": "{nazwa} rozpakowany. Na karcie są teraz: {lista}.",
+      "zdejmijPas": "Zdejmij pas. Trafi do „Na sobie” jako zdjęty, a rzeczy z niego wrócą na zwykłe miejsca.",
+      "usunSztukeOpis": "Usuń jedną sztukę",
+      "usunSztuke": "Usunąć jedną sztukę: {nazwa}? Receptura zostanie na karcie.",
+      "coDodac": "Co dodać?",
+      "dodaj": {
+        "bron": "Broń",
+        "tarcza": "Tarcza",
+        "kolczanPas": "Kołczan albo pas",
+        "pancerz": "Pancerz",
+        "ubior": "Ubiór",
+        "ozdoba": "Ozdoba",
+        "przedmiot": "Przedmiot"
+      }
+    },
+    "Pojemnik": {
+      "plecak": "Plecak",
+      "pasBroni": "Pas Stalomiota",
+      "pasPreparatow": "Pas Alchemika",
+      "kolczan": "Kołczan"
+    },
+    "Miejsce": {
+      "uzbrojenie": "Uzbrojenie",
+      "plecak": "W plecaku",
+      "pas": "W pasie",
+      "rzucona": "Rzucone na ziemię",
+      "zPlecaka": "(w plecaku)",
+      "interakcja": "Wyjęcie z plecaka wymaga akcji Interakcji: {co}.",
+      "nieTu": "{nazwa}: ta rzecz tu nie pasuje, więc została na swoim miejscu.",
+      "niePasuje": "{nazwa}: według zasad {pas} nie mieści takich rzeczy. System na to pozwala."
+    },
+    "Kolczan": {
+      "brak": "{bron}: brakuje Kołczanu z pociskami. System pozwala strzelać dalej.",
+      "strzal": "Pocisk z Kołczanu",
+      "brakKolczanu": "Tego Kołczanu nie ma już na karcie.",
+      "oddany": "{nazwa}: pocisk wrócił. Jest ich teraz {ile}.",
+      "zostalo": "zostało pocisków: {ile} z {miesci}",
+      "pociskOddany": "pocisk oddany"
     },
     "Sakiewka": { "nazwa": "Sakiewka", "gryfy": "Gryfy", "grosze": "Grosze" },
     "Przedmiot": {

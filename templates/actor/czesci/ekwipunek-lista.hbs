@@ -1,0 +1,19 @@
+{{!-- Wiersze rzeczy: „Ponad limit”, „Rzucone”, „Na sobie”, „Schowek” (module/apps/ekwipunek.mjs → pozycja). --}}
+<ul class="lista-przedmiotow">
+  {{#each lista}}
+  <li class="draggable {{#if nieaktywna}}nieaktywny{{/if}} {{#if zajete}}zajete{{/if}}" data-item-id="{{id}}" data-skad="{{skad}}">
+    {{#if pole}}<a data-action="itemPrzelacz" data-pole="{{pole}}" data-tooltip="{{podpowiedz}}"><i class="fa-solid {{#if wlaczona}}fa-toggle-on{{else}}fa-toggle-off{{/if}}"></i></a>{{/if}}
+    <img src="{{img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{nazwa}}</span>
+    {{#if kolczan}}<span class="info"><input type="number" class="pociski" data-pociski value="{{kolczan.jest}}" min="0" max="{{kolczan.miesci}}" aria-label="{{localize "EL.Ekwipunek.pociski"}}" {{#unless @root.edytowalny}}disabled{{/unless}}> / {{kolczan.miesci}}</span>{{/if}}
+    {{#if info}}<span class="info">{{info}}</span>{{/if}}
+    {{#if plus}}<span class="info plus">{{plus}}</span>{{/if}}
+    {{#if dobywalna}}<a class="eq-znak {{#if reka}}reka{{/if}}" data-action="rzeczDobadz" data-tooltip="{{#if reka}}EL.Ekwipunek.schowajOpis{{else}}EL.Ekwipunek.dobadzOpis{{/if}}">{{#if reka}}{{localize "EL.Ekwipunek.wReku"}}{{else}}{{localize "EL.Ekwipunek.dobadz"}}{{/if}}</a>{{/if}}
+    {{#if ../podnies}}<a class="eq-znak" data-action="rzeczPodnies" data-tooltip="EL.Ekwipunek.podniesOpis">{{localize "EL.Ekwipunek.podnies"}}</a>{{/if}}
+    {{#if zestaw}}<a class="eq-znak" data-action="rzeczRozpakuj" data-tooltip="EL.Ekwipunek.rozpakujOpis">{{localize "EL.Ekwipunek.rozpakuj"}}</a>{{/if}}
+    {{#unless zajete}}
+    <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
+    <a data-action="{{#if sztuka}}sztukaUsun{{else}}itemUsun{{/if}}" data-tooltip="{{#if sztuka}}EL.Ekwipunek.usunSztukeOpis{{else}}EL.Usun{{/if}}"><i class="fa-solid fa-trash"></i></a>
+    {{/unless}}
+  </li>
+  {{/each}}
+</ul>

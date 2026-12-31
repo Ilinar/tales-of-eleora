@@ -106,6 +106,19 @@ Gdy decyzja się zmienia, przepisz ją tutaj na nowo. Starej wersji nie zostawia
 - Plemię daje cechy i przedmioty bez kosztu PD, ale nie daje broni. Trofeum z narodzin działa zawsze i nie liczy się do trzech noszonych.
 - Przedmiot z kompendium albo innej karty trafia do schowka tylko po upuszczeniu na „Schowek”. W innych ramkach zostaje przy
   miejscu ze swojego opisu. Rzeczy z tej samej karty przenoszą się wszędzie.
+- Postać ma 3 miejsca na uzbrojenie (broń, tarcze i Kołczan) i 3 na przedmioty użytkowe. Każda rzecz ponad limit daje +1 Ciężaru
+  i stoi pod siatką na liście „Ponad limit”, a przy tytule widać np. „4 / 3 · +1 Ciężaru”.
+- Plecak zajmuje 1 miejsce użytkowe i ma 3 miejsca w środku. Przy wyjęciu z niego system przypomina o akcji Interakcji.
+- Pas Stalomiota i Pas Alchemika mają własne ramki i same nie zajmują miejsca. Broń z Pasa Stalomiota zajmuje miejsca na
+  przedmioty użytkowe, a preparaty i rzeczy medyczne z Pasa Alchemika miejsca na broń. Ile rzeczy z pasa mieści się w jednym
+  miejscu, mówi jedna liczba w pliku pasa.
+- Każda sztuka preparatu zajmuje osobne miejsce. Receptury bez gotowych sztuk nie ma na zakładce Ekwipunek.
+- Pancerz, ubiór i ozdoby nie zajmują miejsc. Schowek, także na broń, tarcze i preparaty, nie ma Ciężaru ani limitu.
+- Dobycie i schowanie broni albo tarczy zużywa Reakcję. Bez Reakcji system ostrzega, ale pozwala.
+- Kołczan mieści 20 pocisków, a każdy strzał z broni dystansowej zabiera jeden. Bez pocisków okno ataku ostrzega. Broń miotana
+  Kołczanu nie potrzebuje.
+- Zestaw Podróżny rozkłada się na Plecak, Koce i Skóry i Zestaw Obozowy. Nowa postać dostaje od razu te trzy rzeczy, a na starszej
+  karcie robi to przycisk „Rozpakuj”.
 - Zwykłe przedmioty i receptury mają ikony z Foundry, a nie wspólną ikonę worka.
 - Zakupy liczą się do limitu ze stanu, także rzeczy dodane ręcznie. Sakiewka jest osobno.
 - Atut może na początku gry dać albo zabrać pieniądze, rzeczy i umiejętności. U gotowej postaci system najpierw pyta.

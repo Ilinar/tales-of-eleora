@@ -5,6 +5,7 @@
  */
 import { znacznikPoczatku } from "./plemie.mjs";
 import { limitZakupow, naliczone } from "./poczatek.mjs";
+import { zestawRzeczy } from "./miejsca.mjs";
 
 const GROSZE_W_GRYFIE = 100;
 const TYPY = ["bron", "pancerz", "tarcza", "przedmiot", "receptura"];
@@ -30,7 +31,8 @@ export function formatCeny(grosze) {
  * dostała rzeczy od stanu przed wprowadzeniem znaczników, ma darmową jedną sztukę każdej nazwy z ekwipunku stanu.
  * @param {Iterable<{id: string, name: string, img: string, type: string, system: object, flags?: object}>} przedmioty
  * @returns {{suma: number, limit: number|null, przekroczony: boolean, pozycje: object[]}}  kwoty w groszach; limit null = brak
- *   pozycja: { id, nazwa, img, ilosc, darmowa, koszt, bezCeny, nieczytelna, cena }
+ *   pozycja: { id, nazwa, img, ilosc, darmowa, koszt, bezCeny, nieczytelna, cena, zestaw }; rzeczy z rozpakowanego
+ *   zestawu to jedna pozycja z jego nazwą i ceną, a dokupione sztuki takiej rzeczy liczą się po jej własnej cenie
  */
 export function zakupy(przedmioty) {
   const lista = [...przedmioty];
@@ -38,11 +40,28 @@ export function zakupy(przedmioty) {
   // Darmowy atut od stanu nie znaczy, że stan dał też ekwipunek.
   const odStanu = stan && (naliczone(stan) || lista.some(i => TYPY.includes(i.type) && znacznikPoczatku(i)?.zrodlo === stan.id));
   const wolne = stan && !odStanu ? [...(stan.system.ekwipunek ?? [])] : [];
-  const pozycje = [];
+  const pozycje = [], zestawy = new Set();
   for (const i of lista) {
     if (!TYPY.includes(i.type) || i.system.bezBroni) continue;
     const ilosc = i.system.ilosc ?? 1;
     if (i.type === "receptura" && !ilosc) continue; // sama znajomość receptury nic nie kosztuje
+    const zestaw = zestawRzeczy(i);
+    if (zestaw) {
+      if (!zestawy.has(zestaw.id)) {
+        zestawy.add(zestaw.id);
+        let darmowy = lista.some(p => p.id && p.id === znacznikPoczatku(i)?.zrodlo);
+        const nr = darmowy ? -1 : wolne.indexOf(zestaw.nazwa);
+        if (nr >= 0) { wolne.splice(nr, 1); darmowy = true; }
+        const cena = parsujCene(zestaw.cena);
+        pozycje.push({ id: i.id, nazwa: zestaw.nazwa, img: zestaw.img || i.img, ilosc: 1, darmowa: darmowy, koszt: darmowy ? 0 : cena ?? 0,
+          bezCeny: !darmowy && cena === 0, nieczytelna: !darmowy && cena === null, cena: zestaw.cena, zestaw: zestaw.id });
+      }
+      if (ilosc < 2) continue;
+      const cena = parsujCene(i.system.cena);
+      pozycje.push({ id: i.id, nazwa: i.name, img: i.img, ilosc: ilosc - 1, darmowa: false, koszt: (cena ?? 0) * (ilosc - 1),
+        bezCeny: cena === 0, nieczytelna: cena === null, cena: i.system.cena });
+      continue;
+    }
     let darmowa = i.type !== "receptura" && lista.some(p => p.id && p.id === znacznikPoczatku(i)?.zrodlo);
     const w = darmowa ? -1 : wolne.indexOf(i.name);
     if (w >= 0) { wolne.splice(w, 1); darmowa = true; }

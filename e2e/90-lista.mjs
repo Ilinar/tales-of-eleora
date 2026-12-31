@@ -9,6 +9,8 @@ const items = t => p.evaluate(([n, t]) => game.actors.getName(n).items.filter(i 
 const okno = p.locator(".eleora-okno-wyboru");
 const zakl = z => k.locator(`[data-action=zakladka][data-zakladka=${z}]`).first().click();
 const plus = async sel => { await k.locator(sel).first().evaluate(e => e.click()); };
+/** „+” przy ramce Ekwipunku z pytaniem, co dodać. */
+const dodajRzecz = async (ramka, co) => { await plus(`[data-action=rzeczDodaj][data-ramka=${ramka}]`); await p.locator(`.application.dialog button[data-action=${co}]`).last().click(); };
 const wybierz = async n => { await okno.locator("label:visible").filter({ has: p.locator(".nazwa", { hasText: new RegExp(`^\\s*${n}\\s*$`) }) }).first().locator("input").check(); await okno.locator("button[data-action=ok]").click(); await okno.waitFor({ state: "detached" }); };
 const widoczne = () => okno.locator("label:visible").count();
 const zamknijArkusze = () => p.evaluate(() => { for (const a of foundry.applications.instances.values()) if (a.document?.documentName === "Item") a.close(); });
@@ -35,11 +37,11 @@ await okno.locator(".eleora-szukaj").press("Enter"); await okno.waitFor({ state:
 R.ok("Enter dodaje pierwszą pasującą", await az(async () => eq(await items("receptura"), [cel.trim()])), [cel, await items("receptura")]);
 
 await zakl("ekwipunek");
-await plus("[data-action=itemDodaj][data-typ=bron]"); await okno.waitFor(); await okno.locator(".eleora-szukaj").fill("szabla"); await wybierz("Szabla");
+await dodajRzecz("uzbrojenie", "bron"); await okno.waitFor(); await okno.locator(".eleora-szukaj").fill("szabla"); await wybierz("Szabla");
 R.ok("broń z listy", await az(async () => (await items("bron")).includes("Szabla")), await items("bron"));
-await plus("[data-miejsce=schowek]"); await okno.waitFor(); await wybierz("Apteczka");
+await dodajRzecz("schowek", "przedmiot"); await okno.waitFor(); await wybierz("Apteczka");
 R.ok("Apteczka w Schowku", await az(() => p.evaluate(n => game.actors.getName(n).items.getName("Apteczka")?.system.miejsce === "schowek", N)));
-await plus("[data-action=itemDodaj][data-typ=tarcza]"); await okno.waitFor(); R.ok("5 tarcz", await widoczne() === 5, await widoczne()); await p.keyboard.press("Escape"); await okno.waitFor({ state: "detached" });
+await dodajRzecz("uzbrojenie", "tarcza"); await okno.waitFor(); R.ok("5 tarcz", await widoczne() === 5, await widoczne()); await p.keyboard.press("Escape"); await okno.waitFor({ state: "detached" });
 
 await zakl("postac");
 await plus("[data-typ=cecha][data-rodzaj=negatywna]"); await okno.waitFor(); const neg = await okno.locator("label").allInnerTexts();

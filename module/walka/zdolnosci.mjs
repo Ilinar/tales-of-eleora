@@ -161,11 +161,11 @@ const WLASNY_KOMUNIKAT = ["przygotowanie", "zaslona", "zaslonaPrzeciw", "celowan
  * @param {Actor} aktor
  * @param {object} z         pozycja z `zdolnosciPostaci` (rules/zdolnosci.mjs)
  * @param {{szybki?: boolean, wariant?: string|null}} [o]  Shift: bez okien (Akcja, pierwsza broń);
- *   `wariant`: statystyka rzutu Wyzwolenia (hart | zwinnosc)
+ *   `wariant`: statystyka rzutu Wyzwolenia (hart | zwinnosc); `rzecz`: id broni albo tarczy wskazanej do Dobycia
  */
-export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null } = {}) {
+export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null, rzecz = "" } = {}) {
   const item = z.itemId ? aktor.items.get(z.itemId) : null;
-  const wynik = await uzyjPozycji(aktor, z, item, { szybki, wariant });
+  const wynik = await uzyjPozycji(aktor, z, item, { szybki, wariant, rzecz });
   // Jednorazowy znacznik z Litanii (Boska Moc, Wieczny Stróż…): efekt znika po użyciu swojej pozycji (rules/znaczniki.mjs).
   if (zdejmujePoUzyciu(item, wynik, { wywolanie: z.wywolanie, wariant }) && aktor.items.get(item.id)) {
     await item.delete();
@@ -175,7 +175,7 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
 }
 
 /** Użycie pozycji listy akcji (uzyjZdolnosci bez zdejmowania jednorazowego znacznika). */
-async function uzyjPozycji(aktor, z, item, { szybki = false, wariant = null } = {}) {
+async function uzyjPozycji(aktor, z, item, { szybki = false, wariant = null, rzecz = "" } = {}) {
   // Pozycja z warunkiem z pamięci walki (Płynny Ruch po Dobyciu): bez warunku tylko ostrzeżenie.
   ostrzezenieWarunku(aktor, z);
   // Wskazany cel bez stanu albo warunku z `czasowy.wymagaCelu` (Rozszarpanie hieny, Obrona): tylko ostrzeżenie.
@@ -375,7 +375,7 @@ async function uzyjPozycji(aktor, z, item, { szybki = false, wariant = null } = 
     case "unikPrzypadlosci": return unikPrzypadlosci(aktor, z, dopisek => kartaZdolnosci(aktor, z, rodzaj, { ulga, dopisek }));
     // Dobycie: wybór broni i tarcz do ręki (Podwójne Dobycie: dwie rzeczy).
     case "dobycie": {
-      const opis = await dobycie(aktor, z, { szybki });
+      const opis = await dobycie(aktor, z, { szybki, rzecz });
       if (opis === null) return null;
       dopisekMagii = opis;
       break;

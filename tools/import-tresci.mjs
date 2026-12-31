@@ -297,6 +297,8 @@ function naglowekZPol(typ, s) {
     else if (def.typ === "wyborEkwipunku") v = lista(v).map(({ nazwa, gdy, opcje }) => ({ nazwa, ...(gdy && { gdy }), opcje }));
     // Przy recepturze ilość to sztuki, które postać ma przy sobie.
     if (typ === "receptura" && k === "ilosc") continue;
+    // Plecak i pas to miejsce na karcie tej postaci, a nie treść rzeczy.
+    if (typ === "przedmiot" && k === "miejsce" && ["plecak", "pas"].includes(v)) v = "podreczny";
     if (v === undefined || v === null || (pusta(v) && !POLA_ZAWSZE[typ]?.includes(k))) continue;
     w[k] = v;
   }

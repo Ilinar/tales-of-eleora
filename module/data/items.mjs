@@ -4,7 +4,7 @@ import { stanLadowania } from "../rules/bron.mjs";
 import { TURY_KRWAWIENIA } from "../rules/krwawienie.mjs";
 import { KONIEC_EFEKTU, domyslnyKoniec } from "../rules/efekty-czasowe.mjs";
 import { JEDNORAZOWE } from "../rules/znaczniki.mjs";
-import { RODZAJE_BRONI, TRWANIE_EFEKTU } from "../config.mjs";
+import { POCISKI_KOLCZANU, RODZAJE_BRONI, TRWANIE_EFEKTU } from "../config.mjs";
 import { migrujTarcze } from "../rules/pochodne.mjs";
 import { darmowyAtut, czekaNaAtut } from "../rules/darmowe.mjs";
 import { znacznikPoczatku } from "../rules/plemie.mjs";
@@ -186,6 +186,7 @@ export class BronData extends foundry.abstract.TypeDataModel {
       reakcje: tekst(),                         // opis reakcji broni (Potężny Atak, Precyzja…)
       improwizowana: new f.BooleanField({ initial: false }),
       ataki: liczba(0, { min: 0 }),             // ataki bronią improwizowaną (rozpada się po 3)
+      miejsce: tekst("uzbrojenie"),             // klucz z config.MIEJSCA_BRONI; w ręku może być tylko z uzbrojenia i z pasa
       zalozona: new f.BooleanField({ initial: true }),  // w ręku: tylko taką broń atakuje się z karty i listy akcji
       bezBroni: new f.BooleanField({ initial: false }), // atak bez broni (Pięści, kopniak): działa jak atak bez broni z zasad
       // Łaknienie Krwi (Krwiopijca, walka/znaczniki.mjs): premia rośnie z trafieniami, zapis we fladze broni.
@@ -222,6 +223,7 @@ export class TarczaData extends foundry.abstract.TypeDataModel {
     return {
       ...ekwipunek(),
       zaslona: liczba(0), parowanie: liczba(0),
+      miejsce: tekst("uzbrojenie"),             // klucz z config.MIEJSCA_BRONI
       uzywana: new f.BooleanField({ initial: true }),
       // `skrypt`: klucz z config.SKRYPTY_ATUTOW, gdy tarcza jest w użyciu (Kaczątko: `nieOsaczony`).
       skrypt: tekst()
@@ -239,7 +241,13 @@ export class PrzedmiotData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       ...ekwipunek(),
-      miejsce: tekst("podreczny"),              // podreczny | schowek | ubior | ozdoba
+      miejsce: tekst("podreczny"),              // klucz z config.MIEJSCA_PRZEDMIOTU
+      // Plecak, pasy, Kołczan i zestawy (rules/miejsca.mjs): `pojemnik` to klucz z config.POJEMNIKI albo „”, `naMiejsce`:
+      // ile rzeczy z pasa mieści się w jednym miejscu (0 znaczy 1), `medyczny`: pasuje do Pasa Alchemika, `zawartosc`: nazwy rzeczy,
+      // na które rozkłada się zestaw, `pociski`: ile pocisków zostało w Kołczanie.
+      pojemnik: tekst(), naMiejsce: liczba(0, { min: 0 }), medyczny: new f.BooleanField({ initial: false }),
+      zawartosc: new f.ArrayField(new f.StringField({ required: true, blank: false })),
+      pociski: liczba(POCISKI_KOLCZANU, { min: 0 }),
       ilosc: liczba(1, { min: 0 }),
       splendor: liczba(0),
       efekty: efekty(),                         // działają, gdy przedmiot jest noszony (rules/atuty.mjs, dzialaPrzedmiot)
@@ -479,6 +487,8 @@ export class RecepturaData extends foundry.abstract.TypeDataModel {
     return {
       opis: html(), cena: tekst(), rodzaj: tekst("mikstura"),
       poziom: liczba(1, { min: 0 }), zatrucie: liczba(0, { min: 0 }), ilosc: liczba(0, { min: 0 }), czasowy: czasowy(),
+      // Ile gotowych sztuk leży w Plecaku, w Pasie Alchemika i w schowku; reszta jest pod ręką (rules/miejsca.mjs → podzialSztuk).
+      wPlecaku: liczba(0, { min: 0 }), wPasie: liczba(0, { min: 0 }), wSchowku: liczba(0, { min: 0 }),
       // Skutki obszaru dla postaci, która w nim stoi, wchodzi albo z niego wychodzi (Pył, Oliwa).
       skutkiObszaru: skutkiObszaru(),
       // Dodatkowe Zdrowie przy Odpoczynku (Maść z Zakrzypu): pozycja do zaznaczenia w oknie testu (rules/odpoczynek.mjs).

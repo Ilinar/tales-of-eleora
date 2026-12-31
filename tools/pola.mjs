@@ -11,7 +11,7 @@ import { TURY_KRWAWIENIA } from "../module/rules/krwawienie.mjs";
 import { KONIEC_EFEKTU, domyslnyKoniec, BEZ_LICZBY, maCzasowy } from "../module/rules/efekty-czasowe.mjs";
 import { JEDNORAZOWE, JEDNORAZOWE_BEZ_EFEKTOW } from "../module/rules/znaczniki.mjs";
 import {
-  ATRYBUTY, UMIEJETNOSCI, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW,
+  ATRYBUTY, UMIEJETNOSCI, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, POJEMNIKI, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW,
   RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, ATAKI_REAKCJI, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, RODZAJE_STALE, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, WYMAGANIA_CELU, TRYBY_POCZATKU, ZAKLECIA_POCZATKU,
   SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, ZASOBY, CELE_OBRONY_PULI, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
   CELOWANIE_BEZ_LICZBY, CELOWANIE_W_ATAKU, KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO,
@@ -56,7 +56,9 @@ export const POLA = {
   },
   pancerz: { kategoria: { ...wybor(KATEGORIE_PANCERZA), pusty: true }, obrona: liczba, pancerz: liczba, odpornosc: liczba, ciezar: liczba, cena: tekst },
   tarcza: { zaslona: liczba, parowanie: liczba, ciezar: liczba, cena: tekst, skrypt: { ...wybor(SKRYPTY_ATUTOW), pusty: true } },
-  przedmiot: { miejsce: wybor(MIEJSCA_PRZEDMIOTU), ilosc: liczba, splendor: liczba, ciezar: liczba, cena: tekst, efekty: { typ: "efekty" }, stale: { typ: "tak/nie" },
+  // „pojemnik”: plecak, pas albo kołczan; „naMiejsce”: ile rzeczy z pasa mieści się w jednym miejscu; „medyczny: true”:
+  // rzecz pasuje do Pasa Alchemika; „zawartosc”: nazwy rzeczy, na które rozkłada się zestaw (rules/miejsca.mjs).
+  przedmiot: { miejsce: wybor(MIEJSCA_PRZEDMIOTU), pojemnik: { ...wybor(POJEMNIKI), pusty: true }, naMiejsce: liczba, medyczny: { typ: "tak/nie" }, zawartosc: { typ: "nazwy" }, ilosc: liczba, splendor: liczba, ciezar: liczba, cena: tekst, efekty: { typ: "efekty" }, stale: { typ: "tak/nie" },
     podroz: liczba, podrozWoznica: liczba, skrypt: { ...wybor(SKRYPTY_ATUTOW), pusty: true } },
   cecha: { rodzaj: wybor(RODZAJE_CECH), koszt: liczba, kosztAkcji: { typ: "koszt" }, wymagania: tekst, warunek: tekst, skrypt: { ...wybor(SKRYPTY_ATUTOW), pusty: true }, warianty: tekst, doNazwy: tekst, okrzyk: tekst, efekty: { typ: "efekty", cecha: true }, czasowy: { typ: "czasowy", coIle: true }, poczatek: { typ: "poczatek" },
     skutkiObszaru: SKUTKI },

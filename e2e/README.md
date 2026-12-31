@@ -68,7 +68,7 @@ Zestawy od 110 w dół powstały na starszych wersjach systemu. Gdy taki zestaw 
 zmieniło się działanie, którego oczekuje.
 
 Po przeniesieniu do tego folderu uruchomiono na świeżym świecie: `00`, `40`, `60`, `90`, `91`, `110-warianty`,
-`250` i `253`. W `190` krok „a” (Opieka Medyczna) trzeba przerobić: pacjent musi mieć żeton na oglądanej scenie, a zestaw
+`250`, `253`, `323`, `324` i `325`. Zestawy `73`, `108` i `320` uruchomiono, ale nie przechodzą w całości. W `190` krok „a” (Opieka Medyczna) trzeba przerobić: pacjent musi mieć żeton na oglądanej scenie, a zestaw
 go nie stawia. Pozostałe mogą wymagać drobnych poprawek przy pierwszym użyciu. Gdy uruchomisz kolejny, dopisz go tutaj.
 
 | Zestaw | Co sprawdza | Konta |
@@ -121,6 +121,7 @@ go nie stawia. Pozostałe mogą wymagać drobnych poprawek przy pierwszym użyci
 | `323-tworzenie` | darmowe atuty Szlachty i Mieszczanina, Trening Magiczny z zaklęciami, atrybuty z atutów, Krąg Żywiołów, drugie Pochodzenie Mieszańca, tryby limitów i przepadające PD, bez mapy | MG, Gracz |
 | `324-odswiezanie` | „Odśwież z kompendium”: świeże wpisy bez różnic, stara postać z rzeczami z 0.16 (`dane/tresc-016.json`), zmiany gracza i MG, początek gry, bestia, żeton, wszystkie karty naraz, bez mapy | MG, Gracz |
 | `324-wyzwolenie` | Zaskoczony z Reakcją i bez niej, Ruch przy Zmrożeniu i Powaleniu, Wyzwolenie Hartem, Zwinnością i Percepcją z zapisaną Trudnością, okno wyboru przy kilku trzymających, cofanie | MG, Gracz |
+| `325-ekwipunek` | zakładka Ekwipunek: limit miejsc i „Ponad limit”, plecak, Pas Stalomiota i Pas Alchemika, Dobycie za Reakcję i z Shiftem, strzał z Kołczanu i oddanie pocisku, „Rozpakuj”, wygląd zakładki | MG, Gracz |
 | `297-obszary-ksztalty` | Trójząb, Gwiazda, Błyskawica, Dłoń Bryzara, obszary iluzji, Emanacje z kilku części (Szpony Śmierci, Pęknięcie, Odpady, Moczary), kształty na heksach i bez siatki, pola obszaru w oknie przedmiotu; cały trwa ponad 15 minut, więc uruchamiaj po kilka kroków i na końcu „sprzątanie” | MG, Gracz |
 
 Pomocniki: `lib.mjs` (logowanie, kości, czat), `pom.mjs` (menu prawego przycisku, czekanie na stan), `pomoc-*.mjs`

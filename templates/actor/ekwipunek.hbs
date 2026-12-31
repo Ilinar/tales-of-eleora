@@ -1,70 +1,88 @@
 <section class="tab-czesc zakladka-ekwipunek {{#unless widoczna}}ukryta{{/unless}}">
   <h2 class="tytul-zakladki">{{localize "EL.Zakladka.ekwipunek"}}</h2>
-  <div class="dwie-kolumny">
-    <section class="ramka">
-      <h3>{{localize "EL.Sakiewka.nazwa"}}</h3>
-      <div class="mody-grup">
-        <label>{{localize "EL.Sakiewka.gryfy"}} <input type="number" name="system.sakiewka.gryfy" value="{{s.sakiewka.gryfy}}"></label>
-        <label>{{localize "EL.Sakiewka.grosze"}} <input type="number" name="system.sakiewka.grosze" value="{{s.sakiewka.grosze}}"></label>
+  <div class="eq-pasek">
+    <div class="monety">
+      <label><b>{{localize "EL.Sakiewka.gryfy"}}</b> <input type="number" name="system.sakiewka.gryfy" value="{{s.sakiewka.gryfy}}"></label>
+      <label><b>{{localize "EL.Sakiewka.grosze"}}</b> <input type="number" name="system.sakiewka.grosze" value="{{s.sakiewka.grosze}}"></label>
+    </div>
+    <div class="eq-ciezar podsumowanie">
+      <div class="wiersz"><b>{{localize "EL.Ciezar.nazwa"}}</b><span class="{{#if ekwipunek.ciezar.za}}za{{/if}}">{{ekwipunek.ciezar.wartosc}} / {{ekwipunek.ciezar.max}}</span></div>
+      <div class="tor">{{#each ekwipunek.ciezar.pola}}<i class="{{this}}"></i>{{/each}}</div>
+      <small>{{ekwipunek.ciezar.rozbicie}}</small>
+    </div>
+    <div><b>{{localize "EL.Splendor.nazwa"}}</b> <span class="wyliczone">{{s.splendor.wartosc}}</span></div>
+  </div>
+  <div class="eq-kolumny">
+    <div>
+      <section class="ramka" data-ramka-miejsca="uzbrojenie">
+      <h3>{{localize "EL.Miejsce.uzbrojenie"}} <span class="licz {{#if ekwipunek.uzbrojenie.za}}za{{/if}}">{{ekwipunek.uzbrojenie.licznik}}</span> {{#if edytowalny}}<a class="dodaj" data-action="rzeczDodaj" data-ramka="uzbrojenie" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a>{{/if}}</h3>
+      {{#with ekwipunek.uzbrojenie}}{{> "systems/tales-of-eleora/templates/actor/czesci/ekwipunek-siatka.hbs"}}{{/with}}
+      {{#with ekwipunek.pasBroni}}
+      <div class="eq-plecak" data-ramka-miejsca="{{klucz}}">
+        <div class="glowka draggable" data-item-id="{{pojemnik.id}}">
+          <span class="eq-etykieta" data-action="itemEdytuj">{{pojemnik.nazwa}} <span class="licz {{#if za}}za{{/if}}">{{licznik}}</span></span><small>{{localize "EL.Ekwipunek.zajmujeUzytkowe"}}</small>
+          <span class="narzedzia">
+            <a data-action="itemPrzelacz" data-pole="aktywna" data-tooltip="EL.Ekwipunek.zdejmijPas"><i class="fa-solid fa-toggle-on"></i></a>
+            <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
+            <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
+          </span>
+        </div>
+        {{> "systems/tales-of-eleora/templates/actor/czesci/ekwipunek-siatka.hbs"}}
       </div>
-      <h3>{{localize "EL.Bron.lista"}} <a class="dodaj" data-action="itemDodaj" data-typ="bron" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h3>
-      <ul class="lista-przedmiotow">
-        {{#each bronie}}
-        <li class="draggable {{#unless item.system.zalozona}}nieaktywny{{/unless}}" data-item-id="{{item.id}}">
-          {{#unless item.system.bezBroni}}<a data-action="itemPrzelacz" data-pole="zalozona" data-tooltip="EL.Bron.zalozonaOpis"><i class="fa-solid {{#if item.system.zalozona}}fa-hand-fist{{else}}fa-box{{/if}}"></i></a>{{/unless}}
-          <img src="{{item.img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{item.name}}</span>
-          <span class="info">{{obrazeniaTekst}} · {{item.system.ciezar}} kg</span>
-          <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
-          <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
-        </li>
-        {{/each}}
-      </ul>
-      <h3>{{localize "EL.Pancerz.lista"}} <a class="dodaj" data-action="itemDodaj" data-typ="pancerz" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h3>
-      <ul class="lista-przedmiotow">
-        {{#each pancerze}}
-        <li class="draggable {{#unless system.zalozony}}nieaktywny{{/unless}}" data-item-id="{{id}}">
-          <a data-action="itemPrzelacz" data-pole="zalozony" data-tooltip="EL.Pancerz.zalozony"><i class="fa-solid {{#if system.zalozony}}fa-shirt{{else}}fa-box{{/if}}"></i></a>
-          <img src="{{img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{name}}</span>
-          <span class="info">{{#if system.kategoria}}{{localize (concat "EL.Pancerz." system.kategoria)}} · {{/if}}{{localize "EL.Obrona.nazwa"}} {{system.obrona}} · {{localize "EL.Pancerz.nazwa"}} {{system.pancerz}} · {{localize "EL.Odpornosc"}} {{system.odpornosc}}</span>
-          <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
-        </li>
-        {{/each}}
-      </ul>
-      <h3>{{localize "EL.Tarcza.lista"}} <a class="dodaj" data-action="itemDodaj" data-typ="tarcza" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h3>
-      <ul class="lista-przedmiotow">
-        {{#each tarcze}}
-        <li class="draggable {{#unless system.uzywana}}nieaktywny{{/unless}}" data-item-id="{{id}}">
-          <a data-action="itemPrzelacz" data-pole="uzywana" data-tooltip="EL.Tarcza.uzywana"><i class="fa-solid {{#if system.uzywana}}fa-shield-halved{{else}}fa-box{{/if}}"></i></a>
-          <img src="{{img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{name}}</span>
-          <span class="info">{{localize "EL.Zaslona.nazwa"}} {{system.zaslona}} · {{localize "EL.Reakcja.parowanie"}} {{system.parowanie}}</span>
-          <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
-        </li>
-        {{/each}}
-      </ul>
-      <p class="podsumowanie {{#if s.ciezar.przeciazony}}przekroczone{{/if}}">{{localize "EL.Ciezar.nazwa"}}: {{s.ciezar.wartosc}} / {{s.ciezar.max}} · {{localize "EL.Splendor.nazwa"}}: {{s.splendor.wartosc}}</p>
-    </section>
-
-    <section class="ramka">
-      {{#each przedmioty}}
-      <div class="miejsce-przedmiotow" data-ramka-miejsca="{{klucz}}">
-      <h3>{{nazwa}} <a class="dodaj" data-action="itemDodaj" data-typ="przedmiot" data-miejsce="{{klucz}}" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h3>
-      <ul class="lista-przedmiotow">
-        {{#each lista}}
-        <li class="draggable {{#if zdjety}}nieaktywny{{/if}}" data-item-id="{{id}}">
-          {{#if przelacznik}}<a data-action="itemPrzelacz" data-pole="aktywna" data-tooltip="EL.Przedmiot.noszonyOpis"><i class="fa-solid {{#if system.aktywna}}fa-toggle-on{{else}}fa-toggle-off{{/if}}"></i></a>{{/if}}
-          <img src="{{img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{name}}{{#if (gt system.ilosc 1)}} ×{{system.ilosc}}{{/if}}</span>
-          <span class="info">{{system.ciezar}} kg{{#if system.splendor}} · {{localize "EL.Splendor.nazwa"}} {{system.splendor}}{{/if}}</span>
-          <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
-          <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
-        </li>
-        {{/each}}
-      </ul>
+      {{/with}}
+      {{#if ekwipunek.rzucone.length}}
+      <div class="eq-plecak"><span class="eq-etykieta">{{localize "EL.Ekwipunek.rzucone"}}</span>
+        {{> "systems/tales-of-eleora/templates/actor/czesci/ekwipunek-lista.hbs" lista=ekwipunek.rzucone podnies=edytowalny}}
       </div>
-      {{/each}}
-      <h3>{{localize "EL.Arkusz.notatki"}}</h3>
-      <textarea name="system.notatki.ekwipunek" rows="4">{{s.notatki.ekwipunek}}</textarea>
-      <h3>{{localize "EL.Arkusz.notatkiSchowka"}}</h3>
-      <textarea name="system.notatki.schowek" rows="4">{{s.notatki.schowek}}</textarea>
-    </section>
+      {{/if}}
+      {{#if ekwipunek.bezMiejsca.length}}
+      <div class="eq-plecak"><span class="eq-etykieta">{{localize "EL.Ekwipunek.bezMiejsca"}}</span>
+        {{> "systems/tales-of-eleora/templates/actor/czesci/ekwipunek-lista.hbs" lista=ekwipunek.bezMiejsca}}
+      </div>
+      {{/if}}
+      </section>
+      <section class="ramka" data-ramka-miejsca="naSobie">
+      <h3>{{localize "EL.Ekwipunek.naSobie"}} {{#if edytowalny}}<a class="dodaj" data-action="rzeczDodaj" data-ramka="naSobie" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a>{{/if}}</h3>
+      {{> "systems/tales-of-eleora/templates/actor/czesci/ekwipunek-lista.hbs" lista=ekwipunek.naSobie}}
+      </section>
+    </div>
+    <div>
+      <section class="ramka" data-ramka-miejsca="podreczny">
+      <h3>{{localize "EL.Ekwipunek.uzytkowe"}} <span class="licz {{#if ekwipunek.uzytkowe.za}}za{{/if}}">{{ekwipunek.uzytkowe.licznik}}</span> {{#if edytowalny}}<a class="dodaj" data-action="itemDodaj" data-typ="przedmiot" data-miejsce="podreczny" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a>{{/if}}</h3>
+      {{#with ekwipunek.uzytkowe}}{{> "systems/tales-of-eleora/templates/actor/czesci/ekwipunek-siatka.hbs"}}{{/with}}
+      {{#with ekwipunek.plecak}}
+      <div class="eq-plecak" data-ramka-miejsca="plecak">
+        <div class="glowka"><span class="eq-etykieta">{{localize "EL.Ekwipunek.wPlecaku"}} <span class="licz {{#if za}}za{{/if}}">{{licznik}}</span></span><small>{{localize "EL.Ekwipunek.wyjecie"}}</small></div>
+        {{> "systems/tales-of-eleora/templates/actor/czesci/ekwipunek-siatka.hbs"}}
+      </div>
+      {{/with}}
+      {{#with ekwipunek.pasPreparatow}}
+      <div class="eq-plecak" data-ramka-miejsca="{{klucz}}">
+        <div class="glowka draggable" data-item-id="{{pojemnik.id}}">
+          <span class="eq-etykieta" data-action="itemEdytuj">{{pojemnik.nazwa}} <span class="licz {{#if za}}za{{/if}}">{{licznik}}</span></span><small>{{localize "EL.Ekwipunek.zajmujeBron"}}</small>
+          <span class="narzedzia">
+            <a data-action="itemPrzelacz" data-pole="aktywna" data-tooltip="EL.Ekwipunek.zdejmijPas"><i class="fa-solid fa-toggle-on"></i></a>
+            <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
+            <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
+          </span>
+        </div>
+        {{> "systems/tales-of-eleora/templates/actor/czesci/ekwipunek-siatka.hbs"}}
+      </div>
+      {{/with}}
+      {{#if ekwipunek.zuzyte.length}}
+      <div class="eq-plecak"><span class="eq-etykieta">{{localize "EL.Ekwipunek.zuzyte"}}</span>
+        {{> "systems/tales-of-eleora/templates/actor/czesci/ekwipunek-lista.hbs" lista=ekwipunek.zuzyte}}
+      </div>
+      {{/if}}
+      </section>
+      <section class="ramka" data-ramka-miejsca="schowek">
+      <h3>{{localize "EL.Ekwipunek.schowek"}} {{#if edytowalny}}<a class="dodaj" data-action="rzeczDodaj" data-ramka="schowek" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a>{{/if}}</h3>
+      {{> "systems/tales-of-eleora/templates/actor/czesci/ekwipunek-lista.hbs" lista=ekwipunek.schowek}}
+      </section>
+    </div>
+  </div>
+  <div class="eq-notatki">
+    <label><span class="eq-etykieta">{{localize "EL.Arkusz.notatki"}}</span><textarea name="system.notatki.ekwipunek" rows="3">{{s.notatki.ekwipunek}}</textarea></label>
+    <label><span class="eq-etykieta">{{localize "EL.Arkusz.notatkiSchowka"}}</span><textarea name="system.notatki.schowek" rows="3">{{s.notatki.schowek}}</textarea></label>
   </div>
 </section>

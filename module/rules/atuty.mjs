@@ -89,8 +89,11 @@ export const atutyPierwszegoTrafienia = (przedmioty = [], cel) => [...przedmioty
     && (i.system.efekty ?? []).some(e => e.rodzaj === "pierwszeTrafienie" && e.cel === cel && e.zawsze === false))
   .map(i => i.id);
 
-/** Czy przedmiot działa (efekty, Splendor, reakcje z opisu): noszony i nie w schowku albo działający zawsze. */
-export const dzialaPrzedmiot = s => !!s.stale || (s.aktywna !== false && s.miejsce !== "schowek");
+/**
+ * Czy przedmiot działa (efekty, Splendor, reakcje z opisu): noszony i nie w schowku albo działający zawsze.
+ * `wSchowku`: rzecz z plecaka, który sam leży w schowku (wylicza data/actor.mjs).
+ */
+export const dzialaPrzedmiot = s => !!s.stale || (s.aktywna !== false && s.miejsce !== "schowek" && !s.wSchowku);
 
 /** Pule atrybutów postaci (wartość + poprawka) z `system` aktora: { sila: 3, … }. */
 export function puleAtrybutow(system) {

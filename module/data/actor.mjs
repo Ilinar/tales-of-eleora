@@ -17,6 +17,7 @@ import { obrazeniaImprowizowanej } from "../rules/bron.mjs";
 import { liczbaSerii } from "../rules/sprawcy.mjs";
 import { tatuazePostaci, liczbaAktywnychTatuazy } from "../rules/tatuaze.mjs";
 import { poSzarzy } from "../rules/polozenie.mjs";
+import { rozlozEkwipunek } from "../rules/miejsca.mjs";
 
 const f = foundry.data.fields;
 const liczba = (initial = 0, opcje = {}) => new f.NumberField({ required: true, nullable: false, integer: true, initial, ...opcje });
@@ -210,22 +211,36 @@ export class PostacData extends foundry.abstract.TypeDataModel {
     const przedmioty = this.parent?.items ?? [];
     const pancerze = [], tarcze = [], zEfektami = [];
     let ciezar = 0, splendor = 0;
+    // Miejsca na rzeczy (rules/miejsca.mjs) ma postać i BN, bestia nie.
+    const uklad = this.parent?.type === "bestia" ? null : rozlozEkwipunek(przedmioty);
+    // Ciężar tego, co postać niesie, w podziale na rodzaje (rozbicie na karcie, rules/pochodne.mjs).
+    const niesie = { tarcze: 0, bron: 0, przedmioty: 0 };
     for (const i of przedmioty) {
       const s = i.system;
+      const gdzie = uklad?.miejsca.get(i.id);
+      const odlozone = gdzie === "schowek" || gdzie === "rzucone";
+      // W ręku jest tylko broń i tarcza z uzbrojenia albo z pasa: z plecaka, schowka i z ziemi trzeba ją najpierw wziąć.
+      if (odlozone || gdzie === "plecak") {
+        if (i.type === "bron") s.zalozona = false;
+        if (i.type === "tarcza") s.uzywana = false;
+      }
+      if (i.type === "przedmiot") s.wSchowku = gdzie === "schowek";
+      if (odlozone && i.type !== "przedmiot") continue;
       if (["cecha", "zdolnosc", "plemie", "efekt"].includes(i.type)) zEfektami.push(i);
       else if (i.type === "pancerz") { if (s.zalozony) { pancerze.push(s); ciezar += s.ciezar; } }
-      else if (i.type === "tarcza") { if (s.uzywana) { tarcze.push(s); ciezar += s.ciezar; } }
+      else if (i.type === "tarcza") { if (s.uzywana) { tarcze.push(s); niesie.tarcze += s.ciezar; } }
       else if (i.type === "bron") {
-        ciezar += s.ciezar;
+        niesie.bron += s.ciezar;
         // Efekty broni: w Ekwipunku (Skalpel, Karabela), z `efektyWRece` tylko założonej (Wąsata).
         if (s.efekty?.length && (!s.efektyWRece || s.zalozona)) zEfektami.push({ name: i.name, system: { efekty: s.efekty } });
       }
       else if (i.type === "przedmiot") {
-        if (s.miejsce !== "schowek") ciezar += s.ciezar * Math.max(1, s.ilosc);
+        if (s.miejsce !== "schowek" && !s.wSchowku) niesie.przedmioty += s.ciezar * Math.max(1, s.ilosc);
         if ((s.miejsce === "ubior" || s.miejsce === "ozdoba") && dzialaPrzedmiot(s)) splendor += s.splendor;
         if (s.efekty.length && dzialaPrzedmiot(s)) zEfektami.push({ name: i.name, system: { efekty: s.efekty } });
       }
     }
+    ciezar += niesie.tarcze + niesie.bron + niesie.przedmioty;
     // Efekty atutów, zdolności, plemienia, noszonych przedmiotów i efekty czasowe zostają w danych (wyliczone), korzystają z nich testy, atak i obrona.
     // Czytamy je z przedmiotów na aktorze, nie z kompendium.
     // Automatyczny warunek „w Szale” (pole `gdy`): stan postaci włącza efekty z `zawsze: false`.
@@ -280,7 +295,7 @@ export class PostacData extends foundry.abstract.TypeDataModel {
     ...przedmioty.filter(i => i.type === "efekt" && i.system.aktywna !== false)
       .flatMap(i => (i.system.skrypty ?? []).map(skrypt => ({ name: i.name, id: i.id, system: { skrypt } })))]);
     // Premia Instrumentu do Koncentracji Barda (Muzyka Duszy): najlepszy noszony Instrument albo głos z Pieśniarzem.
-    this._policz({ pancerze, tarcze, ciezar, splendor, atuty: this.atuty, lzy: liczbaLez(przedmioty), instrument: premiaInstrumentu(przedmioty),
+    this._policz({ pancerze, tarcze, ciezar, niesie, nadmiar: uklad?.nadmiar, splendor, atuty: this.atuty, lzy: liczbaLez(przedmioty), instrument: premiaInstrumentu(przedmioty),
       stany: this.parent?.stany ?? {} });
   }
 

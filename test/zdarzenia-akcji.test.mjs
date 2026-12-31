@@ -141,8 +141,8 @@ test("Dobycie: broń i tarcze, pole w ręku, limit", () => {
     { id: "e", name: "Lina", type: "przedmiot", system: {} }
   ];
   assert.deepEqual(przedmiotyDobycia(items), [
-    { id: "a", nazwa: "Miecz", zalozona: true, pole: "zalozona" },
-    { id: "d", nazwa: "Puklerz", zalozona: false, pole: "uzywana" }
+    { id: "a", nazwa: "Miecz", zalozona: true, pole: "zalozona", gdzie: "uzbrojenie" },
+    { id: "d", nazwa: "Puklerz", zalozona: false, pole: "uzywana", gdzie: "uzbrojenie" }
   ]);
   assert.equal(limitDobycia(false), 1);
   assert.equal(limitDobycia(true), 2);

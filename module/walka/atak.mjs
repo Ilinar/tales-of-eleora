@@ -42,6 +42,7 @@ import { bronPrzewagi, warunkiZMetrow } from "./zdarzenia-akcji.mjs";
 import { nalozylKtos, seriaPoAtaku, celPozaUraza } from "../rules/sprawcy.mjs";
 import { zrodlaStanu } from "./sprawcy.mjs";
 import { atakUstami, zuzyjZUst } from "../rules/tatuaze.mjs";
+import { kolczanAtaku, pociskNaKarte, zabierzPocisk } from "./kolczan.mjs";
 import { poUzyciuPreparatu, nakladaniePoTrafieniu, atakDoObrony } from "../rules/skrypty.mjs";
 import { znacznikObrony, mocPoAtaku, wierszLaknienia, laknieniePoObronie, zaznaczAnalize } from "./znaczniki.mjs";
 import { NA_WYLOT_METRY, STRZALY_Z_BLISKA_METRY, OBRAZENIA_STRZALOW_Z_BLISKA, efektyLinii, roleNaLinii, reakcjaNaLinii, strzalPrzezLinie, zuzywaRozproszenie } from "../rules/linia.mjs";
@@ -962,13 +963,16 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   // linię (Na Przestrzał, Na Wylot) obejmuje wszystkich na linii.
   // Atak w stożku (Garłacz, Kosa: pole `ksztaltAtaku` broni; Stożek Jadu: skrypt zdolności) obejmuje wszystkich w stożku.
   const limitCelow = linia?.some(Boolean) || ksztalt?.ksztalt === "stozek" || ksztalt?.zEfektu ? Infinity : limitCelowAtaku({ zamach: aktor.system.walka.zamach, efekty: aktor.system.atuty ?? [], skrypt: zdolnosc?.skrypt ?? "" });
+  const { strzal: zPociskiem, kolczan } = kolczanAtaku(aktor, item);
   const uwaga = [!cele.length ? game.i18n.localize("EL.Atak.bezCeluUwaga")
     : cele.length > limitCelow ? game.i18n.format("EL.Atak.zaDuzoCelow", { ile: cele.length, limit: limitCelow }) : "",
   osobno ? game.i18n.format("EL.Atak.osobneTesty", { zrodlo: zdolnosc.nazwa, ile: cele.length }) : "", ...uwagi,
   // Wymagana Siła broni (Białe Łuki): ostrzeżenie, gdy Siła postaci jest za niska (śledzi, nie blokuje).
   brakujacaSila(item?.system?.wymaganaSila, aktor.system.atrybuty?.sila?.pula) ? game.i18n.format("EL.Uwaga.wymaganaSila", { bron: item.name, sila: item.system.wymaganaSila }) : "",
+  // Kołczan: strzał bez pocisków tylko ostrzega (walka/kolczan.mjs).
+  zPociskiem && !kolczan ? game.i18n.format("EL.Kolczan.brak", { bron: item.name }) : "",
   ...(okazyjny ? uwagiTuCieMam(aktor, cele) : []), okazyjny && !pozaLimitem ? uwagaDrugiejOkazji(aktor, item) : "", uwagaIdealnegoMomentu(aktor, zdolnosc, cele), ...uwagiWNiebo(cele, atakWrecz(item, bron))].filter(Boolean).join(" ");
-  const wspolne = { aktor, item, bron, zdolnosc, okazyjny, koszt, ulgi, wiersze, zaskoczenie, wszystkieCele: cele };
+  const wspolne = { aktor, item, bron, zdolnosc, okazyjny, koszt, ulgi, wiersze, zaskoczenie, wszystkieCele: cele, pocisk: pociskNaKarte(kolczan) };
 
   const pierwszy = await rzutAtaku(wspolne, osobno ? [cele[0]] : cele, {
     szybki, polozenie, linia, uwaga,
@@ -1029,6 +1033,7 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   const strzal = pierwszy.bron.sledziLadowanie ? poStrzale(item.system, wynik.ocena.sukcesy, pierwszy.bron.zaciecie) : null;
   if (strzal) Object.assign(zmianyBroni, { "system.naladowanie": strzal.naladowanie, "system.zacieta": strzal.zacieta });
   if (item && Object.keys(zmianyBroni).length) await item.update(zmianyBroni);
+  if (kolczan) await zabierzPocisk(aktor, kolczan, wynik.message);
   await przypomnijRozpad(aktor, wynik.wybor?.wiersze);
   await policzUzyciaPreparatow(aktor, zaznaczone);
   // Broń improwizowana rozpada się po 3 atakach (śledzi, nie usuwa: decyduje gracz albo MG).
@@ -1128,6 +1133,7 @@ async function rzutAtaku(wspolne, cele, { szybki = false, polozenie = null, lini
   let jedenZnacznik = false;
   const atak = { bron, efekty, cele, miejsce: miejsce.total, itemId: item?.id ?? "",
     amunicja: item?.system.amunicja > 0 ? String(item.system.amunicja - 1) : null,
+    ...(wspolne.pocisk ? { pocisk: wspolne.pocisk } : {}),
     nienaladowana: !!bron.sledziLadowanie && !item.system.ladowanie.naladowana,
     // Wzbicie: atak obszarowy zdolnością, a nie bronią (przycisk „Odskok”, rules/odskok.mjs).
     ...(zdolnosc?.skrypt === "atakObszarowyZAkcji" ? { obszarowy: true } : {}) };

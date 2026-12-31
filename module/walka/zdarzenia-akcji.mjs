@@ -17,6 +17,7 @@ import { polaDrogi, prowokacjaRuchu, dodajMetry, przedmiotyDobycia, limitDobycia
 import { wZasiegu, zasiegBroni, zasiegZAtutow, metryZJednostekSceny, poSzarzy } from "../rules/polozenie.mjs";
 import { dzialaPrzedmiot } from "../rules/atuty.mjs";
 import { warunkiBroni } from "../rules/bron.mjs";
+import { zmianaReki } from "../rules/miejsca.mjs";
 import { punktyNaDrodze } from "../rules/obszary-skutki.mjs";
 import { siatkaSceny, prostokat, przytomny, wrogieNaScenie, warunkiWlasne } from "./polozenie.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
@@ -143,27 +144,34 @@ function turaSojusznika(aktor) {
  * Dobycie: okno z bronią i tarczami postaci; zaznaczone trafiają do ręki, odznaczone do plecaka (pole „w ręku”
  * w Ekwipunku). Jedna reakcja dobywa jedną rzecz, z Podwójnym Dobyciem dwie; więcej tylko ostrzega. Shift: bez okna,
  * nic się nie zmienia. Zwraca opis zmiany do karty albo null (okno zamknięte).
+ * `rzecz`: id broni albo tarczy wskazanej na kafelku Ekwipunku: trafia do ręki albo ją opuszcza bez okna, a z Podwójnym
+ * Dobyciem okno otwiera się z tą zmianą już zaznaczoną. Rzecz z plecaka przypomina o akcji Interakcji.
  */
-export async function dobycie(aktor, z, { szybki = false } = {}) {
-  const lista = przedmiotyDobycia(aktor.items.contents ?? [...aktor.items]);
-  if (szybki || !lista.length) return "";
+export async function dobycie(aktor, z, { szybki = false, rzecz = "" } = {}) {
+  const lista = przedmiotyDobycia(aktor.items.contents ?? [...aktor.items], { miejscaRzeczy: aktor.type !== "bestia" });
+  const wskazana = lista.find(p => p.id === rzecz);
+  if ((szybki && !wskazana) || !lista.length) return "";
   const podwojne = skrypt(aktor, "podwojneDobycie");
   const limit = limitDobycia(!!podwojne);
   const content = `<p>${e(F("EL.ZdarzeniaAkcji.dobyciePytanie", { ile: limit }))}</p>` + lista.map(p =>
-    `<label><input type="checkbox" name="p" value="${p.id}"${p.zalozona ? " checked" : ""}> ${e(p.nazwa)}</label>`).join("<br>");
-  const wybrane = await foundry.applications.api.DialogV2.wait(oknoDialogu({
+    `<label><input type="checkbox" name="p" value="${p.id}"${(p === wskazana ? !p.zalozona : p.zalozona) ? " checked" : ""}> ${e(p.nazwa)}${p.gdzie === "plecak" ? ` <span class="wskazowka">${e(L("EL.Miejsce.zPlecaka"))}</span>` : ""}</label>`).join("<br>");
+  const wybrane = wskazana && !podwojne ? lista.filter(p => (p === wskazana ? !p.zalozona : p.zalozona)).map(p => p.id) : await foundry.applications.api.DialogV2.wait(oknoDialogu({
     window: { title: z.nazwa }, content, rejectClose: false,
     buttons: [{ action: "ok", label: L("EL.Zdolnosc.uzyj"), default: true,
       callback: (ev, b) => [...(b.form?.querySelectorAll("input[name=p]:checked") ?? [])].map(x => x.value) }]
   }));
   if (!wybrane) return null;
   const zmiany = lista.filter(p => wybrane.includes(p.id) !== p.zalozona)
-    .map(p => ({ _id: p.id, [`system.${p.pole}`]: wybrane.includes(p.id) }));
+    .map(p => zmianaReki(aktor.items.get(p.id), wybrane.includes(p.id), p.gdzie));
   const doReki = zmiany.filter(x => Object.values(x).includes(true)).length;
   if (doReki > limit) ui.notifications.warn(F("EL.ZdarzeniaAkcji.dobycieLimit", { ile: doReki, limit }));
+  // Rzecz z plecaka wymaga przed Dobyciem akcji Interakcji: gracz zużywa ją sam, system przypomina.
+  const zPlecaka = lista.filter(p => p.gdzie === "plecak" && wybrane.includes(p.id)).map(p => p.nazwa).join(", ");
+  if (zPlecaka) ui.notifications.warn(F("EL.Miejsce.interakcja", { co: zPlecaka }));
   if (zmiany.length) await aktor.updateEmbeddedDocuments("Item", zmiany);
   const nazwy = ok => lista.filter(p => zmiany.some(x => x._id === p.id) && wybrane.includes(p.id) === ok).map(p => p.nazwa).join(", ");
   return [nazwy(true) && F("EL.ZdarzeniaAkcji.dobyte", { co: nazwy(true) }), nazwy(false) && F("EL.ZdarzeniaAkcji.schowane", { co: nazwy(false) }),
+    zPlecaka && F("EL.Miejsce.interakcja", { co: zPlecaka }),
     podwojne && doReki > 1 ? podwojne.zrodlo : ""].filter(Boolean).join(" ");
 }
 

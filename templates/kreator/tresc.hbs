@@ -133,7 +133,7 @@
       {{#each zakupyPostaci.pozycje}}
       <li><img src="{{img}}" alt=""><span class="nazwa" data-action="opis" data-item-id="{{id}}">{{nazwa}}{{#if (gt ilosc 1)}} ×{{ilosc}}{{/if}}</span>
         <span class="info">{{#if darmowa}}{{localize "EL.Kreator.zaDarmo"}}{{else if nieczytelna}}<span class="przekroczone">{{localize "EL.Kreator.cenaNieczytelna" cena=cena}}</span>{{else if bezCeny}}{{localize "EL.Kreator.bezCeny"}}{{else}}{{koszt}}{{/if}}</span>
-        <a data-action="usun" data-item-id="{{id}}" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a></li>
+        <a data-action="usun" data-item-id="{{id}}"{{#if zestaw}} data-zestaw="{{zestaw}}"{{/if}} data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a></li>
       {{/each}}
     </ul>
     {{#each grupyEkwipunku}}

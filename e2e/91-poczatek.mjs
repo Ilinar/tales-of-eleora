@@ -18,9 +18,11 @@ const dodaj = (pack, nazwa, n = N, zastap = false) => p.evaluate(async ([pack, n
 }, [C + pack, nazwa, n, zastap]);
 const usun = (nazwa, n = N) => p.evaluate(([nazwa, n]) => game.actors.getName(n).items.getName(nazwa).delete(), [nazwa, n]);
 const pytanie = p.locator(".application.dialog").last();
-const stanTak = async () => { await pytanie.waitFor(); const t = (await pytanie.innerText()).replace(/\s+/g, " "); await pytanie.locator("button[data-action=yes]").click(); await pytanie.waitFor({ state: "detached" }); return t; };
+const stanTak = async () => { await pytanie.waitFor(); const okno = p.locator(`[id="${await pytanie.getAttribute("id")}"]`); const t = (await okno.innerText()).replace(/\s+/g, " "); await okno.locator("button[data-action=yes]").click(); await okno.waitFor({ state: "detached" }); return t; };
 const jest = async (nazwa, oczek, n = N) => { const w = await az(async () => { const s = await stan(n); return Object.entries(oczek).every(([k, v]) => eq(s[k], v)) && s; }); R.ok(nazwa, w, w ? "" : await stan(n)); await czekaj(200); };
-const KM = ["Nóż", "Ubiór Kmiecia", "Zestaw Podróżny"], SZ = ["Nóż", "Sygnet Rodowy", "Szabla", "Ubiór Szlachcica", "Zestaw Podróżny"];
+// Zestaw Podróżny rozkłada się od razu na Plecak, Koce i Skóry i Zestaw Obozowy.
+const Z = ["Koce i Skóry", "Plecak", "Zestaw Obozowy"], KM = [...Z, "Nóż", "Ubiór Kmiecia"].sort(), SZ = [...Z, "Nóż", "Sygnet Rodowy", "Szabla", "Ubiór Szlachcica"].sort();
+const bez = (l, ...n) => l.filter(x => !n.includes(x)), z = (l, ...n) => [...l, ...n].sort();
 
 await nowaPostac(p, N);
 await dodaj("plemiona", "Szlachta"); await stanTak(); await zamknijWybor(p, "Specjalizacja w Broni");
@@ -32,9 +34,9 @@ await p.evaluate(([n]) => { const s = game.actors.getName(n).items.find(i => i.t
 await dodaj("atuty", "Bękart"); await jest("postać sprzed flagi: Bękart działa", { g: 20, r: KM });
 await usun("Bękart"); await jest("postać sprzed flagi: wszystko wraca", start);
 
-await dodaj("atuty", "Wydziedziczony"); await jest("Wydziedziczony: ekwipunek kmiecia i Szabla", { g: 0, r: ["Nóż", "Szabla", "Ubiór Kmiecia", "Zestaw Podróżny"], limit: 0 });
+await dodaj("atuty", "Wydziedziczony"); await jest("Wydziedziczony: ekwipunek kmiecia i Szabla", { g: 0, r: z(KM, "Szabla"), limit: 0 });
 await usun("Wydziedziczony"); await jest("po usunięciu Wydziedziczonego wraca", start);
-await dodaj("atuty", "Siódmy Syn"); await jest("Siódmy Syn", { g: 0, r: ["Szabla", "Zestaw Podróżny"], limit: 1000 });
+await dodaj("atuty", "Siódmy Syn"); await jest("Siódmy Syn", { g: 0, r: z(Z, "Szabla"), limit: 1000 });
 await usun("Siódmy Syn"); await jest("po usunięciu Siódmego Syna wraca", start);
 
 // Zmiana stanu przy atucie, potem usunięcie atutu.
@@ -46,16 +48,16 @@ await usun("Bez grosza przy duszy"); await jest("bez Bez grosza: majątek kmieci
 await usun("Bogaty");
 
 // Szabla po dziadku i poziomy kupione za PD.
-await dodaj("atuty", "Szabla po dziadku"); await jest("Szabla po dziadku: szabla za darmo i Broń Lekka 2", { bl: 2, r: ["Nóż", "Szabla", ...KM.slice(1)], suma: 0 });
+await dodaj("atuty", "Szabla po dziadku"); await jest("Szabla po dziadku: szabla za darmo i Broń Lekka 2", { bl: 2, r: z(KM, "Szabla"), suma: 0 });
 await usun("Szabla po dziadku"); await jest("po usunięciu Szabli po dziadku", { bl: 0, r: KM });
 await p.evaluate(n => game.actors.getName(n).update({ "system.umiejetnosci.bronLekka.poziom": 1 }), N);
 await dodaj("atuty", "Szabla po dziadku"); await jest("z kupionym poziomem 1", { bl: 2 });
 await usun("Szabla po dziadku"); await jest("wraca kupiony poziom 1", { bl: 1 });
 
 // Dokupione sztuki.
-await p.evaluate(n => game.actors.getName(n).items.getName("Zestaw Podróżny").update({ "system.ilosc": 3 }), N);
-await dodaj("atuty", "Wydziedziczony"); await jest("dokupione sztuki zostają", { r: ["Nóż", "Szabla", "Ubiór Kmiecia", "Zestaw Podróżny", "Zestaw Podróżny×2"] });
-await usun("Wydziedziczony"); await jest("i po cofnięciu też", { r: ["Nóż", "Ubiór Kmiecia", "Zestaw Podróżny", "Zestaw Podróżny×2"] });
+await p.evaluate(n => game.actors.getName(n).items.getName("Koce i Skóry").update({ "system.ilosc": 3 }), N);
+await dodaj("atuty", "Wydziedziczony"); await jest("dokupione sztuki zostają", { r: z(KM, "Szabla", "Koce i Skóry×2") });
+await usun("Wydziedziczony"); await jest("i po cofnięciu też", { r: z(KM, "Koce i Skóry×2") });
 
 // Gotowa postać.
 await p.evaluate(n => game.actors.getName(n).update({ "system.tworzenie.zakonczone": true, "system.sakiewka.gryfy": 7, "system.sakiewka.grosze": 30 }), N);
@@ -104,8 +106,8 @@ await ok.waitFor(); await ok.locator(".poczatek-gry > summary").click();
 await ok.locator("[name='system.poczatek.sakiewka']").selectOption("dodaj");
 await ok.locator("[name='system.poczatek.gryfy']").fill("2"); await p.keyboard.press("Tab"); await p.keyboard.type("15"); await p.keyboard.press("Tab");
 await jest("własny atut: sakiewka liczona od razu", { g: 235 });
-await upusc("daje", "bron", "Szabla"); await jest("własny atut daje Szablę", { r: ["Nóż", "Szabla", "Ubiór Kmiecia", "Zestaw Podróżny"], g: 235 });
-await upusc("zabiera", "bron", "Nóż"); await jest("własny atut zabiera Nóż", { r: ["Szabla", "Ubiór Kmiecia", "Zestaw Podróżny"], g: 235 });
+await upusc("daje", "bron", "Szabla"); await jest("własny atut daje Szablę", { r: z(KM, "Szabla"), g: 235 });
+await upusc("zabiera", "bron", "Nóż"); await jest("własny atut zabiera Nóż", { r: z(bez(KM, "Nóż"), "Szabla"), g: 235 });
 await usun("Własny"); await jest("po usunięciu własnego atutu", { g: 20, r: KM });
 
 // Sprzątanie.

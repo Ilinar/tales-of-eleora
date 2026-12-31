@@ -402,9 +402,33 @@ export const RODZAJE_CECH = {
  */
 export const DZIALANIA_BESTII = { 1: "EL.Bestia.dzialania1", 2: "EL.Bestia.dzialania2", 3: "EL.Bestia.dzialania3" };
 
+/** Ile miejsc na broń i na przedmioty użytkowe ma postać i ile mieści Plecak (zasady: „Noszenie Przedmiotów”, „Plecak”). */
+export const MIEJSCA_NA_RZECZY = { uzbrojenie: 3, uzytkowe: 3, plecak: 3 };
+/** Ile pocisków mieści Kołczan. */
+export const POCISKI_KOLCZANU = 20;
+
+/** Co przedmiot mieści w sobie (rules/miejsca.mjs). „pasBroni” to Pas Stalomiota, „pasPreparatow” Pas Alchemika. */
+export const POJEMNIKI = {
+  plecak:        "EL.Pojemnik.plecak",
+  pasBroni:      "EL.Pojemnik.pasBroni",
+  pasPreparatow: "EL.Pojemnik.pasPreparatow",
+  kolczan:       "EL.Pojemnik.kolczan"
+};
+
+/** Miejsce broni i tarczy. „rzucona” leży na ziemi: nie zajmuje miejsca i nic nie waży. */
+export const MIEJSCA_BRONI = {
+  uzbrojenie: "EL.Miejsce.uzbrojenie",
+  plecak:     "EL.Miejsce.plecak",
+  pas:        "EL.Miejsce.pas",
+  schowek:    "EL.Przedmiot.schowek",
+  rzucona:    "EL.Miejsce.rzucona"
+};
+
 /** Miejsce przechowywania przedmiotu. Schowek nie wlicza się do ciężaru. */
 export const MIEJSCA_PRZEDMIOTU = {
   podreczny: "EL.Przedmiot.podreczny",
+  plecak:    "EL.Miejsce.plecak",
+  pas:       "EL.Miejsce.pas",
   schowek:   "EL.Przedmiot.schowek",
   ubior:     "EL.Przedmiot.ubior",
   ozdoba:    "EL.Przedmiot.ozdoba"

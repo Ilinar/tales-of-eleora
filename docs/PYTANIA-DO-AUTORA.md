@@ -1257,3 +1257,16 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
 295. **Wyzwolenie spod Iluzji**: rozdział „Walka” każe zdać test Percepcji, po którym Iluzja przestaje działać, a rozdział „Postać”
      mówi, że kto już wie o iluzji, musi jeszcze zdać test Hartu. Który test obniża Trudność i uwalnia? Przyjęte: Percepcja, jak
      w „Walce”; Hart nie jest potrzebny.
+
+## Ekwipunek
+
+296. **Tarcza i Kołczan a miejsca na broń**: strona pozwala nosić trzy sztuki broni. Czy tarcza i Kołczan też zajmują takie miejsce?
+     Przyjęte: tak, każde po jednym.
+297. **Czwarta rzecz w plecaku**: plecak mieści trzy przedmioty. Co, gdy gracz włoży czwarty? Przyjęte: można, ale daje +1 Ciężaru,
+     tak samo jak każda rzecz ponad limit.
+298. **Pas Stalomiota i Pas Alchemika**: ile rzeczy z pasa mieści się w jednym miejscu i czy sam pas zajmuje miejsce?
+     Przyjęte: jedna rzecz na miejsce, a założony pas miejsca nie zajmuje.
+299. **Za duży Ciężar**: strona każe traktować każdy punkt ponad Udźwig jako tymczasowy punkt Zmęczenia. Czy tak samo działa Ciężar
+     z rzeczy ponad limit? Przyjęte: tak, ale system tylko podświetla Ciężar na czerwono, a Zmęczenie dopisuje gracz.
+300. **Kilka sztuk tej samej rzeczy**: czy trzy pochodnie albo trzy mikstury zajmują jedno miejsce, czy trzy? Przyjęte: każda sztuka
+     zajmuje osobne miejsce.
