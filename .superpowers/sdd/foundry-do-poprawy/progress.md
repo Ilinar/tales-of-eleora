@@ -1,6 +1,6 @@
 # Postęp: uwagi „Foundry do poprawy”
 
-Zrobione etapy: 1–6. W Foundry sprawdzone etapy 4, 5 i 6 (`e2e/323-tworzenie.mjs`, `e2e/324-odswiezanie.mjs`, `e2e/325-ekwipunek.mjs`). Z etapów 1–3 uruchomiono tylko `e2e/320-wygoda.mjs`: 15 z 17, a kroki a1 i b1 (Trofeum z Niedźwiedzia) trzeba sprawdzić, bo najpewniej nie znają zliczania reakcji z etapu 2. `e2e/321-reakcje.mjs` i `e2e/322-zasady.mjs` jeszcze nie były uruchomione. Następny: etap 7, na polecenie Ilinara. Różnice między stroną a systemem: `docs/ROZNICE-WALKA.md`, czekają na przejrzenie.
+Zrobione etapy: 1–6. W Foundry sprawdzone etapy 4, 5 i 6 (`e2e/323-tworzenie.mjs`, `e2e/324-odswiezanie.mjs`, `e2e/325-ekwipunek.mjs`). Z etapów 1–3 uruchomiono tylko `e2e/320-wygoda.mjs`: 15 z 17, a kroki a1 i b1 (Trofeum z Niedźwiedzia) trzeba sprawdzić, bo najpewniej nie znają zliczania reakcji z etapu 2. `e2e/321-reakcje.mjs` i `e2e/322-zasady.mjs` jeszcze nie były uruchomione. Etap 7 w toku. Różnice między stroną a systemem: `docs/ROZNICE-WALKA.md`, czekają na przejrzenie.
 
 **Do sprawdzenia przed wydaniem:**
 - `108-kompendia` nie dochodzi do końca (nie pobiera pliku) i zgłasza 2 błędy w folderach atutów. Przyczyny nikt nie szukał.
@@ -148,15 +148,100 @@ Zrobiony. Zasady działania: `docs/DECYZJE.md`, wybory do potwierdzenia: `docs/D
 
 ## Etap 7. Rzucona broń
 
-- Po rzucie broń miotana dostaje na karcie znak „rzucona” i napis, gdzie jest: w kim utkwiła (trafienie) albo przy kim leży
-  (pudło). Nie zajmuje miejsca i nie da się nią atakować bez ostrzeżenia.
-- Przycisk „Podnieś” zużywa reakcję Dobycia, bo strona pozwala nią podnieść upuszczoną broń. Drugi przycisk zwraca broń bez
-  kosztu, np. po walce.
-- Znacznika na mapie na razie nie robimy. To możliwe rozszerzenie, jeśli sam napis nie wystarczy.
-- Do pytań dla autora: czy wyjęcie broni z przeciwnika kosztuje tyle samo co podniesienie z ziemi. Przyjęte: tak.
+Dziś sztylet po rzucie zostaje w ręku i można nim rzucać bez końca. Po etapie 7 rzucona broń znika z ręki i trafia na listę
+„Rzucone” na zakładce Ekwipunek (jest już na zaakceptowanym obrazku), z napisem, gdzie jest, i przyciskiem „Podnieś”.
 
-Pliki: `module/walka/atak.mjs` (po rzucie i po obronie), okno Dobycia w `module/walka/`, `templates/actor/ekwipunek.hbs`
-i `bitwa.hbs`.
+Przy czytaniu kodu wyszła przeszkoda, której plan nie opisywał: **system nie odróżnia rzutu od ciosu**. Każdy atak sztyletem
+traktuje jak cios wręcz (`atakWrecz` w `module/walka/atak.mjs:147`), a z pola „1 (rzut 10 m)” czyta tylko zasięg 1 m
+(`zasiegBroni` w `module/rules/polozenie.mjs:107`). Dlatego rzut na 5 m ostrzega, że cel jest poza zasięgiem, i nie liczy się jako
+atak dystansowy. To trzeba zrobić najpierw, bo inaczej broń „wylatywałaby” z ręki także po zwykłym ciosie.
+
+**Decyzje Ilinara**
+- „Podnieś” od razu obsługuje cztery cechy: Specjalizację w Broni Miotanej, Krwawe Wyrwanie, Odebranie i Odruch Obronny.
+- Skrzydła (Mazari 10): zamiast liczby okno pokazuje listę dobytych broni miotanych. Gracz zaznacza, którymi rzuca; każda liczy
+  własne obrażenia i trafia na listę „Rzucone”.
+- Wcześniejsze, bez zmian: „Podnieś” zużywa reakcję Dobycia, drugi przycisk oddaje broń bez kosztu, znacznika na mapie nie ma.
+
+### Co zrobić
+
+#### 1. Rzut albo cios
+- Okno ataku bronią miotaną, która nadaje się też do walki wręcz, ma pozycję **„Rzut”**. Zaznacza się sama, gdy według mapy cel stoi
+  poza zasięgiem ciosu. W zasięgu ciosu i bez mapy jest odznaczona. Gracz może to zmienić.
+- Przy rzucie: zasięg z „rzut 10 m” (z premią Strzelca +10 m), ostrzeżenie o celu obok, bez flanki, a w pamięci walki
+  `atak:dystans` (Pikujący Sokół). Przy ciosie wszystko działa jak dziś.
+- Nowe czyste funkcje w `module/rules/bron.mjs`: zasięg rzutu z tekstu pola i to, czy atak jest rzutem. `atakWrecz`,
+  `polozenieAtaku` i `zasiegDystansowy` dostają informację o rzucie.
+- Położenie jest liczone przed otwarciem okna. Gdy gracz przełączy „Rzut”, ostrzeżenia i flanka muszą się przeliczyć, a karta
+  ma zapisać ostateczny wybór (`atak.rzutBronia`). Nazwa inna niż `bron.rzut`, bo ta oznacza rzut preparatem.
+- Pamięć trafień (`module/walka/pamiec.mjs:35`) uznaje dziś każde trafienie bronią miotaną za dystansowe, także cios. Ma brać
+  wybór z karty; stare karty bez tego pola liczą się po staremu.
+
+#### 2. Broń po rzucie
+- Zaraz po rzucie, w `atakuj` obok zapisu amunicji: `miejsce: "rzucona"`, `zalozona: false` i nowe pole `rzut`
+  (`karta`, `cel`, `token`, `nazwa`, `stan`: `czeka`, `utkwila` albo `lezy`).
+- Napis: przed obroną „rzucona w: Wilk”, po trafieniu „utkwiła w: Wilk”, po pudle „leży przy: Wilk”, a bez celu „leży na ziemi”.
+  Przy kilku celach liczy się pierwszy trafiony, a gdy żaden, pierwszy wskazany.
+- Obronę klika inna osoba, więc napis zmienia MG przez gniazdo. Wzór: `laknieniePoObronie` w `module/walka/znaczniki.mjs:90`. Wynik
+  liczony z karty przez `wynikCelu`, nie z danych nadawcy. Zapis tylko wtedy, gdy broń nadal jest rzucona z tej samej karty.
+- Napis poprawia się też, gdy Kość Heroizmu odwróci wynik (`poZmianieWyniku`), po wyniku wpisanym ręcznie i po zmianie celu
+  (`module/czat/poprawki-karty.mjs`).
+- Rzucona broń nie zajmuje miejsca, nie dodaje Ciężaru i nie daje swoich efektów (`module/data/actor.mjs:221`). Atak nią tylko
+  ostrzega. Usunięcie przeciwnika niczego nie psuje, bo nazwa jest zapisana przy broni.
+- `rzut` dopisać do `STAN_GRACZA` w `module/rules/odswiezanie.mjs`. W `tools/pola.mjs` go nie ma, jak pola `trucizna`: to stan
+  postaci, nie treść.
+
+#### 3. „Podnieś” i „Zwróć”
+- Nowy plik `module/walka/podnoszenie.mjs`: jedna funkcja dla karty, okna Dobycia i cech.
+- **„Podnieś”** zużywa Reakcję, broń trafia do ręki, a czat pisze „podnosi z ziemi” albo „wyrywa z: Wilk”. Liczy się jako Dobycie
+  (`uzycie:dobycie`), więc działają zdolności „po Dobyciu”. Brak Reakcji albo przeciwnik, który nie stoi obok, tylko ostrzega.
+- **„Zwróć”** (ikona z podpowiedzią) oddaje broń do Uzbrojenia bez kosztu. Gdy miejsc brakuje, trafia na listę „Ponad limit”.
+- Okno Dobycia pokazuje też rzucone bronie z napisem, gdzie są. Podwójne Dobycie pozwala wziąć dwie.
+- Lista „Rzucone” jest w Ekwipunku. W Bitwie krótki wiersz z tym samym przyciskiem, żeby w walce nie zmieniać zakładki.
+
+#### 4. Cechy przy podnoszeniu
+| Cecha | Co widzi gracz |
+|---|---|
+| Specjalizacja: Miotana | po wyrwaniu przycisk „Zadaj obrażenia”: podstawowe obrażenia broni, bez Pancerza (Odporność działa) |
+| Krwawe Wyrwanie | po wyrwaniu przycisk „Nałóż” z Krwawieniem na tym przeciwniku (`daneNakladania`) |
+| Odruch Obronny | po podniesieniu i wyrwaniu przycisk darmowej Zasłony (`uzyjZaslony`) |
+| Odebranie | na liście „Rzucone” drugi przycisk: podniesienie bez Reakcji |
+
+- Obrażenia i Krwawienie zadaje MG przez kolejkę, a prawy klik je cofa (`zarejestrujWKolejce`, `zapiszZastosowanie`; wzór: `zadajKontre`
+  w `module/czat/karty.mjs:1061`). Przyciski działają raz.
+- Dotychczasowe przyciski „Dobycie broni miotanej” i „Odebranie” w Bitwie otwierają wybór rzuconej broni.
+
+#### 5. Skrzydła
+- `wierszeWynikuAtaku` (`module/rules/skrypty.mjs:76`): lista dobytych broni miotanych oprócz tej, którą postać atakuje; −2 kości za każdą
+  zaznaczoną. Działa tylko przy rzucie.
+- Karta zapisuje dane każdej broni, a `wynikCelu` liczy jej obrażenia, typ i przebicie Pancerza. Przebicia nadal liczą się raz.
+  Stare karty z samą liczbą liczą się jak dotąd.
+
+#### 6. Teksty i dokumenty
+- Dopiski „W Foundry: …” w czterech cechach, w Skrzydłach (`mazari.md`), Dobyciu i Zgarnięciu (`awanturnik.md`); napisy w `lang/pl.json`.
+- `docs/PYTANIA-DO-AUTORA.md`: czy wyrwanie kosztuje tyle co podniesienie (przyjęte: tak); czy wyrwać broń może każdy, czy tylko
+  postać ze Specjalizacją, bo opis Dobycia mówi tylko o podnoszeniu (przyjęte: każdy, a Specjalizacja dodaje obrażenia).
+- `docs/DECYZJE.md`: dwie decyzje Ilinara z tego planu. `docs/DO-DECYZJI.md`: kiedy „Rzut” zaznacza się sam, „Zwróć” bez kosztu, brak
+  pilnowania, czy przy Odebraniu był ruch. `docs/POSTEPY.md`: co sprawdzić przy stole. `CONTRIBUTING.md`: opis Skrzydeł.
+
+**Poza etapem:** znacznik na mapie, rzuty bestii (w bestiariuszu nie ma broni miotanej), reakcja Upuszczenie i cecha Latający Oręż.
+
+### Kolejność i commity
+
+1. Rzut albo cios. 2. Broń po rzucie, „Podnieś” i „Zwróć”. 3. Cechy. 4. Skrzydła. Teksty i dokumenty idą razem ze swoją częścią,
+a każda część ma osobny commit po `npm test`. Części zmieniają te same pliki, więc robi je po kolei jeden wykonawca.
+
+### Sprawdzenie
+
+- **Testy zasad**, nowy `test/rzucona-bron.test.mjs`: zasięg „1 (rzut 10 m)” i „2 (rzut 10 m)”; rzut albo cios z mapą i bez; napis po
+  trafieniu, pudle, bez celu i przy kilku celach; Ciężar po rzucie; obrażenia przy wyrwaniu bez Pancerza; Skrzydła z dwiema różnymi
+  broniami; stare karty bez nowych pól.
+- **Skrypt do Foundry** `e2e/326-rzucona-bron.mjs`, świat `eleora-testy`, MG i gracz w osobnych oknach: rzut → obrona → „utkwiła w” →
+  „Podnieś” → obrażenia i Krwawienie → cofnięcie prawym klikiem; pudło; cios sztyletem zostawia broń w ręku; Kość Heroizmu odwraca wynik;
+  rzut bez mapy; „Zwróć” przy pełnych miejscach. Do tego zrzuty Ekwipunku, Bitwy, okna ataku i karty przy ciemnym motywie.
+- Na koniec etapu: `npm test`, `npm run build-packs`, `npm audit`, jeden niezależny przegląd całego etapu, poprawki.
+- Potem **pełna próba w Foundry** po wszystkich etapach, według listy w `progress.md`, razem z niesprawdzonymi skryptami etapów 1–3
+  (`320`, `321`, `322`). Zgoda na serwer już jest; po testach go wyłączyć i napisać, że licencja jest wolna.
+- Wysyłka na GitHub i wydanie tylko na prośbę Ilinara.
 
 ## Jak pracuję w każdym etapie
 
