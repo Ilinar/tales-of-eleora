@@ -1840,6 +1840,19 @@ postać. Pociski trzymajcie w Kołczanie, a zapas w Schowku.
 - [ ] Na starej karcie kliknijcie „Rozpakuj” przy Zestawie Podróżnym. Pojawia się Plecak, a w nim Koce i Skóry i Zestaw Obozowy.
 - [ ] Zmniejszcie okno karty. Obie kolumny układają się jedna pod drugą i nic nie wystaje.
 
+### Rzut i cios bronią miotaną (do sprawdzenia przy stole)
+
+Bronią z cechą „Miotana” można uderzyć albo rzucić. W oknie ataku wybiera to pozycja „Rzut”.
+
+- [ ] Stańcie 5 m od celu i zaatakujcie Sztyletem. „Rzut” jest zaznaczony, a okno nie ostrzega o zasięgu.
+- [ ] Stańcie obok celu. „Rzut” jest odznaczony, a okno liczy flankę z mapy.
+- [ ] Zaznaczcie i odznaczcie „Rzut” w otwartym oknie. Przy rzucie znika flanka i pojawia się ostrzeżenie, że cel stoi obok.
+  Przy ciosie jest odwrotnie. Zmiany wpisane przy innych pozycjach zostają.
+- [ ] Rzućcie bronią. Karta ataku ma dopisek „Rzut”. Przy ciosie go nie ma.
+- [ ] Zaatakujcie z Shiftem, bez okna. Daleki cel dostaje rzut, a bliski cios.
+- [ ] Zaatakujcie bez żetonów na mapie. „Rzut” jest odznaczony i trzeba go zaznaczyć samemu.
+- [ ] Nacięcie na kilka celów: wybór „Rzut” z okna dotyczy każdego z testów.
+
 ### Czego automat nie sprawdził (do sprawdzenia przy stole)
 
 - [ ] Przeciąganie zaklęć i słów myszą z kompendium na kartę.

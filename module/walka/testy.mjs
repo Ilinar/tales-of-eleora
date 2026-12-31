@@ -1,6 +1,6 @@
 /** Testy: umiejętności, atrybutu, Specjalne Rzuty, Odpoczynek. Wspólny przebieg: okno → rzut → karta czatu. */
 import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, STATYSTYKI_TESTU } from "../config.mjs";
-import { zrodlaTestu, zrodlaZeStanow, zakresyTestu, rozpiszZamiane, zamianyNaPoczatek } from "../rules/pule.mjs";
+import { zrodlaTestu, zrodlaZeStanow, zakresyTestu, rozpiszZamiane, zamianyNaPoczatek, tylkoWybranyAtak } from "../rules/pule.mjs";
 import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { rzucPula } from "./rzut.mjs";
 import { utworzKarte, ocenKarte, wynikAkcjiOkna } from "../czat/karty.mjs";
@@ -157,6 +157,7 @@ export function wierszeZamianyAtrybutu(efekty, test) {
  * @param {Function} [o.przedRzutem]  (wybor) => void|false; może zmienić wybór albo przerwać
  * @param {object[]} [o.dodatkoweRzuty]  np. rzut miejsca trafienia
  * @param {string} [o.spor]          klucz testu (kluczTestu); gdy są zaznaczone cele, okno proponuje test sporny
+ * @param {{cios: string, rzut: string}|null} [o.uwagiRzutu]  uwagi okna zależne od pozycji „Rzut” (walka/atak.mjs)
  * @param {string} [o.umiejetnosc]   umiejętność testującego dla atutów obniżających Hart przeciwnika (domyślnie
  *   z `dodatki.test`; okrzyk podaje swoją)
  * @param {object} [o.gotowyWybor]   wybór bez okna, już ustalony (kolejny rzut Nacięcia: pozycje z okna pierwszego
@@ -168,7 +169,7 @@ export function wierszeZamianyAtrybutu(efekty, test) {
  */
 export async function przeprowadzTest(aktor, { tytul, podtytul = "", wiersze, szybki = false, rodzaj = "test", prog = 4,
   trudnosc = true, domyslnaTrudnosc = 0, wzmocnienia = null, minimum = 0, dodatki = {}, przedRzutem = null,
-  dodatkoweRzuty = [], uwaga = "", spor = null, umiejetnosc = null, gotowyWybor = null, ciagly = null, doliczCiagly = false, dzialanie = null }) {
+  dodatkoweRzuty = [], uwaga = "", uwagiRzutu = null, spor = null, umiejetnosc = null, gotowyWybor = null, ciagly = null, doliczCiagly = false, dzialanie = null }) {
   // Nadpobudliwość: to samo działanie co ostatnio zaznacza karę z atutu (walka/zdarzenia-akcji.mjs).
   if (dzialanie && !gotowyWybor) {
     const n = nadpobudliwosc(aktor, wiersze, dzialanie);
@@ -203,7 +204,7 @@ export async function przeprowadzTest(aktor, { tytul, podtytul = "", wiersze, sz
   const opcjeCiaglych = ciagle.length ? { "": game.i18n.localize("EL.Ciagly.nieDoliczaj"),
     ...Object.fromEntries(ciagle.map(i => [i.id, game.i18n.format("EL.Ciagly.opcja", { nazwa: i.name, suma: i.system.suma, cel: i.system.cel })])) } : null;
   const wybor = gotowyWybor ? { ...gotowyWybor } : szybki ? bezOkna(wiersze, domyslnaTrudnosc, wzmocnienia)
-    : await oknoTestu({ tytul, wiersze, trudnosc, domyslnaTrudnosc, wzmocnienia, uwaga, wsparcie: rodzaj !== "obrona", spor: opcjeSporu, ciagle: opcjeCiaglych });
+    : await oknoTestu({ tytul, wiersze, trudnosc, domyslnaTrudnosc, wzmocnienia, uwaga, uwagiRzutu, wsparcie: rodzaj !== "obrona", spor: opcjeSporu, ciagle: opcjeCiaglych });
   if (!wybor) return null;
   const zuzyteZnaczniki = zuzywaZnacznikTestu(wybor.wiersze) ? znaczniki : [];
   const testCiagly = ciagly ?? (wybor.ciagly ? aktor.items.get(wybor.ciagly) ?? null : null);
@@ -211,7 +212,9 @@ export async function przeprowadzTest(aktor, { tytul, podtytul = "", wiersze, sz
   wybor.pelnaTrudnosc = wybor.trudnosc;
   wybor.trudnosc = trudnoscPoAtutach(wybor.trudnosc, wybor.wiersze);
   // Warunki zaznaczone w oknie (obrona warunkowa, właściwości ataku, bonusy, atuty „nie zawsze”): na kartę czatu.
-  const warunki = gotowyWybor?.warunki ?? wybor.wiersze.filter((w, i) => w.aktywne && wiersze[i]?.aktywne === false && !w.bezWarunku).map(w => w.nazwa);
+  const warunki = gotowyWybor?.warunki ?? wybor.wiersze.filter((w, i) => w.aktywne && (w.rzutBronia || wiersze[i]?.aktywne === false) && !w.bezWarunku).map(w => w.nazwa);
+  // Broń, którą można rzucić: dalej idą tylko pozycje wybranego ataku (rzut albo cios).
+  wybor.wiersze = tylkoWybranyAtak(wybor.wiersze);
   if (wybor.spor) {
     // Kara do Hartu liczy się tylko wtedy, gdy przeciwnicy odpowiadają Hartem.
     const hart = wybor.spor === "s:hart" ? karaHartu(wybor.wiersze) : [];

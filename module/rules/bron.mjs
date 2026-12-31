@@ -3,6 +3,7 @@
  */
 
 import { MODYFIKATORY_DOMYSLNE, RODZAJE_BRONI, UMIEJETNOSCI } from "../config.mjs";
+import { zasiegBroni } from "./polozenie.mjs";
 
 /**
  * Atak bez broni z zasad: Walka Wręcz, obrażenia Obuchowe równe Przebiciu. Używa go wbudowany wiersz na karcie,
@@ -56,6 +57,52 @@ export function inneWRekach(przedmioty, atakId = "") {
 const dystansowa = s => !s.bezBroni && (s.kategoria === "dystansowa" || (s.rodzaje ?? []).some(r => r === "dystansowa" || r === "miotana"));
 /** Broń do Ataku Wręcz: bez broni albo każda poza dystansową z kategorii lub rodzaju (miotany nóż też tnie wręcz). */
 const doWalkiWrecz = s => !!s.bezBroni || (s.kategoria !== "dystansowa" && !(s.rodzaje ?? []).includes("dystansowa"));
+
+/** Zasięg rzutu bronią Miotaną z zasad („Rodzaje broni”), gdy pole `zasieg` broni go nie podaje. */
+export const ZASIEG_MIOTANEJ = 10;
+
+/**
+ * Zasięg rzutu bronią w metrach z pola `zasieg`: liczba po słowie „rzut” („1 (rzut 10 m)” → 10). Bez tego słowa liczba
+ * w polu to zasięg ciosu, więc rzut sięga 10 m z zasad (albo dalej, gdy liczba jest większa). `tylkoRzut`: broni nie da
+ * się użyć wręcz, więc liczba w polu to zasięg rzutu.
+ * @param {string|number} tekst
+ * @param {{tylkoRzut?: boolean}} [o]
+ */
+export function zasiegRzutu(tekst, { tylkoRzut = false } = {}) {
+  const m = String(tekst ?? "").replace(/(\d),(\d)/g, "$1.$2").match(/rzut\D*(\d+(?:\.\d+)?)/i);
+  if (m) return Number(m[1]);
+  const liczba = zasiegBroni(tekst) ?? 0;
+  return tylkoRzut && liczba > 1 ? liczba : Math.max(ZASIEG_MIOTANEJ, liczba);
+}
+
+/**
+ * Czy atak tą bronią może być rzutem (nie mylić z `system.rzut`: rzut preparatem). „wybor”: broń Miotana, którą można też
+ * zadać cios; „zawsze”: Miotana z kategorią albo rodzajem „dystansowa”; „”: nie da się nią rzucić.
+ * @param {{bezBroni?: boolean, kategoria?: string, rodzaje?: string[], rzut?: object}|null} s  pola broni (system)
+ * @returns {""|"wybor"|"zawsze"}
+ */
+export function mozliwyRzut(s) {
+  if (!s || s.bezBroni || s.rzut || !(s.rodzaje ?? []).includes("miotana")) return "";
+  return doWalkiWrecz(s) ? "wybor" : "zawsze";
+}
+
+/**
+ * Czy pozycja „Rzut” w oknie ataku zaznacza się sama: gdy atak musi być dystansowy (`wymagany`) albo według mapy cel stoi
+ * poza zasięgiem ciosu. Atak, który musi być wręcz, i atak bez mapy (`wZasiegu` null) to cios.
+ * @param {{wymagany?: ""|"wrecz"|"dystans", wZasiegu?: boolean|null}} o
+ */
+export const domyslnyRzut = ({ wymagany = "", wZasiegu = null } = {}) =>
+  wymagany === "dystans" || (wymagany !== "wrecz" && wZasiegu === false);
+
+/**
+ * Czy trafienie z karty ataku jest dystansowe (zdarzenie „trafienie:dystans”). Broń Miotana: tylko rzut (`rzutBronia`);
+ * stara karta bez tego pola liczy każde trafienie taką bronią jako dystansowe.
+ * @param {{rzutBronia?: boolean, bron?: {rodzaje?: string[]}}} atak  dane ataku z karty
+ */
+export function trafienieDystansowe(atak) {
+  const rodzaje = atak?.bron?.rodzaje ?? [];
+  return rodzaje.includes("dystansowa") || rodzaje.includes("palna") || (rodzaje.includes("miotana") && atak.rzutBronia !== false);
+}
 
 /**
  * Bronie do ataku za Reakcję, który ma rodzaj (efekt „reakcja” z `atak: wrecz|dystans`, Pikujący Sokół).

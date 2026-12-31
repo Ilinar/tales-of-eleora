@@ -19,11 +19,50 @@ export const obrazeniaWiersza = w => (Number(w.premiaObrazen) || 0) + (Number(w.
  * Zamiana umiejętności z atutu (Taniec Ostrzy) w wierszach okna. Pozycja atutu (`zastepuje`: klucz zamiany) to sam
  * przełącznik bez kości. Zaznaczona wyłącza zwykły atrybut i umiejętność (`zastepowany`) i włącza swoje wiersze
  * (`tylkoPrzy`: ten sam klucz), odznaczona odwrotnie. Wyłączone wiersze dostają `ukryty`: okno ich nie pokazuje.
+ * Tak samo wyłączają się pozycje rzutu przy ciosie i ciosu przy rzucie (`przyRzucie`, scalWariantyRzutu).
  */
 export function rozstrzygnijZamiany(wiersze) {
-  const wlaczone = new Set(wiersze.filter(w => w.zastepuje && w.aktywne !== false).map(w => w.zastepuje));
-  return wiersze.map(w => (w.tylkoPrzy ? !wlaczone.has(w.tylkoPrzy) : w.zastepowany && wlaczone.size > 0)
+  const rzut = wybranoRzut(wiersze);
+  const obcy = w => w.przyRzucie !== undefined && w.przyRzucie !== rzut;
+  const wlaczone = new Set(wiersze.filter(w => !obcy(w) && w.zastepuje && w.aktywne !== false).map(w => w.zastepuje));
+  return wiersze.map(w => obcy(w) || (w.tylkoPrzy ? !wlaczone.has(w.tylkoPrzy) : w.zastepowany && wlaczone.size > 0)
     ? { ...w, aktywne: false, ukryty: true } : w);
+}
+
+/** Czy pozycja „Rzut” okna ataku (`rzutBronia`) jest zaznaczona. Bez niej w oknie: nie. */
+export const wybranoRzut = wiersze => wiersze.some(w => w.rzutBronia && w.aktywne !== false);
+
+/**
+ * Pozycje okna ataku bronią, którą można rzucić albo zadać cios: `przelacznik` („Rzut”), a po nim pozycje obu ataków.
+ * Takie same w obu są raz, więc to, co gracz w nich zmieni, zostaje po przełączeniu. Różne (flanka, zaskoczenie, atuty
+ * tylko wręcz…) dostają `przyRzucie`: true albo false i działają tylko przy swoim ataku (rozstrzygnijZamiany). Grupa
+ * wykluczających się pozycji, która różni się choć jedną, jest osobna dla każdego ataku.
+ * @param {object} przelacznik  pozycja z polem `rzutBronia`
+ * @param {object[]} cios
+ * @param {object[]} rzut
+ */
+export function scalWariantyRzutu(przelacznik, cios, rzut) {
+  const grupa = (lista, g) => JSON.stringify(lista.filter(w => w.wyklucza === g));
+  const rozne = new Set([...cios, ...rzut].map(w => w.wyklucza).filter(g => g && grupa(cios, g) !== grupa(rzut, g)));
+  const klucze = (lista, nazwa) => lista.map(w => (rozne.has(w.wyklucza) ? nazwa : "") + JSON.stringify(w));
+  const a = klucze(cios, "cios"), b = klucze(rzut, "rzut");
+  const swoj = (w, przyRzucie) => ({ ...w, przyRzucie, ...(rozne.has(w.wyklucza) ? { wyklucza: `${w.wyklucza}:${przyRzucie ? "rzut" : "cios"}` } : {}) });
+  const wynik = [przelacznik];
+  let i = 0, j = 0;
+  while (i < cios.length || j < rzut.length) {
+    if (i < cios.length && a[i] === b[j]) { wynik.push(cios[i]); i++; j++; }
+    // Pozycja ciosu, która w rzucie jest dopiero dalej: najpierw pozycje samego rzutu.
+    else if (j < rzut.length && (i >= cios.length || b.includes(a[i], j))) wynik.push(swoj(rzut[j++], true));
+    else wynik.push(swoj(cios[i++], false));
+  }
+  return wynik;
+}
+
+/** Wybór z okna ataku bez pozycji drugiego ataku: po oknie liczy się tylko to, co gracz wybrał (rzut albo cios). */
+export function tylkoWybranyAtak(wiersze) {
+  if (!wiersze.some(w => w.rzutBronia)) return wiersze;
+  const rzut = wybranoRzut(wiersze);
+  return wiersze.filter(w => w.przyRzucie === undefined || w.przyRzucie === rzut).map(({ przyRzucie, ...w }) => w);
 }
 
 /**

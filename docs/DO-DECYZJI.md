@@ -1012,6 +1012,12 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   rzecz nie zniknęła z karty. Inna możliwość: ukryć zużyte. Zmiana: `module/apps/ekwipunek.mjs`.
 - **Zestaw Podróżny dodany „+” albo przeciągnięty z kompendium** zostaje w całości, z przyciskiem „Rozpakuj”. Sam rozkłada się tylko
   w kreatorze i przy wyborze stanu. Inna możliwość: rozkłada się zawsze. Zmiana: `module/postac/ekwipunek.mjs`.
+- **„Rzut” w oknie ataku bronią miotaną zaznacza się sam tylko wtedy, gdy z mapy wynika, że pierwszy cel stoi za daleko
+  na cios.** Obok celu i bez mapy atak jest ciosem, a gracz może to zmienić. Zdolności, które uderzają kilka celów wręcz
+  (np. Młyniec), zaczynają od ciosu. Inna możliwość: okno zawsze zaczyna od rzutu.
+  Zmiana: `domyslnyRzut` w `module/rules/bron.mjs`.
+- **Broń miotana bez zasięgu rzutu w opisie leci na 10 m.** Inna możliwość: okno prosi o wpisanie zasięgu.
+  Zmiana: `ZASIEG_MIOTANEJ` w `module/rules/bron.mjs`.
 - **Osaczenie samo pojawia się tylko w trwającej walce**, u uczestników walki, bo poza nią ikony migałyby przy każdym
   przesunięciu żetonów. Poza walką karę w oknie obrony nadal liczy mapa. Stan nałożony przez system wraca przy
   następnym ruchu, gdy MG zdejmie go ręcznie, a żetony stoją tak samo. Inna możliwość: stan zawsze, także poza walką.

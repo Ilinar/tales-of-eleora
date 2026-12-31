@@ -3,7 +3,7 @@
  * dodatkowe kości, Trudność i Wsparcie. Shift+klik na karcie pomija okno.
  */
 import { SYSTEM_ID } from "../config.mjs";
-import { rozstrzygnijZamiany, sumaPuli, bezKosci, obrazeniaWiersza } from "../rules/pule.mjs";
+import { rozstrzygnijZamiany, wybranoRzut, sumaPuli, bezKosci, obrazeniaWiersza } from "../rules/pule.mjs";
 import { trudnoscZaklecia } from "../rules/magia.mjs";
 import { policzWiersz, jedenZGrupy, testNiepotrzebny } from "../rules/atuty.mjs";
 import { odmianaSukcesow } from "../rules/wynik.mjs";
@@ -51,18 +51,20 @@ const { DialogV2 } = foundry.applications.api;
  * @param {number} [a.domyslnaTrudnosc=0]
  * @param {boolean} [a.wsparcie=true]  pokaż pole Wsparcia
  * @param {string} [a.uwaga]           dodatkowa informacja pod listą
+ * @param {{cios:string, rzut:string}|null} [a.uwagiRzutu]  atak bronią, którą można rzucić: osobna uwaga dla ciosu i dla
+ *                                     rzutu; okno pokazuje tę, która pasuje do pozycji „Rzut”
  * @param {{cele:string, opcje:object, domyslny:string}} [a.spor]  propozycja testu spornego z zaznaczonymi celami
  * @param {{wartosc:number, poziom:number, trudnosc:number}} [a.wzmocnienia]  zaklęcie: pole Wzmocnień, które
  *                                     przelicza Trudność (Trudność + Poziom × Wzmocnienia)
  * @param {Record<string, string>|null} [a.ciagle]  pole „Dolicz do testu ciągłego”: id testu ciągłego → napis („” = nie)
  * @returns {Promise<{wiersze:object[], trudnosc:number, wsparcie:number, kosci:number, spor:string|null, wzmocnienia:number|null, ciagly:string}|null>}
  */
-export async function oknoTestu({ tytul, wiersze, trudnosc = true, domyslnaTrudnosc = 0, wsparcie = true, uwaga = "", spor = null, wzmocnienia = null, ciagle = null }) {
+export async function oknoTestu({ tytul, wiersze, trudnosc = true, domyslnaTrudnosc = 0, wsparcie = true, uwaga = "", uwagiRzutu = null, spor = null, wzmocnienia = null, ciagle = null }) {
   const lista = jedenZGrupy(wiersze).map(w => ({ ...w, aktywne: w.aktywne !== false, nazwa: game.i18n.localize(w.etykieta),
     ...(w.liczba ? { opisLiczby: opisLiczby(w.liczba), wynik: wynikLiczby(w) } : bezKosci(w) ? wierszBezKosci(w) : {}) }));
   const ukryte = rozstrzygnijZamiany(lista).map(w => !!w.ukryty);
   const content = await foundry.applications.handlebars.renderTemplate(`systems/${SYSTEM_ID}/templates/okna/test.hbs`, {
-    wiersze: lista.map((w, i) => ({ ...w, ukryty: ukryte[i] })), trudnosc, domyslnaTrudnosc, wsparcie, uwaga, spor, wzmocnienia, ciagle, suma: sumaPuli(lista)
+    wiersze: lista.map((w, i) => ({ ...w, ukryty: ukryte[i] })), trudnosc, domyslnaTrudnosc, wsparcie, uwaga, uwagiRzutu, spor, wzmocnienia, ciagle, suma: sumaPuli(lista)
   });
 
   const odczytaj = form => {
@@ -101,6 +103,9 @@ export async function oknoTestu({ tytul, wiersze, trudnosc = true, domyslnaTrudn
           const x = w.wiersze[Number(pole.dataset.wynik)];
           if (x) pole.textContent = wynikLiczby(x);
         }
+        // „Rzut” bronią miotaną: ostrzeżenia z mapy odpowiadają temu, co jest zaznaczone (rzut albo cios).
+        const rzut = wybranoRzut(w.wiersze) ? "rzut" : "cios";
+        for (const p of form.querySelectorAll("[data-uwaga-rzutu]")) p.hidden = p.dataset.uwagaRzutu !== rzut || !p.textContent;
         // Atut zbił Trudność do 0 (Cyrulik, Dorożkarz): okno pisze, że test nie jest potrzebny.
         const bez = form.querySelector("[data-bez-testu]");
         if (bez) bez.hidden = !testNiepotrzebny(w.trudnosc, w.wiersze);

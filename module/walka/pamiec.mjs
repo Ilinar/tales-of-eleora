@@ -7,6 +7,7 @@ import { kluczTury, kluczRundy, zapiszTrafienie, trafiliWTurze, zaleznyOdPamieci
   ZDARZENIE_TRAFIENIA_Z_CELOWANIEM } from "../rules/pamiec.mjs";
 import { zdarzeniePowalenia, seriaPoPowaleniu } from "../rules/sprawcy.mjs";
 import { atutyPierwszegoTrafienia } from "../rules/atuty.mjs";
+import { trafienieDystansowe } from "../rules/bron.mjs";
 import { wlascicieleTowarzysza, uuidSwiata } from "../rules/towarzysze.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { poNokaucie } from "./nokaut.mjs";
@@ -32,7 +33,7 @@ export async function poTrafieniu(karta, cel, aktor, { nokaut = false } = {}) {
 
   // Pamięć atakującego: trafienie, trafiony przeciwnik, rodzaj broni i nokaut (Rozgromienie, Pióra, Przynęta…).
   const rodzaje = karta.atak.bron?.rodzaje ?? [];
-  const dystans = ["dystansowa", "miotana", "palna"].some(r => rodzaje.includes(r));
+  const dystans = trafienieDystansowe(karta.atak);
   if (atakujacy) {
     await wykonaj("zapiszZdarzenia", { aktor: karta.aktor, zdarzenia: ["trafienie", `trafienie@${aktor.uuid}`,
       ...(dystans ? ["trafienie:dystans"] : []), ...(nokaut ? ["nokaut"] : []),

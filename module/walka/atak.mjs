@@ -5,7 +5,7 @@
 import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, RODZAJE_BRONI, MIN_KOSCI_OBRONY, LICZNIKI_ZDARZEN, TRUCIZNA_W_USTACH, KSZTALTY_ZDOLNOSCI, SKRYPTY_ATUTOW } from "../config.mjs";
 import { okrzykiNaPostaci, sojusznicyZOkrzykiem, TU_CIE_MAM_OKRZYKI } from "../rules/okrzyki.mjs";
 import { efektyOkrzykow, twojeOkrzyki } from "./okrzyki.mjs";
-import { sumaPuli, zamianyNaPoczatek } from "../rules/pule.mjs";
+import { sumaPuli, zamianyNaPoczatek, scalWariantyRzutu, wybranoRzut } from "../rules/pule.mjs";
 import { oknoTestu, bezOkna, napisObrazen } from "../apps/okno-testu.mjs";
 import { przeprowadzTest, wierszeStanow, modGrupy, wierszeZamianyAtrybutu, wierszeZamianyUmiejetnosci } from "./testy.mjs";
 import { kartaZWiadomosci, zmienKarte, ocenKarte, wynikCelu } from "../czat/karty.mjs";
@@ -47,7 +47,7 @@ import { poUzyciuPreparatu, nakladaniePoTrafieniu, atakDoObrony } from "../rules
 import { znacznikObrony, mocPoAtaku, wierszLaknienia, laknieniePoObronie, zaznaczAnalize } from "./znaczniki.mjs";
 import { NA_WYLOT_METRY, STRZALY_Z_BLISKA_METRY, OBRAZENIA_STRZALOW_Z_BLISKA, efektyLinii, roleNaLinii, reakcjaNaLinii, strzalPrzezLinie, zuzywaRozproszenie } from "../rules/linia.mjs";
 import { PIESCI, maObaAtrybuty, karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci, ATAKI_IMPROWIZOWANEJ, poStrzale, poPrzeladowaniu, inneWRekach, brakujacaSila, zdarzeniaMlyna,
-  bronStrozyciela, efektParowaniaStrozyciela, premiaParowaniaStrozyciela, KLUCZ_PAROWANIA_STROZYCIELA } from "../rules/bron.mjs";
+  mozliwyRzut, domyslnyRzut, zasiegRzutu, bronStrozyciela, efektParowaniaStrozyciela, premiaParowaniaStrozyciela, KLUCZ_PAROWANIA_STROZYCIELA } from "../rules/bron.mjs";
 
 /** Czy to naturalny atak bestii (bestia bez wybranej broni). */
 const atakBestii = (aktor, item) => !item && aktor.type === "bestia";
@@ -144,8 +144,9 @@ function oznaczonyZKrwawienia(aktor, cel) {
   return !!oznaczenieZKrwawienia(skrypty, !!fromUuidSync(cel.aktor, { strict: false })?.maStan?.("krwawienie"));
 }
 
-/** Czy atak idzie wręcz: bez broni, bestia albo broń inna niż dystansowa. */
-function atakWrecz(item, bron) {
+/** Czy atak idzie wręcz: bez broni, bestia albo broń inna niż dystansowa. `rzut`: rzut bronią miotaną, czyli atak dystansowy. */
+function atakWrecz(item, bron, rzut = false) {
+  if (rzut) return false;
   const bezBroni = item ? item.system.bezBroni : !bron.bestia;
   return bezBroni || !!bron.bestia || (item?.system.kategoria !== "dystansowa" && !(bron.rodzaje ?? []).includes("dystansowa"));
 }
@@ -187,7 +188,7 @@ function opisDzialania(w) {
 }
 
 /** Wiersze puli ataku: atrybut + umiejętność + modyfikatory z karty + sytuacyjne (do zaznaczenia). */
-function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc = null, polozenie = null, zaskoczenie = null } = {}) {
+function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc = null, polozenie = null, zaskoczenie = null, rzut = false } = {}) {
   const s = aktor.system;
   const mody = s.modDomyslne; // stałe kary i premie z zakładki „Ustawienia”
   const zeZnakiem = n => n < 0 ? `−${-n}` : n > 0 ? `+${n}` : "0";
@@ -385,7 +386,7 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
       // Poziom Podpalenia celu (Litania Palącego Wrogów).
       ...(celAktor ? { podpalenieCelu: Number(celAktor.stany?.podpalenie) || 0 } : {}) });
   const pule = puleAtrybutow(s);
-  const wrecz = atakWrecz(item, bron);
+  const wrecz = atakWrecz(item, bron, rzut);
   // `naturalna`: część ciała z mutacji (Kły, Szczypce, Łapa), atak bez broni białej (Szpony).
   // `nazwa`: efekty z `nazwaBroni` tylko przy tej broni (Dotknięty Mgłą: Rogi).
   const atak = { bezBroni, naturalna: !!item?.system.naturalna, wrecz, okazyjny, celowanie: p.celowanie, nazwa: item?.name ?? "" };
@@ -520,7 +521,7 @@ export function nowyCelAtaku(aktor, atak, stary, zeton) {
   const nowy = { ...zMapy, odsloniecie: 0, celowaniePrzed: 0 };
   // Atak z Zaskoczenia: warunek wobec nowego celu. Gdy nie da się go ustalić (np. dała go zdolność), zostaje jak był.
   if (stary?.zZaskoczenia) {
-    const { zaskoczenie } = polozenieAtaku(aktor, aktor.items.get(atak.itemId) ?? null, atak.bron, [nowy], null, { okazyjny: !!atak.efekty?.okazyjny });
+    const { zaskoczenie } = polozenieAtaku(aktor, aktor.items.get(atak.itemId) ?? null, atak.bron, [nowy], null, { okazyjny: !!atak.efekty?.okazyjny, rzut: !!atak.rzutBronia });
     nowy.zZaskoczenia = !zaskoczenie?.bez?.has(0);
   }
   nowy.zaskoczony = celZaskoczony(nowy);
@@ -535,6 +536,8 @@ const ZAMASZYSTE = ["zamaszystyAtak", "zamaszystyAtakBestii", "chlust"];
 const KOLBA = ["walnięcie kolbą"];
 /** Skrypty ataku na wszystkie postacie na linii od atakującego w zasięgu broni (Szpica, Przeszywające Pchnięcie). */
 const NA_LINII = ["szpica", "przeszywajacePchniecie"];
+/** Zdolności, które z zasady są atakiem wręcz: broń miotana domyślnie zadaje w nich cios, a nie rzut. */
+const WRECZ_NA_WIELU = [...ZAMASZYSTE, ...NA_LINII, "mlyniec"];
 const skryptPostaci = (aktor, nazwa) => (aktor.system.skrypty ?? []).find(x => x.skrypt === nazwa) ?? null;
 
 /**
@@ -587,13 +590,15 @@ function sokoliWzrok(aktor) {
  * pozycja Ataku z Zaskoczenia (Cios w Plecy, Przyczajona Czapla, Ostrze Pyłu i warunki z przebiegu walki; null bez tych
  * skryptów) z celami, które według mapy i pamięci walki warunku nie spełniają (`bez`, numery celów), i `uwagi` do okna: cel poza zasięgiem broni białej, atak dystansowy
  * na cel obok, Półmiecz na cel, który nie stoi obok, Cięcie i Zamaszysty Atak na cele, które nie stoją obok ciebie albo
- * obok siebie (śledzi, nie blokuje).
+ * obok siebie (śledzi, nie blokuje). `rzut`: rzut bronią miotaną, liczony jak atak dystansowy.
+ * `wZasiegu`: czy pierwszy cel stoi w zasięgu ciosu (tylko przy ataku wręcz; null bez mapy).
  */
-function polozenieAtaku(aktor, item, bron, cele, zdolnosc = null, { okazyjny = false } = {}) {
-  const wrecz = atakWrecz(item, bron);
+function polozenieAtaku(aktor, item, bron, cele, zdolnosc = null, { okazyjny = false, rzut = false } = {}) {
+  const wrecz = atakWrecz(item, bron, rzut);
   const zPolozenia = cele.map(c => polozenieWobecCelu(aktor, c, { wrecz }));
   const polozenie = zPolozenia[0] ?? null;
   const uwagi = [];
+  let pierwszyWZasiegu = wrecz && polozenie ? true : null;
   const L = (k, d) => game.i18n.format(k, d);
   // Zasięg broni białej (zasiegWrecz, z Wypadem). Poza zasięgiem nie ma też flanki z mapy (flankuje się tylko z bliska).
   if (wrecz) {
@@ -601,6 +606,7 @@ function polozenieAtaku(aktor, item, bron, cele, zdolnosc = null, { okazyjny = f
       if (!p) return;
       const zasieg = zasiegWrecz(aktor, item, bron, cele[i], zdolnosc);
       if (wZasiegu(p.A, p.C, zasieg, p.siatka)) return;
+      if (i === 0) pierwszyWZasiegu = false;
       uwagi.push(L("EL.Uwaga.pozaZasiegiem", { cel: cele[i].nazwa, zasieg, odleglosc: p.metry }));
       p.flanka = null;
       p.flankaOpis = "";
@@ -631,7 +637,7 @@ function polozenieAtaku(aktor, item, bron, cele, zdolnosc = null, { okazyjny = f
       if (!kolba && !stozek && p?.obok) uwagi.push(L("EL.Uwaga.dystansowyObok", { cel: cele[i].nazwa }));
     }
     // Zasięg broni dystansowej i miotanej (pole `zasieg`, z premią „zasiegDystansowy”): Odpowiedz strzałem!, Dobijający strzał.
-    const maks = zasiegDystansowy(aktor, item, bron);
+    const maks = zasiegDystansowy(aktor, item, bron, rzut);
     if (maks) zPolozenia.forEach((p, i) => {
       if (p && p.metry > maks + 1e-6) uwagi.push(L("EL.Uwaga.pozaZasiegiemDystansowej", { cel: cele[i].nazwa, zasieg: maks, odleglosc: p.metry }));
     });
@@ -669,7 +675,7 @@ function polozenieAtaku(aktor, item, bron, cele, zdolnosc = null, { okazyjny = f
     ...zaskoczenieZRuchu(aktor, wrecz, zMapy),
     ...zaskoczenieZPrzebiegu(aktor, item, cele, zdolnosc, { okazyjny, zPolozenia })
   ];
-  return { polozenie, zaskoczenie: pozycjaZaskoczenia(zrodla), uwagi, linia };
+  return { polozenie, zaskoczenie: pozycjaZaskoczenia(zrodla), uwagi, linia, wZasiegu: pierwszyWZasiegu };
 }
 
 /**
@@ -697,10 +703,13 @@ function zaskoczenieZRuchu(aktor, wrecz, zMapy) {
   return wynik;
 }
 
-/** Zasięg broni dystansowej albo miotanej w metrach (z premią „zasiegDystansowy”); 0 bez liczby w polu `zasieg`. */
-function zasiegDystansowy(aktor, item, bron) {
+/**
+ * Zasięg broni dystansowej albo rzutu bronią miotaną (`rzut`) w metrach, z premią „zasiegDystansowy”; 0 bez liczby w polu
+ * `zasieg` broni dystansowej.
+ */
+function zasiegDystansowy(aktor, item, bron, rzut = false) {
   if (!item || item.system.bezBroni || bron.bestia) return 0;
-  const z = zasiegBroni(item.system.zasieg);
+  const z = rzut ? zasiegRzutu(item.system.zasieg, { tylkoRzut: mozliwyRzut(item.system) === "zawsze" }) : zasiegBroni(item.system.zasieg);
   if (!z || z <= 1) return 0;
   return z + Math.max(0, premieStatystyk(aktor.system.atuty ?? [], puleAtrybutow(aktor.system)).zasiegDystansowy ?? 0);
 }
@@ -918,6 +927,36 @@ function dodajNakladaniePoTrafieniu(aktor, nakladanie, { rzut = false } = {}) {
 }
 
 /**
+ * Atak policzony jako cios albo jako rzut bronią (`rzut`): położenie, pozycja Ataku z Zaskoczenia, role na linii strzału
+ * i cała uwaga okna. Broń, której nie da się rzucić, ma tylko jeden wariant.
+ */
+function wariantAtaku({ aktor, item, bron, cele, zdolnosc, okazyjny, pozaLimitem, osobno, ksztalt, bezPocisku }, rzut) {
+  // Położenie żetonów wobec pierwszego celu (flanka, sąsiedztwo, zasięg) i Atak z Zaskoczenia z położenia każdego celu.
+  const { uwagi, ...z } = polozenieAtaku(aktor, item, bron, cele, zdolnosc, { okazyjny, rzut });
+  const linia = osobno ? null : z.linia;
+  // Najwięcej celów tego ataku (Zamach, Młyn): więcej zaznaczonych tylko ostrzega (śledzi, nie blokuje). Strzał przez
+  // linię (Na Przestrzał, Na Wylot) obejmuje wszystkich na linii.
+  // Atak w stożku (Garłacz, Kosa: pole `ksztaltAtaku` broni; Stożek Jadu: skrypt zdolności) obejmuje wszystkich w stożku.
+  const limitCelow = linia?.some(Boolean) || ksztalt?.ksztalt === "stozek" || ksztalt?.zEfektu ? Infinity : limitCelowAtaku({ zamach: aktor.system.walka.zamach, efekty: aktor.system.atuty ?? [], skrypt: zdolnosc?.skrypt ?? "" });
+  const uwaga = [!cele.length ? game.i18n.localize("EL.Atak.bezCeluUwaga")
+    : cele.length > limitCelow ? game.i18n.format("EL.Atak.zaDuzoCelow", { ile: cele.length, limit: limitCelow }) : "",
+  osobno ? game.i18n.format("EL.Atak.osobneTesty", { zrodlo: zdolnosc.nazwa, ile: cele.length }) : "", ...uwagi,
+  // Wymagana Siła broni (Białe Łuki): ostrzeżenie, gdy Siła postaci jest za niska (śledzi, nie blokuje).
+  brakujacaSila(item?.system?.wymaganaSila, aktor.system.atrybuty?.sila?.pula) ? game.i18n.format("EL.Uwaga.wymaganaSila", { bron: item.name, sila: item.system.wymaganaSila }) : "",
+  // Kołczan: strzał bez pocisków tylko ostrzega (walka/kolczan.mjs).
+  bezPocisku ? game.i18n.format("EL.Kolczan.brak", { bron: item.name }) : "",
+  ...(okazyjny ? uwagiTuCieMam(aktor, cele) : []), okazyjny && !pozaLimitem ? uwagaDrugiejOkazji(aktor, item) : "", uwagaIdealnegoMomentu(aktor, zdolnosc, cele), ...uwagiWNiebo(cele, atakWrecz(item, bron, rzut))].filter(Boolean).join(" ");
+  return { ...z, linia, uwaga };
+}
+
+/** Pozycja „Rzut” w oknie ataku bronią, którą można rzucić albo zadać cios. */
+function wierszRzutu({ aktor, item, bron, warianty, domyslnieRzut }) {
+  const zMapy = domyslnieRzut && warianty.cios.wZasiegu === false;
+  return { etykieta: "EL.Walka.rzut", wartosc: 0, bezLiczby: true, rzutBronia: true, aktywne: domyslnieRzut,
+    opis: game.i18n.format(zMapy ? "EL.Walka.rzutZMapy" : "EL.Walka.rzutOpis", { zasieg: zasiegDystansowy(aktor, item, bron, true) }) };
+}
+
+/**
  * Atak bronią (albo bez broni, gdy `item` = null).
  * @param {Actor} aktor
  * @param {Item|null} item
@@ -929,8 +968,10 @@ function dodajNakladaniePoTrafieniu(aktor, nakladanie, { rzut = false } = {}) {
  * @param {{cel: string, nazwa?: string}[]} [o.ulgi]  działanie dla efektów „ulga” (rules/ulgi.mjs): pozycje kosztu
  *   w oknie, np. Wir Pięści dla Gradu Ciosów; zaznaczona zmienia to, co ubywa
  * @param {object[]} [o.wiersze]  dodatkowe pozycje okna (rzut preparatem: Więcej Prochu)
+ * @param {""|"wrecz"|"dystans"} [o.zasieg]  zdolność wymaga ataku wręcz albo dystansowego (Pikujący Sokół): ustawia
+ *   pozycję „Rzut” broni miotanej
  */
-export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcja", zdolnosc = null, okazyjny = koszt === "reakcja", ulgi = [], wiersze = [] } = {}) {
+export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcja", zdolnosc = null, okazyjny = koszt === "reakcja", ulgi = [], wiersze = [], zasieg = "" } = {}) {
   // Zdolność w kształcie ze stałymi obrażeniami (Stożek Jadu: 2) zastępuje podstawowe obrażenia broni.
   const ksztalt = ksztaltAtaku(item, zdolnosc, aktor);
   const bron = ksztalt?.obrazenia !== undefined ? { ...daneBroni(item, aktor), obrazenia: ksztalt.obrazenia } : daneBroni(item, aktor);
@@ -953,29 +994,21 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   } else if (aktor.maStan("oslepienie") && cele.some(c => c.niesasiedni)) {
     ui.notifications.warn(game.i18n.localize("EL.Uwaga.oslepionyNiesasiedni"));
   }
-  // Położenie żetonów wobec pierwszego celu (flanka, sąsiedztwo, zasięg) i Atak z Zaskoczenia z położenia każdego celu.
-  const { polozenie, zaskoczenie, uwagi, linia: liniaZMapy } = polozenieAtaku(aktor, item, bron, cele, zdolnosc, { okazyjny });
   // Nacięcie (Truciciel): osobny test Ataku na każdy cel, każdy z Celowaniem na tym celu; jedno okno i jedna Akcja
   // (odpowiedzi graczy, gracze 3, docs/ODPOWIEDZI-GRACZY.md). Inne ataki na kilka celów to jeden test.
   const osobno = osobnyTestNaCel(zdolnosc?.skrypt ?? "") && cele.length > 1;
-  const linia = osobno ? null : liniaZMapy;
-  // Najwięcej celów tego ataku (Zamach, Młyn): więcej zaznaczonych tylko ostrzega (śledzi, nie blokuje). Strzał przez
-  // linię (Na Przestrzał, Na Wylot) obejmuje wszystkich na linii.
-  // Atak w stożku (Garłacz, Kosa: pole `ksztaltAtaku` broni; Stożek Jadu: skrypt zdolności) obejmuje wszystkich w stożku.
-  const limitCelow = linia?.some(Boolean) || ksztalt?.ksztalt === "stozek" || ksztalt?.zEfektu ? Infinity : limitCelowAtaku({ zamach: aktor.system.walka.zamach, efekty: aktor.system.atuty ?? [], skrypt: zdolnosc?.skrypt ?? "" });
   const { strzal: zPociskiem, kolczan } = kolczanAtaku(aktor, item);
-  const uwaga = [!cele.length ? game.i18n.localize("EL.Atak.bezCeluUwaga")
-    : cele.length > limitCelow ? game.i18n.format("EL.Atak.zaDuzoCelow", { ile: cele.length, limit: limitCelow }) : "",
-  osobno ? game.i18n.format("EL.Atak.osobneTesty", { zrodlo: zdolnosc.nazwa, ile: cele.length }) : "", ...uwagi,
-  // Wymagana Siła broni (Białe Łuki): ostrzeżenie, gdy Siła postaci jest za niska (śledzi, nie blokuje).
-  brakujacaSila(item?.system?.wymaganaSila, aktor.system.atrybuty?.sila?.pula) ? game.i18n.format("EL.Uwaga.wymaganaSila", { bron: item.name, sila: item.system.wymaganaSila }) : "",
-  // Kołczan: strzał bez pocisków tylko ostrzega (walka/kolczan.mjs).
-  zPociskiem && !kolczan ? game.i18n.format("EL.Kolczan.brak", { bron: item.name }) : "",
-  ...(okazyjny ? uwagiTuCieMam(aktor, cele) : []), okazyjny && !pozaLimitem ? uwagaDrugiejOkazji(aktor, item) : "", uwagaIdealnegoMomentu(aktor, zdolnosc, cele), ...uwagiWNiebo(cele, atakWrecz(item, bron))].filter(Boolean).join(" ");
-  const wspolne = { aktor, item, bron, zdolnosc, okazyjny, koszt, ulgi, wiersze, zaskoczenie, wszystkieCele: cele, pocisk: pociskNaKarte(kolczan) };
+  // Broń miotana: rzut albo cios. Oba ataki są policzone przed oknem, a pozycja „Rzut” przełącza między nimi pozycje
+  // i ostrzeżenia (rules/pule.mjs → scalWariantyRzutu). Rzutów bestii system nie rozróżnia.
+  const mozeRzucic = aktor.type === "bestia" ? "" : mozliwyRzut(item?.system);
+  const dane = { aktor, item, bron, cele, zdolnosc, okazyjny, pozaLimitem, osobno, ksztalt, bezPocisku: zPociskiem && !kolczan };
+  const warianty = { cios: mozeRzucic === "zawsze" ? null : wariantAtaku(dane, false), rzut: mozeRzucic ? wariantAtaku(dane, true) : null };
+  const wymagany = zasieg || (WRECZ_NA_WIELU.includes(zdolnosc?.skrypt) ? "wrecz" : "");
+  const wspolne = { aktor, item, bron, zdolnosc, okazyjny, koszt, ulgi, wiersze, wszystkieCele: cele, pocisk: pociskNaKarte(kolczan),
+    warianty, domyslnieRzut: domyslnyRzut({ wymagany, wZasiegu: warianty.cios?.wZasiegu ?? null }) };
 
   const pierwszy = await rzutAtaku(wspolne, osobno ? [cele[0]] : cele, {
-    szybki, polozenie, linia, uwaga,
+    szybki,
     // Nacięcie: karta pierwszego rzutu dotyczy tylko pierwszego celu (okno wymienia w uwadze liczbę celów).
     podtytul: !cele.length ? game.i18n.localize("EL.Karta.brakCelu") : osobno ? cele[0].nazwa : cele.map(c => c.nazwa).join(", ") });
   if (!pierwszy) return null;
@@ -985,7 +1018,7 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   // tego celu (rules/celowanie.mjs → wierszeDlaCelu).
   if (osobno) {
     for (const c of cele.slice(1)) {
-      const w = wierszeDlaCelu(wynik.wybor?.wiersze ?? [], wierszeAtaku(aktor, item, bron, [c], { okazyjny, zdolnosc })).map(x => ({ ...x, nazwa: x.nazwa ?? game.i18n.localize(x.etykieta) }));
+      const w = wierszeDlaCelu(wynik.wybor?.wiersze ?? [], wierszeAtaku(aktor, item, bron, [c], { okazyjny, zdolnosc, rzut: pierwszy.rzut })).map(x => ({ ...x, nazwa: x.nazwa ?? game.i18n.localize(x.etykieta) }));
       const r = await rzutAtaku(wspolne, [c], { podtytul: c.nazwa,
         gotowyWybor: { wiersze: w, trudnosc: 0, wsparcie: 0, kosci: sumaPuli(w), spor: null, wzmocnienia: null, warunki: wynik.karta?.warunki ?? [] } });
       if (r) rzuty.push(r);
@@ -1020,7 +1053,7 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   // Podwójny strzał (Dwugłos): dodatkowe Ładowanie to jedna Akcja więcej (śledzi, nie blokuje).
   if (zaznaczone.some(w => w.podwojnyStrzal)) zmiany["system.akcje.wartosc"] = (zmiany["system.akcje.wartosc"] ?? aktor.system.akcje.wartosc) - 1;
   // Atak dystansowy osobno (`atak:dystans`): Pikujący Sokół po dwóch takich atakach w turze (WARUNKI_GDY.dwaAtakiDystansowe).
-  await zapiszDzialanie(aktor, ulgi, ["atak", ...(atakWrecz(item, bron) ? [] : ["atak:dystans"]), ...zdarzeniaMlyna(item?.name), ...(okazyjny ? ["atakOkazyjny", ...(pozaLimitem ? [] : [zdarzenieOkazjiBroni(item?.id)])] : []), ...(zdolnosc?.nazwa ? [zdarzenieUzycia(zdolnosc.nazwa)] : []),
+  await zapiszDzialanie(aktor, ulgi, ["atak", ...(atakWrecz(item, bron, pierwszy.rzut) ? [] : ["atak:dystans"]), ...zdarzeniaMlyna(item?.name), ...(okazyjny ? ["atakOkazyjny", ...(pozaLimitem ? [] : [zdarzenieOkazjiBroni(item?.id)])] : []), ...(zdolnosc?.nazwa ? [zdarzenieUzycia(zdolnosc.nazwa)] : []),
     ...(koszt === "reakcja" ? [zdarzenieReakcjiAtaku(okazyjny, zdolnosc?.nazwa)] : []),
     ...(zaznaczone.some(w => w.rozpadImprowizowanej) ? ["wDrzazgi"] : []),
     ...(zaznaczone.some(w => w.brudnaSztuczka) ? [zdarzenieUzycia("Brudne Sztuczki")] : []),
@@ -1082,10 +1115,13 @@ function ostatniePoAtaku(aktor, pierwszy) {
  * Jeden rzut ataku na `cele` i jego karta: okno (albo `gotowyWybor`), efekty z zaznaczonych pozycji, przyciski
  * „Nałóż”. Bez kosztu i zużycia Celowania (robi to atakuj). `wspolne.wszystkieCele`: wszystkie cele ataku (numery celów
  * z Ataku z Zaskoczenia dotyczą tej listy).
- * @returns {Promise<{wynik: object, cele: object[], bron: object, jedenZnacznik: boolean}|null>}
+ * @returns {Promise<{wynik: object, cele: object[], bron: object, jedenZnacznik: boolean, rzut: boolean}|null>}
+ *   `rzut`: ostateczny wybór z okna, czy to rzut bronią
  */
-async function rzutAtaku(wspolne, cele, { szybki = false, polozenie = null, linia = null, uwaga = "", podtytul = "", gotowyWybor = null } = {}) {
-  const { aktor, item, zdolnosc, okazyjny, koszt, ulgi, wiersze, zaskoczenie, wszystkieCele } = wspolne;
+async function rzutAtaku(wspolne, cele, { szybki = false, podtytul = "", gotowyWybor = null } = {}) {
+  const { aktor, item, zdolnosc, okazyjny, koszt, ulgi, wiersze, wszystkieCele, warianty } = wspolne;
+  // Rzut albo cios: ostatecznie rozstrzyga to dopiero wybór z okna (przedRzutem).
+  let rzut = !warianty.cios;
   // Kopia broni: próg Zacięcia po atutach liczy się w każdym rzucie od nowa.
   const bron = { ...wspolne.bron };
   const miejsce = await new Roll("1d6").evaluate();
@@ -1099,8 +1135,6 @@ async function rzutAtaku(wspolne, cele, { szybki = false, polozenie = null, lini
   // Wściekły Atak, Finta, Mistrz Wojny, Przygotowany Atak: przyciski Ataku Okazyjnego na karcie (czat/karty.mjs).
   const okazje = okazjeAtaku(aktor, cele, { koszt, okazyjny, zdolnosc });
   if (okazje.length) efekty.okazjeAtakujacego = okazje;
-  // Zawiązanie Walką, Odpowiedz strzałem!, Dobijający strzał: Ataki Okazyjne postaci spoza ataku (pole celu `okazjeZSceny`).
-  okazjeZeScenyAtaku(aktor, cele, { koszt, okazyjny, item, bron, zdolnosc });
   // Krwawe Rany, W Punkt, Rozerwanie: karta liczy skutek z trafień zapisanych u przeciwnika.
   Object.assign(efekty, efektyTrafien(aktor.system.skrypty ?? []));
   // Rzut preparatem: Przebicia bez obrażeń (poza Podpaleniem), Akademia w Żagwi (karty.mjs → wynikCelu).
@@ -1111,20 +1145,26 @@ async function rzutAtaku(wspolne, cele, { szybki = false, polozenie = null, lini
   if (item?.system?.skrypt === "kopia") efekty.kopia = { nazwa: item.name, prog: skryptPostaci(aktor, "kopiejnik") ? PROG_KOPIEJNIKA : PROG_KOPII };
   // Na Przestrzał, Na Wylot: role celów na linii strzału i ich obrażenia (karty.mjs → wynikCelu, rules/linia.mjs).
   // Po nogach: Oznaczenie celu z listy Celowania atakującego.
-  const wierszeLinii = [];
-  if (linia?.some(Boolean)) {
+  const zapiszLinie = linia => {
+    if (!linia?.some(Boolean)) return;
     efekty.linia = efektyLinii(aktor.system.skrypty ?? [], bronLinii(item, bron));
     cele.forEach((c, i) => {
       if (!linia[i]) return;
       c.linia = linia[i];
       if (efekty.linia.poNogach !== undefined) c.oznaczony = !!znajdzWpis(aktor.system.walka.cele ?? [], c)?.oznaczenie || oznaczonyZKrwawienia(aktor, c);
     });
-    // Strzały z bliska (Zwiadowca): pozycja okna, zaznaczona, gdy główny cel stoi według mapy nie dalej niż 10 m.
-    const bliska = linia.includes("przestrzal") ? skryptPostaci(aktor, "strzalyZBliska") : null;
-    if (bliska) wierszeLinii.push({ etykieta: bliska.zrodlo, wartosc: 0, bezLiczby: true, efekt: "strzalyZBliska",
+  };
+  // Strzały z bliska (Zwiadowca): pozycja okna, zaznaczona, gdy główny cel stoi według mapy nie dalej niż 10 m.
+  const wierszeLinii = ({ linia, polozenie }) => {
+    const bliska = linia?.includes("przestrzal") ? skryptPostaci(aktor, "strzalyZBliska") : null;
+    return bliska ? [{ etykieta: bliska.zrodlo, wartosc: 0, bezLiczby: true, efekt: "strzalyZBliska",
       aktywne: !!polozenie && polozenie.metry <= STRZALY_Z_BLISKA_METRY,
-      opis: game.i18n.format("EL.Atut.skrypty.strzalyZBliskaOpis", { ile: OBRAZENIA_STRZALOW_Z_BLISKA, metry: STRZALY_Z_BLISKA_METRY }) });
-  }
+      opis: game.i18n.format("EL.Atut.skrypty.strzalyZBliskaOpis", { ile: OBRAZENIA_STRZALOW_Z_BLISKA, metry: STRZALY_Z_BLISKA_METRY }) }] : [];
+  };
+  const wierszeWariantu = (w, rzucona) => [...wierszeAtaku(aktor, item, bron, cele, { okazyjny, zdolnosc, polozenie: w.polozenie, zaskoczenie: w.zaskoczenie, rzut: rzucona }),
+    ...wiersze, ...wierszeLinii(w), ...(ulgi.length ? wierszeUlg(aktor, ulgi, koszt) : [])];
+  const doWyboru = !!warianty.cios && !!warianty.rzut;
+  const jedyny = doWyboru ? null : warianty.cios ?? warianty.rzut;
   // Przyciski „Nałóż” na karcie: zdolność, broń i receptury zaznaczonych preparatów (dopisywane przed rzutem).
   // `zdolnosc.nakladanie` może być listą (rzut preparatem: efekt receptury i zdolności Piromana).
   const nakladanie = [zdolnosc?.nakladanie, item?.uuid ? daneNakladania(aktor, item) : null].flat().filter(Boolean);
@@ -1142,10 +1182,18 @@ async function rzutAtaku(wspolne, cele, { szybki = false, polozenie = null, lini
     tytul: `${zdolnosc?.nazwa ?? game.i18n.localize(koszt === "reakcja" ? "EL.Atak.okazyjny" : "EL.Atak.tytul")}: ${bron.nazwa}`,
     podtytul,
     wiersze: gotowyWybor ? gotowyWybor.wiersze
-      : [...wierszeAtaku(aktor, item, bron, cele, { okazyjny, zdolnosc, polozenie, zaskoczenie }), ...wiersze, ...wierszeLinii, ...(ulgi.length ? wierszeUlg(aktor, ulgi, koszt) : [])],
-    szybki, rodzaj: "atak", trudnosc: false, uwaga, gotowyWybor,
+      : doWyboru ? scalWariantyRzutu(wierszRzutu(wspolne), wierszeWariantu(warianty.cios, false), wierszeWariantu(warianty.rzut, true))
+      : wierszeWariantu(jedyny, rzut),
+    szybki, rodzaj: "atak", trudnosc: false, gotowyWybor, uwaga: jedyny?.uwaga ?? "",
+    uwagiRzutu: doWyboru ? { cios: warianty.cios.uwaga, rzut: warianty.rzut.uwaga } : null,
     dzialanie: koszt === "reakcja" ? zdarzenieReakcjiAtaku(okazyjny, zdolnosc?.nazwa) : "atak",
     przedRzutem: wybor => {
+      if (doWyboru) rzut = wybranoRzut(wybor.wiersze);
+      if (warianty.rzut) atak.rzutBronia = rzut;
+      const { zaskoczenie, linia } = rzut ? warianty.rzut : warianty.cios;
+      zapiszLinie(linia);
+      // Zawiązanie Walką, Odpowiedz strzałem!, Dobijający strzał: Ataki Okazyjne postaci spoza ataku (pole celu `okazjeZSceny`).
+      okazjeZeScenyAtaku(aktor, cele, { koszt, okazyjny, item, bron, zdolnosc, rzut });
       const trucizny = [];
       let doKrwiobiegu = 0;
       for (const w of wybor.wiersze.filter(x => x.aktywne)) {
@@ -1222,7 +1270,7 @@ async function rzutAtaku(wspolne, cele, { szybki = false, polozenie = null, lini
     dodatki: { img: bron.img, ...(zdolnosc?.opis ? { opis: zdolnosc.opis } : {}), ...(zdolnosc?.obszar ? { obszar: zdolnosc.obszar } : {}), nakladanie, atak },
     dodatkoweRzuty: [miejsce]
   });
-  return wynik ? { wynik, cele, bron, jedenZnacznik } : null;
+  return wynik ? { wynik, cele, bron, jedenZnacznik, rzut } : null;
 }
 
 /* ---------- Przeładowanie ---------- */
@@ -1485,7 +1533,7 @@ function okazjeAtaku(aktor, cele, { koszt, okazyjny, zdolnosc = null }) {
  * Walką, Odpowiedz strzałem!, Dobijający strzał, Szansa i Karniak. Wynik w polu celu `okazjeZSceny` (karta ataku robi z niego przyciski
  * po obronie). Bez mapy tylko Odpowiedz strzałem!, bo nie zależy od położenia.
  */
-function okazjeZeScenyAtaku(aktor, cele, { koszt, okazyjny, item = null, bron = {}, zdolnosc = null }) {
+function okazjeZeScenyAtaku(aktor, cele, { koszt, okazyjny, item = null, bron = {}, zdolnosc = null, rzut = false }) {
   if (!canvas?.ready || !cele.length) return;
   const zetony = widoczneZetony(canvas.tokens?.placeables ?? []).filter(t => t.actor && !t.actor.maStan?.("nieprzytomnosc")
     && (t.actor.system?.skrypty ?? []).some(s => SKRYPTY_OKAZJI_ZE_SCENY.includes(s.skrypt)));
@@ -1498,7 +1546,7 @@ function okazjeZeScenyAtaku(aktor, cele, { koszt, okazyjny, item = null, bron = 
   const celeDoc = cele.map(c => (c.token ? fromUuidSync(c.token, { strict: false }) : null));
   const siatka = siatkaSceny();
   // Okazja: atak dystansowy nikogo nie flankuje, a wręcz tylko z celem w zasięgu broni białej (z Wypadem).
-  const wrecz = atakWrecz(item, bron);
+  const wrecz = atakWrecz(item, bron, rzut);
   // Efekty Okrzyków na atakującym (tylko włączone): uuid postaci, która rzuciła Okrzyk (Karniak).
   const okrzykiNaAtakujacym = new Set(aktor.items.filter(i => i.type === "efekt" && i.system.aktywna !== false).map(i => String(i.system.klucz ?? "").split("#")[0])
     .filter(k => k.includes(".Item.") && fromUuidSync(k, { strict: false })?.type === "okrzyk").map(k => k.replace(/\.Item\.[^.]+$/, "")));

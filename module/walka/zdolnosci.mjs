@@ -245,7 +245,7 @@ async function uzyjPozycji(aktor, z, item, { szybki = false, wariant = null, rze
     // Podstawowy Atak i Atak Okazyjny to „akcja” o swojej nazwie (Litania Natychmiastowej Odpowiedzi: Atak Okazyjny
     // bez Reakcji).
     const ulgi = zdolnosc ? [{ cel: "zdolnosc", nazwa: z.nazwa, grupa: z.grupa }] : z.grupa === "podstawowe" ? [{ cel: "akcja", nazwa: z.nazwa }] : [];
-    const wynik = await atakuj(aktor, bron, { szybki, koszt: rodzaj, zdolnosc, okazyjny, ulgi });
+    const wynik = await atakuj(aktor, bron, { szybki, koszt: rodzaj, zdolnosc, okazyjny, ulgi, zasieg: z.zasieg ?? "" });
     if (wynik) await zaplac();
     // Prószenie: co czwarta garść zmniejsza Ilość Pyłu (walka/zdarzenia-zapisane.mjs).
     if (wynik && zdolnosc?.pylProszenia) await garscPylu(aktor, zdolnosc.pylProszenia);
