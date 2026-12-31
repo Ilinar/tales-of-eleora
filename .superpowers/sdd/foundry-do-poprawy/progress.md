@@ -2,7 +2,7 @@
 
 Zrobione etapy: 1–5. W Foundry sprawdzone etapy 4 i 5 (`e2e/323-tworzenie.mjs`, `e2e/324-odswiezanie.mjs`), a etapy 1–3 jeszcze nie (`e2e/320-wygoda.mjs`, `e2e/321-reakcje.mjs`, `e2e/322-zasady.mjs`). Następny: etap 6, po zgodzie Ilinara, od obrazka zakładki do akceptacji. Różnice między stroną a systemem: `docs/ROZNICE-WALKA.md`, czekają na przejrzenie.
 
-**Etap 6 w toku:** obrazek zakładki jest gotowy i czeka na akceptację Ilinara: `tmp/foundry-do-poprawy/ekwipunek/1-zwykla.png` i `2-przeladowana.png`. Źródło: `buduj.mjs` i `ekwipunek.css` w tym samym folderze (style można przenieść do `styles/eleora.css`). Kodu systemu jeszcze nie zmieniano. Pytania do Ilinara: czy układ zostaje i czy dać przedmiotom osobne ikony z Foundry zamiast wspólnego worka.
+**Etap 6 w toku:** obrazek zakładki jest gotowy i czeka na akceptację Ilinara: `tmp/foundry-do-poprawy/ekwipunek/1-zwykla.png` i `2-przeladowana.png`. Źródło: `buduj.mjs` i `ekwipunek.css` w tym samym folderze (style można przenieść do `styles/eleora.css`). Kodu systemu jeszcze nie zmieniano. Decyzje Ilinara: nadliczbowa rzecz stoi w tej samej siatce jako kolejne miejsce, licznik pokazuje np. „4 / 3” i dodany Ciężar; mówimy „ponad limit”, nie „ponad miejscami”. Pytania do Ilinara: czy układ zostaje i czy dać przedmiotom osobne ikony z Foundry zamiast wspólnego worka.
 
 Decyzje Ilinara i zakres każdego etapu są niżej.
 
@@ -142,7 +142,7 @@ osobny przegląd od razu po zrobieniu.
 - **Uzbrojenie, 3 miejsca** (broń i tarcze). Rzecz w miejscu jest przy postaci, a osobny znak pokazuje, czy jest dobyta.
 - **Przedmioty użytkowe, 3 miejsca.** Każda sztuka preparatu zajmuje jedno. Receptura bez sztuk nie zajmuje nic.
 - **Plecak:** sam zajmuje 1 miejsce użytkowe i daje 3 miejsca w środku. Wyjęcie z niego przypomina o akcji Interakcji.
-- **Ponad miejscami:** każda następna rzecz daje +1 Ciężaru. System podświetla, nie blokuje.
+- **Ponad limit:** każda następna rzecz daje +1 Ciężaru. System podświetla, nie blokuje.
 - **Pas Stalomiota** wpuszcza broń miotaną i jednoręczne pistolety na miejsca użytkowe, **Pas Alchemika** preparaty na
   miejsca broni. Liczba rzeczy na jedno takie miejsce to jedna wartość w pliku pasa w `content/przedmioty/`, domyślnie 1.
   Liczenie miejsc od razu z niej korzysta, a testy sprawdzają też 2 i 3.
