@@ -35,6 +35,7 @@ import { poziomyTypu, stanPoziomu, maZdolnosc, darmowePoziomy, efektyDarmowegoPo
 import { moznaNalozyc, trudnoscTamowania } from "../rules/krwawienie.mjs";
 import { daneNakladania, opisEfektow, opisStanow, opisCzasuEfektu } from "../walka/efekty-czasowe.mjs";
 import { KreatorPostaci } from "./kreator-postaci.mjs";
+import { oknoOdswiezania } from "./odswiezanie.mjs";
 import { archetypyPostaci, wolnaNazwaArchetypu, wybierzZListy, wybierzPrzedmiot } from "../postac/rozwoj.mjs";
 import { uuidSwiata, dodajTowarzysza, usunTowarzysza, bezWlasnosci, kosztWiezi, limitTowarzyszy, TRUDNOSC_SFORY } from "../rules/towarzysze.mjs";
 import { ARCHETYP_TOWARZYSZY, FORMY_MAGII, KOMPENDIA_DO_WYBORU, WARUNKI_GDY } from "../config.mjs";
@@ -1146,6 +1147,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       case "resetZdrowia":
         await a.update({ "system.zdrowie.fizyczne": 0, "system.zdrowie.obuchowe": 0, "system.zdrowie.magia": 0, "system.zatrucie.wartosc": 0 });
         return naCzat(game.i18n.format("EL.Czat.resetZdrowia", { nazwa: a.name }), { aktor: a });
+      case "odswiezKompendium": return oknoOdswiezania([a]);
       case "przywrocUstawienia": {
         const ok = await foundry.applications.api.DialogV2.confirm(oknoDialogu({
           window: { title: game.i18n.localize("EL.ModDomyslne.przywroc") },

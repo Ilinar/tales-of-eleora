@@ -111,6 +111,13 @@ Gdy decyzja się zmienia, przepisz ją tutaj na nowo. Starej wersji nie zostawia
 - Poziom typu kosztuje 10 × nowy poziom, z opcją 5 × w ustawieniach. Archetyp ma poziom swojego typu. Zmiana typu w tym
   samym archetypie zachowuje poziom.
 
+- **„Odśwież z kompendium”** pokazuje, czym rzeczy na karcie różnią się od kompendium, i przenosi tylko zaznaczone. Rzecz zmieniona
+  ręcznie jest odznaczona. Rzecz ze starej karty, o której nie wiadomo, kto ją zmienił, jest **zaznaczona** z dopiskiem
+  „nie wiadomo, kto to zmienił”. Przełączników, liczby sztuk, poziomów i kosztu darmowych atutów przycisk nie zmienia.
+  MG ma to samo dla wszystkich kart naraz.
+- **To, co atut albo stan daje na początku gry**, jest na tej liście osobną pozycją. Gotowa postać dostaje tylko to, co doszło,
+  bez zmian w sakiewce.
+
 ## Atuty
 
 - W kompendium są wszystkie atuty ze strony. Czego system nie liczy, mówi dopisek „W Foundry: …”.

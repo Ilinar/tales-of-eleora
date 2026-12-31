@@ -1,0 +1,1061 @@
+{
+ "Szkoła Proporca": {
+  "name": "Szkoła Proporca",
+  "type": "cecha",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+   "opis": "<p>W twoich dłoniach Włócznia jest bronią Szermierczą.</p>\n<p>Aby móc korzystać z premii i Zdolności wynikających ze szkół, musisz używać Broni Szermierczej w głównej dłoni!</p>\n<p><em>W Foundry: otwórz swoją Włócznię na karcie i dopisz jej rodzaj „Szermiercza”. Wtedy okno ataku Włócznią ma pozycję „Szermiercza”, a techniki tej szkoły, które wymagają broni Szermierczej, działają z Włócznią.</em></p>",
+   "rodzaj": "pozytywna",
+   "koszt": 20
+  },
+  "_stats": {
+   "compendiumSource": "Compendium.tales-of-eleora-core.atuty.Item.irE5u30IpueSoLuG"
+  }
+ },
+ "Tylko Włócznia": {
+  "name": "Tylko Włócznia",
+  "type": "cecha",
+  "img": "icons/svg/combat.svg",
+  "system": {
+   "opis": "<p>Gdy trzymasz włócznię w obu rękach, jesteś traktowany tak, jakbyś użył reakcji Pchnięcie.</p>\n<p><em>W Foundry: przy atucie na karcie postaci jest pole „włócznia w obu rękach”. Gdy je zaznaczysz, zasięg broni Drzewcowej rośnie o 1 m, więc okno ataku nie ostrzega o celu, który stoi o 1 m dalej niż zwykły zasięg. Pole zaznaczasz sam, gdy trzymasz włócznię oburącz. Reakcji na Pchnięcie nie zużywasz. Strona zasad nie podaje kosztu tej techniki.</em></p>",
+   "rodzaj": "bojowa",
+   "wymagania": "Szkoła Proporca",
+   "warunek": "włócznia w obu rękach",
+   "efekty": [
+    {
+     "rodzaj": "statystyka",
+     "cel": "zasiegWrecz",
+     "wartosc": 1,
+     "naPoziom": "",
+     "typ": "",
+     "zawsze": false,
+     "nazwa": "",
+     "opis": "",
+     "atrybut": "",
+     "atak": "",
+     "rodzajBroni": "drzewcowa"
+    }
+   ]
+  },
+  "_stats": {
+   "compendiumSource": "Compendium.tales-of-eleora-core.atuty.Item.C7sXa0g9vJWJ2MCU"
+  }
+ },
+ "Trofeum z Niedźwiedzia": {
+  "name": "Trofeum z Niedźwiedzia",
+  "type": "przedmiot",
+  "img": "icons/commodities/bones/bone-jaw-teeth-white.webp",
+  "system": {
+   "opis": "<p>Zawsze gdy wykonujesz reakcję bojową, dodaj 1 do obrażeń następnego ataku w tej rundzie.</p>\n<p><em>W Foundry: okno ataku ma pozycję „Trofeum z Niedźwiedzia” (+1 obrażenie). Zaznacz ją przy pierwszym ataku po reakcji bojowej w tej rundzie.</em></p>",
+   "miejsce": "ozdoba",
+   "efekty": [
+    {
+     "rodzaj": "bron",
+     "cel": "obrazenia",
+     "wartosc": 1,
+     "naPoziom": "",
+     "typ": "",
+     "zawsze": false,
+     "nazwa": "",
+     "opis": "",
+     "atrybut": "",
+     "atak": ""
+    }
+   ]
+  },
+  "_stats": {
+   "compendiumSource": "Compendium.tales-of-eleora-core.przedmioty.Item.USjWKzXo8t2CkQIp"
+  }
+ },
+ "Sprawność Bojowa: W Punkt": {
+  "name": "Sprawność Bojowa: W Punkt",
+  "type": "cecha",
+  "img": "icons/svg/combat.svg",
+  "system": {
+   "opis": "<p>Sprawność Bojowa to zdolność, która pozwala wzmocnić jedną z wybranych Reakcji Bojowych – czyli tych wynikających z używanej broni. Każda postać może mieć tylko jedną Sprawność Bojową przypisaną do konkretnej Reakcji Bojowej, za to może mieć kilka Sprawności dla różnych Reakcji Bojowych.</p>\n<p><strong>Pchnięcie</strong></p>\n<p><strong>W Punkt</strong></p>\n<p>Twoje akcje Pchnięcia zwiększają o 1 twoją penetrację Pancerza.</p>\n<p><em>W Foundry: okno ataku ma pozycję „Sprawność Bojowa: W Punkt” (+1 przebicia Pancerza). Zaznacz ją przy ataku, przed którym użyłeś Pchnięcia.</em></p>",
+   "rodzaj": "bojowa",
+   "koszt": 20,
+   "efekty": [
+    {
+     "rodzaj": "bron",
+     "cel": "penetracja",
+     "wartosc": 1,
+     "naPoziom": "",
+     "typ": "",
+     "zawsze": false,
+     "nazwa": "",
+     "opis": "",
+     "atrybut": "",
+     "atak": ""
+    }
+   ]
+  },
+  "_stats": {
+   "compendiumSource": "Compendium.tales-of-eleora-core.atuty.Item.cbhWqSdlpiS9xxr6"
+  }
+ },
+ "Falująca Zasłona": {
+  "name": "Falująca Zasłona",
+  "type": "cecha",
+  "img": "icons/svg/combat.svg",
+  "system": {
+   "opis": "<blockquote><p><strong>Falująca Zasłona</strong> (akcja Zasłony)<br>Wykonujesz szeroki ruch Włócznią, zasłaniając się falującym proporcem. Wykonaj test Występów – za każdy sukces w tym teście otrzymujesz 1 punkt Obrony do początku swojej następnej tury. Nie otrzymujesz podstawowego bonusu z Zasłony.</p></blockquote>\n<p><em>W Foundry: „Falująca Zasłona” na liście akcji zużywa Akcję i pisze w czacie, ale nie włącza zwykłej Zasłony. Wykonaj test Występów. Do początku twojej następnej tury okno obrony ma pozycję „Falująca Zasłona”: wpisz w niej liczbę sukcesów, a system doda tyle kości do Obrony.</em></p>",
+   "rodzaj": "bojowa",
+   "koszt": 40,
+   "wymagania": "Szkoła Proporca",
+   "efekty": [
+    {
+     "rodzaj": "pula",
+     "cel": "obrona",
+     "wartosc": 1,
+     "naPoziom": "",
+     "typ": "",
+     "zawsze": true,
+     "nazwa": "",
+     "opis": "",
+     "atrybut": "",
+     "atak": "",
+     "zaKazde": "sukces testu Występów (Falująca Zasłona)"
+    }
+   ]
+  },
+  "_stats": {
+   "compendiumSource": "Compendium.tales-of-eleora-core.atuty.Item.O93Cq5eg5yNXOehk"
+  }
+ },
+ "Rzemiosło: Skryba": {
+  "name": "Rzemiosło: Skryba",
+  "type": "cecha",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+   "opis": "<p>Byłeś czeladnikiem u mistrza jednego z poniższych zawodów. Potrafisz wykonywać proste usługi związane z danym zawodem, jeśli masz dostęp do odpowiednich narzędzi.</p>\n<p><strong>Skryba</strong></p>\n<p>Zaczynasz z umiejętnością Wiedza na poziomie 2 oraz ze zdolnością Czytanie i Pisanie.</p>\n<p><em>W Foundry: Wiedzę na 2 poziomie postać dostaje w kreatorze postaci bez kosztu PD. Atut „Czytanie i Pisanie” przeciągnij na kartę sam i w jego oknie ustaw koszt 0, bo opłaca go ten atut.</em></p>",
+   "rodzaj": "pozytywna",
+   "koszt": 20,
+   "poczatek": {
+    "umiejetnosci": [
+     {
+      "umiejetnosc": "wiedza",
+      "poziom": 2
+     }
+    ]
+   }
+  },
+  "_stats": {
+   "compendiumSource": "Compendium.tales-of-eleora-core.atuty.Item.fJdlWu9beS4tkus7"
+  }
+ },
+ "Dziecko Ulicy": {
+  "name": "Dziecko Ulicy",
+  "type": "cecha",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+   "opis": "<p>Wychowałeś się na ulicy i aby przeżyć, musiałeś być niewidzialny – rozpoczynasz grę ze Zręcznością na 2 poziomie i 2 poziomem umiejętności Ukrywanie i Kradzież.</p>\n<p><em>W Foundry: Ukrywanie i Kradzież na 2 poziomie postać dostaje w kreatorze postaci bez kosztu PD. Zręczności kreator jeszcze nie ustawia: podnieś ją sam na 2 poziom i dopisz postaci tyle PD, ile karta policzy za ten poziom, bo opłaca go atut.</em></p>",
+   "rodzaj": "pozytywna",
+   "koszt": 30,
+   "wymagania": "Stan – Kmieć lub Mieszczanin; Cecha – Bez grosza przy duszy",
+   "poczatek": {
+    "umiejetnosci": [
+     {
+      "umiejetnosc": "ukrywanie",
+      "poziom": 2
+     },
+     {
+      "umiejetnosc": "kradziez",
+      "poziom": 2
+     }
+    ]
+   }
+  },
+  "_stats": {
+   "compendiumSource": "Compendium.tales-of-eleora-core.atuty.Item.kzmY3G5C64Kmlizr"
+  }
+ },
+ "Trening Magiczny": {
+  "name": "Trening Magiczny",
+  "type": "cecha",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+   "opis": "<p>Od najmłodszych lat byłeś przygotowywany do tego, by zostać magiem lub kapłanem – tracisz zdolność Trening Rycerski, za to otrzymujesz Specjalizację Magiczną i poznajesz 3 wybrane Emanacje, Słowa Mocy bądź Wezwania – musisz móc je poznać.</p>\n<p><em>W Foundry: atut zabiera Trening Rycerski. Umiejętności od stanu Szlachta (Sterowanie, Etykieta i wybrana umiejętność bojowa) przestają być darmowe i wracają do poziomu sprzed stanu. Gdy dodasz atut przed wyborem stanu, okno stanu nie zapyta o umiejętność bojową. Specjalizacji w broni system i tak nie daje, więc nie ma czego zdejmować. Specjalizację Magiczną przeciągnij na kartę z kompendium „Atuty: cechy i zdolności” (folder „Zdolności magiczne”), a zaklęcia dopisz sam..</em></p>",
+   "rodzaj": "pozytywna",
+   "koszt": 10,
+   "wymagania": "Stan – Szlachta",
+   "poczatek": {
+    "bezUmiejetnosciStanu": true
+   }
+  },
+  "_stats": {
+   "compendiumSource": "Compendium.tales-of-eleora-core.atuty.Item.bnOjDPHvpP91giJi"
+  }
+ },
+ "Krąg Żywiołów": {
+  "name": "Krąg Żywiołów",
+  "type": "cecha",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+   "opis": "<p>Zaczynasz grę ze znajomością czterech podstawowych słów żywiołów – Ognia, Ziemi, Powietrza i Wody. Inkantując słowa żywiołów, otrzymujesz jedno darmowe wzmocnienie. W każdej inkantacji musisz umieścić słowo Żywiołów.</p>\n<p><em>W Foundry: słowa żywiołów dopisz na kartę sam. Darmowego Wzmocnienia nie wpisuj w polu „Wzmocnienia” okna zaklęcia, bo to pole podnosi Trudność; wpisz tam tylko pozostałe Wzmocnienia..</em></p>",
+   "rodzaj": "pozytywna",
+   "koszt": 20,
+   "wymagania": "Archetyp – Wolny Mag"
+  },
+  "_stats": {
+   "compendiumSource": "Compendium.tales-of-eleora-core.atuty.Item.Ac06Lq5pEXBWzNhv"
+  }
+ },
+ "Herold": {
+  "name": "Herold",
+  "type": "archetyp",
+  "img": "icons/sundries/flags/banner-standard-blue.webp",
+  "system": {
+   "opis": "",
+   "poziomy": [
+    {
+     "nazwa": "Doniosły Głos",
+     "opis": "<p>Twoje Okrzyki otrzymują dodatkowe 3 metry zasięgu.</p>\n<p><em>W Foundry: Okrzyk sięga 6 metrów zamiast 3. Gdy zaznaczony klawiszem T cel stoi dalej, okno Okrzyku wypisze go pod listą pozycji. Rzutu to nie blokuje. Bez żetonów na mapie licz zasięg sam.</em></p>",
+     "efekty": [
+      {
+       "rodzaj": "statystyka",
+       "cel": "zasiegOkrzyku",
+       "wartosc": 3,
+       "naPoziom": "",
+       "typ": "",
+       "zawsze": true,
+       "nazwa": "",
+       "opis": "",
+       "atrybut": "",
+       "atak": ""
+      }
+     ]
+    },
+    {
+     "nazwa": "Przybycie",
+     "opis": "<p>W ramach Okrzyków możesz poruszyć się o 1 metr.</p>\n<p><em>W Foundry: przy Okrzyku przesuń żeton o 1 metr sam. Ten ruch nie zużywa Akcji.</em></p>",
+     "efekty": []
+    },
+    {
+     "nazwa": "Wzrost Mocy",
+     "opis": "<p>Podnieś poziom jednej z umiejętności przypisanych do Charyzmy (z wyjątkiem Magii), o ile pozwala ci na to poziom atrybutu.</p>\n<p><em>W Foundry: w zakładce Archetyp kliknij „Podnieś” przy tej zdolności i wybierz umiejętność. Karta podniesie ją o 1 poziom i nie policzy za ten poziom PD. Umiejętność może mieć najwyżej 2 × poziom swojego atrybutu: gdy podniesienie przekroczy ten limit, przycisk ma znak ostrzeżenia, a karta po kliknięciu ostrzeże, ale poziom podniesie.</em></p>",
+     "efekty": [
+      {
+       "rodzaj": "kosztRozwoju",
+       "cel": "darmowyPoziom",
+       "wartosc": 1,
+       "naPoziom": "",
+       "typ": "",
+       "zawsze": true,
+       "nazwa": "",
+       "opis": "",
+       "atrybut": "",
+       "atak": "",
+       "umiejetnosc": "charyzma"
+      }
+     ]
+    },
+    {
+     "nazwa": "Okrzyk Obronny",
+     "opis": "<p>Każdy użyty Okrzyk zwiększa twoją Obronę o 1 do końca Tury.</p>\n<p><em>W Foundry: karta każdego Okrzyku (także nieudanego) ma przycisk „Nałóż” z Okrzykiem Obronnym na ciebie. System wpisuje w polu „Ile razy” liczbę twoich Okrzyków w tej turze razem z tym: po drugim Okrzyku 2, a nowy efekt zastępuje poprzedni. Efekt trwa do końca twojej tury, a po Okrzyku w cudzej turze do końca twojej następnej tury.</em></p>",
+     "efekty": [],
+     "czasowy": {
+      "nazwa": "Okrzyk Obronny",
+      "tury": 1,
+      "koniec": "turaUzywajacego",
+      "efekty": [
+       {
+        "rodzaj": "statystyka",
+        "cel": "obrona",
+        "wartosc": 1,
+        "naPoziom": "",
+        "typ": "",
+        "zawsze": true,
+        "nazwa": "",
+        "opis": "",
+        "atrybut": "",
+        "atak": "",
+        "rosnie": true
+       }
+      ],
+      "stany": []
+     },
+     "skrypt": "okrzykObronny"
+    },
+    {
+     "nazwa": "Silny Krzyk",
+     "opis": "<p>Wzmocnienia twoich okrzyków wymagają 2 sukcesów.</p>\n<p><em>W Foundry: okno Okrzyku ma zaznaczoną pozycję „Silny Krzyk”: Wzmocnienie wymaga o 1 sukces mniej, czyli 2 zamiast 3. Przy Okrzyku, który już wymaga 2 sukcesów (Do Ataku), odznacz tę pozycję.</em></p>",
+     "efekty": [
+      {
+       "rodzaj": "trudnosc",
+       "cel": "okrzyk",
+       "wartosc": 1,
+       "naPoziom": "",
+       "typ": "",
+       "zawsze": true,
+       "nazwa": "",
+       "opis": "",
+       "atrybut": "",
+       "atak": ""
+      }
+     ]
+    },
+    {
+     "nazwa": "Wzrost Mocy",
+     "opis": "<p>Podnieś poziom jednej z umiejętności przypisanych do Charyzmy (z wyjątkiem Magii), o ile pozwala ci na to poziom atrybutu.</p>\n<p><em>W Foundry: w zakładce Archetyp kliknij „Podnieś” przy tej zdolności i wybierz umiejętność. Karta podniesie ją o 1 poziom i nie policzy za ten poziom PD. Umiejętność może mieć najwyżej 2 × poziom swojego atrybutu: gdy podniesienie przekroczy ten limit, przycisk ma znak ostrzeżenia, a karta po kliknięciu ostrzeże, ale poziom podniesie.</em></p>",
+     "efekty": [
+      {
+       "rodzaj": "kosztRozwoju",
+       "cel": "darmowyPoziom",
+       "wartosc": 1,
+       "naPoziom": "",
+       "typ": "",
+       "zawsze": true,
+       "nazwa": "",
+       "opis": "",
+       "atrybut": "",
+       "atak": "",
+       "umiejetnosc": "charyzma"
+      }
+     ]
+    },
+    {
+     "nazwa": "Przygotowanie Głosu",
+     "opis": "<p>Po użyciu Przygotowania otrzymasz 3 kostki do następnego Okrzyku.</p>\n<p><em>W Foundry: pierwszy Okrzyk po Przygotowaniu w tej turze ma w oknie Okrzyku zaznaczoną pozycję „Przygotowanie Głosu” (3 kości).</em></p>",
+     "efekty": [
+      {
+       "rodzaj": "pula",
+       "cel": "okrzyk",
+       "wartosc": 3,
+       "naPoziom": "",
+       "typ": "",
+       "zawsze": false,
+       "nazwa": "",
+       "opis": "",
+       "atrybut": "",
+       "atak": "",
+       "gdy": "pierwszyOkrzykPoPrzygotowaniu"
+      }
+     ]
+    },
+    {
+     "nazwa": "Dwa Słowa",
+     "opis": "<p>Od tej pory twoje okrzyki mogą mieć 2 cele.</p>\n<p><em>W Foundry: przed rzutem Okrzyku zaznacz klawiszem T dwa cele. Karta w czacie ma przycisk „Nałóż” przy każdym z nich. Gdy zaznaczysz więcej celów, okno Okrzyku ostrzeże o tym pod listą pozycji, ale rzutu nie zablokuje.</em></p>",
+     "efekty": [
+      {
+       "rodzaj": "limit",
+       "cel": "celeOkrzyku",
+       "wartosc": 1,
+       "naPoziom": "",
+       "typ": "",
+       "zawsze": true,
+       "nazwa": "",
+       "opis": "",
+       "atrybut": "",
+       "atak": ""
+      }
+     ]
+    },
+    {
+     "nazwa": "Wzrost Mocy",
+     "opis": "<p>Podnieś poziom jednej z umiejętności przypisanych do Charyzmy (z wyjątkiem Magii), o ile pozwala ci na to poziom atrybutu.</p>\n<p><em>W Foundry: w zakładce Archetyp kliknij „Podnieś” przy tej zdolności i wybierz umiejętność. Karta podniesie ją o 1 poziom i nie policzy za ten poziom PD. Umiejętność może mieć najwyżej 2 × poziom swojego atrybutu: gdy podniesienie przekroczy ten limit, przycisk ma znak ostrzeżenia, a karta po kliknięciu ostrzeże, ale poziom podniesie.</em></p>",
+     "efekty": [
+      {
+       "rodzaj": "kosztRozwoju",
+       "cel": "darmowyPoziom",
+       "wartosc": 1,
+       "naPoziom": "",
+       "typ": "",
+       "zawsze": true,
+       "nazwa": "",
+       "opis": "",
+       "atrybut": "",
+       "atak": "",
+       "umiejetnosc": "charyzma"
+      }
+     ]
+    },
+    {
+     "nazwa": "Przemowa",
+     "opis": "<p>Pierwszy Okrzyk w każdej turze nie zużywa akcji.</p>\n<p><em>W Foundry: w oknie Okrzyku jest pozycja „Przemowa: Darmowa”. Przy pierwszym Okrzyku w turze jest zaznaczona sama i Okrzyk nie zużywa Akcji. Okrzyki w turze system liczy tylko w trakcie walki.</em></p>",
+     "efekty": [
+      {
+       "rodzaj": "ulga",
+       "cel": "okrzyk",
+       "wartosc": 1,
+       "naPoziom": "",
+       "typ": "",
+       "zawsze": true,
+       "nazwa": "",
+       "opis": "",
+       "atrybut": "",
+       "atak": "",
+       "okres": "tura",
+       "koszt": "bezAkcji"
+      }
+     ]
+    }
+   ]
+  },
+  "_stats": {
+   "compendiumSource": "Compendium.tales-of-eleora-core.archetypy.Item.JpFnm1mFgES3akS4"
+  }
+ },
+ "Chorąży": {
+  "name": "Chorąży",
+  "type": "typ",
+  "img": "icons/commodities/treasure/medal-ribbon-gold-blue.webp",
+  "system": {
+   "opis": "",
+   "poziomy": [
+    {
+     "nazwa": "Sztandar",
+     "opis": "<p>Otrzymujesz Sztandar – może on być zawieszony na wybranej broni drzewcowej lub być osobnym przedmiotem trzymanym w ręce (ten przedmiot nie przeszkadza w używaniu drugiej ręki i nie wpływa na broń Szermierczą), może też zostać wbity w wybranym miejscu (wtedy zajmuje dane pole) za pomocą akcji Interakcji.</p>\n<p>Możesz wybrać za cel Okrzyku swój Sztandar – wtedy jego efekt wpływa na wszystkie pola w odległości 1 metra od Sztandaru.</p>\n<p><em>W Foundry: okno Okrzyku ma pozycję „Na Sztandar”. Gdy ją zaznaczysz, Okrzyk działa na wszystkie żetony w obszarze Sztandaru, także na twój, a karta w czacie ma przycisk „Nałóż” dla każdego z nich. Trzymany Sztandar to obszar wokół twojego żetonu, który jedzie razem z nim. Pozycja „Wbij albo podnieś Sztandar” na liście akcji (akcja Interakcji) kładzie Sztandar na wskazanym polu albo zabiera go z powrotem do żetonu. Obszar Sztandaru widać w panelu „Obszary na mapie” na zakładce Bitwa. Kto wejdzie w obszar później, dostaje efekt przyciskiem w panelu albo przez Obdarowanie.</em></p>",
+     "efekty": [],
+     "skrypt": "sztandar"
+    },
+    {
+     "nazwa": "Do Sztandaru!",
+     "opis": "<p>Poznajesz Okrzyk Do Sztandaru:</p>\n<p>Do Sztandaru – Wykonaj test Perswazji o trudności 3 – jeśli się powiedzie, twój sojusznik może wykonać darmowy Ruch Podstawowy – ten ruch musi kończyć się obok Sztandaru. Za każde 3 sukcesy ten ruch może być o 1 metr dłuższy.</p>\n<p><em>W Foundry: przeciągnij Okrzyk „Do Sztandaru” z kompendium Okrzyki na kartę postaci. Poziom go nie dodaje sam. Sojusznik przesuwa żeton sam: Ruch Podstawowy i tyle metrów więcej, ile Zaliczeń pokazuje karta Okrzyku. Ruch musi skończyć się obok Sztandaru.</em></p>",
+     "efekty": []
+    },
+    {
+     "nazwa": "Wybrany Okrzyk",
+     "opis": "<p>Wybierz jeden okrzyk – możesz go używać w ramach reakcji. Zawsze gdy zdobywasz poziom w tym typie, możesz zmienić wybrany Okrzyk.</p>\n<p><em>W Foundry: na liście reakcji jest przycisk „Wybrany Okrzyk”. Wybierasz w nim Okrzyk z karty, a rzut zużywa Reakcję zamiast Akcji. Okno pamięta ostatni wybór i podsuwa go następnym razem; zmień go, gdy zdobędziesz poziom w tym typie.</em></p>",
+     "efekty": [
+      {
+       "rodzaj": "darmowe",
+       "cel": "okrzykReakcja",
+       "wartosc": 1,
+       "naPoziom": "",
+       "typ": "",
+       "zawsze": true,
+       "nazwa": "",
+       "opis": "",
+       "atrybut": "",
+       "atak": ""
+      }
+     ]
+    },
+    {
+     "nazwa": "Zasłona Sztandarem",
+     "opis": "<p>Gdy korzystasz ze Sztandaru, twoja Zasłona dodaje do Obrony poziom twojej Charyzmy, zamiast bonusu z Tarczy.</p>\n<p><em>W Foundry: zaznacz przy tej zdolności na karcie postaci „korzystam ze Sztandaru”. Wtedy po Zasłonie okno obrony samo zaznacza pozycję „Zasłona Sztandarem”, gdy Charyzma daje więcej niż premia Tarczy (bez tarczy: więcej niż 1). Bez zaznaczenia na karcie pozycja czeka w oknie obrony, a zaznaczasz ją sam.</em></p>",
+     "efekty": [
+      {
+       "rodzaj": "zamiana",
+       "cel": "zaslona",
+       "wartosc": 1,
+       "naPoziom": "",
+       "typ": "",
+       "zawsze": false,
+       "nazwa": "",
+       "opis": "",
+       "atrybut": "charyzma",
+       "atak": ""
+      }
+     ],
+     "warunek": "korzystam ze Sztandaru"
+    },
+    {
+     "nazwa": "Siła Symbolu",
+     "opis": "<p>Zawsze gdy używasz Okrzyku na swoim Sztandarze, możesz zdecydować, aby wszyscy sojusznicy (i ty) w jego obszarze otrzymali 1 kostkę premii do Ataku lub do Obrony.</p>\n<p><em>W Foundry: karta Okrzyku na Sztandar ma też ramki „Siła Symbolu: Atak” i „Siła Symbolu: Obrona” z przyciskami „Nałóż” dla każdego w obszarze. Wybierz jedną z nich i nałóż ją sojusznikom i sobie. Premia trwa tyle co efekt Okrzyku, a przy Okrzyku bez efektu do początku twojej następnej tury.</em></p>",
+     "efekty": [],
+     "skrypt": "silaSymbolu"
+    },
+    {
+     "nazwa": "Wielki Sztandar",
+     "opis": "<p>Twoje okrzyki na twój Sztandar wpływają na wszystkie pola na 2 metry od Sztandaru.</p>\n<p><em>W Foundry: obszar Sztandaru ma od tego poziomu promień 2 m. Sztandar położony wcześniej zostaje taki, jaki był: podnieś go i wbij jeszcze raz albo usuń go w panelu „Obszary na mapie”.</em></p>",
+     "efekty": []
+    },
+    {
+     "nazwa": "Obdarowanie",
+     "opis": "<p>Zawsze gdy postać wchodzi w obszar twojego Sztandaru, możesz wykonać na niej reakcję Obdarowania:</p>\n<blockquote><p><strong>Obdarowanie</strong> (reakcja)<br>W ramach reakcji możesz nałożyć efekty wszystkich Okrzyków użytych w tej turze na Sztandar.</p></blockquote>\n<p><em>W Foundry: gdy inna postać wejdzie w obszar twojego Sztandaru, czat pokazuje kartę z przyciskiem „Obdarowanie”. Kliknąć go może MG albo właściciel Chorążego: przycisk wskazuje tę postać jako cel i używa reakcji z twojej listy akcji. Karta reakcji ma przyciski „Nałóż” wszystkich udanych Okrzyków na Sztandar od początku twojej ostatniej tury. System pamięta je tylko w walce. Karta nie przychodzi, gdy to ty podejdziesz Sztandarem do postaci: wtedy wskaż ją klawiszem T i użyj „Obdarowania” z listy reakcji.</em></p>",
+     "efekty": []
+    },
+    {
+     "nazwa": "",
+     "opis": "",
+     "efekty": []
+    },
+    {
+     "nazwa": "",
+     "opis": "",
+     "efekty": []
+    },
+    {
+     "nazwa": "Potęga Wpływu",
+     "opis": "<p>Twoje Okrzyki na twój Sztandar wpływają na wszystkie pola na 3 metry od Sztandaru.</p>\n<p><em>W Foundry: obszar Sztandaru ma od tego poziomu promień 3 m. Sztandar położony wcześniej zostaje taki, jaki był: podnieś go i wbij jeszcze raz albo usuń go w panelu „Obszary na mapie”.</em></p>",
+     "efekty": []
+    }
+   ],
+   "drogi": [],
+   "archetyp": "Herold"
+  },
+  "_stats": {
+   "compendiumSource": "Compendium.tales-of-eleora-core.archetypy.Item.mwArB49RqV8tl8B0"
+  }
+ },
+ "Obelga": {
+  "name": "Obelga",
+  "type": "okrzyk",
+  "img": "icons/magic/sonic/scream-wail-shout-teal.webp",
+  "system": {
+   "opis": "<p>Wykonaj test sporny Blefu przeciw Hartowi postaci – jeśli się powiedzie, postać wpada w Szał. Za każde 3 sukcesy zwiększ Atak postaci o 1.</p>",
+   "atrybut": "charyzma",
+   "umiejetnosc": "blef",
+   "wymagane": 3,
+   "przeciw": "hart",
+   "czasowy": {
+    "nazwa": "",
+    "tury": 1,
+    "koniec": "nastepnaTuraUzywajacego",
+    "efekty": [
+     {
+      "rodzaj": "pula",
+      "cel": "atak",
+      "wartosc": 1,
+      "naPoziom": "",
+      "typ": "",
+      "zawsze": true,
+      "nazwa": "",
+      "opis": "",
+      "atrybut": "",
+      "atak": "",
+      "rosnie": true
+     }
+    ],
+    "stany": [
+     {
+      "stan": "szal",
+      "poziom": 1,
+      "tury": 3
+     }
+    ]
+   }
+  },
+  "_stats": {
+   "compendiumSource": "Compendium.tales-of-eleora-core.okrzyki.Item.EPjXdGYfHaw6fXjS"
+  }
+ },
+ "Groźba": {
+  "name": "Groźba",
+  "type": "okrzyk",
+  "img": "icons/magic/sonic/scream-wail-shout-teal.webp",
+  "system": {
+   "opis": "<p>Wykonaj test Zastraszania przeciw Hartowi przeciwnika – przeciwnik jest Przerażony. Za każde 3 sukcesy zwiększ Podstawowy Ruch przeciwnika o 1.</p>",
+   "atrybut": "charyzma",
+   "umiejetnosc": "zastraszanie",
+   "wymagane": 3,
+   "przeciw": "hart",
+   "czasowy": {
+    "nazwa": "Groźba",
+    "tury": 1,
+    "koniec": "nastepnaTuraUzywajacego",
+    "efekty": [
+     {
+      "rodzaj": "statystyka",
+      "cel": "ruch",
+      "wartosc": 1,
+      "naPoziom": "",
+      "typ": "",
+      "zawsze": true,
+      "nazwa": "",
+      "opis": "",
+      "atrybut": "",
+      "atak": "",
+      "rosnie": true
+     }
+    ],
+    "stany": [
+     {
+      "stan": "przerazenie",
+      "poziom": 1,
+      "tury": 3
+     }
+    ]
+   }
+  },
+  "_stats": {
+   "compendiumSource": "Compendium.tales-of-eleora-core.okrzyki.Item.nKFJ9SC8FGo75Z5Z"
+  }
+ },
+ "Szlachta": {
+  "name": "Szlachta",
+  "type": "stan",
+  "img": "icons/commodities/treasure/crown-gold-satin-gems-red.webp",
+  "system": {
+   "opis": "<p>Szlachta Panleorii to zdecydowanie najbogatsza i najlepiej wykształcona grupa społeczna. Na Panów wybierani są tylko najlepsi i najbardziej oddani rycerze, dlatego wśród Szlachty, której los zależy od tego, czy któryś z członków rodu otrzyma tytuł Pana, toczy się nieustająca rywalizacja o miano najwspanialszego rycerza. Młodzi szlachcice spędzają życie na nauce ogólnej wiedzy i etyki, a może przede wszystkim sztuki wojny.</p>\n<p>Podczas gdy młodzi ćwiczą się, by dorównać ideałom rycerskim, starszyzna rodowa prowadzi nieustające intrygi, mające podnieść prestiż swojego rodu względem innych – zwane Cichą Wojną. Powszechnie wiadomo, że Casmir potępia Cichą Wojnę, dlatego wszystkie intrygi muszą być prowadzone w bardzo ostrożny sposób i zawsze cudzymi rękami.</p>\n<p>Większość roku szlachta zamieszkuje dwory na prowincjach i zajmuje się doglądaniem i wspieraniem pracy okolicznych kmieci. Wraz z nadaną ziemią szlachta zyskuje obowiązek zapewnienia na niej bezpieczeństwa i sprawiedliwości. Dwory szlacheckie są ośrodkami kultury, sztuki i rzemiosła na zajmowanych terenach, często to tam mieści się jedyna biblioteka, świątynia czy szkoła w okolicy.</p>\n<p>Każdego roku szlachta zbiera się w Warcie na tak zwaną Przysięgę – ceremonię odnowienia Przysięgi przez Panów. Ten okres jest kluczowy w życiu każdego rodu, gdyż potwierdza jego prawo do nadanej ziemi. Jest okresem wielkich balów, największych spotkań towarzyskich, momentem tworzenia się nowych trendów, a także apogeum Cichej Wojny.</p>\n<p>Każdy szlachcic ma sygnet z herbem swego rodu, będący symbolem jego stanu, a także pieczęcią.</p>\n<ul><li>Trening Rycerski – Każdy syn szlacheckiego rodu od dziecka jest przygotowywany do roli rycerza. Zaczynasz z umiejętnością Sterowania i Etykieta oraz jedną umiejętnością bojową (Broń Lekka, Broń Ciężka, Walka Wręcz, Alchemia) na 2 poziomie, a także ze zdolnością Specjalizacja – w jednym wybranym typie broni.</li></ul>\n<ul><li>Czytanie i pisanie – każdy szlachcic zaczyna ze zdolnością Czytanie i Pisanie.</li></ul>\n<ul><li>Szlacheckie przywileje – Szlachta to najwyższy stan, ustępujący tylko garstce Panów i Casmirowi. Każdy członek tego stanu, ubrany w typowy szlachecki strój, może liczyć na specjalne traktowanie wszędzie, gdzie się pojawi. Każda spotkana osoba będzie go tytułować Panem bądź Panią, a w przypadku niższych stanów prawdopodobnie połączy to z ukłonem. Szlachta może liczyć na lepsze jedzenie i lepszą obsługę w każdej napotkanej karczmie. Ponadto naturalne jest, że szlachcic przejeżdżający w okolicach dworu innego członka tego stanu zatrzyma się tam, mogąc liczyć na darmowe przyjęcie wraz ze swoją świtą.</li></ul>\n<ul><li>Szlacheckie prawo – Każdy szlachcic ma prawo do bycia sądzonym tylko przez innych członków tego stanu.</li></ul>\n<ul><li>Majątek: Każdy szlachcic zaczyna z Sygnetem Rodowym (+2 Splendoru), Szlacheckim Ubiorem (+2 Splendoru), Zestawem Podróżnym, Nożem, Szablą i Sakiewką z jednym Gryfem. Podczas tworzenia postaci możesz wydać do 20 Złotych Gryfów.</li></ul>",
+   "koszt": 60,
+   "gryfy": 1,
+   "grosze": 0,
+   "limitGryfow": 20,
+   "ekwipunek": [
+    "Ubiór Szlachcica",
+    "Sygnet Rodowy",
+    "Zestaw Podróżny",
+    "Nóż",
+    "Szabla"
+   ],
+   "umiejetnosci": [
+    {
+     "umiejetnosc": "sterowanie",
+     "poziom": 2
+    },
+    {
+     "umiejetnosc": "etykieta",
+     "poziom": 2
+    }
+   ],
+   "wyborPoziom": 2,
+   "wyborUmiejetnosci": [
+    "bronLekka",
+    "bronCiezka",
+    "walkaWrecz",
+    "alchemia"
+   ]
+  },
+  "_stats": {
+   "compendiumSource": "Compendium.tales-of-eleora-core.plemiona.Item.JjfcPmVefcIArncj"
+  }
+ },
+ "Kharowie": {
+  "name": "Kharowie",
+  "type": "plemie",
+  "img": "icons/environment/people/group.webp",
+  "system": {
+   "opis": "<p>Kharowie to plemię zamieszkujące góry na południowym krańcu Panleorii. Ziemie Kharów na zachodzie graniczą z Zębami, a od wschodu ze Spalonym Morzem. Kraj Kharów został przyłączony do Panleorii jako ostatni, na mocy hołdu lennego złożonego Casmirowi przez księcia Kharu – Dratwę XVI Uległego. Dlatego Kharowie ze wszystkich plemion Panleorii najmocniej czują swoją odrębność, a ich język najbardziej różni się od języków pozostałych panleorskich plemion.</p>\n<p>Khar jest największą i najbardziej jałową z krain Panleorii, a jego większa część leży w wysokich górach. Głównym zajęciem Kharów jest hodowla i wypas owiec na górskich łąkach. Tylko najbardziej wytrzymali są w stanie przetrwać w górach Kharmoru, gdzie w każdej mgle może czaić się bestia.</p>\n<p>Kharowie nie lubią opuszczać gór, a jeśli to robią, mają ku temu dobre powody. Wśród innych plemion uchodzą za nieco staroświeckich, jako że technika i moda docierają w góry później niż w inne rejony Panleorii. Drugim powodem jest kultywowana przez nich tradycja Tołhaju, będącego rytuałem przejścia chłopca w dorosłość. Młodzi Kharowie, by stać się dorosłymi, muszą pójść w Tołhaj – czyli udać się na wyprawę rabunkową poza granice Kharu. Stąd też nie najlepsza opinia Kharów wśród innych ludów Panleorii. Kharowie często są nazywani bandytami i barbarzyńcami.</p>\n<p>Charakterystyczną dla Kharów bronią są ich topory zwane Czekotami, z którymi się nie rozstają, bardzo często używając ich jako lasek. W rękach Khara Czekota to zabójcze narzędzie, które Kharowie z lubością wykorzystują nie tylko w boju, ale i w codziennych pracach.</p>\n<p>Kharowie znani są ze swojego czarnego humoru i zamiłowania do robienia sobie nawzajem dowcipów, co można nazwać ich narodowym sportem. Dzięki temu każdy mieszkaniec Kharu od dziecka uczy się blefować i rozpoznawać blef.</p>\n<p>Symbolem Kharów jest kruk na szarym tle. Kharowie w większości mają czarne, kędzierzawe włosy.</p>\n<ul><li><strong>Kharska Gwara</strong> – Kharowie rozpoczynają grę z umiejętnością mówienia po Panorsku i w dialekcie Kharów.</li></ul>",
+   "cechy": [
+    {
+     "nazwa": "Obozowisko",
+     "opis": "<p>Zaczynasz grę z umiejętnością Atletyka na 1 poziomie. Otrzymujesz premię 1 kostki do testów w trudnych warunkach noclegowych oraz do testów Percepcji w czasie obozowania.</p>\n<p><em>W Foundry: Atletykę na 1 poziomie postać dostaje razem z plemieniem, bez kosztu PD. W czasie obozowania zaznacz w oknie testu Percepcji pozycję „Obozowisko: w czasie obozowania”. W innych testach w trudnych warunkach noclegowych wpisz 1 w polu „Dodatkowe kości”.</em></p>"
+    },
+    {
+     "nazwa": "Zbójecka Gęba",
+     "opis": "<p>Zaczynasz grę z umiejętnościami Zastraszanie i Blef na 1 poziomie. Otrzymujesz premię 2 kostek do testów Zastraszania i Blefu podczas napadów i ucieczek.</p>\n<p><em>W Foundry: Zastraszanie i Blef na 1 poziomie postać dostaje razem z plemieniem, bez kosztu PD. Podczas napadu albo ucieczki zaznacz w oknie testu Zastraszania albo Blefu pozycję „Zbójecka Gęba: napad albo ucieczka”.</em></p>"
+    },
+    {
+     "nazwa": "Tołhaj",
+     "opis": "<p>Aby stać się dorosłym, Khar musi pójść na tołhaj – a więc sprawdzić się w boju, a przede wszystkim w czasie wszelkiego rodzaju napadów i zasadzek. Możesz używać umiejętności bojowej (Broń ciężka, Broń lekka, Walka wręcz lub Alchemia), aby wykonać okno Kradzieży.</p>\n<p><em>W Foundry: w ramce „Czas wolny (Okno)” na zakładce Postać kliknij „Praca” i wybierz Kradzież. W następnym oknie, obok miejsca kradzieży, wybierz umiejętność: Kradzież, Broń Ciężką, Broń Lekką, Walkę Wręcz albo Alchemię.</em></p>"
+    },
+    {
+     "nazwa": "Napad",
+     "opis": "<p>Wiesz, kiedy wejść do Walki i kiedy z niej wyjść. Pierwsza akcja Ruchu w każdej walce nie zużywa akcji. Raz na walkę możesz aktywować tę zdolność ponownie (znów możesz wykonać darmową akcję Ruchu), gdy po twoim ataku przeciwnik straci przytomność.</p>\n<p><em>W Foundry: pierwszą akcję Ruchu w walce wykonaj przyciskiem „Ruch” na liście akcji. Nie zużyje ona Akcji, a żeton przesuń sam. Gdy przeciwnik straci przytomność od twojego ataku, następny Ruch z listy też nie zużyje Akcji. Wtedy system zapyta o koszt z zaznaczoną pozycją „Kharowie: Darmowa”. Zasady pozwalają na to raz na walkę, więc przy kolejnym takim przeciwniku w tej walce wybierz zwykły koszt.</em></p>"
+    }
+   ],
+   "wybory": [],
+   "jezyki": "Panorski, dialekt Kharów",
+   "umiejetnosci": [
+    {
+     "umiejetnosc": "atletyka",
+     "poziom": 1
+    },
+    {
+     "umiejetnosc": "zastraszanie",
+     "poziom": 1
+    },
+    {
+     "umiejetnosc": "blef",
+     "poziom": 1
+    }
+   ],
+   "premie": [
+    {
+     "umiejetnosc": "percepcja",
+     "nazwa": "Obozowisko: w czasie obozowania",
+     "wartosc": 1
+    },
+    {
+     "umiejetnosc": "zastraszanie",
+     "nazwa": "Zbójecka Gęba: napad albo ucieczka",
+     "wartosc": 2
+    },
+    {
+     "umiejetnosc": "blef",
+     "nazwa": "Zbójecka Gęba: napad albo ucieczka",
+     "wartosc": 2
+    }
+   ],
+   "ekwipunek": [
+    "Czekota"
+   ],
+   "efekty": [
+    {
+     "rodzaj": "okno",
+     "cel": "kradziezBojowa",
+     "wartosc": 1,
+     "naPoziom": "",
+     "typ": "",
+     "zawsze": true,
+     "nazwa": "",
+     "opis": "",
+     "atrybut": "",
+     "atak": ""
+    },
+    {
+     "rodzaj": "ulga",
+     "cel": "akcja",
+     "wartosc": 1,
+     "naPoziom": "",
+     "typ": "",
+     "zawsze": true,
+     "nazwa": "Ruch",
+     "opis": "",
+     "atrybut": "",
+     "atak": "",
+     "okres": "walka",
+     "koszt": "bezAkcji"
+    },
+    {
+     "rodzaj": "ulga",
+     "cel": "akcja",
+     "wartosc": 1,
+     "naPoziom": "",
+     "typ": "",
+     "zawsze": false,
+     "nazwa": "Ruch",
+     "opis": "",
+     "atrybut": "",
+     "atak": "",
+     "koszt": "bezAkcji",
+     "gdy": "poNokaucie"
+    }
+   ]
+  },
+  "_stats": {
+   "compendiumSource": "Compendium.tales-of-eleora-core.plemiona.Item.DcttgOQD0ltc5C5p"
+  }
+ },
+ "Gryf": {
+  "name": "Gryf",
+  "type": "bestia",
+  "img": "icons/svg/angel.svg",
+  "system": {
+   "atrybuty": {
+    "sila": {
+     "wartosc": 4,
+     "mod": 0
+    },
+    "zrecznosc": {
+     "wartosc": 8,
+     "mod": 0
+    },
+    "krzepa": {
+     "wartosc": 7,
+     "mod": 0
+    },
+    "wola": {
+     "wartosc": 3,
+     "mod": 0
+    },
+    "charyzma": {
+     "wartosc": 0,
+     "mod": 0
+    },
+    "intuicja": {
+     "wartosc": 3,
+     "mod": 0
+    },
+    "intelekt": {
+     "wartosc": 3,
+     "mod": 0
+    }
+   },
+   "opis": {
+    "tekst": "<p>Źródło: Księga Bestii, sekcja Hybrydy.</p>"
+   },
+   "zdrowie": {
+    "sposob": "bestia"
+   },
+   "ruch": {
+    "sposob": "krzepa",
+    "atrybut": "",
+    "bonusy": []
+   },
+   "pancerz": {
+    "mod": 0
+   },
+   "odpornosc": {
+    "mod": 0
+   },
+   "bestia": {
+    "typ": "Hybryda",
+    "wystepowanie": "Leoria, Khar, Turia",
+    "trudnosc": 10,
+    "akcje": 3,
+    "reakcje": 2,
+    "modAtaku": 0,
+    "modObrazen": 0
+   }
+  },
+  "items": [
+   {
+    "_id": "K2AAfNmoHcmDmGI1",
+    "name": "Duży",
+    "type": "cecha",
+    "img": "icons/svg/upgrade.svg",
+    "system": {
+     "opis": "<p>Zasięg posiadacza tej cechy wynosi 2 pola. Posiadacz tej cechy ma dostęp do Reakcji Bojowej Zamach. Posiadacz tej cechy może wyrwać się z Unieruchomienia, jeśli w teście Biegania przebije poziom Unieruchomienia.</p>\n<p><em>W Foundry: Zamach jest osobną Akcją Dodatkową Gryfa. Rozmiar żetonu, zasięg i wyrwanie się z Unieruchomienia rozstrzyga MG.</em></p>",
+     "rodzaj": "bojowa"
+    }
+   },
+   {
+    "_id": "FiPpKGB5VTGTXvvf",
+    "name": "Gruba Skóra",
+    "type": "cecha",
+    "img": "icons/svg/shield.svg",
+    "system": {
+     "opis": "<p>Ta Cecha zwiększa Obronę i Pancerz posiadacza o 2, posiadacz tej cechy jest traktowany jakby posiadał pancerz.</p>\n<p><em>W Foundry: +2 do Pancerza liczy się samo. Obrona w bloku bestii nie zawiera tej premii, więc +2 do Obrony działa dopiero po zaznaczeniu „Obrona z Grubej Skóry” przy cesze na karcie bestii. To, że bestia jest traktowana jak postać w pancerzu, uwzględnia MG.</em></p>",
+     "rodzaj": "bojowa",
+     "efekty": [
+      {
+       "rodzaj": "statystyka",
+       "cel": "pancerz",
+       "wartosc": 2,
+       "naPoziom": "",
+       "typ": "",
+       "zawsze": true,
+       "nazwa": "",
+       "opis": "",
+       "atrybut": "",
+       "atak": ""
+      },
+      {
+       "rodzaj": "statystyka",
+       "cel": "obrona",
+       "wartosc": 2,
+       "naPoziom": "",
+       "typ": "",
+       "zawsze": false,
+       "nazwa": "",
+       "opis": "",
+       "atrybut": "",
+       "atak": ""
+      }
+     ],
+     "warunek": "Obrona z Grubej Skóry"
+    }
+   },
+   {
+    "_id": "ijFwPDK2zR5crvJY",
+    "name": "Lot",
+    "type": "cecha",
+    "img": "icons/svg/angel.svg",
+    "system": {
+     "opis": "<p>Gdy latasz, twój Podstawowy Ruch rośnie dwukrotnie.</p>\n<p><em>W Foundry: gdy bestia leci, zaznacz przy cesze na karcie bestii „w locie”. Ruch rośnie wtedy o Krzepę, czyli dwukrotnie. Wysokości lotu system nie śledzi.</em></p>",
+     "rodzaj": "bojowa",
+     "efekty": [
+      {
+       "rodzaj": "statystyka",
+       "cel": "ruch",
+       "wartosc": 1,
+       "naPoziom": "krzepa",
+       "typ": "",
+       "zawsze": false,
+       "nazwa": "",
+       "opis": "",
+       "atrybut": "",
+       "atak": ""
+      }
+     ],
+     "warunek": "w locie"
+    }
+   },
+   {
+    "_id": "PYA0B8vUWGkqV0Jp",
+    "name": "Wielkie Skrzydła",
+    "type": "cecha",
+    "img": "icons/svg/angel.svg",
+    "system": {
+     "opis": "<p>Atak przerywa Lot. Postać musi wykonać akcję Wzbicie przed rozpoczęciem Lotu. Postać może wykonać akcję Zasłona Skrzydłami.</p>\n<p><em>W Foundry: po ataku odznacz na karcie pole „w locie” przy cesze Lot.</em></p>",
+     "rodzaj": "bojowa"
+    }
+   },
+   {
+    "_id": "wLFOP2XTfxD6DcyP",
+    "name": "Atak Dziobem",
+    "type": "cecha",
+    "img": "icons/svg/thrust.svg",
+    "system": {
+     "opis": "<p><strong>Akcja Ataku.</strong> Ten atak jest traktowany jak Broń Kolna – omija 1 punkt Pancerza.</p>\n<p><em>W Foundry: przycisk otwiera okno ataku z zaznaczoną pozycją „Atak Dziobem” (przebicie 1 punktu Pancerza). W zwykłym ataku tej pozycji nie ma.</em></p>",
+     "rodzaj": "akcja",
+     "efekty": [
+      {
+       "rodzaj": "bron",
+       "cel": "penetracja",
+       "wartosc": 1,
+       "naPoziom": "",
+       "typ": "",
+       "zawsze": false,
+       "nazwa": "",
+       "opis": "",
+       "atrybut": "",
+       "atak": ""
+      }
+     ],
+     "kosztAkcji": "akcja Ataku"
+    }
+   },
+   {
+    "_id": "jCZaEiK187lm9Fts",
+    "name": "Atak Pazurami",
+    "type": "cecha",
+    "img": "icons/weapons/fist/claw-cloth-brown.webp",
+    "system": {
+     "opis": "<p><strong>Akcja Ataku.</strong> Ten atak jest traktowany jak Broń Sieczna – jeśli zada przeciwnikowi co najmniej 4 punkty obrażeń, wywołuje Krwawienie.</p>\n<p><em>W Foundry: przycisk otwiera okno ataku z zaznaczoną pozycją „Atak Pazurami”. Przy co najmniej 4 obrażeniach karta ataku pokaże przycisk „Nałóż” z Krwawieniem. W zwykłym ataku tej pozycji nie ma.</em></p>",
+     "rodzaj": "akcja",
+     "efekty": [
+      {
+       "rodzaj": "stan",
+       "cel": "krwawienie",
+       "wartosc": 1,
+       "naPoziom": "",
+       "typ": "",
+       "zawsze": false,
+       "nazwa": "",
+       "opis": "",
+       "atrybut": "",
+       "atak": "",
+       "prog": 4
+      }
+     ],
+     "kosztAkcji": "akcja Ataku"
+    }
+   },
+   {
+    "_id": "ElG6tODvXHqM2cOt",
+    "name": "Wzbicie",
+    "type": "cecha",
+    "img": "icons/svg/blind.svg",
+    "system": {
+     "opis": "<p><strong>Akcja Ruchu.</strong> Wykonujesz Atak Obszarowy na wszystkie pola w zasięgu ataku – za każde 3 sukcesy w tym teście zwiększasz obszar ataku o 1 metr. Wszyscy trafieni Atakiem są Oślepieni do końca Rundy. Za każde przebicie Wymuś Ruch o 1 metr w kierunku przeciwnym od ciebie. Po wykonaniu tej akcji jesteś w Locie.</p>\n<p><em>W Foundry: przycisk otwiera okno ataku, które zużywa tę jedną Akcję. Wskaż wszystkich w obszarze ataku przed otwarciem okna. Każdy wskazany ma na karcie ataku przycisk „Odskok”. Po trafieniu karta ataku ma przy każdym trafionym przycisk „Nałóż” z Oślepieniem do początku następnej tury Gryfa. Obszar i Wymuszony Ruch rozlicza MG. Potem zaznacz pole „w locie” przy cesze Lot.</em></p>",
+     "rodzaj": "akcja",
+     "skrypt": "atakObszarowyZAkcji",
+     "czasowy": {
+      "nazwa": "Wzbicie",
+      "tury": 1,
+      "koniec": "nastepnaTuraUzywajacego",
+      "efekty": [],
+      "stany": [
+       {
+        "stan": "oslepienie",
+        "poziom": 1,
+        "tury": 3
+       }
+      ]
+     },
+     "kosztAkcji": "akcja Ruchu"
+    }
+   },
+   {
+    "_id": "k5M1fXgGvrVj7U8l",
+    "name": "Pikowanie",
+    "type": "cecha",
+    "img": "icons/svg/falling.svg",
+    "system": {
+     "opis": "<p><strong>Akcja Ruchu.</strong> Wymaga Lotu. Ten Ruch musi być Szarżą (Pikowanie nie wydłuża ruchu). Atak wykonany po Pikowaniu otrzymuje premię 2 kostek.</p>\n<p><em>W Foundry: przycisk odejmuje Akcję. W oknie następnego ataku zaznacz „Pikowanie” (+2 kości). Lot i Szarżę pilnuje gracz.</em></p>",
+     "rodzaj": "akcja",
+     "efekty": [
+      {
+       "rodzaj": "pula",
+       "cel": "atak",
+       "wartosc": 2,
+       "naPoziom": "",
+       "typ": "",
+       "zawsze": false,
+       "nazwa": "",
+       "opis": "",
+       "atrybut": "",
+       "atak": ""
+      }
+     ],
+     "kosztAkcji": "akcja Ruchu"
+    }
+   },
+   {
+    "_id": "Y03RPcjIlE2F16BQ",
+    "name": "Zasłona Skrzydłami",
+    "type": "cecha",
+    "img": "icons/svg/shield.svg",
+    "system": {
+     "opis": "<p><strong>Akcja Zasłony.</strong> Ta zasłona pozwala ci dodać swoją Siłę do Obrony do końca Rundy.</p>\n<p><em>W Foundry: do końca rundy zaznaczaj w oknie obrony „Zasłona Skrzydłami” (kości równe Sile).</em></p>",
+     "rodzaj": "akcja",
+     "efekty": [
+      {
+       "rodzaj": "pula",
+       "cel": "obrona",
+       "wartosc": 1,
+       "naPoziom": "sila",
+       "typ": "",
+       "zawsze": false,
+       "nazwa": "",
+       "opis": "",
+       "atrybut": "",
+       "atak": ""
+      }
+     ],
+     "kosztAkcji": "akcja Zasłony"
+    }
+   },
+   {
+    "_id": "EbEGRycG8U4MayWk",
+    "name": "Rozpraszający Krzyk",
+    "type": "cecha",
+    "img": "icons/magic/sonic/scream-wail-shout-teal.webp",
+    "system": {
+     "opis": "<p><strong>Akcja Okrzyku.</strong> Wykonaj test sporny Ataku przeciw Hartowi każdego przeciwnika w zasięgu Okrzyku – przegrani są Rozproszeni. Za każde 3 sukcesy zasięg Okrzyku rośnie o 1 metr.</p>\n<p><em>W Foundry: wskaż wszystkich przeciwników w zasięgu i kliknij przycisk. Otworzy się okno testu z tyloma kośćmi, ile Gryf ma Ataku, a rzut zużywa Akcję. Każdy wskazany odpowiada Hartem z karty w czacie, a „Nałóż” daje Rozproszenie tym, którzy przegrali. „Zaliczenia” na karcie mówią, o ile metrów rośnie zasięg (zwykle 3 m). Czy ktoś jeszcze jest w większym zasięgu, sprawdza MG. Rozproszony przy następnym ataku na niego broni się jak Zaskoczony (bez Uniku i Parowania), a znacznik znika, gdy odpowie na ten atak. Jak każdy stan z okrzyku znika też najpóźniej na początku następnej tury Gryfa.</em></p>",
+     "rodzaj": "akcja",
+     "skrypt": "okrzykBestii",
+     "czasowy": {
+      "nazwa": "Rozpraszający Krzyk",
+      "tury": 1,
+      "koniec": "nastepnaTuraUzywajacego",
+      "efekty": [],
+      "stany": [
+       {
+        "stan": "rozproszenie",
+        "poziom": 1,
+        "tury": 3
+       }
+      ]
+     },
+     "kosztAkcji": "akcja Okrzyku"
+    }
+   },
+   {
+    "_id": "lCE1XK4bqImrffX7",
+    "name": "Zamach",
+    "type": "cecha",
+    "img": "icons/svg/sword.svg",
+    "system": {
+     "opis": "<p><strong>Reakcja.</strong> Przygotowujesz szeroki atak, który obejmie dodatkowe pole znajdujące się w zasięgu broni i sąsiadującym z pierwszym atakowanym polem.</p>\n<p><em>W Foundry: przycisk zużywa Reakcję i przygotowuje Zamach: następny atak obejmie 2 cele.</em></p>",
+     "rodzaj": "akcja",
+     "kosztAkcji": "reakcja"
+    }
+   },
+   {
+    "_id": "l72Ync5xXsxlS0aR",
+    "name": "Unieruchomienie",
+    "type": "cecha",
+    "img": "icons/svg/trap.svg",
+    "system": {
+     "opis": "<p><strong>Reakcja.</strong> Przygotowujesz się do schwytania wroga – następny Atak w tej turze spowoduje Unieruchomienie. Siłą Unieruchomienia są twoje Przebicia.</p>\n<p><em>W Foundry: przycisk zużywa Reakcję i pokazuje opis z przyciskiem „Nałóż” z Unieruchomieniem; po trafieniu wpisz przy nim liczbę Przebić (poziom Unieruchomienia, najwyżej 3).</em></p>",
+     "rodzaj": "akcja",
+     "czasowy": {
+      "nazwa": "Unieruchomienie",
+      "tury": 0,
+      "koniec": "turaCelu",
+      "efekty": [],
+      "stany": [
+       {
+        "stan": "unieruchomienie",
+        "poziom": 1,
+        "tury": 3,
+        "rosnie": true,
+        "silaUnieruchomienia": "przebicia"
+       }
+      ]
+     },
+     "kosztAkcji": "reakcja"
+    }
+   }
+  ],
+  "_stats": {
+   "compendiumSource": "Compendium.tales-of-eleora-core.bestiariusz.Actor.HOCOdfjaOdNOUpMF"
+  }
+ }
+}

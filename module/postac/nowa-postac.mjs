@@ -3,6 +3,7 @@
  * Za gracza bez uprawnienia do tworzenia aktorów postać tworzy aktywny MG (prośba przez socket).
  */
 import { SYSTEM_ID } from "../config.mjs";
+import { oknoOdswiezania } from "../apps/odswiezanie.mjs";
 import { KreatorPostaci } from "../apps/kreator-postaci.mjs";
 import { wykonaj, zarejestruj } from "../czat/socket.mjs";
 
@@ -32,6 +33,13 @@ function dodajPrzycisk(html) {
   pasek.firstElementChild.disabled = trwa;
   pasek.firstElementChild.addEventListener("click", stworz);
   naglowek.after(pasek);
+  if (!game.user.isGM) return;
+  // MG: poprawki z kompendium dla wszystkich postaci, BN-ów i bestii naraz.
+  const odswiez = document.createElement("div");
+  odswiez.className = "eleora-odswiez-karty action-buttons flexrow";
+  odswiez.innerHTML = `<button type="button" data-tooltip="EL.Odswiez.kartyOpis"><i class="fa-solid fa-book-open" inert></i> <span>${L("EL.Odswiez.karty")}</span></button>`;
+  odswiez.firstElementChild.addEventListener("click", () => oknoOdswiezania(game.actors.contents));
+  pasek.after(odswiez);
 }
 
 function ustawTrwa(wartosc) {

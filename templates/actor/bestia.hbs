@@ -249,4 +249,5 @@
     <prose-mirror toggled name="system.opis.tekst" data-document-uuid="{{aktor.uuid}}" value="{{s.opis.tekst}}" {{#unless edytowalny}}disabled{{/unless}}>{{{opisHTML}}}</prose-mirror>
     <button type="button" class="zapisz-opis" data-action="zapiszOpis"><i class="fa-solid fa-floppy-disk"></i> {{localize "EL.Arkusz.zapiszOpis"}}</button>
   </section>
+  {{#if edytowalny}}<button type="button" data-action="akcja" data-akcja="odswiezKompendium"><i class="fa-solid fa-book-open"></i> {{localize "EL.Odswiez.tytul"}}</button>{{/if}}
 </section>

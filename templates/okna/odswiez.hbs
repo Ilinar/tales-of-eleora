@@ -1,0 +1,40 @@
+<p class="wskazowka">{{localize "EL.Odswiez.wstep"}}</p>
+{{#if poczatek}}<p class="wskazowka">{{localize "EL.Odswiez.wstepPoczatek"}}</p>{{/if}}
+<div class="odswiez-zaznacz">
+  <button type="button" data-zaznacz="tak">{{localize "EL.Odswiez.wszystkie"}}</button>
+  <button type="button" data-zaznacz="nie">{{localize "EL.Odswiez.zadne"}}</button>
+</div>
+<div class="odswiez-lista">
+  {{#each grupy}}
+  {{#if ../zImionami}}<h3>{{nazwa}}</h3>{{/if}}
+  {{#each pozycje}}
+  <section class="odswiez-pozycja">
+    <label>
+      <input type="checkbox" data-aktor="{{../uuid}}" data-klucz="{{klucz}}" data-odcisk="{{odcisk}}" {{checked zaznaczona}}>
+      <img src="{{img}}" alt="">
+      <span class="nazwa">{{nazwa}}{{#if poczatek}}: {{localize "EL.Odswiez.poczatek"}}{{/if}}</span>
+      {{#if uwaga}}<span class="dopisek">{{uwaga}}</span>{{/if}}
+    </label>
+    {{#if poczatek}}
+    <ul>{{#each zdania}}<li>{{{this}}}</li>{{/each}}</ul>
+    {{else}}
+    <ul>
+      {{#each roznice}}
+      <li>
+        {{#if dlugie}}
+        <details>
+          <summary>{{etykieta}}</summary>
+          <div class="odswiez-wersje">
+            <div><h4>{{localize "EL.Odswiez.naKarcie"}}</h4>{{{z}}}</div>
+            <div><h4>{{localize "EL.Odswiez.wKompendium"}}</h4>{{{na}}}</div>
+          </div>
+        </details>
+        {{else}}{{etykieta}}{{#if strzalka}}: {{z}} → <strong>{{na}}</strong>{{/if}}{{/if}}
+      </li>
+      {{/each}}
+    </ul>
+    {{/if}}
+  </section>
+  {{/each}}
+  {{/each}}
+</div>

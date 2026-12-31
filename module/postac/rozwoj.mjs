@@ -37,6 +37,7 @@ import { czekajaceWybory, kluczWyboru, znacznikPoczatku, flagaPoczatku } from ".
 import {
   FLAGA_NALICZONE, FLAGA_KUPIONE, naliczone, naliczonyPoczatek, maPoczatek, taSamaNazwa, sakiewkaPoczatkowa, wGroszach, naSakiewke, zabieraRzecz, doPrzywrocenia, niepuste
 } from "../rules/poczatek.mjs";
+import { bezCzesci, roznicaPoczatku } from "../rules/odswiezanie.mjs";
 import { darmoweAtuty, darmowyAtut, czekajaceDarmowe, czekajaceZaklecia, zbedneZaklecia, zaNiskiAtrybut, ZNAK_ATUTU, ZNAK_SLOWA, ZNAK_ZAKLECIA } from "../rules/darmowe.mjs";
 import { formatCeny } from "../rules/zakupy.mjs";
 import { brawuraPoZmianieLimitu } from "../rules/heroizm.mjs";
@@ -178,6 +179,16 @@ function poKolei(aktor, praca) {
   kolejki.set(aktor, wynik);
   return wynik;
 }
+
+/** Jak poKolei, ale błąd dostaje wywołujący. */
+async function poKoleiZBledem(aktor, praca) {
+  let blad = null;
+  await poKolei(aktor, async () => { try { await praca(); } catch (e) { blad = e; } });
+  if (blad) throw blad;
+}
+
+/** Poczekaj, aż skończą się zmiany na karcie, które już stoją w kolejce. */
+export const poczekajNaKarte = aktor => poKolei(aktor, () => {});
 
 /** Zdolności na karcie zgodne z archetypami, typami i ich poziomem, także na niepowiązanych żetonach tej postaci. */
 export async function uzgodnijZdolnosci(aktor) {
@@ -493,23 +504,26 @@ async function poAtucie(aktor, item) {
   dokonczPoAtucie(aktor, item);
 }
 
-/** Okna z tym, co gracz wybiera dzięki atutowi. Bez czekania: hook ma jeszcze pracę (okrzyk z atutu), a okna mogą długo wisieć. */
+/** Okna z tym, co gracz wybiera dzięki atutowi, po kolei. */
+async function oknaPoAtucie(aktor, item) {
+  await dokonczDarmowe(aktor, item);
+  const plemie = naliczonyPoczatek(item)?.drugiWybor?.trim() ? aktor.items.find(i => i.type === "plemie") : null;
+  if (plemie) await dokonczWyborPlemienia(aktor, plemie);
+}
+
+/** Te same okna bez czekania: hook ma jeszcze pracę (okrzyk z atutu), a okna mogą długo wisieć. */
 function dokonczPoAtucie(aktor, item) {
-  const okna = async () => {
-    await dokonczDarmowe(aktor, item);
-    const plemie = naliczonyPoczatek(item)?.drugiWybor?.trim() ? aktor.items.find(i => i.type === "plemie") : null;
-    if (plemie) await dokonczWyborPlemienia(aktor, plemie);
-  };
-  okna().catch(e => console.error(`${SYSTEM_ID} | rozwój postaci`, e));
+  oknaPoAtucie(aktor, item).catch(e => console.error(`${SYSTEM_ID} | rozwój postaci`, e));
 }
 
 /**
  * Sakiewka, umiejętności i rzeczy z atutu na kartę. W trakcie tworzenia sakiewka zmienia się o różnicę, jaką robi atut,
  * więc potem da się ją cofnąć. U gotowej postaci „ustaw” i „dodaj” dotyczą tego, co ma teraz w sakiewce.
+ * `czesc`: atut był już naliczony, a na kartę trafia tylko ta nowa część (odświeżenie z kompendium), `calosc`: całe nowe pole.
  */
-async function naliczAtut(aktor, item) {
-  if (!aktor.items.has(item.id) || naliczone(item)) return;
-  const { poczatek } = item.toObject().system;
+async function naliczAtut(aktor, item, { czesc = null, calosc = item.toObject().system.poczatek } = {}) {
+  if (!aktor.items.has(item.id) || (naliczone(item) && !czesc)) return;
+  const poczatek = czesc ?? calosc;
   const stan = naliczonyStan(aktor);
   const [podstawa, inne] = wTworzeniu(aktor) ? [stan?.system, naliczoneAtuty(aktor)] : [aktor._source.system.sakiewka, []];
   const zmiany = {
@@ -527,7 +541,7 @@ async function naliczAtut(aktor, item) {
   }
   // Stan sprzed tej flagi poznajemy po jego rzeczach, a atut może je zaraz wszystkie zabrać.
   if (stan && !naliczone(stan)) await oznaczNaliczone(stan);
-  await oznaczNaliczone(item, poczatek, kupione);
+  await oznaczNaliczone(item, calosc, kupione);
   // Trening Magiczny: umiejętności stanu (Trening Rycerski) wracają do poziomu z innych źródeł; to, co od atutu, zostaje.
   if (poczatek.bezUmiejetnosciStanu) Object.assign(zmiany, { ...bezUmiejetnosciStanu(aktor), ...zmiany });
   if (Object.keys(zmiany).length) await aktor.update(zmiany);
@@ -710,9 +724,8 @@ async function dodajPoNazwie(aktor, nazwy, flags) {
   if (brak.length) ui.notifications.warn(F("EL.Rozwoj.brakEkwipunku", { lista: brak.join(", ") }));
 }
 
-/** Okno z tym, co atut zmieni na karcie gotowej postaci. Bez pytania, gdy niczego na niej nie zmienia. */
-async function zapytajOPoczatekAtutu(aktor, item) {
-  const p = item.system.poczatek;
+/** Zdania o tym, co pole `poczatek` atutu zmieni na karcie (HTML). Pusta lista: niczego nie zmienia. */
+function zdaniaPoczatku(aktor, p) {
   const E = foundry.utils.escapeHTML;
   const kwota = wGroszach(p), daje = p.daje.filter(Boolean), traci = rzeczyDoZabrania(aktor, p).map(i => i.name);
   const wiersze = [];
@@ -731,6 +744,12 @@ async function zapytajOPoczatekAtutu(aktor, item) {
   if (p.drugiWybor.trim()) wiersze.push(F("EL.Poczatek.pytanie.drugiWybor", { nazwa: E(p.drugiWybor) }));
   const stan = p.bezUmiejetnosciStanu ? stanPostaci(aktor) : null;
   if (stan?.system.umiejetnosci.length) wiersze.push(F("EL.Poczatek.pytanie.umiejetnosciStanu", { lista: E(opisUmiejetnosci(stan.system.umiejetnosci)) }));
+  return wiersze;
+}
+
+/** Okno z tym, co atut zmieni na karcie gotowej postaci. Bez pytania, gdy niczego na niej nie zmienia. */
+async function zapytajOPoczatekAtutu(aktor, item) {
+  const wiersze = zdaniaPoczatku(aktor, item.system.poczatek);
   if (!wiersze.length) return false;
   return DialogV2.confirm(oknoDialogu({
     window: { title: item.name }, rejectClose: false,
@@ -738,8 +757,80 @@ async function zapytajOPoczatekAtutu(aktor, item) {
   }));
 }
 
-/** Atut zmieniony w swoim oknie na karcie tworzonej postaci (np. własny atut z kreatora): cofnij stare skutki i nalicz nowe. */
-async function poZmianieAtutu(aktor, item) {
+/** To, co atut już dał, jako zwykły obiekt; starsza karta ma we fladze samo „tak”. Null: niczego nie dał. */
+const danyPoczatek = item => !naliczone(item) ? null
+  : typeof item.flags[SYSTEM_ID][FLAGA_NALICZONE] === "object" ? foundry.utils.deepClone(item.flags[SYSTEM_ID][FLAGA_NALICZONE]) : item.toObject().system.poczatek;
+
+/** Atuty stanu z kompendium zapisane jak pole `poczatek`, żeby stan i atut porównywać tak samo. */
+const jakPoczatek = (item, wartosc) => item.type === "stan" ? { atuty: wartosc } : wartosc;
+
+/** Gotowa postać, która ma atut z początkiem gry, ale nic od niego nie dostała: gracz odmówił w oknie z pytaniem. */
+const odmowionyPoczatek = (aktor, item) => item.type === "cecha" && !wTworzeniu(aktor) && !naliczone(item) && maPoczatek(item.system.poczatek);
+
+/**
+ * Co zmieni odświeżenie pola początku gry (`poczatek` atutu, `atuty` stanu) z kompendium. Nic nie zapisuje.
+ * @returns {{zdania: string[], atuty: string[]}}  zdania w HTML i nazwy atutów, które postać dostanie bez kosztu PD
+ */
+export function opiszZmianePoczatku(aktor, item, nowy) {
+  if (odmowionyPoczatek(aktor, item)) return { zdania: [L("EL.Odswiez.odmowiony")], atuty: [] };
+  const { dodaj, odpada } = roznicaPoczatku(item.type === "stan" ? { atuty: item.system.atuty } : danyPoczatek(item), jakPoczatek(item, nowy));
+  // Dojdzie też to, co atut albo stan miał dać już wcześniej, a na karcie tego nie ma (zamknięte okno, usunięty atut).
+  const czeka = item.type === "stan" || naliczone(item) ? czekajaceDarmowe(item, aktor.items) : { atuty: [], zaklecia: 0 };
+  dodaj.atuty.push(...czeka.atuty.filter(n => ![...dodaj.atuty, ...odpada.atuty].some(x => taSamaNazwa(x, n))));
+  dodaj.zaklecia = Math.max(0, dodaj.zaklecia + czeka.zaklecia - odpada.zaklecia);
+  // Atut, który postać ma już bez kosztu od czegoś innego, niczego nie doda.
+  const zabrane = item.type === "stan" ? naliczoneAtuty(aktor).flatMap(p => niepuste(p.zabieraAtuty)) : [];
+  dodaj.atuty = dodaj.atuty.filter(n => !zabrane.some(z => taSamaNazwa(z, n)) && !aktor.items.some(i => darmowyAtut(i) && taSamaNazwa(i.name, n)));
+  // Pieniądze przelicza tylko postać, która jest jeszcze tworzona.
+  const zmianaPieniedzy = item.type === "cecha" && wTworzeniu(aktor) && ["sakiewka", "gryfy", "grosze"].some(k => danyPoczatek(item)?.[k] !== nowy[k]);
+  if (zmianaPieniedzy) Object.assign(dodaj, { sakiewka: nowy.sakiewka, gryfy: nowy.gryfy, grosze: nowy.grosze });
+  const zdania = zdaniaPoczatku(aktor, dodaj);
+  const traci = [...odpada.atuty, ...odpada.slowa, ...odpada.daje, ...niepuste([odpada.drugiWybor]), ...odpada.umiejetnosci.map(u => nazwaUmiejetnosci(u.umiejetnosc)), ...odpada.atrybuty.map(a => L(ATRYBUTY[a.atrybut]?.etykieta ?? a.atrybut))];
+  if (traci.length) zdania.push(F("EL.Odswiez.odpada", { lista: foundry.utils.escapeHTML(traci.join(", ")) }));
+  return { zdania: zdania.length ? zdania : [L("EL.Odswiez.samZapis")], atuty: dodaj.atuty };
+}
+
+/**
+ * Pole początku gry z kompendium na kartę, razem ze skutkami i oknami wyboru. Tworzona postać przelicza się od nowa,
+ * a gotowa dostaje tylko to, co doszło: bez pieniędzy i bez drugiej sztuki tego, co już ma od atutu.
+ */
+export async function odswiezPoczatek(aktor, item, nowy) {
+  if (!aktor.items.has(item.id)) return;
+  if (item.type === "stan") {
+    await item.update({ "system.atuty": nowy }, synchronizacja());
+    return dokonczDarmowe(aktor, item);
+  }
+  const tworzona = wTworzeniu(aktor), odmowa = odmowionyPoczatek(aktor, item), dawny = danyPoczatek(item);
+  const zapiszPole = pole => item.update({ "system.poczatek": pole }, synchronizacja());
+  await poKoleiZBledem(aktor, async () => {
+    if (!aktor.items.has(item.id)) return;
+    // Starsza flaga bez kopii pola: po zmianie pola nie byłoby wiadomo, co atut dał.
+    if (dawny) await oznaczNaliczone(item, dawny);
+    if (tworzona || odmowa) return zapiszPole(nowy);
+    const { dodaj, odpada } = roznicaPoczatku(dawny, nowy);
+    try {
+      if (maPoczatek(odpada)) {
+        await oznaczNaliczone(item, bezCzesci(dawny, odpada));
+        await cofnijSkutki(aktor, item, odpada, { zmiana: true });
+      }
+      await naliczAtut(aktor, item, { czesc: dodaj, calosc: nowy });
+    } catch (e) {
+      // Pole i flaga zostają dawne, więc pozycja wróci na listę i można spróbować jeszcze raz.
+      await oznaczNaliczone(item, dawny ?? false);
+      throw e;
+    }
+    await zapiszPole(nowy);
+  });
+  if (odmowa || !aktor.items.has(item.id)) return;
+  if (tworzona) await poZmianieAtutu(aktor, item, { zOknami: false });
+  if (naliczone(item)) await oknaPoAtucie(aktor, item);
+}
+
+/**
+ * Atut zmieniony w swoim oknie na karcie tworzonej postaci (np. własny atut z kreatora): cofnij stare skutki i nalicz nowe.
+ * `zOknami: false`: okna wyboru otwiera wywołujący.
+ */
+async function poZmianieAtutu(aktor, item, { zOknami = true } = {}) {
   let zmieniony = false;
   await poKolei(aktor, async () => {
     if (!aktor.items.has(item.id) || !wTworzeniu(aktor)) return;
@@ -759,7 +850,7 @@ async function poZmianieAtutu(aktor, item) {
     aktor.render(false);
     zmieniony = true;
   });
-  if (zmieniony && aktor.items.has(item.id) && naliczone(item)) dokonczPoAtucie(aktor, item);
+  if (zOknami && zmieniony && aktor.items.has(item.id) && naliczone(item)) dokonczPoAtucie(aktor, item);
 }
 
 /**

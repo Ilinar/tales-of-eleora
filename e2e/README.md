@@ -119,6 +119,7 @@ go nie stawia. Pozostałe mogą wymagać drobnych poprawek przy pierwszym użyci
 | `321-reakcje` | Brudne Sztuczki postaci i bestii, Unieruchomienie z broni, liczenie Reakcji Bojowych od ostatniego ataku, Falująca Zasłona | MG, Gracz |
 | `322-zasady` | zasady zmienione na stronie: Uraza z Obelgi, dwa takie same Okrzyki, znaczniki Inspiracji i Osłabienia, Przerażenie, Oprawca, Wieczny Sztandar, Specjalizacja w Broni Uniwersalnej, Kołczan | MG, Gracz |
 | `323-tworzenie` | darmowe atuty Szlachty i Mieszczanina, Trening Magiczny z zaklęciami, atrybuty z atutów, Krąg Żywiołów, drugie Pochodzenie Mieszańca, tryby limitów i przepadające PD, bez mapy | MG, Gracz |
+| `324-odswiezanie` | „Odśwież z kompendium”: świeże wpisy bez różnic, stara postać z rzeczami z 0.16 (`dane/tresc-016.json`), zmiany gracza i MG, początek gry, bestia, żeton, wszystkie karty naraz, bez mapy | MG, Gracz |
 | `324-wyzwolenie` | Zaskoczony z Reakcją i bez niej, Ruch przy Zmrożeniu i Powaleniu, Wyzwolenie Hartem, Zwinnością i Percepcją z zapisaną Trudnością, okno wyboru przy kilku trzymających, cofanie | MG, Gracz |
 | `297-obszary-ksztalty` | Trójząb, Gwiazda, Błyskawica, Dłoń Bryzara, obszary iluzji, Emanacje z kilku części (Szpony Śmierci, Pęknięcie, Odpady, Moczary), kształty na heksach i bez siatki, pola obszaru w oknie przedmiotu; cały trwa ponad 15 minut, więc uruchamiaj po kilka kroków i na końcu „sprzątanie” | MG, Gracz |
 

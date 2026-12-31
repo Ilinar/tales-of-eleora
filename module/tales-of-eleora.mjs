@@ -39,6 +39,7 @@ import { podepnijWybuchMocy, zarejestrujEmocje } from "./walka/emocje.mjs";
 import { zarejestrujZnaczniki } from "./walka/znaczniki.mjs";
 import { zarejestrujZnakReakcji } from "./walka/znak-reakcji.mjs";
 import { zarejestrujOsaczenie } from "./walka/osaczenie.mjs";
+import { zarejestrujOdswiezanie } from "./postac/odswiezanie.mjs";
 import { zarejestrujNastawienie, poprawNastawienie } from "./postac/nastawienie.mjs";
 import { zarejestrujKosciZnacznikow, poprawKosciZnacznikow } from "./postac/kosci-znacznikow.mjs";
 import { TWORZENIE_DOMYSLNE, TRYBY_LIMITU } from "./rules/tworzenie.mjs";
@@ -206,6 +207,7 @@ Hooks.once("init", () => {
   zarejestrujZnakReakcji();
   zarejestrujNowaPostac();
   zarejestrujEksport();
+  zarejestrujOdswiezanie();
 
   // API dla makr: game.eleora.testy.testUmiejetnosci(actor, "atletyka") itp.
   game.eleora = { testy, atak };

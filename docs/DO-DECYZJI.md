@@ -1025,6 +1025,19 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Bliźniacze Szkoły i Bliźniacze Drogi** też same dodają swoje dwa atuty za 0 PD, tak jak Rzemiosło: Skryba. Zmiana: pole
   `poczatek` w `content/atuty/blizniacze-szkoly.md` i `blizniacze-drogi.md`.
 
+**Odśwież z kompendium**
+
+- **Miejsce przycisków**: na karcie postaci na górze zakładki „Ustawienia”, na karcie bestii na dole, a „Odśwież karty” dla MG
+  na liście aktorów. Inna możliwość: przycisk w nagłówku karty. Zmiana: `templates/actor/ustawienia.hbs`,
+  `templates/actor/bestia.hbs` i `module/postac/nowa-postac.mjs`.
+- **Przycisk nie zmienia** atrybutów i innych liczb bestii (tylko jej cechy i broń) ani umiejętności startowych, premii i sakiewki
+  od plemienia i stanu, bo karta ma je już rozliczone. Zmiana: `STAN_GRACZA` w `module/rules/odswiezanie.mjs`.
+- **Koszt 0 PD na starej karcie** liczy się jako wpisany ręcznie, bo wydanie 0.16 kazało tak robić z atutami, które daje inny atut.
+  „Tylko Włócznia” miała w tamtym wydaniu koszt 0, więc na starych kartach też jest odznaczona. Zmiana: `porownaj` w tym samym pliku.
+- **Rzecz bez zapisanego pochodzenia**, która nazywa się jak wpis w kompendium, jest odznaczona z dopiskiem „ktoś mógł dodać to
+  ręcznie”. Inna możliwość: zaznaczona. Zmiana: `znanePochodzenie`.
+- **Żeton niepowiązany z kartą** odświeża się z jego własnej karty, otwartej z mapy. „Odśwież karty” go nie obejmuje.
+
 ## Liczenie: zdarzenia magii
 
 - **Karta Ataku Okazyjnego po Inkantacji** powstaje tylko w walce i tylko wtedy, gdy na polu obok żetonu

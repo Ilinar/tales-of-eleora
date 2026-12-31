@@ -1,5 +1,12 @@
 <section class="tab-czesc zakladka-ustawienia {{#unless widoczna}}ukryta{{/unless}}">
   <h2 class="tytul-zakladki">{{localize "EL.Zakladka.ustawienia"}}</h2>
+  {{#if edytowalny}}
+  <section class="ramka">
+    <h3>{{localize "EL.Odswiez.tytul"}}</h3>
+    <p class="wskazowka">{{localize "EL.Odswiez.opis"}}</p>
+    <button type="button" data-action="akcja" data-akcja="odswiezKompendium"><i class="fa-solid fa-book-open"></i> {{localize "EL.Odswiez.tytul"}}</button>
+  </section>
+  {{/if}}
   <p class="wskazowka">{{localize "EL.ModDomyslne.wskazowka"}}</p>
   {{#each ustawienia}}
   <section class="ramka">

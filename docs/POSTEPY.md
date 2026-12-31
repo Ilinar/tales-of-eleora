@@ -1793,7 +1793,7 @@ Okrzyki, typy Herolda i Specjalizację, które są już na karcie, dodajcie jesz
 
 ### Tworzenie postaci: darmowe atuty i limity (do sprawdzenia przy stole)
 
-Tych rzeczy nikt jeszcze nie sprawdził w Foundry. Gotowe postacie same się nie zmienią.
+Gotowe postacie same się nie zmienią: poprawki przenosi na nie „Odśwież z kompendium”.
 
 - [ ] Szlachta: po wybraniu stanu na karcie jest Czytanie i Pisanie, a okno pyta o rodzaj broni do Specjalizacji. Oba atuty kosztują
       0 PD. Po zmianie na Kmiecia znikają.
@@ -1808,6 +1808,17 @@ Tych rzeczy nikt jeszcze nie sprawdził w Foundry. Gotowe postacie same się nie
 - [ ] Limity w pierwszym kroku kreatora: ustawcie „liczba sztuk”, potem „bez limitu”. Darmowe atuty nie liczą się do limitu.
 - [ ] Cechy negatywne za 60 PD przy limicie 50: kreator i zakładka Doświadczenie piszą, że przepada 10 PD.
 - [ ] Ustawienia systemu: zmieńcie rodzaj limitu dla świata. Nowa postać go ma, a stara zostaje przy swoim.
+
+### Odśwież z kompendium (do sprawdzenia przy stole)
+
+Postacie z wersji 0.16 dostają nim poprawki. Automat sprawdził go w Foundry na rzeczach z 0.16. Przed pierwszym użyciem zróbcie kopię świata.
+
+- [ ] Karta postaci, zakładka „Ustawienia”: przycisk pokazuje listę różnic, np. „koszt PD: 20 → 30”. Opis się rozwija i widać obie wersje.
+- [ ] Zmieńcie ręcznie opis albo koszt nowej rzeczy. Na liście jest odznaczona, z dopiskiem „zmienione ręcznie”.
+- [ ] Po odświeżeniu zostają liczba sztuk, włączniki, poziomy i koszt 0 darmowych atutów.
+- [ ] Szlachcic z 0.16: „Szlachta: na początku gry” dodaje Czytanie i Pisanie i pyta o Specjalizację w Broni. Pieniądze się nie zmieniają.
+      Gdy postać ma już taki atut, pozycja jest odznaczona i pisze dlaczego.
+- [ ] Karta bestii ma ten przycisk na dole, a MG ma „Odśwież karty” na liście aktorów.
 
 ### Czego automat nie sprawdził (do sprawdzenia przy stole)
 

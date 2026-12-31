@@ -527,3 +527,15 @@ i.eleora-oddanie { margin-left: 0.3em; color: var(--el-uwaga); font-size: 0.85em
   background: url("ozdobniki/zawijas.svg") right center / contain no-repeat;
 }
 .eleora.arkusz-postaci.widok-wszystko .window-content .tytul-zakladki::after { transform: scaleX(-1); }
+
+/* ---------- Odśwież z kompendium ---------- */
+.eleora-odswiez .odswiez-zaznacz { display: flex; gap: 0.4rem; }
+.eleora-odswiez .odswiez-lista { max-height: 60vh; overflow-y: auto; }
+.eleora-odswiez .odswiez-pozycja { padding: 0.35rem 0; border-bottom: 1px solid var(--el-linia); }
+.eleora-odswiez .odswiez-pozycja > label { display: flex; gap: 0.5rem; align-items: center; cursor: pointer; }
+.eleora-odswiez .odswiez-pozycja > label img { width: 28px; height: 28px; object-fit: cover; border: none; }
+.eleora-odswiez .odswiez-pozycja .nazwa { flex: 1; font-weight: bold; }
+.eleora-odswiez .odswiez-pozycja .dopisek { font-size: 0.9em; font-style: italic; }
+.eleora-odswiez .odswiez-pozycja ul { margin: 0.15rem 0 0 3.6rem; padding: 0; }
+.eleora-odswiez .odswiez-pozycja summary { cursor: pointer; }
+.eleora-odswiez .odswiez-wersje { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
