@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Pracownia Alchemiczna"
-img: "icons/svg/item-bag.svg"
+img: "icons/tools/laboratory/vials-blue-pink.webp"
 miejsce: "schowek"
 ciezar: 0
 cena: "100 G"

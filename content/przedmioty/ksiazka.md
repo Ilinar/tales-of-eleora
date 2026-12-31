@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Książka"
-img: "icons/svg/item-bag.svg"
+img: "icons/sundries/books/book-worn-brown.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "2 G"

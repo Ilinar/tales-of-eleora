@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Potrzask"
-img: "icons/svg/item-bag.svg"
+img: "icons/environment/traps/trap-jaw-steel.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "1 G"

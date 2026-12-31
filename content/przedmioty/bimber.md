@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Bimber"
-img: "icons/svg/item-bag.svg"
+img: "icons/consumables/drinks/alcohol-jug-spirits-brown.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "50 g"

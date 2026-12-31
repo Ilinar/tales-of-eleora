@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Kociołek"
-img: "icons/svg/item-bag.svg"
+img: "icons/tools/cooking/cauldron-empty.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "1 G"

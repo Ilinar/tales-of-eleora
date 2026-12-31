@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Zestaw Myśliwego"
-img: "icons/svg/item-bag.svg"
+img: "icons/weapons/daggers/knife-hooked-ringed.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "2 G"

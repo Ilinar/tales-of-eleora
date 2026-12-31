@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Tabor Cyntiański"
-img: "icons/svg/item-bag.svg"
+img: "icons/environment/settlement/wagon.webp"
 miejsce: "schowek"
 podroz: 8
 podrozWoznica: 4

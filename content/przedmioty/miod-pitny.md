@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Miód Pitny"
-img: "icons/svg/item-bag.svg"
+img: "icons/consumables/drinks/alcohol-beer-mug-yellow.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "30 g"

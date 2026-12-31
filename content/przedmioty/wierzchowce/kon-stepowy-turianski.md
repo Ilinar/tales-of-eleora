@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Koń Stepowy – Turiański"
-img: "icons/svg/item-bag.svg"
+img: "icons/environment/creatures/horse-tan.webp"
 miejsce: "schowek"
 podroz: 4
 ---

@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Zestaw Zielarza"
-img: "icons/svg/item-bag.svg"
+img: "icons/tools/cooking/mortar-herbs-yellow.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "2 G"

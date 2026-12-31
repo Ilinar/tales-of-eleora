@@ -106,6 +106,7 @@ Gdy decyzja się zmienia, przepisz ją tutaj na nowo. Starej wersji nie zostawia
 - Plemię daje cechy i przedmioty bez kosztu PD, ale nie daje broni. Trofeum z narodzin działa zawsze i nie liczy się do trzech noszonych.
 - Przedmiot z kompendium albo innej karty trafia do schowka tylko po upuszczeniu na „Schowek”. W innych ramkach zostaje przy
   miejscu ze swojego opisu. Rzeczy z tej samej karty przenoszą się wszędzie.
+- Zwykłe przedmioty i receptury mają ikony z Foundry, a nie wspólną ikonę worka.
 - Zakupy liczą się do limitu ze stanu, także rzeczy dodane ręcznie. Sakiewka jest osobno.
 - Atut może na początku gry dać albo zabrać pieniądze, rzeczy i umiejętności. U gotowej postaci system najpierw pyta.
 - Poziom typu kosztuje 10 × nowy poziom, z opcją 5 × w ustawieniach. Archetyp ma poziom swojego typu. Zmiana typu w tym

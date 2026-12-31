@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Ubiór Mieszczanina"
-img: "icons/svg/item-bag.svg"
+img: "icons/equipment/chest/shirt-collared-brown.webp"
 miejsce: "ubior"
 splendor: 1
 cena: "2 G"

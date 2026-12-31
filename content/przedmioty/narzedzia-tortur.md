@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Narzędzia Tortur"
-img: "icons/svg/item-bag.svg"
+img: "icons/tools/hand/pliers-snub.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "5 G"

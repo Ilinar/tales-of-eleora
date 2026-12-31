@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Pas Alchemika"
-img: "icons/svg/item-bag.svg"
+img: "icons/equipment/waist/belt-buckle-ring-leather-tan.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "1 G"

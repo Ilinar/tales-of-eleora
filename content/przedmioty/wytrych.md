@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Wytrych"
-img: "icons/svg/item-bag.svg"
+img: "icons/tools/hand/lockpicks-steel-grey.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "50 g"

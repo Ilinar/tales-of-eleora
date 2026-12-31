@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Forkiet"
-img: "icons/svg/item-bag.svg"
+img: "icons/weapons/staves/staff-forked-wood.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "1 G"

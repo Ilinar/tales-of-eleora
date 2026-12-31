@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Lampa Górnicza"
-img: "icons/svg/item-bag.svg"
+img: "icons/sundries/lights/lantern-iron-lit-yellow.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "2 G"

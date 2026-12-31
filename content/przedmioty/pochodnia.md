@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Pochodnia"
-img: "icons/svg/item-bag.svg"
+img: "icons/sundries/lights/torch-brown-lit.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "5 g"

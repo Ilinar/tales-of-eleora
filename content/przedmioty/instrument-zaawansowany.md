@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Instrument Zaawansowany"
-img: "icons/svg/item-bag.svg"
+img: "icons/tools/instruments/lute-gold-brown.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "10 G"

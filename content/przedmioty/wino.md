@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Wino"
-img: "icons/svg/item-bag.svg"
+img: "icons/consumables/drinks/wine-amphora-clay-gray.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "20 g"

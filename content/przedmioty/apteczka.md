@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Apteczka"
-img: "icons/svg/item-bag.svg"
+img: "icons/tools/medical/toolkit-surgical-pink.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "1 G 50 g"

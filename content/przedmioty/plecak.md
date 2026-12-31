@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Plecak"
-img: "icons/svg/item-bag.svg"
+img: "icons/containers/bags/pack-leather-brown.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "10 g"

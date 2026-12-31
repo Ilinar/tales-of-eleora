@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Ubiór Kmiecia"
-img: "icons/svg/item-bag.svg"
+img: "icons/equipment/chest/shirt-simple-white.webp"
 miejsce: "ubior"
 splendor: 0
 cena: "50 g"

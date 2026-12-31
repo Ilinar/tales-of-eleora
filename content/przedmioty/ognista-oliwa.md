@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Ognista Oliwa"
-img: "icons/svg/item-bag.svg"
+img: "icons/consumables/potions/bottle-round-corked-orange.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "40 g"

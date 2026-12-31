@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Zestaw Alchemiczny"
-img: "icons/svg/item-bag.svg"
+img: "icons/tools/laboratory/mortar-powder-green.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "5 G"

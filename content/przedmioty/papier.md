@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Papier"
-img: "icons/svg/item-bag.svg"
+img: "icons/sundries/documents/paper-plain-white.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "5 g"

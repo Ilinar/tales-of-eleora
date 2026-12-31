@@ -1367,5 +1367,5 @@ export function dokument(sciezka, { naglowek, opis }) {
     const cechy = system.wybory.flatMap(x => x.opcje.map(o => o.nazwa));
     if (w.gdy && !cechy.includes(w.gdy)) throw new Error(`wyborEkwipunku „${w.nazwa}”: nie ma cechy do wyboru „${w.gdy}”. Cechy do wyboru: ${cechy.join(", ") || "brak"}`);
   }
-  return { _id, _key: `!items!${_id}`, name: nazwa, type: typ, img: img ?? IKONY_PRZEDMIOTOW[typ] ?? "icons/svg/item-bag.svg", system };
+  return { _id, _key: `!items!${_id}`, name: nazwa, type: typ, img: img ?? (typ === "receptura" ? RODZAJE_RECEPTUR[system.rodzaj]?.ikona : null) ?? IKONY_PRZEDMIOTOW[typ] ?? "icons/svg/item-bag.svg", system };
 }

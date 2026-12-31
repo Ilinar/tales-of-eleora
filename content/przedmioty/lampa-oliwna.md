@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Lampa Oliwna"
-img: "icons/svg/item-bag.svg"
+img: "icons/sundries/lights/lantern-iron-yellow.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "1 G"

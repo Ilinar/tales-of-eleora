@@ -421,7 +421,8 @@ export function przedmiotNaPlik(wpis) {
     ostrzezenia.push(`${czyj && `cecha „${czyj}”: `}obrazka „${img}” inni gracze nie mają, więc wstawiam domyślny. Wybierz ikonę z Foundry`);
     return undefined;
   };
-  const img = obrazek(wpis.img, typ === "bestia" ? IKONA_BESTII : IKONY_PRZEDMIOTOW[typ]);
+  const zRodzaju = typ === "receptura" && wpis.img === RODZAJE_RECEPTUR[s.rodzaj]?.ikona;
+  const img = zRodzaju ? undefined : obrazek(wpis.img, typ === "bestia" ? IKONA_BESTII : IKONY_PRZEDMIOTOW[typ]);
   const naglowek = { typ, nazwa, ...(img && { img }) };
   let opis;
   if (typ === "bestia") {

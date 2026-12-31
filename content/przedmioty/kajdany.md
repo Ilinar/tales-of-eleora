@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Kajdany"
-img: "icons/svg/item-bag.svg"
+img: "icons/sundries/survival/cuffs-shackles-steel.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "1 G 50 g"

@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Mistrzowska Maska Pylarza"
-img: "icons/svg/item-bag.svg"
+img: "icons/equipment/head/mask-plague-grey.webp"
 miejsce: "podreczny"
 ciezar: 1
 cena: "10 G"

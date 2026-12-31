@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Zestaw Podróżny"
-img: "icons/svg/item-bag.svg"
+img: "icons/containers/bags/pack-leather-strapped-tan.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "1 G"

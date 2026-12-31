@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Koń Pociągowy – Bergan"
-img: "icons/svg/item-bag.svg"
+img: "icons/environment/creatures/horse-brown.webp"
 miejsce: "schowek"
 podroz: 4
 ---

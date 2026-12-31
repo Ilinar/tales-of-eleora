@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Koń Panorski – Elearski"
-img: "icons/svg/item-bag.svg"
+img: "icons/environment/creatures/horse-white.webp"
 miejsce: "schowek"
 podroz: 4
 ---

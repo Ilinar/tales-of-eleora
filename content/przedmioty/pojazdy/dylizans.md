@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Dyliżans"
-img: "icons/svg/item-bag.svg"
+img: "icons/environment/settlement/wagon-black.webp"
 miejsce: "schowek"
 podroz: 8
 podrozWoznica: 4

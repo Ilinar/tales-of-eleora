@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Bryczka"
-img: "icons/svg/item-bag.svg"
+img: "icons/commodities/tech/wheel.webp"
 miejsce: "schowek"
 podroz: 8
 podrozWoznica: 4

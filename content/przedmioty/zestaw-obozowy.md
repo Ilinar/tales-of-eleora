@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Zestaw Obozowy"
-img: "icons/svg/item-bag.svg"
+img: "icons/containers/kitchenware/pot-meal.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "80 g"

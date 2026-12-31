@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Opatrunek"
-img: "icons/svg/item-bag.svg"
+img: "icons/tools/medical/bandages-gauze.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "30 g"

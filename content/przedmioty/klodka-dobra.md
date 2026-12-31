@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Kłódka: Dobra"
-img: "icons/svg/item-bag.svg"
+img: "icons/sundries/misc/lock-bronze-reinforced.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "1 G"

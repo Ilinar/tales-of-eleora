@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Pieczęć Gildii"
-img: "icons/svg/item-bag.svg"
+img: "icons/sundries/documents/document-sealed-brown-red.webp"
 miejsce: "ozdoba"
 splendor: 1
 ---

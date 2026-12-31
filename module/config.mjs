@@ -269,13 +269,13 @@ export const GRUPY_DARMOWEGO_POZIOMU = {
  * i nazwa folderu w kompendium „Receptury”.
  */
 export const RODZAJE_RECEPTUR = {
-  mikstura: { etykieta: "EL.Receptura.rodzaj.mikstura", folder: "mikstury", nazwaFolderu: "Mikstury" },
-  masc:     { etykieta: "EL.Receptura.rodzaj.masc",     folder: "masci",    nazwaFolderu: "Maści" },
-  oliwa:    { etykieta: "EL.Receptura.rodzaj.oliwa",    folder: "oliwy",    nazwaFolderu: "Oliwy" },
-  trucizna: { etykieta: "EL.Receptura.rodzaj.trucizna", folder: "trucizny", nazwaFolderu: "Trucizny" },
-  pyl:      { etykieta: "EL.Receptura.rodzaj.pyl",      folder: "pyly",     nazwaFolderu: "Pyły" },
+  mikstura: { etykieta: "EL.Receptura.rodzaj.mikstura", folder: "mikstury", nazwaFolderu: "Mikstury", ikona: "icons/consumables/potions/potion-tube-corked-red.webp" },
+  masc:     { etykieta: "EL.Receptura.rodzaj.masc",     folder: "masci",    nazwaFolderu: "Maści", ikona: "icons/consumables/potions/potion-jar-corked-green.webp" },
+  oliwa:    { etykieta: "EL.Receptura.rodzaj.oliwa",    folder: "oliwy",    nazwaFolderu: "Oliwy", ikona: "icons/consumables/potions/bottle-round-corked-yellow.webp" },
+  trucizna: { etykieta: "EL.Receptura.rodzaj.trucizna", folder: "trucizny", nazwaFolderu: "Trucizny", ikona: "icons/consumables/potions/bottle-conical-corked-labeled-skull-poison-green.webp" },
+  pyl:      { etykieta: "EL.Receptura.rodzaj.pyl",      folder: "pyly",     nazwaFolderu: "Pyły", ikona: "icons/commodities/materials/bowl-powder-grey.webp" },
   zastrzyk: { etykieta: "EL.Receptura.rodzaj.zastrzyk", folder: "zastrzyki", nazwaFolderu: "Zastrzyki" },
-  petarda:  { etykieta: "EL.Receptura.rodzaj.petarda",  folder: "petardy",  nazwaFolderu: "Petardy" },
+  petarda:  { etykieta: "EL.Receptura.rodzaj.petarda",  folder: "petardy",  nazwaFolderu: "Petardy", ikona: "icons/weapons/thrown/bomb-fuse-brown.webp" },
   raca:     { etykieta: "EL.Receptura.rodzaj.raca",     folder: "race",     nazwaFolderu: "Race" },
   inne:     { etykieta: "EL.Receptura.rodzaj.inne",     folder: "inne",     nazwaFolderu: "Inne" }
 };

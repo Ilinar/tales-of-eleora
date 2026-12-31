@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Cydr"
-img: "icons/svg/item-bag.svg"
+img: "icons/consumables/drinks/alcohol-beer-stein-wooden-brown.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "2 g"

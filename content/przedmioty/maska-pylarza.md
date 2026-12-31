@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Maska Pylarza"
-img: "icons/svg/item-bag.svg"
+img: "icons/equipment/head/mask-plague-leather-brown.webp"
 miejsce: "podreczny"
 ciezar: 1
 cena: "5 G"

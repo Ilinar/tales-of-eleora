@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Wódka"
-img: "icons/svg/item-bag.svg"
+img: "icons/consumables/drinks/alcohol-spirits-bottle-blue.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "50 g"

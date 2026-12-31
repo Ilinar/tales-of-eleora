@@ -430,6 +430,9 @@ test("bestia i liczby z gry: ostrzeżenia o tym, czego plik nie przenosi", () =>
   assert.match(przedmiotNaPlik({ name: "B", type: "przedmiot", system: { miejsce: "schowek", ilosc: 7 } }).ostrzezenia[0], /ilość 7/);
   const r = przedmiotNaPlik({ name: "R", type: "receptura", system: { rodzaj: "oliwa", poziom: 1, ilosc: 4 } });
   assert.doesNotMatch(r.tresc, /ilosc/);
+  const ikona = dokument("receptury/x.md", { naglowek: { typ: "receptura", nazwa: "X", rodzaj: "oliwa" }, opis: "" }).img;
+  assert.match(ikona, /^icons\/consumables\/.+yellow\.webp$/, "receptura bez img ma ikonę swojego rodzaju");
+  assert.doesNotMatch(przedmiotNaPlik({ name: "R", type: "receptura", img: ikona, system: { rodzaj: "oliwa", poziom: 1 } }).tresc, /img:/);
   const p = przedmiotNaPlik({ name: "P", type: "plemie", system: { umiejetnosci: [{ umiejetnosc: "atletyka", poziom: 2 }, { umiejetnosc: "atletyka", poziom: 1 }] } });
   assert.match(p.tresc, /atletyka: 2/);
 });

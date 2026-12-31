@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Pas Stalomiota"
-img: "icons/svg/item-bag.svg"
+img: "icons/equipment/waist/belt-buckle-square-leather-brown.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "1 G"

@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Koce i Skóry"
-img: "icons/svg/item-bag.svg"
+img: "icons/commodities/leather/fur-pelt-brown.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "20 g"

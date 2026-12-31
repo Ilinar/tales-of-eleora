@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Porto"
-img: "icons/svg/item-bag.svg"
+img: "icons/consumables/drinks/wine-amphora-clay-red.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "30 g"

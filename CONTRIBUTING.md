@@ -80,6 +80,7 @@ Otrzymujesz 1 punkt Pancerza.
 - Opis to zwykły tekst. Pusta linia zaczyna nowy akapit. Działa `**pogrubienie**`, `*kursywa*`, nagłówki `#### Tytuł`,
   listy z `- ` na początku linii, ramki (każda linia zaczyna się od `> `, np. opis reakcji), a także zwykły HTML.
 - `img` (obrazek) jest opcjonalne, to ścieżka do ikony Foundry, np. `icons/svg/shield.svg`.
+  Receptura bez `img` dostaje ikonę swojego rodzaju (mikstura, maść, oliwa…) z `RODZAJE_RECEPTUR` w `module/config.mjs`.
 
 ## Foldery i typy
 

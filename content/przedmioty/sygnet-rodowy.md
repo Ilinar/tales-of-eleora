@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Sygnet Rodowy"
-img: "icons/svg/item-bag.svg"
+img: "icons/equipment/finger/ring-cabochon-signet-gold-red.webp"
 miejsce: "ozdoba"
 splendor: 2
 ---

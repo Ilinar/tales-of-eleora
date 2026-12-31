@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Długi Płaszcz"
-img: "icons/svg/item-bag.svg"
+img: "icons/equipment/back/cloak-simple-tan.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "2 G"

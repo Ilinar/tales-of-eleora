@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Instrument Prosty"
-img: "icons/svg/item-bag.svg"
+img: "icons/tools/instruments/flute-simple-wood.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "5 G"

@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Łom"
-img: "icons/svg/item-bag.svg"
+img: "icons/tools/hand/pry-bar-steel.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "50 g"

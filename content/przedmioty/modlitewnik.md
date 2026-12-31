@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Modlitewnik"
-img: "icons/svg/book.svg"
+img: "icons/sundries/books/book-worn-red.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "2 G za poziom zaklęcia"

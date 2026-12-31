@@ -2,7 +2,7 @@
 
 Zrobione etapy: 1–5. W Foundry sprawdzone etapy 4 i 5 (`e2e/323-tworzenie.mjs`, `e2e/324-odswiezanie.mjs`), a etapy 1–3 jeszcze nie (`e2e/320-wygoda.mjs`, `e2e/321-reakcje.mjs`, `e2e/322-zasady.mjs`). Następny: etap 6, po zgodzie Ilinara, od obrazka zakładki do akceptacji. Różnice między stroną a systemem: `docs/ROZNICE-WALKA.md`, czekają na przejrzenie.
 
-**Etap 6 w toku:** obrazek zakładki jest gotowy i czeka na akceptację Ilinara: `tmp/foundry-do-poprawy/ekwipunek/1-zwykla.png` i `2-przeladowana.png`. Źródło: `buduj.mjs` i `ekwipunek.css` w tym samym folderze (style można przenieść do `styles/eleora.css`). Kodu systemu jeszcze nie zmieniano. Decyzje Ilinara: nadliczbowa rzecz stoi w tej samej siatce jako kolejne miejsce, licznik pokazuje np. „4 / 3” i dodany Ciężar; mówimy „ponad limit”, nie „ponad miejscami”. Pytania do Ilinara: czy układ zostaje i czy dać przedmiotom osobne ikony z Foundry zamiast wspólnego worka.
+**Etap 6 w toku:** obrazek zakładki jest gotowy i czeka na akceptację Ilinara: `tmp/foundry-do-poprawy/ekwipunek/1-zwykla.png` i `2-przeladowana.png`. Źródło: `buduj.mjs` i `ekwipunek.css` w tym samym folderze (style można przenieść do `styles/eleora.css`). Kodu systemu jeszcze nie zmieniano. Decyzje Ilinara: nadliczbowa rzecz stoi w tej samej siatce jako kolejne miejsce, licznik pokazuje np. „4 / 3” i dodany Ciężar; mówimy „ponad limit”, nie „ponad miejscami”. „Dobądź” na zakładce zużywa Reakcję. Ikony przedmiotów i receptur są już zmienione (w `content/` i `RODZAJE_RECEPTUR`). Otwarte: czy układ po poprawce zostaje.
 
 Decyzje Ilinara i zakres każdego etapu są niżej.
 

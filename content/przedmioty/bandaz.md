@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Bandaż"
-img: "icons/svg/item-bag.svg"
+img: "icons/tools/medical/bandages-gauze-rough.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "75 g"

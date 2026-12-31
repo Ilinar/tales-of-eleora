@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Magiczna Księga"
-img: "icons/svg/book.svg"
+img: "icons/sundries/books/book-embossed-jewel-gold-purple.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "2 G za poziom zaklęcia"

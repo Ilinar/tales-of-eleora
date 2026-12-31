@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Ubiór Szlachcica"
-img: "icons/svg/item-bag.svg"
+img: "icons/equipment/chest/coat-collared-red-gold.webp"
 miejsce: "ubior"
 splendor: 2
 cena: "5 G"

@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Kłódka: Zwykła"
-img: "icons/svg/item-bag.svg"
+img: "icons/sundries/misc/lock-open-yellow.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "50 g"

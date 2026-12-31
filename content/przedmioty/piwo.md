@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Piwo"
-img: "icons/svg/item-bag.svg"
+img: "icons/consumables/drinks/alcohol-beer-stein-wooden-metal-brown.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "1 g"

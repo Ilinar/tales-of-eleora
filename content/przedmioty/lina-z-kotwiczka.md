@@ -1,7 +1,7 @@
 ---
 typ: "przedmiot"
 nazwa: "Lina z kotwiczką"
-img: "icons/svg/item-bag.svg"
+img: "icons/sundries/survival/rope-coiled-tan.webp"
 miejsce: "podreczny"
 ciezar: 0
 cena: "50 g"
