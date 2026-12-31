@@ -4,6 +4,7 @@ nazwa: Odebranie
 img: icons/svg/combat.svg
 rodzaj: bojowa
 koszt: 20
+skrypt: odebranie
 wymagania: Specjalizacja w broni Miotanej
 efekty:
   - darmowe: inne
@@ -11,4 +12,4 @@ efekty:
 ---
 Gdy kończysz ruch obok Broni Miotanej, możesz wykonać darmowe Dobycie.
 
-*W Foundry: w zakładce Bitwa, w kolumnie „Darmowe”, jest przycisk „Odebranie”: ogłasza w czacie darmowe Dobycie i nie zużywa Reakcji. Broń przenosisz na karcie sam.*
+*W Foundry: przy rzuconej broni jest przycisk „Odebranie”: broń wraca do ręki, a Reakcja zostaje. To samo robi „Odebranie” w kolumnie „Darmowe” na zakładce Bitwa, a gdy żadna twoja broń nie jest rzucona, tylko ogłasza Dobycie w czacie. System nie sprawdza, czy kończysz ruch obok broni.*

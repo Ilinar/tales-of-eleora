@@ -60,6 +60,18 @@ export const nakladaniePoTrafieniu = (skrypty = [], { rzut = false } = {}) => sk
 export const obrazeniaPrzytlaczajacejSily = sila => Math.ceil(Math.max(0, Number(sila) || 0) / 2);
 
 /**
+ * Broń rzucana razem z inną (Skrzydła), w kształcie dla karty ataku: jej podstawowe obrażenia i Przebicie Pancerza.
+ * `sztuki`: ile sztuk ma wpis (pole Amunicja), 0: jedna broń.
+ * @param {object} b  dane broni (walka/atak.mjs → daneBroni)
+ */
+export const daneKolejnejBroni = (b, sztuki = 0) => ({ id: b.id ?? "", nazwa: b.nazwa, obrazenia: b.obrazenia, typ: b.typ, drugiTyp: b.drugiTyp ?? "",
+  drugieObrazenia: b.drugieObrazenia ?? 0, penetracja: b.penetracja ?? 0, nadwyzka: b.nadwyzka ?? 0, sztuki: Math.max(0, Number(sztuki) || 0) });
+
+/** Zaznaczone pozycje Skrzydeł: bronie rzucone razem z główną i liczba sztuk każdej (`ile`). */
+export const kolejneBronie = (wiersze = []) => wiersze.filter(w => w.kolejna && w.aktywne !== false)
+  .map(w => { const { sztuki, ...b } = w.kolejna; return { ...b, ile: w.liczba ? w.liczba.ile : 1 }; }).filter(b => b.ile > 0);
+
+/**
  * Wiersze okna ataku ze skryptów atutów, które zmieniają wynik ataku.
  * - Przytłaczająca Siła (atut postaci, każdy atak): `pudlo` = obrażenia Obuchowe przy chybieniu;
  * - Dwa Sztychy (atak z akcji atutu albo cechy bestii, `skrypt` zdolności; wiersz nosi nazwę akcji): obrażenia broni 0,
@@ -71,9 +83,10 @@ export const obrazeniaPrzytlaczajacejSily = sila => Math.ceil(Math.max(0, Number
  * @param {{skrypt?: string, nazwa?: string}|null} zdolnosc  zdolność, z której idzie atak
  * - Rogi (Droga Baran): w ataku bez broni pozycja do zaznaczenia, która zastępuje obrażenia broni podwojoną Siłą
  *   (`premiaBroni`: różnica; tylko z Szarży: zaznaczona sama, gdy `poSzarzy`, rules/polozenie.mjs).
- * @param {{sila: number, obrazeniaBroni: number, miotana?: boolean, bezBroni?: boolean, poSzarzy?: boolean}} d
+ * @param {{sila: number, obrazeniaBroni: number, rzucane?: {atakujaca: object, kolejne: object[]}|null, bezBroni?: boolean, poSzarzy?: boolean}} d
+ *   `rzucane`: tylko przy rzucie bronią miotaną, dane broni z daneKolejnejBroni
  */
-export function wierszeWynikuAtaku(skrypty = [], zdolnosc = null, { sila = 0, obrazeniaBroni = 0, miotana = false, bezBroni = false, poSzarzy = false } = {}) {
+export function wierszeWynikuAtaku(skrypty = [], zdolnosc = null, { sila = 0, obrazeniaBroni = 0, rzucane = null, bezBroni = false, poSzarzy = false } = {}) {
   const w = [];
   const rogi = bezBroni && skrypty.find(s => s.skrypt === "rogi");
   if (rogi) w.push({ etykieta: rogi.zrodlo, wartosc: 0, atut: true, aktywne: !!poSzarzy, rogi: true,
@@ -84,10 +97,16 @@ export function wierszeWynikuAtaku(skrypty = [], zdolnosc = null, { sila = 0, ob
   // Żabi Skok (Droga Żaba): atak z akcji zdolności, Odrzucenie zaznaczone od razu; Przebicia przesuwają atakującego.
   if (zdolnosc?.skrypt === "zabiSkok") w.push({ etykieta: zdolnosc.nazwa || "EL.Atut.skrypty.zabiSkok", wartosc: 0, atut: true,
     aktywne: true, odrzucenie: true, odrzucenieWlasne: true });
-  // Skrzydła (Droga Sokół): przy broni miotanej liczba dodatkowych broni, 2 kości kary za każdą.
-  const skrzydla = miotana && skrypty.find(s => s.skrypt === "skrzydla");
-  if (skrzydla) w.push({ etykieta: skrzydla.zrodlo, wartosc: 0, atut: true, skrzydla: true,
-    liczba: { co: "EL.Atut.skrypty.skrzydlaLiczba", coIle: 1, ile: 0, baza: { wartosc: KARA_SKRZYDEL } } });
+  // Skrzydła (Droga Sokół), tylko przy rzucie: pozycja na każdą inną broń miotaną w ręku, 2 kości kary za każdą rzuconą.
+  // Broń z kilkoma sztukami w jednym wpisie (Amunicja), także ta, którą idzie atak, ma liczbę rzuconych sztuk.
+  const skrzydla = rzucane && skrypty.find(s => s.skrypt === "skrzydla");
+  if (skrzydla) {
+    const liczba = (ile, maks) => ({ liczba: { co: "EL.Atut.skrypty.skrzydlaLiczba", coIle: 1, ile, maks, baza: { wartosc: KARA_SKRZYDEL } } });
+    const { atakujaca, kolejne = [] } = rzucane;
+    if (atakujaca?.sztuki > 1) w.push({ etykieta: skrzydla.zrodlo, wartosc: 0, atut: true, skrzydla: true, kolejna: atakujaca, ...liczba(0, atakujaca.sztuki - 1) });
+    for (const b of kolejne) w.push({ etykieta: b.nazwa, wartosc: KARA_SKRZYDEL, atut: true, aktywne: false, skrzydla: true, kolejna: b, zrodlo: skrzydla.zrodlo,
+      ...(b.sztuki > 0 ? liczba(1, b.sztuki) : {}) });
+  }
   const ps = skrypty.find(s => s.skrypt === "przytlaczajacaSila");
   if (ps && obrazeniaPrzytlaczajacejSily(sila)) w.push({ etykieta: ps.zrodlo, wartosc: 0, atut: true, pudlo: obrazeniaPrzytlaczajacejSily(sila) });
   // Jedno Kłucie (Droga Czapla): bez obrażeń broni, a Przebicia podwójnie, gdy atak omija cały Pancerz (karty.mjs).

@@ -131,7 +131,8 @@ export function wierszZaLiczbe(w, e) {
 /** Wiersz z polem `liczba` po wpisaniu liczby `ile`: premia razy pełne `coIle` (7 metrów co 2 = 3 razy). */
 export function policzWiersz(w, ile) {
   if (!w.liczba) return w;
-  const ileNieujemne = Math.max(0, Math.floor(n(ile)));
+  // `maks`: najwyższa liczba (Skrzydła: tyle sztuk, ile zostało).
+  const ileNieujemne = Math.min(w.liczba.maks ?? Infinity, Math.max(0, Math.floor(n(ile))));
   const razy = Math.floor(ileNieujemne / w.liczba.coIle);
   const premie = Object.fromEntries(Object.entries(w.liczba.baza).map(([k, v]) => [k, v * razy]));
   // `od`: wartość przed wpisaniem liczby (Wyślizg: sukcesy zamiast Zręczności, czyli od −Zręczność).

@@ -5,7 +5,7 @@
       <tr data-wiersz="{{@index}}"{{#if ukryty}} hidden{{/if}}>
         <td class="cb"><input type="checkbox" name="w{{@index}}a" {{checked aktywne}}{{#if wyklucza}} data-wyklucza="{{wyklucza}}"{{/if}}></td>
         {{#if liczba}}
-        <td class="nazwa">{{nazwa}} <span class="opis">{{opisLiczby}}:</span> <input class="ile" type="number" name="w{{@index}}n" value="{{liczba.ile}}" min="0" step="1" data-tooltip="{{localize 'EL.Test.ileOpis'}}">{{#if opis}} <span class="opis">{{opis}}</span>{{/if}}</td>
+        <td class="nazwa">{{nazwa}} <span class="opis">{{opisLiczby}}:</span> <input class="ile" type="number" name="w{{@index}}n" value="{{liczba.ile}}" min="0"{{#if liczba.maks}} max="{{liczba.maks}}"{{/if}} step="1" data-tooltip="{{localize 'EL.Test.ileOpis'}}">{{#if opis}} <span class="opis">{{opis}}</span>{{/if}}</td>
         <td class="wartosc wynik" data-wynik="{{@index}}">{{wynik}}</td>
         {{else}}
         <td class="nazwa">{{nazwa}}{{#if opis}} <span class="opis">{{opis}}</span>{{/if}}</td>

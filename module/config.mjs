@@ -1393,8 +1393,12 @@ export const ZAKLECIA_POCZATKU = {
  *   i nie odejmuje kary za broń improwizowaną (Awanturnik);
  * - `zabiSkok`: atak z akcji tej zdolności ma zaznaczoną pozycję Odrzucenia: Przebicia nie zwiększają obrażeń, a karta
  *   podaje, o ile metrów może się przesunąć atakujący (Mazari, Droga Żaba);
- * - `skrzydla`: pozycja okna ataku bronią miotaną z liczbą dodatkowych broni: 2 kości kary za każdą, a trafienie
- *   zadaje podstawowe obrażenia każdą bronią (Mazari, Droga Sokół);
+ * - `skrzydla`: przy rzucie okno ataku ma pozycję na każdą inną broń miotaną w ręku (wpis z Amunicją: liczba sztuk):
+ *   2 kości kary za każdą rzuconą, a trafienie zadaje podstawowe obrażenia każdą bronią (Mazari, Droga Sokół);
+ * - `wyrwanieMiotanej`, `krwaweWyrwanie`, `odruchObronny`: przyciski na karcie Dobycia po podniesieniu rzuconej broni
+ *   miotanej: obrażenia broni bez Pancerza, „Nałóż” z efektem atutu, darmowa Zasłona (walka/cechy-podnoszenia.mjs);
+ *   `wyrwanieMiotanej` i `odebranie` podnoszą też broń swoją pozycją listy akcji, a `odebranie` drugim przyciskiem
+ *   na liście „Rzucone”, bez Reakcji (walka/podnoszenie.mjs);
  * - `poZaslonie`: po Zasłonie czat pokazuje przycisk „Nałóż” z efektem nakładanym zdolności (pole `czasowy`),
  *   np. połowa Zasłony dla sojuszników (Bezpieczeństwo), Zasłona dla Wierzchowca (Osłanianie);
  * - `mistrzowskaObrona`: efekt nakładany zdolności „Obrona” trwa do początku następnej tury używającego (Obrońca);
@@ -1595,6 +1599,10 @@ export const SKRYPTY_ATUTOW = {
   zabiSkok: { etykieta: "EL.Atut.skrypty.zabiSkok" },
   przedluzeniePiesci: { etykieta: "EL.Atut.skrypty.przedluzeniePiesci" },
   skrzydla: { etykieta: "EL.Atut.skrypty.skrzydla" },
+  wyrwanieMiotanej: { etykieta: "EL.Atut.skrypty.wyrwanieMiotanej" },
+  krwaweWyrwanie: { etykieta: "EL.Atut.skrypty.krwaweWyrwanie" },
+  odebranie: { etykieta: "EL.Atut.skrypty.odebranie" },
+  odruchObronny: { etykieta: "EL.Atut.skrypty.odruchObronny" },
   poZaslonie: { etykieta: "EL.Atut.skrypty.poZaslonie" },
   mistrzowskaObrona: { etykieta: "EL.Atut.skrypty.mistrzowskaObrona", zdolnosc: "Obrona", koniec: "nastepnaTuraUzywajacego" },
   pomazaniecBozy: { etykieta: "EL.Atut.skrypty.pomazaniecBozy", zdolnosc: "Łaska", przedluzenie: { gdy: "naSiebie", trwaDo: "walka" } },

@@ -1869,6 +1869,28 @@ Rzucona broń znika z ręki i trafia na listę „Rzucone” w Ekwipunku oraz po
 - [ ] Zaatakujcie bronią, która jest rzucona. System ostrzega, ale pozwala.
 - [ ] Rzućcie Nacięciem w kilka celów. Broń utkwi w pierwszym trafionym.
 
+### Atuty przy podnoszeniu broni (do sprawdzenia przy stole)
+
+Postać, która kupiła te atuty wcześniej, potrzebuje najpierw przycisku „Odśwież z kompendium”.
+
+- [ ] Specjalizacja w Broni Miotanej: wyrwijcie rzuconą broń z przeciwnika. Na karcie w czacie jest „Zadaj obrażenia”: podstawowe
+  obrażenia broni, bez Pancerza. Przycisk działa raz, a prawy klik na napisie „Zadano obrażenia” je cofa.
+- [ ] Podnieście broń, która leży na ziemi. Przycisku obrażeń nie ma.
+- [ ] Krwawe Wyrwanie: na tej samej karcie jest „Nałóż” z Krwawieniem na tego przeciwnika. Nie trzeba go zaznaczać.
+- [ ] Odruch Obronny: po podniesieniu i po wyrwaniu broni na karcie jest przycisk darmowej Zasłony. Działa raz i nie zużywa Akcji.
+- [ ] Odebranie: przy rzuconej broni jest drugi przycisk. Broń wraca do ręki, a Reakcja zostaje.
+- [ ] „Dobycie broni miotanej” i „Odebranie” na liście akcji podnoszą rzuconą broń. Przy kilku broniach pyta okno. Gdy nic nie jest
+  rzucone, tylko piszą w czacie, jak dawniej.
+- [ ] Wyrwijcie dwie bronie naraz z Podwójnym Dobyciem. Każda ma swoje przyciski.
+
+### Skrzydła: kilka broni w jednym rzucie (do sprawdzenia przy stole)
+
+- [ ] Mazari z Drogą Sokoła na 10 poziomie trzyma kilka różnych broni miotanych. Po zaznaczeniu „Rzut” okno ataku pokazuje nazwę
+  każdej z nich. Każda zaznaczona odejmuje 2 kości. Przy ciosie tych pozycji nie ma.
+- [ ] Po trafieniu karta podaje obrażenia każdej broni osobno, z jej nazwą. Przebicia liczą się raz.
+- [ ] Wszystkie rzucone bronie są na liście „Rzucone” i mają ten sam napis. Zmienia się u wszystkich, gdy zmienicie wynik na karcie.
+- [ ] Broń z liczbą w polu „Amunicja”: w oknie wpisuje się, ile sztuk leci. Tyle ubywa z tej liczby.
+
 ### Czego automat nie sprawdził (do sprawdzenia przy stole)
 
 - [ ] Przeciąganie zaklęć i słów myszą z kompendium na kartę.

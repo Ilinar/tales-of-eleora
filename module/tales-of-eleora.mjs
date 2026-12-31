@@ -24,6 +24,7 @@ import { zarejestrujKarty, podepnijKarte } from "./czat/karty.mjs";
 import { zarejestrujCofanie } from "./czat/cofanie.mjs";
 import { zarejestrujKolczan } from "./walka/kolczan.mjs";
 import { zarejestrujPodnoszenie } from "./walka/podnoszenie.mjs";
+import { zarejestrujCechyPodnoszenia, podepnijPodniesienie } from "./walka/cechy-podnoszenia.mjs";
 import { zarejestrujEkwipunek } from "./postac/ekwipunek.mjs";
 import { zarejestrujMenuSporu } from "./czat/menu-sporu.mjs";
 import { podepnijRane } from "./czat/rana.mjs";
@@ -199,6 +200,7 @@ Hooks.once("init", () => {
   zarejestrujCofanie();
   zarejestrujKolczan();
   zarejestrujPodnoszenie();
+  zarejestrujCechyPodnoszenia();
   zarejestrujEkwipunek();
   zarejestrujMenuSporu();
   zarejestrujRozwoj();
@@ -262,6 +264,8 @@ Hooks.on("renderChatMessageHTML", podepnijPoNokaucie);
 Hooks.on("renderChatMessageHTML", podepnijDorzniecie);
 // Przyciski Ataku Okazyjnego po Inkantacji i przy Świętym Ferworze (walka/zdarzenia-magii.mjs).
 Hooks.on("renderChatMessageHTML", podepnijOkazjeMagii);
+// Przyciski na karcie Dobycia po podniesieniu rzuconej broni (walka/cechy-podnoszenia.mjs).
+Hooks.on("renderChatMessageHTML", podepnijPodniesienie);
 // Przyciski skutku Zerwania zaklęcia i nieudanego słowa (walka/magia.mjs).
 Hooks.on("renderChatMessageHTML", podepnijSkutekMagii);
 // Przyciski „Rzuć na Wybuch Mocy” na karcie Zerwania Dzikiej Magii (walka/emocje.mjs).

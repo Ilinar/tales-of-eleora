@@ -1012,7 +1012,11 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `jednoKlucie` | atak z ramki tej zdolności: obrażenia broni 0; gdy przebicie Pancerza ataku jest co najmniej równe Pancerzowi celu, Przebicia liczą się podwójnie | `archetypy/alchemik/mazari.md` |
 | `przedluzeniePiesci` | atak bronią improwizowaną: okno ataku nie odejmuje kar za broń improwizowaną i ma pozycję „Przedłużenie Pięści: test Walki Wręcz”, zaznaczoną od razu, gdy Walka Wręcz daje nie mniej kości | `archetypy/lotr/awanturnik.md` |
 | `zabiSkok` | atak z ramki tej zdolności: pozycja Odrzucenia jest zaznaczona od razu, Przebicia nie zwiększają obrażeń, a karta ataku pisze, o ile metrów może się przesunąć atakujący | `archetypy/alchemik/mazari.md` |
-| `skrzydla` | przy ataku bronią miotaną okno ataku ma pozycję z liczbą dodatkowych broni: 2 kości kary za każdą, a po trafieniu karta dolicza za każdą osobną pozycję z podstawowymi obrażeniami broni | `archetypy/alchemik/mazari.md` |
+| `skrzydla` | przy rzucie bronią miotaną okno ataku ma pozycję na każdą inną broń miotaną w ręku: 2 kości kary za każdą zaznaczoną, a przy broni z liczbą w polu „Amunicja” także pole z liczbą sztuk. Po trafieniu karta dolicza każdą rzuconą broń osobno, z jej obrażeniami i Przebiciem Pancerza | `archetypy/alchemik/mazari.md` |
+| `wyrwanieMiotanej` | po wyrwaniu rzuconej broni miotanej z przeciwnika karta Dobycia ma przycisk „Zadaj obrażenia”: podstawowe obrażenia broni bez Pancerza. Reakcja z tego atutu podnosi rzuconą broń | `specjalizacja-w-broni-miotana.md` |
+| `krwaweWyrwanie` | po wyrwaniu rzuconej broni miotanej z przeciwnika karta Dobycia ma przycisk „Nałóż” z efektem nakładanym atutu (`czasowy`) na tego przeciwnika | `krwawe-wyrwanie.md` |
+| `odebranie` | lista „Rzucone” ma drugi przycisk „Odebranie”: podniesienie broni bez Reakcji. To samo robi darmowe działanie z tego atutu | `odebranie.md` |
+| `odruchObronny` | po podniesieniu albo wyrwaniu rzuconej broni miotanej karta Dobycia ma przycisk darmowej Zasłony, raz na karcie | `odruch-obronny.md` |
 | `poZaslonie` | po użyciu Zasłony czat pokazuje przycisk „Nałóż” z efektem nakładanym tej zdolności (`czasowy`) | `archetypy/wojownik/obronca.md` |
 | `pomazaniecBozy` | Łaska (zdolność Kapłana) nałożona na samą postać w walce trwa do usunięcia walki z trackera | `archetypy/kaplan/paladyn.md` |
 | `nieustajacaLaska` | Łaska nałożona w czasie Litanii postaci trwa do końca tej Litanii | `archetypy/kaplan/zerca.md` |
@@ -1645,7 +1649,7 @@ efekty:
 
 ```yaml
 efekty:
-  - darmowe: inne                # Odebranie: darmowe Dobycie (opis w czacie)
+  - darmowe: inne                # Odebranie: darmowe Dobycie (skrypt podnosi broń)
     nazwa: Dobycie
 ```
 

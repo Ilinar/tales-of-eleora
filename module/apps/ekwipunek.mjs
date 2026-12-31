@@ -84,6 +84,8 @@ export function widokEkwipunku(aktor, obrazenia) {
   return {
     uzbrojenie: ramka(u.uzbrojenie, "uzbrojenie"), uzytkowe: ramka(u.uzytkowe, "podreczny"), plecak: ramka(u.plecak, "plecak"),
     pasBroni: ramka(u.pasBroni, "pasBroni", { ciezar: false }), pasPreparatow: ramka(u.pasPreparatow, "pasPreparatow", { ciezar: false }),
+    // Odebranie: drugi przycisk przy rzuconej broni, podniesienie bez Reakcji.
+    odebranie: (s.skrypty ?? []).some(x => x.skrypt === "odebranie"),
     naSobie: lista(u.naSobie, "naSobie"), schowek: lista(u.schowek, "schowek"), rzucone: lista(u.rzucone, "rzucone"),
     bezMiejsca: lista(u.bezMiejsca, "bezMiejsca"), zuzyte: lista(u.zuzyte, "podreczny"),
     ciezar: {

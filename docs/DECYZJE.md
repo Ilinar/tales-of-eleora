@@ -56,6 +56,10 @@ Gdy decyzja się zmienia, przepisz ją tutaj na nowo. Starej wersji nie zostawia
   Przeciwnik trafia na nią przez wskazanie żetonu i „Celuj” albo przeciągnięcie na kartę. Przy ataku jednym rzutem na
   kilka celów kości z Celowania liczą się tylko wobec pierwszego. Nacięcie rzuca osobno na każdy cel, z jego własnym
   Celowaniem.
+- **Skrzydła (Mazari):** gracz zaznacza w oknie ataku, którymi broniami rzuca. Każda liczy się na karcie osobno, ze swoimi
+  obrażeniami, i trafia na listę „Rzucone”.
+- **„Podnieś” obsługuje cztery atuty:** Specjalizacja w Broni Miotanej daje na karcie w czacie przycisk obrażeń bez Pancerza, Krwawe
+  Wyrwanie przycisk z Krwawieniem, Odruch Obronny przycisk darmowej Zasłony, a Odebranie podnosi broń bez Reakcji.
 - **Kości z Precyzji** ustawia się na karcie postaci. Pierwsza to zwykłe Celowanie w limicie 3, następne są ponad limit.
 - **Ładowanie broni:** nowa broń jest nienaładowana. Stan zmienia się klikiem na znaczku, bez kosztu. Zacięta broń wymaga
   dwa razy tyle Przeładowania co zwykle; potem jest odblokowana i naładowana. Kość Heroizmu, która podniesie wynik strzału do progu, zdejmuje zacięcie.

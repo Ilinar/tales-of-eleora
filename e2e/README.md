@@ -122,6 +122,7 @@ go nie stawia. Pozostałe mogą wymagać drobnych poprawek przy pierwszym użyci
 | `324-odswiezanie` | „Odśwież z kompendium”: świeże wpisy bez różnic, stara postać z rzeczami z 0.16 (`dane/tresc-016.json`), zmiany gracza i MG, początek gry, bestia, żeton, wszystkie karty naraz, bez mapy | MG, Gracz |
 | `324-wyzwolenie` | Zaskoczony z Reakcją i bez niej, Ruch przy Zmrożeniu i Powaleniu, Wyzwolenie Hartem, Zwinnością i Percepcją z zapisaną Trudnością, okno wyboru przy kilku trzymających, cofanie | MG, Gracz |
 | `325-ekwipunek` | zakładka Ekwipunek: limit miejsc i „Ponad limit”, plecak, Pas Stalomiota i Pas Alchemika, Dobycie za Reakcję i z Shiftem, strzał z Kołczanu i oddanie pocisku, „Rozpakuj”, wygląd zakładki | MG, Gracz |
+| `326-rzucona-bron` | rzut i „utkwiła w”, „Podnieś” z obrażeniami i Krwawieniem, cofanie, pudło, cios, Kość Heroizmu, Odruch Obronny, Odebranie, wybór broni z listy akcji, Skrzydła, „Zwróć” przy pełnych miejscach, wygląd; z `BEZMAPY=1` tylko rzut bez mapy | MG, Gracz |
 | `297-obszary-ksztalty` | Trójząb, Gwiazda, Błyskawica, Dłoń Bryzara, obszary iluzji, Emanacje z kilku części (Szpony Śmierci, Pęknięcie, Odpady, Moczary), kształty na heksach i bez siatki, pola obszaru w oknie przedmiotu; cały trwa ponad 15 minut, więc uruchamiaj po kilka kroków i na końcu „sprzątanie” | MG, Gracz |
 
 Pomocniki: `lib.mjs` (logowanie, kości, czat), `pom.mjs` (menu prawego przycisku, czekanie na stan), `pomoc-*.mjs`

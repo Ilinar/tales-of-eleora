@@ -40,6 +40,7 @@ import { jestGuslem } from "../rules/zdarzenia-magii.mjs";
 import { ostrzezenieWarunku, jakUnik, unikPrzypadlosci, dobycie, wyborPostawySowy } from "./zdarzenia-akcji.mjs";
 import { zdarzenieReakcji } from "../rules/zdarzenia-akcji.mjs";
 import { ostrzezenieUsciskuRaka } from "./sprawcy.mjs";
+import { rzuconeBronie, podniesZListy } from "./podnoszenie.mjs";
 import { zdejmujePoUzyciu } from "../rules/znaczniki.mjs";
 import { normalizuj } from "../rules/arkana.mjs";
 import { gniewMorza, odrzucenie, garscPylu } from "./zdarzenia-zapisane.mjs";
@@ -110,7 +111,8 @@ const nakladanieZdolnosci = (aktor, item, opcje = {}) => item?.type === "bron" ?
 /**
  * Karta czatu zdolności: nazwa, koszt, źródło, opis; `dopisek`: tekst pod opisem (np. ile jest Kości Brawury);
  * `ulga`: źródło innego kosztu (efekt „ulga”, np. Wieczny Zamęt), wtedy koszt to „Wieczny Zamęt: Darmowa”;
- * `nakladanie`: dodatkowe efekty z przyciskiem „Nałóż” (daneNakladania), np. z atutu przy Komendzie (Pomocne Przeczucie).
+ * `nakladanie`: dodatkowe efekty z przyciskiem „Nałóż” (daneNakladania), np. z atutu przy Komendzie (Pomocne Przeczucie);
+ * `flagi`: dodatkowe flagi wiadomości (przyciski po podniesieniu broni, walka/cechy-podnoszenia.mjs).
  */
 /**
  * Oddanie inicjatywy (walka/oddanie.mjs): tylko w turze tej postaci w trwającej walce. Wybór uczestnika, który działa
@@ -129,7 +131,7 @@ async function oddanieInicjatywy(aktor, z, rodzaj, { ulga = "" } = {}) {
   return cel ? karta : null;
 }
 
-export async function kartaZdolnosci(aktor, z, rodzaj = z.koszt.rodzaj, { dopisek = "", ulga = "", nakladanie: dodatkowe = [], razy = null } = {}) {
+export async function kartaZdolnosci(aktor, z, rodzaj = z.koszt.rodzaj, { dopisek = "", ulga = "", nakladanie: dodatkowe = [], razy = null, flagi = {} } = {}) {
   const e = foundry.utils.escapeHTML;
   const koszt = ulga ? game.i18n.format("EL.Ulga.wiersz", { zrodlo: ulga, koszt: game.i18n.localize(`EL.Zdolnosc.rodzaj.${rodzaj}`) })
     : z.koszt.rodzaj === "wybor" ? game.i18n.localize(`EL.Zdolnosc.rodzaj.${rodzaj}`) : z.koszt.tekst;
@@ -144,7 +146,7 @@ export async function kartaZdolnosci(aktor, z, rodzaj = z.koszt.rodzaj, { dopise
   // `uzycie`: to użycie zdolności, a nie sam opis wysłany na czat (liczy się przy samoczynnym nakładaniu).
   // Jeden efekt jako obiekt, jak w starszych wiadomościach; kilka jako lista.
   return naCzat(`<h3>${e(z.nazwa)}</h3><p><em>${e(info)}</em></p>${opis}${dopisek ? `<p>${e(dopisek)}</p>` : ""}`,
-    { aktor, nakladanie: nakladanie.length > 1 ? nakladanie : nakladanie[0] ?? null });
+    { aktor, nakladanie: nakladanie.length > 1 ? nakladanie : nakladanie[0] ?? null, flagi });
 }
 
 /** Wbudowane działania, które same piszą w czacie (bez karty zdolności z informacją o wydanym zasobie). */
@@ -176,6 +178,10 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null, 
 
 /** Użycie pozycji listy akcji (uzyjZdolnosci bez zdejmowania jednorazowego znacznika). */
 async function uzyjPozycji(aktor, z, item, { szybki = false, wariant = null, rzecz = "" } = {}) {
+  // Dobycie broni miotanej (Specjalizacja: Miotana) i Odebranie: podnoszą rzuconą broń, a koszt i zapis Dobycia robi samo
+  // Dobycie (walka/podnoszenie.mjs). Bez rzuconej broni zostaje zwykłe ogłoszenie pozycji.
+  const podnosi = { wyrwanieMiotanej: "reakcja", odebranie: "darmowa" }[item?.system?.skrypt];
+  if (podnosi && podnosi === z.koszt?.rodzaj && rzuconeBronie(aktor).length) return podniesZListy(aktor, { nazwa: z.nazwa, koszt: podnosi, szybki });
   // Pozycja z warunkiem z pamięci walki (Płynny Ruch po Dobyciu): bez warunku tylko ostrzeżenie.
   ostrzezenieWarunku(aktor, z);
   // Wskazany cel bez stanu albo warunku z `czasowy.wymagaCelu` (Rozszarpanie hieny, Obrona): tylko ostrzeżenie.
@@ -331,6 +337,8 @@ async function uzyjPozycji(aktor, z, item, { szybki = false, wariant = null, rze
 
   // Ofiarowanie: Koncentracja rośnie przed Inkantacją; wynik dopisany do karty zdolności poniżej.
   let dopisekMagii = rozladowanie.dopisek ?? "";
+  // Dobycie rzuconej broni: przyciski z cech postaci na karcie.
+  let podniesione = null;
   switch (z.wywolanie) {
     case "ofiarowanie": dopisekMagii = await ofiarowanie(aktor); break;
     // Darmowe Przygotowanie (Litania Wiecznego Stróża): +1 Reakcja bez Akcji.
@@ -375,9 +383,9 @@ async function uzyjPozycji(aktor, z, item, { szybki = false, wariant = null, rze
     case "unikPrzypadlosci": return unikPrzypadlosci(aktor, z, dopisek => kartaZdolnosci(aktor, z, rodzaj, { ulga, dopisek }));
     // Dobycie: wybór broni i tarcz do ręki (Podwójne Dobycie: dwie rzeczy).
     case "dobycie": {
-      const opis = await dobycie(aktor, z, { szybki, rzecz });
-      if (opis === null) return null;
-      dopisekMagii = opis;
+      podniesione = await dobycie(aktor, z, { szybki, rzecz });
+      if (!podniesione) return null;
+      dopisekMagii = podniesione.opis;
       break;
     }
     // Preparat w walce (Podpalona Broń, Tatuaż Mazari): wybór receptury i efekt na postaci.
@@ -431,7 +439,7 @@ async function uzyjPozycji(aktor, z, item, { szybki = false, wariant = null, rze
   // Krwawe Gusła (Szeptun 7): karta Guseł ma też „Nałóż” z efektem tej zdolności (obrażenia od Krwawienia celu).
   const krwawe = jestGuslem(z) ? (aktor.system.skrypty ?? []).filter(x => x.skrypt === "krwaweGusla")
     .map(x => daneNakladania(aktor, aktor.items.get(x.id))).filter(Boolean) : [];
-  return zapisz(await kartaZdolnosci(aktor, z, rodzaj, { ulga, razy: rozladowanie.razy, nakladanie: [...(glos?.nakladanie ?? []), ...krwawe],
+  return zapisz(await kartaZdolnosci(aktor, z, rodzaj, { ulga, razy: rozladowanie.razy, nakladanie: [...(glos?.nakladanie ?? []), ...krwawe, ...(podniesione?.nakladanie ?? [])], flagi: podniesione?.flagi ?? {},
     dopisek: [zaslona ? game.i18n.format("EL.Atut.skrypty.zaslonaPrzyZdolnosci", { zrodlo: zaslona.zrodlo, wartosc: aktor.system.zaslona.ile > 1 ? aktor.system.zaslona.laczna : aktor.system.zaslona.wartosc }) : "", dopisekMagii]
       .filter(Boolean).join(" ") }));
 }

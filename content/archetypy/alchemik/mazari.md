@@ -275,7 +275,7 @@ skrypty:
   - skrypt: zabieWycofanie
     droga: Żaba
     odPoziomu: 7
-  # Sokół, poziom 10 – Skrzydła: kilka broni miotanych w jednym Ataku (pozycja okna ataku z liczbą broni).
+  # Sokół, poziom 10 – Skrzydła: kilka broni miotanych w jednym Ataku (pozycje okna ataku z nazwami broni).
   - skrypt: skrzydla
     droga: Sokół
     odPoziomu: 10
@@ -651,7 +651,7 @@ Potrafisz wykorzystać pociski wbite w przeciwnika, by zwiększyć zadawane obra
 
 Potrafisz wyrzucić kilka broni miotanych naraz w ramach jednego Ataku – za każdą dodatkową używaną broń otrzymujesz karę 2 kostek do testu Ataku. Możesz trzymać więcej niż jedną broń miotaną w jednej dłoni – każda musi być dobyta. Jeśli trafisz, zadajesz podstawowe obrażenia każdą użytą bronią, Przebicia traktuj jako dodatkowe obrażenia.
 
-*W Foundry: przy ataku bronią miotaną okno ataku ma pozycję „Skrzydła”. Wpisz w niej, ile broni rzucasz oprócz tej, którą atakujesz: każda odejmuje 2 kości. Po trafieniu karta ataku dolicza za każdą dodatkową broń osobną pozycję z podstawowymi obrażeniami broni, z której atakujesz; Pancerz zmniejsza każdą pozycję osobno, a Przebicia liczą się raz. Gdy rzucasz różnymi broniami, popraw obrażenia ręcznie. Amunicja ubywa tylko z jednej broni.*
+*W Foundry: gdy rzucasz bronią miotaną, okno ataku ma pozycję z nazwą każdej innej broni miotanej, którą trzymasz w ręku. Zaznacz te, którymi rzucasz: każda odejmuje 2 kości. Przy broni z liczbą w polu „Amunicja” wpisz też, ile sztuk leci. Po trafieniu karta ataku dolicza każdą broń osobno, z jej własnymi obrażeniami i Przebiciem Pancerza. Pancerz zmniejsza każdą pozycję osobno, a Przebicia liczą się raz. Wszystkie rzucone bronie trafiają na listę „Rzucone”. Stany i truciznę karta ataku liczy tylko z broni, którą atakujesz.*
 
 ## Droga – Tygrys
 

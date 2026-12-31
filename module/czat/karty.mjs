@@ -142,8 +142,15 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
   if (e.wyrwanie > 0) obrazenia.push({ ...policzObrazenia({ typ: "fizyczne", bazowe: e.wyrwanie, pancerz: wspolne.pancerz, ochrona: o.ochrona }), zrodlo: "wyrwanie" });
   // Akademia Wojenna w Żagwi: wybuch preparatu zadaje trafionemu osobne Obrażenie Fizyczne bez Pancerza.
   if (e.rzut?.akademia > 0) obrazenia.push({ ...policzObrazenia({ typ: "fizyczne", bazowe: e.rzut.akademia, odpornosc: o.odpornosc, minusOdpornosci, oszolomiony: o.oszolomiony, ochrona: o.ochrona }), zrodlo: "akademia" });
-  // Skrzydła: każda dodatkowa broń miotana zadaje podstawowe obrażenia broni, osobno przez Pancerz (Przebicia tylko
-  // w głównej pozycji).
+  // Skrzydła: każda broń rzucona razem z główną zadaje swoje podstawowe obrażenia, osobno przez Pancerz i ze swoim
+  // Przebiciem Pancerza (Przebicia ataku tylko w głównej pozycji).
+  if (!zerujBron) for (const x of e.kolejneBronie ?? []) {
+    const swoje = { ...wspolne, penetracja: wspolne.penetracja - (b.penetracja ?? 0) + (x.penetracja ?? 0) };
+    const pozycje = [policzObrazenia({ ...swoje, nadwyzka: (x.nadwyzka ?? 0) + (e.nadwyzka ?? 0), typ: e.plaz ? "obuchowe" : e.typ || x.typ, bazowe: x.obrazenia + (e.premiaBroni ?? 0) }),
+      ...(x.drugiTyp && x.drugieObrazenia > 0 ? [policzObrazenia({ ...swoje, nadwyzka: 0, typ: x.drugiTyp, bazowe: x.drugieObrazenia })] : [])];
+    for (let k = 0; k < x.ile; k++) obrazenia.push(...pozycje.map(p => ({ ...p, zrodlo: "skrzydla", bron: x.nazwa })));
+  }
+  // Karty sprzed wyboru broni w oknie: sama liczba, każda kolejna broń jak główna.
   if (!zerujBron && e.skrzydla > 0) {
     const kolejna = { ...policzObrazenia({ ...wspolne, typ: typAtaku(karta), bazowe: b.obrazenia + (e.premiaBroni ?? 0) }), zrodlo: "skrzydla" };
     for (let k = 0; k < e.skrzydla; k++) obrazenia.push({ ...kolejna });
@@ -429,7 +436,7 @@ function kontekst(karta) {
             zZaskoczenia: zaZaskoczenie > 0 && wynik.trafienie && nr === 0,
             nazwa: game.i18n.localize(`EL.Obrazenia.${o.typDocelowy}`),
             // Osobna pozycja z atutu (Wyrwanie): podpis przed liczbą.
-            zrodloNazwa: o.zrodlo ? game.i18n.localize(`EL.Karta.zrodloObrazen.${o.zrodlo}`) : "",
+            zrodloNazwa: o.zrodlo && o.bron ? game.i18n.format("EL.Karta.zrodloObrazen.skrzydlaBron", { bron: o.bron }) : o.zrodlo ? game.i18n.localize(`EL.Karta.zrodloObrazen.${o.zrodlo}`) : "",
             bazoweOpis: o.surowe - (o.zNadwyzki ?? 0) - (o.dodatekAtutu ?? 0) - (wynik.trafienie && nr === 0 ? zaZaskoczenie : 0),
             redukcjaNazwa: o.typ === "fizyczne" ? "EL.Pancerz.nazwa" : "EL.Odpornosc"
           })),

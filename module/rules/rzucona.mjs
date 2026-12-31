@@ -5,6 +5,7 @@
  * cel), `cel` to uuid postaci, `token` to uuid żetonu, a `nazwa` zostaje na karcie także po usunięciu przeciwnika.
  * `stan`: „czeka” (cel jeszcze się nie bronił), „utkwila” (trafienie), „lezy” (pudło albo rzut bez celu), „” (nieznany).
  */
+import { policzObrazenia } from "./obrazenia.mjs";
 
 /** Pole `rzut` broni, która nie jest rzucona. */
 export const PUSTY_RZUT = Object.freeze({ karta: "", dalsze: Object.freeze([]), cel: "", token: "", nazwa: "", stan: "" });
@@ -42,3 +43,12 @@ export function skadBron(item) {
   const wyrwana = r?.stan === "utkwila" && !!r.nazwa;
   return { id: item.id, bron: item.name, wyrwana, cel: wyrwana ? r.cel : "", token: wyrwana ? r.token : "", nazwa: wyrwana ? r.nazwa : "" };
 }
+
+/**
+ * Obrażenia przy wyrwaniu broni z przeciwnika (Specjalizacja w Broni: Miotana): podstawowe obrażenia broni i jej drugi typ
+ * omijają Pancerz, a Odporność i ochrona z atutów celu działają.
+ * @param {{typ: string, bazowe: number}[]} obrazenia  zapisane na karcie w chwili wyrwania
+ * @param {{odpornosc?: number, oszolomiony?: boolean, ochrona?: Record<string, number>}} cel
+ */
+export const obrazeniaWyrwania = (obrazenia = [], { odpornosc = 0, oszolomiony = false, ochrona = {} } = {}) =>
+  obrazenia.map(o => policzObrazenia({ typ: o.typ, bazowe: o.bazowe, odpornosc, oszolomiony, ochrona }));

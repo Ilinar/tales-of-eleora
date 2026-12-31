@@ -72,7 +72,8 @@
       <ul class="lista-przedmiotow rzucone">
         {{#each ekwipunek.rzucone}}
         <li data-item-id="{{id}}"><img src="{{img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{nazwa}}</span><span class="info">{{info}}</span>
-          {{#if @root.edytowalny}}<a class="eq-znak" data-action="rzeczPodnies" data-tooltip="EL.Ekwipunek.podniesOpis">{{localize "EL.Ekwipunek.podnies"}}</a>{{/if}}</li>
+          {{#if @root.edytowalny}}<a class="eq-znak" data-action="rzeczPodnies" data-tooltip="EL.Ekwipunek.podniesOpis">{{localize "EL.Ekwipunek.podnies"}}</a>
+          {{#if ../ekwipunek.odebranie}}<a class="eq-znak" data-action="rzeczOdbierz" data-tooltip="EL.Ekwipunek.odebranieOpis">{{localize "EL.Ekwipunek.odebranie"}}</a>{{/if}}{{/if}}</li>
         {{/each}}
       </ul>
       {{/if}}

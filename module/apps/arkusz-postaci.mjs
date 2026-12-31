@@ -146,6 +146,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       rzeczDodaj: ArkuszPostaci.#rzeczDodaj,
       rzeczDobadz: ArkuszPostaci.#rzeczDobadz,
       rzeczPodnies: ArkuszPostaci.#rzeczPodnies,
+      rzeczOdbierz: ArkuszPostaci.#rzeczPodnies,
       rzeczZwroc: ArkuszPostaci.#rzeczZwroc,
       rzeczRozpakuj: ArkuszPostaci.#rzeczRozpakuj,
       sztukaUsun: ArkuszPostaci.#sztukaUsun,
@@ -1080,12 +1081,12 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     return dobadz(this.document, item, { bezReakcji: ev.shiftKey }).finally(() => ArkuszPostaci.#wTrakcie.delete(item.uuid));
   }
 
-  /** „Podnieś” przy rzuconej broni: Dobycie za Reakcję; z Shiftem sama zmiana, bez Reakcji. */
+  /** „Podnieś” przy rzuconej broni: Dobycie za Reakcję, a „Odebranie”: darmowe; z Shiftem sama zmiana, bez Reakcji. */
   static #rzeczPodnies(ev, el) {
     const item = this.#rzecz(el);
     if (!item || ArkuszPostaci.#wTrakcie.has(item.uuid)) return;
     ArkuszPostaci.#wTrakcie.add(item.uuid);
-    return podnies(this.document, item, { koszt: ev.shiftKey ? "brak" : "reakcja" }).finally(() => ArkuszPostaci.#wTrakcie.delete(item.uuid));
+    return podnies(this.document, item, { koszt: ev.shiftKey ? "brak" : el.dataset.action === "rzeczOdbierz" ? "darmowa" : "reakcja" }).finally(() => ArkuszPostaci.#wTrakcie.delete(item.uuid));
   }
 
   static #rzeczZwroc(ev, el) {

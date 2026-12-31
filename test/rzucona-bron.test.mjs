@@ -8,10 +8,13 @@ import { fileURLToPath } from "node:url";
 import { dokument, rozbierz } from "../tools/pola.mjs";
 import { zasiegRzutu, mozliwyRzut, domyslnyRzut, trafienieDystansowe, PIESCI } from "../module/rules/bron.mjs";
 import { zasiegBroni, wZasiegu } from "../module/rules/polozenie.mjs";
-import { jedenZGrupy } from "../module/rules/atuty.mjs";
+import { jedenZGrupy, policzWiersz } from "../module/rules/atuty.mjs";
 import { rozstrzygnijZamiany, scalWariantyRzutu, tylkoWybranyAtak, wybranoRzut, sumaPuli } from "../module/rules/pule.mjs";
+import { wierszeWynikuAtaku, daneKolejnejBroni, kolejneBronie } from "../module/rules/skrypty.mjs";
+import { wynikCelu } from "../module/czat/karty.mjs";
+import { SKRYPTY_ATUTOW } from "../module/config.mjs";
 import { bronRzutu } from "../module/rules/rzut.mjs";
-import { stanRzuconej, rzuconaZKarty, kartyRzutu, kluczNapisu, skadBron, PUSTY_RZUT } from "../module/rules/rzucona.mjs";
+import { stanRzuconej, rzuconaZKarty, kartyRzutu, kluczNapisu, skadBron, obrazeniaWyrwania, PUSTY_RZUT } from "../module/rules/rzucona.mjs";
 
 const TRESC = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "content");
 const tresc = sciezka => dokument(sciezka, rozbierz(fs.readFileSync(path.join(TRESC, sciezka), "utf8")));
@@ -198,4 +201,72 @@ test("rzucona broń nic nie waży i nie daje swoich efektów", async () => {
   };
   assert.deepEqual(policz("uzbrojenie"), [2, 1, true]);
   assert.deepEqual(policz("rzucona"), [0, 0, false]);
+});
+
+/* ---------- Wyrwanie broni i Skrzydła ---------- */
+
+test("obrażenia przy wyrwaniu omijają Pancerz, a Odporność i ochrona działają", () => {
+  const wynik = (o, c) => obrazeniaWyrwania(o, c).map(x => [x.typDocelowy, x.wynik]);
+  // Pancerza funkcja nie przyjmuje: podany nic nie zmienia.
+  assert.deepEqual(wynik([{ typ: "fizyczne", bazowe: 3 }], { pancerz: 5, odpornosc: 4 }), [["fizyczne", 3]]);
+  assert.deepEqual(wynik([{ typ: "obuchowe", bazowe: 3 }], { odpornosc: 2 }), [["obuchowe", 1]]);
+  assert.deepEqual(wynik([{ typ: "obuchowe", bazowe: 3 }], { odpornosc: 1, oszolomiony: true }), [["fizyczne", 2]]);
+  assert.deepEqual(wynik([{ typ: "fizyczne", bazowe: 3 }, { typ: "podpalenie", bazowe: 2 }], { ochrona: { fizyczne: 1 } }), [["fizyczne", 2], ["podpalenie", 2]]);
+  assert.deepEqual(wynik(undefined, undefined), []);
+});
+
+test("cechy przy podnoszeniu mają w treści swoje skrypty", () => {
+  for (const [plik, skrypt] of [["specjalizacja-w-broni-miotana", "wyrwanieMiotanej"], ["krwawe-wyrwanie", "krwaweWyrwanie"], ["odebranie", "odebranie"], ["odruch-obronny", "odruchObronny"]]) {
+    assert.equal(tresc(`atuty/${plik}.md`).system.skrypt, skrypt, plik);
+    assert.ok(SKRYPTY_ATUTOW[skrypt], skrypt);
+  }
+});
+
+const SKRZYDLA = [{ skrypt: "skrzydla", zrodlo: "Skrzydła" }];
+const bron = (id, nazwa, reszta = {}, sztuki = 0) => daneKolejnejBroni({ id, nazwa, obrazenia: 3, typ: "fizyczne", ...reszta }, sztuki);
+
+test("Skrzydła: pozycja na każdą inną broń miotaną w ręku, odznaczona, po 2 kości kary", () => {
+  assert.deepEqual(wierszeWynikuAtaku(SKRZYDLA, null, {}), [], "cios");
+  assert.deepEqual(wierszeWynikuAtaku(SKRZYDLA, null, { rzucane: { atakujaca: bron("a", "Nóż"), kolejne: [] } }), [], "nie ma czym rzucić");
+  const w = wierszeWynikuAtaku(SKRZYDLA, null, { rzucane: { atakujaca: bron("a", "Nóż"), kolejne: [bron("b", "Oszczep"), bron("c", "Toporek")] } });
+  assert.deepEqual(w.map(x => [x.etykieta, x.wartosc, x.aktywne, !!x.liczba]), [["Oszczep", -2, false, false], ["Toporek", -2, false, false]]);
+  assert.deepEqual(kolejneBronie(w), []);
+  assert.deepEqual(kolejneBronie(w.map(x => ({ ...x, aktywne: x.etykieta === "Toporek" }))).map(b => [b.id, b.ile]), [["c", 1]]);
+  // Pozycje rzutu nie zostają przy ciosie.
+  const okna = scalWariantyRzutu(przelacznik(false), [sila], [sila, ...w]);
+  assert.deepEqual(tylkoWybranyAtak(okna).map(x => x.etykieta), ["Rzut", "Siła"]);
+});
+
+test("Skrzydła: wpis z kilkoma sztukami ma liczbę, najwyżej tyle, ile zostało", () => {
+  const [ta, inna] = wierszeWynikuAtaku(SKRZYDLA, null, { rzucane: { atakujaca: bron("a", "Nóż", {}, 3), kolejne: [bron("b", "Sztylet", {}, 2)] } });
+  assert.deepEqual([ta.liczba.ile, ta.liczba.maks, ta.wartosc], [0, 2, 0]);
+  assert.deepEqual([inna.liczba.ile, inna.liczba.maks, inna.wartosc, inna.aktywne], [1, 2, -2, false]);
+  const duzo = policzWiersz(ta, 9);
+  assert.deepEqual([duzo.liczba.ile, duzo.wartosc], [2, -4]);
+  assert.deepEqual(kolejneBronie([duzo, { ...policzWiersz(inna, 0), aktywne: true }]).map(b => [b.id, b.ile]), [["a", 2]]);
+  assert.deepEqual(wierszeWynikuAtaku(SKRZYDLA, null, { rzucane: { atakujaca: bron("a", "Nóż", {}, 1), kolejne: [] } }), [], "ostatnia sztuka");
+});
+
+const kartaAtaku = (efekty, b = {}) => ({ wynik: [6, 6, 6, 6], atak: { bron: { obrazenia: 4, typ: "fizyczne", rodzaje: [], penetracja: 0, ...b }, efekty, cele: [] } });
+const obrona = { sukcesy: 1, reakcja: "obrona", pancerz: 2, odpornosc: 1, oszolomiony: false, ochrona: {} };
+const trafienie = (efekty, b) => wynikCelu(kartaAtaku(efekty, b), { obrona }, { sukcesy: 4 }).obrazenia.map(o => [o.bron ?? o.zrodlo ?? "", o.typ, o.wynik]);
+
+test("Skrzydła: dwie różne bronie liczą się osobno, każda ze swoimi danymi", () => {
+  const kolejne = [{ ...bron("b", "Oszczep", { penetracja: 1 }), ile: 1 }, { ...bron("c", "Bola", { obrazenia: 2, typ: "obuchowe", drugiTyp: "fizyczne", drugieObrazenia: 3 }), ile: 2 }];
+  // Główna: 4 + 3 Przebicia − (2 − 2) = 7; Oszczep: 3 − (2 − 1) = 2; Bola: 2 − 1 Odporności i 3 − 2 Pancerza, dwie sztuki.
+  assert.deepEqual(trafienie({ kolejneBronie: kolejne }, { penetracja: 2 }), [["", "fizyczne", 7], ["Oszczep", "fizyczne", 2],
+    ["Bola", "obuchowe", 1], ["Bola", "fizyczne", 1], ["Bola", "obuchowe", 1], ["Bola", "fizyczne", 1]]);
+  // Premie okna do obrażeń i przebicia broni działają na każdą broń, a atak bez obrażeń broni nie daje żadnej.
+  assert.deepEqual(trafienie({ kolejneBronie: kolejne.slice(0, 1), premiaBroni: 1, premiaPenetracji: 1 })[1], ["Oszczep", "fizyczne", 4]);
+  assert.equal(trafienie({ kolejneBronie: kolejne, zerujBron: true }).length, 1);
+});
+
+test("Skrzydła: stara karta z samą liczbą liczy się jak dotąd", () => {
+  assert.deepEqual(trafienie({ skrzydla: 2 }), [["", "fizyczne", 5], ["skrzydla", "fizyczne", 2], ["skrzydla", "fizyczne", 2]]);
+});
+
+test("kilka broni z jednej karty: każda pamięta tę samą kartę i ten sam stan", () => {
+  const rzut = { ...PUSTY_RZUT, karta: "k1", ...stanRzuconej([cel("Wilk", true)]) };
+  const bronie = [{ miejsce: "rzucona", rzut }, { miejsce: "rzucona", rzut }, { miejsce: "uzbrojenie", rzut }, { miejsce: "rzucona", rzut: { ...rzut, karta: "k2" } }];
+  assert.deepEqual(bronie.map(s => rzuconaZKarty(s, "k1")), [true, true, false, false]);
 });

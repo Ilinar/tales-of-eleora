@@ -11,7 +11,7 @@ import { przeprowadzTest, wierszeStanow, modGrupy, wierszeZamianyAtrybutu, wiers
 import { kartaZWiadomosci, zmienKarte, ocenKarte, wynikCelu } from "../czat/karty.mjs";
 import { wierszeKarBroniKrotkiej, poUdanymParowaniu, wierszeTysiacaCiec, wierszeWynikuAtaku, obrazeniaRogow, atakBezCelowania, preparatyPostaci,
   wierszePreparatow, kontraObroncy, przekierowanieObroncy, celowanieOdInnych, wierszeObronyPrzeciw, okazjeObroncy, okazjeAtakujacego, efektyTrafien,
-  okazjeZeSceny, bronPrzeladowana, SKRYPTY_OKAZJI_ZE_SCENY, PROG_KOPII, PROG_KOPIEJNIKA } from "../rules/skrypty.mjs";
+  okazjeZeSceny, bronPrzeladowana, SKRYPTY_OKAZJI_ZE_SCENY, PROG_KOPII, PROG_KOPIEJNIKA, daneKolejnejBroni, kolejneBronie } from "../rules/skrypty.mjs";
 import { BRUDNE_SZTUCZKI, atakBrudnejSztuczki, wierszeBrudnychSztuczek, wierszUnieruchomienia, zdarzenieBojowe, szybkiePrzeladowanie } from "../rules/reakcje-bojowe.mjs";
 import { nakladanieReceptury, preparatyPoObronie } from "./preparaty.mjs";
 import { wierszeTrucizny, nakladanieTrucizny } from "./trucizny.mjs";
@@ -53,8 +53,13 @@ import { PIESCI, maObaAtrybuty, karaDrugiejBroni, karaDystansu, zamianyUmiejetno
 /** Czy to naturalny atak bestii (bestia bez wybranej broni). */
 const atakBestii = (aktor, item) => !item && aktor.type === "bestia";
 
+/** Bronie do Skrzydeł: ta, którą idzie rzut, i pozostałe miotane w ręku (rules/skrypty.mjs → wierszeWynikuAtaku). */
+const rzucaneBronie = (aktor, item, bron) => ({ atakujaca: daneKolejnejBroni(bron, item?.system.amunicja),
+  kolejne: aktor.items.filter(i => i.type === "bron" && i.id !== item?.id && i.system.zalozona && i.system.miejsce !== "rzucona" && !i.system.naturalna && mozliwyRzut(i.system))
+    .map(i => daneKolejnejBroni(daneBroni(i, aktor), i.system.amunicja)) });
+
 /** Dane broni zapisywane na karcie (kopia, żeby karta nie zależała od późniejszych zmian przedmiotu). */
-function daneBroni(item, aktor) {
+export function daneBroni(item, aktor) {
   if (atakBestii(aktor, item)) {
     // Atak bestii (Księga Bestii): obrażenia Fizyczne równe Sile (+ Przebicie), pula Siła + Zręczność.
     return {
@@ -421,15 +426,16 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
       .map(x => x.tysiacCiec ? { ...x, opis: game.i18n.format("EL.Pamiec.tysiacCiecOpis", { ile: trafienia, nazwa: cel.nazwa ?? "" }) } : x));
   }
   // Skrypty zmieniające wynik ataku: obrażenia przy pudle, obrażenia z samych Przebić, Celowanie po trafieniu,
-  // Przebicia zamiast obrażeń (Odrzucenie), podwójne Przebicia (Jedno Kłucie), kilka broni miotanych (Skrzydła).
+  // Przebicia zamiast obrażeń (Odrzucenie), podwójne Przebicia (Jedno Kłucie), kilka broni miotanych naraz (Skrzydła, tylko przy rzucie).
   // Rogi (Baran) zaznaczone same po Szarży (metry w tej turze, warunek `poSzarzy`); poza walką do zaznaczenia.
   w.push(...wierszeWynikuAtaku(s.skrypty ?? [], zdolnosc, { sila: s.atrybuty.sila?.pula ?? 0, obrazeniaBroni: bron.obrazenia,
-    miotana: !bron.bestia && r.includes("miotana"), bezBroni, poSzarzy: aktor.pamiec ? warunkiZMetrow(aktor).poSzarzy : false })
+    rzucane: rzut && !bron.bestia ? rzucaneBronie(aktor, item, bron) : null, bezBroni, poSzarzy: aktor.pamiec ? warunkiZMetrow(aktor).poSzarzy : false })
     .map(x => ({ ...x, ...(x.liczba ? { liczba: { ...x.liczba, co: L(x.liczba.co) } } : {}),
       opis: x.rogi ? game.i18n.format("EL.Walka.opisRogow", { ile: obrazeniaRogow(s.atrybuty.sila?.pula ?? 0) })
       : x.pudlo ? game.i18n.format("EL.Walka.opisPudla", { ile: x.pudlo })
       : x.celowaniePoTrafieniu ? L("EL.Walka.opisCelowaniaPoTrafieniu") : x.podwojnePrzebicia ? L("EL.Walka.opisJednegoKlucia")
-      : x.zerujBron ? L("EL.Walka.opisZPrzebic") : x.odrzucenieWlasne ? L("EL.Walka.opisZabiSkok") : x.odrzucenie ? L("EL.Walka.opisOdrzucenia") : x.skrzydla ? L("EL.Walka.opisSkrzydel") : "" })));
+      : x.zerujBron ? L("EL.Walka.opisZPrzebic") : x.odrzucenieWlasne ? L("EL.Walka.opisZabiSkok") : x.odrzucenie ? L("EL.Walka.opisOdrzucenia") : x.skrzydla ? (x.liczba ? game.i18n.format("EL.Walka.opisSkrzydelSztuk", { bron: x.kolejna.nazwa, ile: x.liczba.maks })
+        : game.i18n.format("EL.Walka.opisSkrzydel", { zrodlo: x.zrodlo })) : "" })));
   // Brudne Sztuczki: przygotowane reakcją albo do zaznaczenia u Zbira (rules/reakcje-bojowe.mjs).
   w.push(...wierszeBrudnychSztuczek(s.skrypty ?? [], { przygotowana: s.walka.brudnaSztuczka, mozliwa: sztuczkaMozliwa(item, bron, zdolnosc) })
     .map(x => ({ ...x, opis: L(x.opisKlucz) })));
@@ -1063,18 +1069,26 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
     ...zdarzeniaAtakuNaCele(cele),
     // Zdolność na każdy cel (`uzycie:<zdolność>@<cel>`): Krwawy Zew liczy Krwawe Skoki na różnych przeciwników.
     ...(zdolnosc?.nazwa ? [...new Set(cele.map(kluczCelu).filter(Boolean))].map(k => `${zdarzenieUzycia(zdolnosc.nazwa)}@${k}`) : [])], { zmiany, ostatnie: ostatniePoAtaku(aktor, pierwszy) });
-  // Broń: amunicja −1; broń ładowana się rozładowuje, palna zacina się przy mniej niż 3 sukcesach (z pierwszego rzutu).
+  // Broń: amunicja −1 (Skrzydła: tyle, ile sztuk poleciało); broń ładowana się rozładowuje, palna zacina się przy mniej niż 3 sukcesach (z pierwszego rzutu).
   // Rzucona broń wychodzi z ręki (podnoszenie.mjs). Broni usuniętej w czasie ataku nie ma już co zmieniać.
   const naKarcie = !!item && aktor.items.has(item.id);
   // Broń z liczbą sztuk w polu „Amunicja” (np. 5 noży w jednym wpisie) traci tylko sztukę, a reszta zostaje w ręku.
   const wyrzucona = naKarcie && pierwszy.rzut && !item.system.naturalna && !(item.system.amunicja > 0);
-  const zmianyBroni = wyrzucona ? zmianaPoRzucie(rzuty.map(r => r.wynik)) : {};
-  if (item && item.system.amunicja > 0) zmianyBroni["system.amunicja"] = item.system.amunicja - 1;
+  const poRzucie = pierwszy.rzut ? zmianaPoRzucie(rzuty.map(r => r.wynik)) : {};
+  const zmianyBroni = wyrzucona ? { ...poRzucie } : {};
+  // Skrzydła: zaznaczone bronie lecą razem z główną, z tej samej karty (podnoszenie.mjs).
+  const razem = kolejneBronie(wynik.wybor?.wiersze);
+  const sztuk = id => razem.filter(b => b.id === id).reduce((suma, b) => suma + b.ile, 0);
+  if (item && item.system.amunicja > 0) zmianyBroni["system.amunicja"] = Math.max(0, item.system.amunicja - 1 - sztuk(item.id));
+  const pozostale = razem.map(b => aktor.items.get(b.id)).filter(i => i && i.id !== item?.id);
+  const wyrzucone = [...(wyrzucona ? [item] : []), ...pozostale.filter(i => !(i.system.amunicja > 0))];
+  const zmianyPozostalych = pozostale.map(i => ({ _id: i.id, ...(i.system.amunicja > 0 ? { "system.amunicja": Math.max(0, i.system.amunicja - sztuk(i.id)) } : poRzucie) }));
   const strzal = pierwszy.bron.sledziLadowanie ? poStrzale(item.system, wynik.ocena.sukcesy, pierwszy.bron.zaciecie) : null;
   if (strzal) Object.assign(zmianyBroni, { "system.naladowanie": strzal.naladowanie, "system.zacieta": strzal.zacieta });
-  if (naKarcie && Object.keys(zmianyBroni).length) await item.update(zmianyBroni);
+  const zapis = [...(naKarcie && Object.keys(zmianyBroni).length ? [{ _id: item.id, ...zmianyBroni }] : []), ...zmianyPozostalych];
+  if (zapis.length) await aktor.updateEmbeddedDocuments("Item", zapis);
   // Cel mógł się obronić, zanim broń dostała zapis: stan liczy się jeszcze raz z aktualnej karty.
-  if (wyrzucona) await odswiezRzucona(item, wynik.message?.id);
+  for (const i of wyrzucone) await odswiezRzucona(i, wynik.message?.id);
   if (kolczan) await zabierzPocisk(aktor, kolczan, wynik.message);
   await przypomnijRozpad(aktor, wynik.wybor?.wiersze);
   await policzUzyciaPreparatow(aktor, zaznaczone);
@@ -1246,7 +1260,7 @@ async function rzutAtaku(wspolne, cele, { szybki = false, podtytul = "", gotowyW
         if (w.pudlo) efekty.pudlo = Math.max(efekty.pudlo ?? 0, w.pudlo);
         if (w.celowaniePoTrafieniu) efekty.celowaniePoTrafieniu = true;
         // Odrzucenie: Przebicia przesuwają przeciwnika zamiast zwiększać obrażenia; Jedno Kłucie: Przebicia podwójnie,
-        // gdy atak omija cały Pancerz; Skrzydła: liczba dodatkowych broni miotanych (karty.mjs → wynikCelu).
+        // gdy atak omija cały Pancerz.
         if (w.odrzucenie) efekty.odrzucenie = true;
         // Schwytanie, Powalenie, Oślepienie (Brudne Sztuczki): Przebicia nie zadają obrażeń; Oślepienie trwa jedną turę celu.
         if (w.przebiciaBezObrazen) efekty.przebiciaBezObrazen = true;
@@ -1254,7 +1268,6 @@ async function rzutAtaku(wspolne, cele, { szybki = false, podtytul = "", gotowyW
         // Żabi Skok: o tyle metrów przesuwa się atakujący, a nie cel.
         if (w.odrzucenieWlasne) efekty.odrzucenieWlasne = true;
         if (w.podwojnePrzebicia) efekty.podwojnePrzebicia = true;
-        if (w.skrzydla && w.liczba?.ile > 0) efekty.skrzydla = w.liczba.ile;
         if (w.jedenZnacznik) jedenZnacznik = true;
         // Preparat (Podpalona Broń, Salamandra): opis na karcie, a efekt receptury jak efekt broni (na trafionym).
         if (w.preparat) {
@@ -1273,6 +1286,11 @@ async function rzutAtaku(wspolne, cele, { szybki = false, podtytul = "", gotowyW
       // Atak jednym testem na kilka celów: kości z Celowania pierwszego celu (ostatnie kości puli) karta liczy tylko wobec
       // niego (odpowiedzi graczy, gracze 3, docs/ODPOWIEDZI-GRACZY.md; czat/karty.mjs → wynikCelu).
       const kosciCelowania = kosciCelowaniaPuli(wybor.wiersze, wybor.kosci);
+      // Skrzydła: bronie rzucone razem z główną (karty.mjs → wynikCelu) i sztuki, które ubyły z głównego wpisu.
+      const razem = rzut ? kolejneBronie(wybor.wiersze) : [];
+      if (razem.length) efekty.kolejneBronie = razem;
+      const sztuki = razem.filter(b => b.id === item?.id).reduce((suma, b) => suma + b.ile, 0);
+      if (sztuki) atak.amunicja = String(Math.max(0, item.system.amunicja - 1 - sztuki));
       if (kosciCelowania > 0) atak.kosciCelowania = kosciCelowania;
       for (const c of cele) c.zaskoczony = celZaskoczony(c);
     },

@@ -58,7 +58,7 @@ Gdy korzystasz z Broni Improwizowanej, niezależnie od jej rodzaju możesz korzy
 
 Podczas Ruchu możesz w ramach darmowej reakcji Dobycia podnieść z pól, po których przechodzisz, broń bądź przedmioty, z których stworzysz Broń Improwizowaną. Gdy Przemykasz przez pole sojusznika, możesz podać mu jeden przedmiot lub wziąć go od niego (jeśli się na to zgadza).
 
-*W Foundry: wśród darmowych działań jest przycisk „Zgarnięcie”, który ogłasza podniesienie w czacie. Podniesioną broń dodaj na kartę sam, a przedmiot dla sojusznika przeciągnij na jego kartę.*
+*W Foundry: wśród darmowych działań jest przycisk „Zgarnięcie”, który ogłasza podniesienie w czacie. Swoją rzuconą broń podnieś przyciskiem „Podnieś” na liście „Rzucone”; z Shiftem nie zużywa Reakcji. Cudzą albo znalezioną broń dodaj na kartę sam, a przedmiot dla sojusznika przeciągnij na jego kartę.*
 
 ## Poziom 3 – W drzazgi!
 

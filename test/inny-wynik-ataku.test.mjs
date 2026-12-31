@@ -94,9 +94,8 @@ test("Jedno Kłucie: bez obrażeń broni, Przebicia podwójnie tylko gdy atak om
   assert.equal(wynikCelu(karta(efekty), { obrona: obrona({ pancerz: 0 }) }, { sukcesy: 4 }).obrazenia[0].wynik, 6);
 });
 
-test("Skrzydła: przy broni miotanej liczba dodatkowych broni, 2 kości kary i obrażenia każdej broni osobno", () => {
-  assert.deepEqual(wierszeWynikuAtaku([skrypt("skrzydla", "Skrzydła")], null, { miotana: false }), []);
-  const [w] = wierszeWynikuAtaku([skrypt("skrzydla", "Skrzydła")], null, { miotana: true });
+test("Skrzydła: kara za sztukę i karta sprzed wyboru broni, z samą liczbą", () => {
+  const [w] = wierszeWynikuAtaku([skrypt("skrzydla", "Skrzydła")], null, { rzucane: { atakujaca: { id: "a", nazwa: "Nóż", sztuki: 4 }, kolejne: [] } });
   const dwie = policzWiersz(w, 2);
   assert.deepEqual([dwie.wartosc, dwie.liczba.ile, KARA_SKRZYDEL], [-4, 2, -2]);
   // Trafienie 4 na 1: główna 4 + 3 − 2 = 5, dwie kolejne bronie po 4 − 2 = 2.

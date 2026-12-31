@@ -9,6 +9,7 @@
     {{#if plus}}<span class="info plus">{{plus}}</span>{{/if}}
     {{#if dobywalna}}<a class="eq-znak {{#if reka}}reka{{/if}}" data-action="rzeczDobadz" data-tooltip="{{#if reka}}EL.Ekwipunek.schowajOpis{{else}}EL.Ekwipunek.dobadzOpis{{/if}}">{{#if reka}}{{localize "EL.Ekwipunek.wReku"}}{{else}}{{localize "EL.Ekwipunek.dobadz"}}{{/if}}</a>{{/if}}
     {{#if ../podnies}}<a class="eq-znak" data-action="rzeczPodnies" data-tooltip="EL.Ekwipunek.podniesOpis">{{localize "EL.Ekwipunek.podnies"}}</a>
+    {{#if @root.ekwipunek.odebranie}}<a class="eq-znak" data-action="rzeczOdbierz" data-tooltip="EL.Ekwipunek.odebranieOpis">{{localize "EL.Ekwipunek.odebranie"}}</a>{{/if}}
     <a data-action="rzeczZwroc" data-tooltip="EL.Ekwipunek.zwrocOpis" aria-label="{{localize "EL.Ekwipunek.zwroc"}}"><i class="fa-solid fa-rotate-left"></i></a>{{/if}}
     {{#if zestaw}}<a class="eq-znak" data-action="rzeczRozpakuj" data-tooltip="EL.Ekwipunek.rozpakujOpis">{{localize "EL.Ekwipunek.rozpakuj"}}</a>{{/if}}
     {{#unless zajete}}

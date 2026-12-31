@@ -1006,6 +1006,12 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   trafionym. Zmiana: `stanRzuconej` w `module/rules/rzucona.mjs`.
 - **Broń miotana z liczbą w polu „Amunicja”** (np. 5 noży w jednym wpisie) po rzucie traci jedną sztukę i zostaje w ręku. Rzuconych
   sztuk nie ma na liście „Rzucone”. Inna możliwość: każda rzucona sztuka to osobny wpis. Zmiana: `atakuj` w `module/walka/atak.mjs`.
+- **„Odebranie” działa przy każdej rzuconej broni.** System nie sprawdza, czy postać kończy ruch obok niej, tylko przypomina o tym
+  w dymku przycisku. Inna możliwość: przycisk tylko wtedy, gdy żeton stoi obok miejsca, w którym leży broń, ale tego miejsca
+  system nie zapisuje. Zmiana: `podnies` w `module/walka/podnoszenie.mjs`.
+- **Skrzydła a stany i trucizna:** karta ataku liczy je tylko z broni, którą postać atakuje. Trucizna na pozostałych rzuconych
+  broniach zostaje na nich. Inna możliwość: każda broń daje swoje stany i swoją truciznę.
+  Zmiana: `wynikCelu` w `module/czat/karty.mjs` i `rzutAtaku` w `module/walka/atak.mjs`.
 - **Nowa i przeniesiona rzecz staje na końcu**, więc to ona trafia ponad limit. Kolejność zmienia się, upuszczając rzecz na inną.
   Inna możliwość: ponad limit trafia najlżejsza. Zmiana: `naKoncu` w `module/postac/ekwipunek.mjs`.
 - **Zdjęty pas** leży w „Na sobie”, a rzeczy z niego wracają na zwykłe miejsca. Pas odłożony do schowka zabiera je ze sobą.
