@@ -12,4 +12,4 @@ czasowy:
       poziom: 1
       rosnie: true
 ---
-Wykonaj test Perswazji. Za każde 3 sukcesy dodaj jedną kość Inspiracji wybranemu sojusznikowi.
+Wykonaj test Perswazji – za każde 3 sukcesy dodaj jeden znacznik Inspiracji wybranemu sojusznikowi.

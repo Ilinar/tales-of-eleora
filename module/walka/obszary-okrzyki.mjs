@@ -4,8 +4,9 @@
  * Sztandar (Chorąży 1, 6, 10): okno Okrzyku ma pozycję „Na Sztandar”. Sztandar to obszar `sztandar` bez czasu: trzymany
  * jedzie z żetonem Chorążego, wbity leży w miejscu, które wskazał gracz (pozycja listy akcji „Wbij albo podnieś
  * Sztandar”). Okrzyk na Sztandar bierze za cele wszystkie żetony w obszarze, także Chorążego. Siła Symbolu (5) dokłada
- * przyciski „Nałóż” z kością do Ataku albo Obrony, a Obdarowanie (7) pokazuje jeszcze raz przyciski Okrzyków rzuconych
- * na Sztandar od początku ostatniej tury Chorążego (pamięć walki).
+ * przyciski „Nałóż” z kością do Ataku albo Obrony, a Obdarowanie (9) pokazuje jeszcze raz przyciski Okrzyków rzuconych
+ * na Sztandar od początku ostatniej tury Chorążego (pamięć walki). Wieczny Sztandar (7): następny Okrzyk na Sztandar po
+ * Przygotowaniu wraca kartą „Nałóż” na początku następnej tury Chorążego.
  * Pieśń (Minstrel 2): po udanym teście Występów postać ma efekt „Pieśń” z promieniem; póki trwa, okno Okrzyku ma
  * zaznaczoną pozycję „Pieśń”, a Okrzyk kładzie obszar `piesn` wokół postaci albo wokół żetonu wskazanego przy Pieśni
  * (Celowa Pieśń, 8). Cele to żetony w obszarze bez samego Minstrela (na siebie: „Nałóż na siebie”, Współodczuwanie).
@@ -16,10 +17,11 @@ import {
   PIESN, metryPiesni, poziomTypuZeSkryptu, nakladanieSilySymbolu, celeZZetonow, poczatekWlasnejTury, dopiszOkrzykSztandaru, okrzykiSztandaru
 } from "../rules/okrzyki-obszar.mjs";
 import { metryNaPoziom } from "../rules/obszary.mjs";
+import { zPamieci, ustawWPamieci } from "../rules/pamiec.mjs";
 import { listaNakladania } from "../rules/efekty-czasowe.mjs";
 import { efektOkrzyku } from "../rules/magia.mjs";
 import { obszaryNaScenie, polozObszar, usunObszar, zetonyWObszarze, zaznaczZetonyObszaru } from "./obszary.mjs";
-import { zetonAktora } from "./polozenie.mjs";
+import { zetonAktora, zetonWWalce } from "./polozenie.mjs";
 import { przeprowadzTest, wierszeTestu } from "./testy.mjs";
 import { ocenKarte } from "../czat/karty.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
@@ -138,12 +140,54 @@ function chwilaWalki(aktor) {
   return { pamiec, runda: walka.round, tura: walka.turn ?? 0, wlasna };
 }
 
-/** Po rzucie Okrzyku na Sztandar: karta trafia do pamięci walki (Obdarowanie). Poza walką nic. */
+/** Zdarzenie pamięci walki: Okrzyk na Sztandar (Wieczny Sztandar powtarza pierwszy po Przygotowaniu). */
+const ZDARZENIE_SZTANDARU = "okrzykSztandar";
+
+/**
+ * Po rzucie Okrzyku na Sztandar: karta trafia do pamięci walki (Obdarowanie), a pierwszy taki Okrzyk po Przygotowaniu
+ * także na początek następnej tury (Wieczny Sztandar; przenosi się jeden, najnowszy). Poza walką nic.
+ */
 export async function zapamietajOkrzykSztandaru(aktor, message, nazwa) {
   if (!message || !skrypt(aktor, "sztandar")) return;
   const c = chwilaWalki(aktor);
   if (!c) return;
-  await aktor.zapiszPamiec(dopiszOkrzykSztandaru(c.pamiec, { wiadomosc: message.id, nazwa }, c));
+  const wieczny = skrypt(aktor, "wiecznySztandar");
+  const wraca = wieczny && aktor.warunekZdarzen()({ po: "przygotowanie", okres: "walka", przed: [ZDARZENIE_SZTANDARU] });
+  const pamiec = dopiszOkrzykSztandaru(c.pamiec, { wiadomosc: message.id, nazwa }, c);
+  await aktor.zapiszPamiec(wraca ? ustawWPamieci(pamiec, { wiecznySztandar: { wiadomosc: message.id, nazwa } }) : pamiec);
+  if (wieczny) await aktor.zapiszZdarzenia([ZDARZENIE_SZTANDARU], { wszystkie: true });
+}
+
+/**
+ * Początek tury Chorążego z Wiecznym Sztandarem (u aktywnego MG, walka/walka.mjs): karta z przyciskami „Nałóż” zapamiętanego
+ * Okrzyku dla postaci, które stoją teraz w obszarze Sztandaru. Okrzyk liczy się znowu do Obdarowania. Nieudany nie wraca.
+ */
+export async function poczatekTurySztandaru(aktor) {
+  const c = chwilaWalki(aktor);
+  const wpis = c ? zPamieci(c.pamiec, "wiecznySztandar") : null;
+  if (!wpis) return null;
+  await aktor.zapiszPamiec(dopiszOkrzykSztandaru(ustawWPamieci(c.pamiec, { wiecznySztandar: null }), wpis, c));
+  const region = obszaryNaScenie({ rodzaj: "sztandar", aktor }, zetonWWalce(aktor)?.parent)
+    .sort((a, b) => Number(!!a.attachment?.token) - Number(!!b.attachment?.token))[0];
+  const cele = region ? celeZZetonow(zetonyWObszarze(region).filter(t => t.actor).map(t => ({ aktor: t.actor.uuid, nazwa: t.name }))) : [];
+  const nakladanie = nakladanieZKarty(wpis, cele);
+  if (!nakladanie) return null;
+  return naCzat(`<p>${e(F("EL.Obszar.Sztandar.wieczny", { nazwa: aktor.name, okrzyk: wpis.nazwa, zrodlo: skrypt(aktor, "wiecznySztandar")?.zrodlo ?? "" }))}</p>`,
+    { aktor, nakladanie: nakladanie.length ? nakladanie : null });
+}
+
+/**
+ * Przyciski „Nałóż” z karty zapamiętanego Okrzyku na nowe cele; mnożnik z Zaliczeń karty wypełnia pole „Ile razy”.
+ * @returns {object[]|null}  pusta lista: Okrzyk bez efektu do nałożenia; null: nieudany, bez Zaliczeń albo karty już nie ma
+ */
+function nakladanieZKarty(wpis, cele) {
+  const karta = game.messages.get(wpis.wiadomosc)?.getFlag(SYSTEM_ID, "karta");
+  if (!karta) return null;
+  const ocena = ocenKarte(karta);
+  // Okrzyk „przebicia” nie ma Zaliczeń z sukcesów: liczbę wpisuje człowiek przy „Nałóż”.
+  const razy = karta.okrzyk?.wymagane > 0 && !karta.okrzyk.przebicia ? efektOkrzyku(ocena.sukcesy, karta.okrzyk.wymagane) : null;
+  if (!ocena.zdany || razy === 0) return null;
+  return listaNakladania(karta.nakladanie).map(d => ({ ...foundry.utils.deepClone(d), ...(razy !== null ? { razy } : {}), cele: cele.map(x => ({ ...x })), uzycie: true }));
 }
 
 /* ---------- Pozycje listy akcji ---------- */
@@ -228,16 +272,10 @@ async function obdarowanie(aktor, z, rodzaj) {
   const nakladanie = [];
   const nazwy = [];
   for (const wpis of c ? okrzykiSztandaru(c.pamiec, poczatekWlasnejTury(c, c.wlasna)) : []) {
-    const karta = game.messages.get(wpis.wiadomosc)?.getFlag(SYSTEM_ID, "karta");
-    if (!karta) continue;
-    const ocena = ocenKarte(karta);
-    // Okrzyk „przebicia” nie ma Zaliczeń z sukcesów: liczbę wpisuje człowiek przy „Nałóż”.
-    const razy = karta.okrzyk?.wymagane > 0 && !karta.okrzyk.przebicia ? efektOkrzyku(ocena.sukcesy, karta.okrzyk.wymagane) : null;
-    if (!ocena.zdany || razy === 0) continue;
-    const lista = listaNakladania(karta.nakladanie);
-    if (!lista.length) continue;
+    const lista = nakladanieZKarty(wpis, cele);
+    if (!lista?.length) continue;
     nazwy.push(wpis.nazwa);
-    for (const d of lista) nakladanie.push({ ...foundry.utils.deepClone(d), ...(razy !== null ? { razy } : {}), cele: cele.map(x => ({ ...x })), uzycie: true });
+    nakladanie.push(...lista);
   }
   await zaplac(aktor, rodzaj);
   const tekst = nazwy.length ? F("EL.Obszar.Sztandar.obdarowanie", { nazwa: aktor.name, okrzyki: nazwy.join(", ") })

@@ -65,9 +65,9 @@ skrypty:
 ---
 ## Poziom 1 – Trafna Obelga
 
-Trafna Obelga – Wykonaj test sporny Blefu przeciw Hartowi postaci – jeśli się powiedzie, postać wpada w Szał; jeśli jesteś w jej zasięgu, Atak spowodowany Szałem musi być wymierzony w ciebie. Za każde 3 sukcesy zmniejsz Atak postaci o 1.
+Kara do Ataku, którą twoja Obelga nakłada za każde 3 sukcesy, dotyczy również Ataków wymierzonych w ciebie.
 
-*W Foundry: Okrzyk „Trafna Obelga” sam trafia na kartę postaci razem z typem i znika, gdy postać straci typ. Postać, która miała ten typ przed tą zmianą, dostanie Okrzyk po ponownym przeciągnięciu typu na kartę. Możesz też przeciągnąć go sam z kompendium Okrzyki.*
+*W Foundry: twoja Obelga to osobny Okrzyk „Trafna Obelga”. Używaj go zamiast zwykłej Obelgi. Sam trafia na kartę postaci razem z typem i znika, gdy postać straci typ. Postać, która miała ten typ przed tą zmianą, dostanie Okrzyk po ponownym przeciągnięciu typu na kartę. Możesz też przeciągnąć go sam z kompendium Okrzyki.*
 
 ## Poziom 2 – Prowokacja
 

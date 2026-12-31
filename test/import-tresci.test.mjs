@@ -709,7 +709,7 @@ test("inny atrybut albo osobny test w Obronie wraca z Foundry bez zmian; błędy
 test("premia równa atrybutowi i Potężny Atak wracają z Foundry bez zmian; błędy w pliku", t => {
   const dir = katalog(t);
   const efekty = [efekt({ rodzaj: "pula", cel: "atak", naPoziom: "intuicja", atak: "celowanie", prog: 3, rodzajBroni: "" }),
-    efekt({ rodzaj: "pula", cel: "bronLekka", naPoziom: "bronCiezka", rodzajBroni: "uniwersalna", prog: 0 }),
+    efekt({ rodzaj: "pula", cel: "bronLekka", naPoziom: "sila", rodzajBroni: "uniwersalna", prog: 0 }),
     efekt({ rodzaj: "bron", cel: "penetracja", naPoziom: "intelekt", zawsze: false }),
     efekt({ rodzaj: "zamiana", cel: "szermiercza", atrybut: "intuicja" }),
     efekt({ rodzaj: "poteznyAtak", cel: "pelnaSila", rodzajBroni: "dwureczna" }),
@@ -717,7 +717,7 @@ test("premia równa atrybutowi i Potężny Atak wracają z Foundry bez zmian; b�
   const atut = { name: "Mistrz", type: "cecha", system: { opis: "", rodzaj: "bojowa", koszt: 30, efekty, czasowy: czasowy() } };
   assert.deepEqual(importuj(eksport(atut), { tresc: dir }).bledy, []);
   assert.deepEqual(czytaj(dir, "atuty/mistrz.md").system.efekty.map(e => [e.rodzaj, e.cel, e.naPoziom ?? "", e.atak ?? "", e.prog ?? 0, e.rodzajBroni ?? "", e.atrybut ?? ""]),
-    [["pula", "atak", "intuicja", "celowanie", 3, "", ""], ["pula", "bronLekka", "bronCiezka", "", 0, "uniwersalna", ""],
+    [["pula", "atak", "intuicja", "celowanie", 3, "", ""], ["pula", "bronLekka", "sila", "", 0, "uniwersalna", ""],
       ["bron", "penetracja", "intelekt", "", 0, "", ""], ["zamiana", "szermiercza", "", "", 0, "", "intuicja"],
       ["poteznyAtak", "pelnaSila", "", "", 0, "dwureczna", ""], ["poteznyAtak", "naTure", "", "", 0, "", ""]]);
   const plik = e => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", efekty: [e] }, opis: "" });

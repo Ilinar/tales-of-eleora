@@ -265,7 +265,7 @@ async function pylPoWyjsciu(zeton) {
 /* ---------- Ruch żetonu ---------- */
 
 /**
- * Reakcja Obdarowanie (Chorąży, poziom 7) właściciela Sztandaru z jego listy akcji: {aktor, wywolanie, nazwa} albo
+ * Reakcja Obdarowanie (Chorąży, poziom 9) właściciela Sztandaru z jego listy akcji: {aktor, wywolanie, nazwa} albo
  * null, gdy jej nie ma. Import w chwili użycia, jak w walka/oddanie.mjs (lista akcji zależy od kodu postaci).
  */
 async function reakcjaObdarowania(uuid) {

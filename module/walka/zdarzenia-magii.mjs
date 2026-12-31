@@ -17,7 +17,7 @@ import {
   zdarzeniaInkantacji, WARUNEK_UKRYCIA, prowokacjaInkantacji, uwagiReakcjiInkantacji, pasujePoSlowie, powtorzeniCele,
   dopiszAlokacje, trafieniAlokacja, echoWezwania, jestGuslem, trafieniaProjekcja, intencjaPowalenia, obrazeniaWiezow
 } from "../rules/zdarzenia-magii.mjs";
-import { kluczTury, zPamieci } from "../rules/pamiec.mjs";
+import { kluczTury, zPamieci, zdarzenieUzycia } from "../rules/pamiec.mjs";
 import { przyciskiSkutkow } from "../rules/obszary-skutki.mjs";
 import { wrogieZetony, sasiadujaZetony, uzbrojeniObok, zetonAktora } from "./polozenie.mjs";
 import { przypomnijLek } from "./polozenie-tury.mjs";
@@ -119,7 +119,9 @@ async function kartaOkazji(aktor, obok, { rodzaj, grupy, ukrycie, litaniaBezOkaz
 /**
  * Klik przycisku z przyciskiOkazji: wskazuje żeton tego, kto prowokuje, i otwiera okno Ataku Okazyjnego postaci `kto`.
  * Przyciski z innych kart (Postawa Strzelecka) nie mają pola `zasieg`: tam można wybrać każdą broń.
- * @param {{kto: string, token: string, zasieg?: "wrecz"}} p
+ * Pognębienie Oprawcy z Rzeźnią (`pognebienie`): pierwsze w turze idzie pozycją „Rzeźnia”, czyli bez Reakcji i poza
+ * limitem Ataków Okazyjnych (walka/atak.mjs → atakuj).
+ * @param {{kto: string, token: string, zasieg?: "wrecz", pognebienie?: boolean}} p
  */
 export async function wykonajOkazje(p, { szybki = false } = {}) {
   const kto = fromUuidSync(p?.kto ?? "", { strict: false });
@@ -127,7 +129,9 @@ export async function wykonajOkazje(p, { szybki = false } = {}) {
   const zeton = p.token ? fromUuidSync(p.token, { strict: false })?.object : null;
   if (zeton) zeton.setTarget(true, { releaseOthers: true, groupSelection: false });
   else if (p.token) ui.notifications.warn(L("EL.Uwaga.okazyjnyBezZetonu"));
-  const { atakOkazyjny } = await import("./zdolnosci.mjs");
+  const { atakOkazyjny, uzyjPozycjiZNazwy } = await import("./zdolnosci.mjs");
+  const rzeznia = p.pognebienie ? skrypt(kto, "rzeznia") : null;
+  if (rzeznia && !kto.licznikZdarzen()(zdarzenieUzycia(rzeznia.zrodlo), "tura")) return uzyjPozycjiZNazwy(kto, rzeznia.zrodlo, { szybki, zasieg: p.zasieg ?? "" });
   return atakOkazyjny(kto, { szybki, zasieg: p.zasieg ?? "" });
 }
 

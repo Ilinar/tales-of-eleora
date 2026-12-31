@@ -42,10 +42,10 @@ test("pula nie spada poniżej 0, odznaczone źródło się nie liczy", () => {
   assert.equal(sumaPuli([{ wartosc: 2 }, { wartosc: 3, aktywne: false }]), 2);
 });
 
-test("stany: Zmęczenie × poziom, Osłabienie jednym znacznikiem, zakresy", () => {
+test("stany: Zmęczenie × poziom, Osłabienie × znaczniki, zakresy", () => {
   const z = zrodlaZeStanow({ zmeczenie: 2, oslabienie: 3, powalenie: 1, rozkojarzenie: 1 }, zakresyTestu("fizyczny", "atletyka"));
   const w = Object.fromEntries(z.map(x => [x.stan, x.wartosc]));
-  assert.deepEqual(w, { zmeczenie: -2, oslabienie: -2, powalenie: -2 });
+  assert.deepEqual(w, { zmeczenie: -2, oslabienie: -3, powalenie: -2 });
   assert.ok(zakresyTestu("psychiczny", "percepcja").includes("percepcja"));
 });
 
@@ -717,13 +717,13 @@ test("domyślne modyfikatory: wartości z zasad i własne wartości postaci", ()
   assert.ok(!karaDystansu(45, 0));
 });
 
-test("własne kości stanów: osobno dla zakresu, mnożone przez poziom, znacznik bez mnożenia", () => {
+test("własne kości stanów: osobno dla zakresu, mnożone przez poziom, znaczniki też", () => {
   const wlasne = { powalenie: { fizyczne: 0, obrona: -4 }, zmeczenie: { wszystkie: -2 }, inspiracja: { wszystkie: 3 } };
   const kosci = (stany, zakresy) => zrodlaZeStanow(stany, zakresy, wlasne).map(z => z.wartosc);
   assert.deepEqual(kosci({ powalenie: 1 }, ["wszystkie", "fizyczne"]), [0]);
   assert.deepEqual(kosci({ powalenie: 1 }, ["wszystkie", "obrona"]), [-4]);
   assert.deepEqual(kosci({ zmeczenie: 3 }, ["wszystkie"]), [-6]);
-  assert.deepEqual(kosci({ inspiracja: 3 }, ["wszystkie"]), [3]);
+  assert.deepEqual(kosci({ inspiracja: 3 }, ["wszystkie"]), [9]);
   assert.deepEqual(kosci({ osaczenie: 1 }, ["obrona"]), [-2], "bez własnej wartości: z zasad");
 });
 
@@ -930,15 +930,15 @@ test("premia równa atrybutowi albo poziomowi umiejętności: pula przy pasując
   assert.equal(pule.intuicja, 3);
   const e = efektyAtutow([
     atut("Orle Oko", [efekt("pula", "atak", { naPoziom: "intuicja", atak: "celowanie", prog: 3 })]),
-    atut("Specjalizacja w Broni: Uniwersalna", [efekt("pula", "bronLekka", { naPoziom: "bronCiezka", rodzajBroni: "uniwersalna" })]),
+    atut("Specjalizacja w Broni: Uniwersalna", [efekt("pula", "bronLekka", { naPoziom: "sila", rodzajBroni: "uniwersalna" })]),
     atut("Zaplanowana Reakcja", [efekt("pula", "parowanie", { naPoziom: "intelekt", rodzajBroni: "szermiercza", zawsze: false })])]);
   const nazwy = (cele, atak) => wierszePuliZAtutow(e, cele, pule, atak).map(w => [w.etykieta, w.wartosc]);
   // Orle Oko: tylko od 3 poziomów Celowania.
   assert.deepEqual(nazwy(["atak"], { celowanie: 3, rodzaje: [] }), [["Orle Oko", 3]]);
   assert.deepEqual(nazwy(["atak"], { celowanie: 2, rodzaje: [] }), []);
   assert.deepEqual(nazwy(["atak"], null), []);
-  // Uniwersalna: poziom Broni Ciężkiej przy ataku Bronią Lekką bronią Uniwersalną; bez broni i w teście nic.
-  assert.deepEqual(nazwy(["atak", "bronLekka"], { rodzaje: ["uniwersalna"] }), [["Specjalizacja w Broni: Uniwersalna", 2]]);
+  // Uniwersalna: Siła przy ataku Bronią Lekką bronią Uniwersalną; bez broni i w teście nic.
+  assert.deepEqual(nazwy(["atak", "bronLekka"], { rodzaje: ["uniwersalna"] }), [["Specjalizacja w Broni: Uniwersalna", 5]]);
   assert.deepEqual(nazwy(["atak", "bronLekka"], { rodzaje: [] }), []);
   assert.deepEqual(nazwy(["test", "bronLekka"]), []);
   // Parowanie z założoną bronią Szermierczą (w obronie same rodzaje broni).
@@ -1275,11 +1275,11 @@ test("automatyczne warunki (pole „gdy”): Szał włącza premię, Unieruchomi
   assert.equal(maGdyCelu({ rodzaj: "bron", cel: "obrazenia" }), true);
   assert.equal(maGdyCelu({ rodzaj: "pula", cel: "obrona" }), false);
   assert.equal(maGdyCelu({ rodzaj: "statystyka", cel: "pancerz" }), false);
-  assert.deepEqual(Object.keys(WARUNKI_GDY).slice(0, 10), ["szal", "celPowalony", "celUnieruchomiony", "celUnieruchomionyPrzezTowarzysza", "celKrwawi", "celZraniony", "celZaskoczony", "celBestia", "celCelowanie", "zaslona"]);
+  assert.deepEqual(Object.keys(WARUNKI_GDY).slice(0, 11), ["szal", "celPowalony", "celUnieruchomiony", "celUnieruchomionyPrzezTowarzysza", "celKrwawi", "celZraniony", "celZaskoczony", "celPozaUraza", "celBestia", "celCelowanie", "zaslona"]);
   // Pozostałe warunki sprawdza pamięć walki (test/pamiec-zdarzen.test.mjs) albo położenie żetonów (test/polozenie.test.mjs),
   // a Pierwszą Emocję wybór gracza na karcie (test/zdarzenia-magii.test.mjs); `postac`: metry w turze i koniec tury
   // bez przeciwnika obok (data/actor.mjs).
-  assert.ok(Object.values(WARUNKI_GDY).slice(10).every(w => w.pamiec || w.polozenie || w.zaklecie || w.postac));
+  assert.ok(Object.values(WARUNKI_GDY).slice(11).every(w => w.pamiec || w.polozenie || w.zaklecie || w.postac));
 });
 
 import { celeZamachu, premiaDrugiegoCelu, limitCelowAtaku } from "../module/rules/atuty.mjs";

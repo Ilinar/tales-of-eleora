@@ -48,8 +48,9 @@ test("Dorżnięcie: dwa różne twoje Okrzyki w tej turze na tej postaci, raz na
 });
 
 test("Sojusznik nie dostaje żadnego skutku", () => {
-  const sk = [s("zagubienie"), s("rozbrojenie"), s("dorzniecie")];
-  assert.deepEqual(skutkiOkrzyku(sk, { twoje: 3, rozne: 4, wTurze: 2, sojusznik: true }), { oslabienie: null, oszolomienie: null, dorzniecie: null });
+  const sk = [s("zagubienie"), s("rozbrojenie"), s("dorzniecie"), s("pognebienie")];
+  assert.deepEqual(skutkiOkrzyku(sk, { twoje: 3, rozne: 4, wTurze: 2, sojusznik: true }), { oslabienie: null, oszolomienie: null, dorzniecie: null, pognebienie: null });
+  assert.deepEqual(skutkiOkrzyku([s("pognebienie", "Pognębienie")], { twoje: 1 }).pognebienie, { zrodlo: "Pognębienie" });
 });
 
 test("Podtrzymanie: twoje aktywne efekty z liczbą tur trwają o turę dłużej", () => {

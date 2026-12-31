@@ -29,7 +29,7 @@ import { zapiszZastosowanie, zarejestrujRodzajCofania, utworzNapis, wpisyZastoso
 import { wierszeUlg, zapiszDzialanie } from "./ulgi.mjs";
 import { kosztZWierszy } from "../rules/ulgi.mjs";
 import { razyOkrzykuObronnego } from "../rules/okrzyki.mjs";
-import { zdarzenieOkrzyku, zdarzenieUzycia, zPamieci, okrzykiDoPowtorzenia, ostatnieZdarzenie } from "../rules/pamiec.mjs";
+import { zdarzenieOkrzyku, zdarzenieUzycia, zPamieci, trafieniaOd, kluczTury, okrzykiDoPowtorzenia, ostatnieZdarzenie } from "../rules/pamiec.mjs";
 import { wierszeObszaruOkrzyku, obszarOkrzyku, zapamietajOkrzykSztandaru } from "./obszary-okrzyki.mjs";
 import { daneObszaruKarty } from "./obszary.mjs";
 import {
@@ -532,7 +532,7 @@ export async function rzutOkrzyku(aktor, item, { szybki = false, koszt = null, p
     wiersze: [...(bestia ? wierszeTestuOkrzykuBestii(aktor) : wierszeTestu(aktor, { atrybut, umiejetnosc })), ...wierszePuliZAtutow(aktor.system.atuty ?? [], ["okrzyk"], puleAtrybutow(aktor.system)),
       ...(o.wymagane > 0 ? wierszeTrudnosciZAtutow(aktor.system.atuty ?? [], ["okrzyk"])
         .map(w => ({ ...w, opis: game.i18n.format(w.ulgaOkrzyku < 0 ? "EL.Okrzyk.wzrostOpis" : "EL.Okrzyk.ulgaOpis", { ile: Math.abs(w.ulgaOkrzyku) }) })) : []),
-      ...wierszeUlg(aktor, co, koszt), ...wierszeObszaruOkrzyku(aktor)],
+      ...wierszeUlg(aktor, co, koszt), ...wierszeObszaruOkrzyku(aktor), ...wierszRozjuszenia(aktor, item)],
     szybki, trudnosc: false,
     przedRzutem: async wybor => {
       okrzyk.wymagane = wymaganePoAtutach(o.wymagane, wybor.wiersze);
@@ -541,6 +541,7 @@ export async function rzutOkrzyku(aktor, item, { szybki = false, koszt = null, p
       // Okrzyk Obronny (Herold 4): „Nałóż na siebie” po obszarze, bo cele z obszaru go nie dotyczą.
       const obronny = nakladanieOkrzykuObronnego(aktor);
       if (obronny) nakladanie.push(obronny);
+      if (wybor.wiersze.some(w => w.aktywne && w.rozjuszenie)) dodajRozjuszenie(aktor, nakladanie);
     },
     spor: o.przeciw === "hart" ? "s:hart" : null, umiejetnosc,
     // Lista „Nałóż” zmieniana w miejscu przed rzutem (cele z obszaru, Siła Symbolu).
@@ -556,6 +557,35 @@ export async function rzutOkrzyku(aktor, item, { szybki = false, koszt = null, p
   await zapiszDzialanie(aktor, co, [zdarzenieOkrzyku(item.name), ...(pozycja ? [zdarzenieUzycia(pozycja)] : [])],
     { ostatnie: { zaplatanie: okrzykiDoPowtorzenia(zPamieci(aktor.pamiec, "zaplatanie") ?? [], item.name) } });
   return wynik;
+}
+
+/** Ile Ataków postaci trafiło ten cel w tej turze (pamięć walki trafionego); 0 poza walką. */
+function trafieniaWTurze(aktor, uuid) {
+  const cel = fromUuidSync(uuid ?? "", { strict: false });
+  const pamiec = cel?.pamiec;
+  return pamiec ? trafieniaOd(pamiec, aktor.uuid, { tura: kluczTury(game.combats.get(pamiec.walka)) }).tura : 0;
+}
+
+/**
+ * Rozjuszenie (Oprawca 6): pozycja okna Okrzyku z darmowymi Wzmocnieniami, po jednym za każdy Atak, którym postać
+ * trafiła wskazany cel w tej turze. Pusta lista, gdy takiego trafienia nie było albo Okrzyk nie rośnie z sukcesami.
+ */
+function wierszRozjuszenia(aktor, item) {
+  const s = (aktor.system.skrypty ?? []).find(x => x.skrypt === "rozjuszenie");
+  if (!s || !(item.system.wymagane > 0)) return [];
+  const cele = [...game.user.targets].filter(t => t.actor).map(t => ({ nazwa: t.name, ile: trafieniaWTurze(aktor, t.actor.uuid) })).filter(c => c.ile > 0);
+  return cele.length ? [{ etykieta: s.zrodlo, wartosc: 0, bezLiczby: true, aktywne: true, atut: true, rozjuszenie: true,
+    opis: game.i18n.format("EL.Okrzyk.rozjuszenie", { cele: cele.map(c => `${c.nazwa} +${c.ile}`).join(", ") }) }] : [];
+}
+
+/** Zapisz przy celach „Nałóż” darmowe Wzmocnienia Rozjuszenia (walka/efekty-czasowe.mjs → przeliczDlaCelu). */
+function dodajRozjuszenie(aktor, nakladanie) {
+  for (const d of nakladanie.filter(x => !x.tylkoCele)) {
+    d.cele = (d.cele ?? []).map(c => {
+      const ile = trafieniaWTurze(aktor, c.aktor);
+      return ile ? { ...c, wzmocnienia: ile } : c;
+    });
+  }
 }
 
 /**

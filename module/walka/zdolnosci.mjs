@@ -31,6 +31,7 @@ import { zdarzenieUzycia } from "../rules/pamiec.mjs";
 import { zdarzeniaDzialania } from "../rules/ulgi.mjs";
 import { wskazaneNieObok, wskazaneDalejNiz, przeciwnicyWIluzjach, wrogieZetony, sasiadujaZetony } from "./polozenie.mjs";
 import { uzyjZdolnosciObszaru } from "./obszary-okrzyki.mjs";
+import { trudnoscWyzwolenia } from "../rules/koniec-stanu.mjs";
 import { czyZdolnoscZObszarem, zdolnoscZObszarem, przedAtakiemZObszarem } from "./obszary-zdolnosci.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
 import { zapiszGuslo, poWyzwoleniu, przedPowaleniem } from "./zdarzenia-magii.mjs";
@@ -385,7 +386,8 @@ async function uzyjPozycji(aktor, z, item, { szybki = false, wariant = null } = 
       // Wyzwolenie spod Łańcucha albo Zaklęcia Umysłu maga: Zaciskające się więzy, Ostatni Rozkaz (walka/zdarzenia-magii.mjs).
       if (["hart", "zwinnosc"].includes(wariant)) {
         // Darmowe Wyzwolenie (Litania Zrzucenia Kajdanów) nie zużywa Reakcji.
-        const wynik = await testStatystyki(aktor, wariant, { szybki, reakcja: rodzaj !== "darmowa", podtytul: "EL.Hart.wyzwolenie" });
+        const wynik = await testStatystyki(aktor, wariant, { szybki, reakcja: rodzaj !== "darmowa", podtytul: "EL.Hart.wyzwolenie",
+          trudnosc: wariant === "hart" ? trudnoscWyzwolenia(aktor.stany) : 0 });
         await poWyzwoleniu(aktor, wynik);
         return wynik;
       }
@@ -638,11 +640,11 @@ export function atakOkazyjny(aktor, { szybki = false, darmowy = false, zasieg = 
  * Pozycja z listy akcji postaci po nazwie (przycisk na karcie ataku: Oplucie, Wyzwanie, Drwina, Natarcie, Okazja!),
  * z jej kosztem, oknem i kartą. Cel wskazuje wołający. Bez takiej pozycji tylko komunikat.
  */
-export async function uzyjPozycjiZNazwy(aktor, nazwa, { szybki = false } = {}) {
+export async function uzyjPozycjiZNazwy(aktor, nazwa, { szybki = false, zasieg = "" } = {}) {
   const { zdolnosciPostaci } = await import("../rules/zdolnosci.mjs");
   const { archetypyPostaci } = await import("../postac/rozwoj.mjs");
   const z = zdolnosciPostaci({ archetypy: archetypyPostaci(aktor), items: aktor.items.contents, podstawowe: podstawoweAkcje(),
     towarzysz: (aktor.system.towarzysze ?? []).length > 0 }).find(x => x.nazwa === nazwa);
   if (!z) return ui.notifications.warn(game.i18n.format("EL.Karta.brakPozycji", { nazwa, kto: aktor.name }));
-  return uzyjZdolnosci(aktor, z, { szybki });
+  return uzyjZdolnosci(aktor, zasieg ? { ...z, zasieg } : z, { szybki });
 }

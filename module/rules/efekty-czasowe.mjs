@@ -436,6 +436,13 @@ export function sumaStanow(systemy = [], definicje = {}) {
 }
 
 /**
+ * Czy znaczniki Inspiracji i Osłabienia z tego efektu przetrwają koniec tury postaci (config.STANY → `znikaPoTurze`):
+ * źródło samo mówi, że trwa dłużej (maść na 3 tury, zaklęcie albo walka z `trwaDo`, Oliwa z `trwaZeStanem`).
+ * @param {{tury?: number, trwaDo?: string, trwaZeStanem?: string}} system  dane efektu czasowego
+ */
+export const znacznikiZostaja = (system = {}) => (Number(system?.tury) || 0) > 1 || !!system?.trwaDo || !!system?.trwaZeStanem;
+
+/**
  * Stany nowego efektu, gdy ten sam efekt (ten sam `klucz`) już jest na postaci. Stany z poziomami, które znikają same
  * (`koniec: "wlasny"`, `max > 1`: Odsłonięcie, Inspiracja, Osłabienie, Zmrożenie, Podpalenie), dodają poziom do
  * starego, do limitu stanu; drugie „Tam!” daje Odsłonięcie 2. Pozostałe stany, a także Krwawienie (liczy się osobno),

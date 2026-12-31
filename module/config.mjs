@@ -166,25 +166,27 @@ export const RODZAJE_BRONI = {
  * `koniec`: jak kończy się stan nałożony bez własnego czasu (odpowiedzi graczy, gracze 9, docs/ODPOWIEDZI-GRACZY.md):
  * „wyzwolenie” = trwa do Wyzwolenia, także gdy sprawca zginie; „wlasny” = opis stanu podaje, kiedy znika (test, atak,
  * akcja, tury Krwawienia). Bez pola: trwa, dopóki postać go nie usunie (rules/koniec-stanu.mjs).
+ * `zuzywa`: test zdejmuje jeden znacznik. `znikaPoTurze`: niewykorzystane znaczniki znikają na końcu tury postaci
+ * (documents/actor.mjs → zdejmijZnacznikiPoTurze). `wyzwolenie`: Trudność testu Hartu, który kończy stan.
  */
 export const STANY = {
   // Flankowanie (Omamienie): każdy atak na postać liczy się jak z Pełnej Flanki (walka/atak.mjs).
   flankowanie:     { max: 1, ikona: "icons/svg/combat.svg" },
-  inspiracja:      { max: 3, ikona: "icons/svg/sun.svg", koniec: "wlasny", kosci: [{ zakres: "wszystkie", wartosc: 2, zuzywa: true }] },
+  inspiracja:      { max: 3, ikona: "icons/svg/sun.svg", koniec: "wlasny", znikaPoTurze: true, kosci: [{ zakres: "wszystkie", wartosc: 1, zuzywa: true }] },
   krwawienie:      { max: 3, ikona: "icons/svg/blood.svg", koniec: "wlasny" },
   nieprzytomnosc:  { max: 1, ikona: "icons/svg/unconscious.svg" },
   odsloniecie:     { max: 3, ikona: "icons/svg/target.svg", koniec: "wlasny" },
   osaczenie:       { max: 1, ikona: "icons/svg/net.svg", kosci: [{ zakres: "obrona", wartosc: -2 }] },
-  oslabienie:      { max: 3, ikona: "icons/svg/degen.svg", koniec: "wlasny", kosci: [{ zakres: "wszystkie", wartosc: -2, zuzywa: true }] },
+  oslabienie:      { max: 3, ikona: "icons/svg/degen.svg", koniec: "wlasny", znikaPoTurze: true, kosci: [{ zakres: "wszystkie", wartosc: -1, zuzywa: true }] },
   oszolomienie:    { max: 1, ikona: "icons/svg/daze.svg" },
   oslepienie:      { max: 1, ikona: "icons/svg/blind.svg" },
   paraliz:         { max: 1, ikona: "icons/svg/paralysis.svg" },
   podpalenie:      { max: 99, ikona: "icons/svg/fire.svg", koniec: "wlasny" },
   powalenie:       { max: 1, ikona: "icons/svg/falling.svg", koniec: "wlasny", kosci: [{ zakres: "fizyczne", wartosc: -2 }, { zakres: "obrona", wartosc: -2 }] },
-  przerazenie:     { max: 1, ikona: "icons/svg/terror.svg", koniec: "wyzwolenie" },
+  przerazenie:     { max: 1, ikona: "icons/svg/terror.svg", koniec: "wyzwolenie", wyzwolenie: 2 },
   rozkojarzenie:   { max: 1, ikona: "icons/svg/stoned.svg", kosci: [{ zakres: "psychiczne", wartosc: -2 }] },
   rozproszenie:    { max: 1, ikona: "icons/svg/sleep.svg", koniec: "wlasny" },
-  szal:            { max: 1, ikona: "icons/svg/explosion.svg", koniec: "wyzwolenie", kosci: [{ zakres: "atak", wartosc: 2 }] },
+  szal:            { max: 1, ikona: "icons/svg/explosion.svg", koniec: "wyzwolenie", wyzwolenie: 3, kosci: [{ zakres: "atak", wartosc: 2 }] },
   unieruchomienie: { max: 3, ikona: "icons/svg/trap.svg", koniec: "wyzwolenie", kosci: [{ zakres: "fizyczne", wartosc: -1 }, { zakres: "obrona", wartosc: -1 }] },
   uraza:           { max: 1, ikona: "icons/svg/hazard.svg" },
   zaskoczenie:     { max: 1, ikona: "icons/svg/mystery-man.svg" },
@@ -1041,6 +1043,8 @@ export const WARUNKI_GDY = {
   // Cel ataku ma jakiekolwiek obrażenia Fizyczne albo Obuchowe (rules/rany.mjs → maRany; Łaknienie Krwi bestii).
   celZraniony: { etykieta: "EL.Atut.gdy.celZraniony", cel: true },
   celZaskoczony: { etykieta: "EL.Atut.gdy.celZaskoczony", stan: "zaskoczenie", cel: true },
+  // Atakujący ma Urazę, a pierwszy cel nie jest jej źródłem (rules/sprawcy.mjs → celPozaUraza; Obelga: większa kara Urazy).
+  celPozaUraza: { etykieta: "EL.Atut.gdy.celPozaUraza", cel: true },
   // Cel ataku jest bestią (aktor typu „bestia”, Polowanie).
   celBestia: { etykieta: "EL.Atut.gdy.celBestia", cel: true },
   // Atakujący ma na pierwszym celu znacznik Celowania (Kruczy Spryt, Sokoli Wzrok).
@@ -1651,9 +1655,12 @@ export const SKRYPTY_ATUTOW = {
   znienacka: { etykieta: "EL.Atut.skrypty.znienacka" },
   // Pogoń (Turak): przeciwnik, który wychodzi z zasięgu broni białej postaci, daje kartę z przypomnieniem o Pogoni.
   pogon: { etykieta: "EL.Atut.skrypty.pogon" },
-  // Pognębienie (Oprawca): Przerażony przeciwnik rusza się w zasięgu twojej broni białej, karta z Atakiem Okazyjnym
-  // (walka/polozenie-ruchu.mjs).
+  // Oprawca. Pognębienie: Okrzyk nałożony na przeciwnika daje kartę z Atakiem Okazyjnym na niego (walka/okrzyki.mjs).
+  // Rzeźnia: pierwsze Pognębienie w turze bez Reakcji i poza limitem Ataków Okazyjnych (walka/zdarzenia-magii.mjs,
+  // walka/atak.mjs). Rozjuszenie: darmowe Wzmocnienie Okrzyku za każde trafienie celu w tej turze (walka/magia.mjs).
   pognebienie: { etykieta: "EL.Atut.skrypty.pognebienie" },
+  rzeznia: { etykieta: "EL.Atut.skrypty.rzeznia", pamiec: true },
+  rozjuszenie: { etykieta: "EL.Atut.skrypty.rozjuszenie" },
   // Zamęt (Wichrzyciel): pierwszy ruch po reakcji Zamęt wypisuje w czacie postacie mijane po drodze.
   zamet: { etykieta: "EL.Atut.skrypty.zamet", pamiec: true },
   // Smycz (Róża Cieni): początek tury obok postaci pod twoim Zaklęciem Umysłu zapisuje Przygotowanie w pamięci walki.
@@ -1825,6 +1832,9 @@ export const SKRYPTY_ATUTOW = {
   naWylot: { etykieta: "EL.Atut.skrypty.naWylot" },
   // Okrzyki na obszar (walka/obszary-okrzyki.mjs). Sztandar: pozycja „Na Sztandar” w oknie Okrzyku i pozycja listy akcji
   // (`pozycja`: nazwa, koszt w zapisie ramki i wbudowane działanie), która wbija albo podnosi Sztandar.
+  // Wieczny Sztandar (Chorąży): po Przygotowaniu następny Okrzyk na Sztandar wraca kartą „Nałóż” na początku następnej
+  // tury (walka/obszary-okrzyki.mjs → poczatekTurySztandaru).
+  wiecznySztandar: { etykieta: "EL.Atut.skrypty.wiecznySztandar", pamiec: true },
   sztandar: { etykieta: "EL.Atut.skrypty.sztandar", pozycja: { nazwa: "Wbij albo podnieś Sztandar", koszt: "akcja Interakcji", wywolanie: "sztandar" } },
   silaSymbolu: { etykieta: "EL.Atut.skrypty.silaSymbolu" },
   celowaPiesn: { etykieta: "EL.Atut.skrypty.celowaPiesn" },

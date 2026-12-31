@@ -350,7 +350,7 @@ await krok("2.3 Nacięcie z jedną Inspiracją", async () => {
   const r = await naciecie({ przedAtakiem: () => gr.evaluate(n => game.actors.getName(n).ustawStan("inspiracja", 1), ALC) });
   const insp = wierszOd(r.wiersze, "Inspiracja");
   const k = r.karty.map(x => x.k.wyniki.length);
-  R.ok("2.3 Inspiracja liczy się tylko w pierwszym rzucie (pierwsza karta ma 2 kości więcej)", !!insp && insp.on && r.karty.length === 2 && k[0] === k[1] + 2 && !(r.po.stany.inspiracja > 0),
+  R.ok("2.3 Inspiracja liczy się tylko w pierwszym rzucie (pierwsza karta ma 1 kość więcej)", !!insp && insp.on && r.karty.length === 2 && k[0] === k[1] + 1 && !(r.po.stany.inspiracja > 0),
     { insp, kosci: k, cele: r.karty.map(x => x.k.atak.cele[0].nazwa), stany: r.po.stany });
 });
 await krok("2.4 Nacięcie z Łzą Szczęścia", async () => {

@@ -511,8 +511,8 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
     osobne okno na każdy cel. Zmiana: `wierszeDlaCelu` w `module/rules/celowanie.mjs` i pętla w `atakuj`
     (`module/walka/atak.mjs`).
   - Jedna Akcja, amunicja −1 i zapis „atak” w pamięci walki raz na całe Nacięcie. Celowanie schodzi z każdego
-    zaatakowanego celu. Inspiracja i Osłabienie liczą się w każdym rzucie, dopóki postać ma znacznik, i każdy rzut
-    zużywa jeden. Inna możliwość: tylko w pierwszym rzucie. Zmiana: `wierszeDlaCelu` (parametr `maStan`).
+    zaatakowanego celu. Inspiracja i Osłabienie liczą się w każdym rzucie: tyle kości, ile zostało znaczników, a każdy
+    rzut zużywa jeden. Inna możliwość: tylko w pierwszym rzucie. Zmiana: `wierszeDlaCelu`.
   - Osobne testy ma tylko skrypt `naciecie`; pozostałe ataki na kilka celów to jeden test. Zmiana: `osobnyTestNaCel`
     w `module/rules/atuty.mjs`.
 - **Krwią i Blizną** u Panorian: pozycja w oknie ataku i obrony nazywa się „Panorianie”, bo efekt siedzi na
@@ -534,9 +534,9 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   w zwykłych testach Perswazji, Blefu i Zastraszania; dopisek każe zaznaczać ją tylko przy Okrzyku. Inna
   możliwość: kod, który pokaże zamianę tylko w oknie Okrzyku. Zmiana: `content/archetypy/herold/minstrel.md`
   i `wichrzyciel.md`.
-- **Rozjuszenie** (Oprawca, poziom 6): Obelga rzucona bez celu, potem „Nałóż na siebie”; przy 1 albo 2 sukcesach
-  przycisk się nie pokazuje, więc gracz kładzie Szał sam z HUD-u żetonu. Zmiana: dopisek w
-  `content/archetypy/herold/oprawca.md`.
+- **Rozjuszenie** (Oprawca, poziom 6): liczą się tylko trafienia w tej turze, przy których obrażenia zadano przyciskiem
+  z karty ataku. Trafienie bez kliknięcia „Zadaj” gracz dolicza sam. Zmiana: `trafieniaWTurze` i `wierszRozjuszenia` w
+  `module/walka/magia.mjs`.
 - **Darmowe Dobycie** (Zawsze przygotowany, Wymiana rynsztunku, Bieg Medyka): przycisk wśród darmowych działań,
   a broń gracz wyjmuje na karcie. Inna możliwość: gracz klika Dobycie i oddaje sobie Reakcję. Zmiana:
   `content/archetypy/wojownik/_archetyp.md`, `kawalerzysta/turak.md`, `alchemik/medyk-bojowy.md`.
@@ -966,7 +966,8 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Bezpieczne Rozbicie** liczy się jak jedna Zasłona więcej. Inna możliwość: tylko gdy postać nie użyła jeszcze
   Zasłony. Zmiana: `module/walka/zdolnosci.mjs`.
 - **Ponowne nałożenie stanu z poziomami** (Odsłonięcie, Inspiracja, Osłabienie, Zmrożenie, Podpalenie) z tego samego
-  źródła: poziomy się sumują do limitu stanu, czas od nowa. Inne możliwości: zostaje wyższy poziom albo każde
+  źródła: poziomy się sumują do limitu stanu, czas od nowa. Nie dotyczy to dwóch takich samych Okrzyków: z nich działa
+  tylko silniejszy (oprócz „Tam!”). Inne możliwości: zostaje wyższy poziom albo każde
   nałożenie to osobny wpis. Zmiana: `stanyPoNalozeniu` w `module/rules/efekty-czasowe.mjs`.
 - **Szermiercza przy innej broni albo tarczy w ręku**: pozycja odznaczona, gracz może ją zaznaczyć (szkoły
   fechtunku). Inna możliwość: zaznaczać samoczynnie przy atutach Szkoły Łabędzia i Żmii. Zmiana: `inneWRekach`
@@ -1375,8 +1376,7 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   wiele ruchów po jednym polu) i przypomina raz na turę. Pola zbiera MG w pamięci przeglądarki, więc po odświeżeniu
   strony liczenie w tej turze zaczyna się od nowa. Inna możliwość: liczyć tylko jeden ruch żetonu. Zmiana: `petla`
   i `PETLA_POLA` w `module/walka/polozenie-ruchu.mjs`, `zbierzPolaObok` w `module/rules/polozenie.mjs`.
-- **Karty po ruchu raz na turę**: Przyczajony w dymie, Postawa Strzelecka, Kontrola, Pognębienie, Pogoń, Pętla i
-  Znienacka przychodzą najwyżej raz na turę dla tej samej pary postaci, choćby żeton ruszył się kilka razy. Ruch cofnięty
+- **Karty po ruchu raz na turę**: Przyczajony w dymie, Postawa Strzelecka, Kontrola, Pogoń, Pętla i Znienacka przychodzą najwyżej raz na turę dla tej samej pary postaci, choćby żeton ruszył się kilka razy. Ruch cofnięty
   przez Ctrl+Z i powtórzony nie daje drugiej karty. Inna możliwość: karta po każdym ruchu (tak było, ale ruch
   klawiaturą dawał kilka kart). Zmiana: `straznikKart` w `module/rules/polozenie.mjs` i `polozeniePoRuchu` w
   `module/walka/polozenie-ruchu.mjs`.
@@ -1614,8 +1614,8 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Litania Palącego Wrogów działa na następny test dotkniętego**, z pozycją „Zużyj” zaznaczoną w oknie (jak Litania
   Wiekuistej Obecności), i trwa do końca walki, jeśli dotknięty nie zaatakuje. Gdy następnym testem nie jest Atak,
   gracz odznacza „Zużyj”. Inna możliwość: nowy rodzaj znacznika, który zużywa się tylko przy Ataku. Zmiana: plik Litanii.
-- **Pognębienie: „zasięg twojej broni” to zasięg broni białej**, jak przy Wojskowym Przygotowaniu. Zmiana:
-  `polozeniePoRuchu` w `module/walka/polozenie-ruchu.mjs`.
+- **Pognębienie: karta z Atakiem Okazyjnym przychodzi po kliknięciu „Nałóż”** i nie sprawdza, czy przeciwnik jest w zasięgu
+  broni. Inna możliwość: karta tylko dla celu w zasięgu. Zmiana: `module/walka/okrzyki.mjs`.
 - **Litania Świętego Ognia zadaje obrażenia Fizyczne nieuniknione**, jak samo Podpalenie, po jednym za każdy poziom
   Podpalenia dotkniętego sprzed nałożenia. Strona nie podaje typu. Inna możliwość: Obrażenia od ognia z Pancerzem.
   Zmiana: `czasowy.obrazenia` w pliku Litanii.
@@ -1882,3 +1882,29 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Pierwszy i Ostatni: „Nałóż” obniża wynik Inicjatywy w trackerze o 1 i o 1 za każde Wzmocnienie**, a tracker
   sam ustawia nową kolejność, także w bieżącej rundzie. „Cofnij” nałożenia Inicjatywy nie przywraca. Gdzie zmienić:
   `inicjatywaPoObnizeniu` w `module/rules/inicjatywa.mjs`, `obnizInicjatywe` w `module/walka/efekty-czasowe.mjs`.
+
+## Zmiany zasad ze strony: okrzyki, znaczniki i Herold
+
+- **Znaczniki Inspiracji i Osłabienia znikają na końcu najbliższej tury postaci**, także te, które dostała w tej samej turze.
+  Zostają tylko znaczniki ze źródła, które samo mówi, że trwa dłużej (np. maść na 3 tury). Inna możliwość: znacznik
+  dostany w swojej turze zostaje do następnej. Zmiana: `znacznikiZostaja` w `module/rules/efekty-czasowe.mjs`
+  i `zdejmijZnacznikiPoTurze` w `module/documents/actor.mjs`.
+- **Kości za znacznik na starych kartach system poprawia sam, raz**: gdy na karcie jest dawne 2 albo −2, wpisuje 1 albo −1
+  i mówi MG, które postacie poprawił. Inną liczbę zostawia. Postaci wczytanej
+  później ze starego pliku nie poprawi: trzeba wpisać 1 i −1 na zakładce „Ustawienia”. Zmiana:
+  `module/postac/kosci-znacznikow.mjs`.
+- **Kilka Uraz naraz**: atak na każde z ich źródeł jest bez kary, a na kogokolwiek innego kara liczy się raz. Urazy
+  nałożonej ręcznie system nie umie przypisać, więc karę zaznacza gracz. Zmiana: `celPozaUraza` w `module/rules/sprawcy.mjs`.
+- **Który z dwóch takich samych Okrzyków jest silniejszy**: ten z większą sumą liczb i poziomów. Przy równych zostaje nowy.
+  Gdy na postaci jest już silniejszy, „Nałóż” tylko o tym pisze i jest zużyte. Inna możliwość: przy równych zostaje
+  stary. Zmiana: `takiSamOkrzyk` w `module/rules/okrzyki.mjs`.
+- **Wieczny Sztandar** liczy Przygotowanie z tej walki, przenosi najnowszy Okrzyk na Sztandar rzucony po nim i działa na tych,
+  którzy stoją w obszarze na początku następnej tury Chorążego. Nowego testu nie ma. Inna możliwość: Okrzyk wraca do
+  tych samych osób. Zmiana: `module/walka/obszary-okrzyki.mjs`.
+- **„Trafna Obelga” zostaje osobnym wpisem** na karcie Prowokatora, używanym zamiast zwykłej Obelgi. Na jednej postaci liczy
+  się jak ten sam Okrzyk co Obelga: działa silniejszy z nich. Inna możliwość: jedna Obelga,
+  którą zdolność tylko wzmacnia. Zmiana: `content/okrzyki/trafna-obelga.md`.
+- **Przerażenie**: na początku tury obok źródła i po ruchu, który kończy się obok niego, czat przypomina o zasadzie. System
+  żetonu nie cofa. Na mapie z heksami przypomnienia po ruchu nie ma. Zmiana: `module/walka/polozenie-tury.mjs` i `polozenie-ruchu.mjs`.
+- **Wyzwolenie Hartem** ma w oknie od razu Trudność stanu: 2 przy Przerażeniu, 3 przy Szale, a przy obu 3. Gracz może ją
+  zmienić. Zmiana: `trudnoscWyzwolenia` w `module/rules/koniec-stanu.mjs`.

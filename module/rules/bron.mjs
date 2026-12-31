@@ -147,6 +147,14 @@ export const obrazeniaImprowizowanej = (przedmioty = []) => Math.max(0, ...[...p
   .filter(i => i.type === "bron" && i.system?.improwizowana && i.system.zalozona !== false).map(i => Number(i.system.obrazenia) || 0));
 
 /**
+ * Specjalizacja w Broni Uniwersalnej: efekt puli tej umiejętności, który przy broni Uniwersalnej dodaje Siłę albo Zręczność.
+ * @param {object[]} efekty  efekty postaci (system.atuty)
+ * @param {string} um  umiejętność broni ataku
+ */
+export const maObaAtrybuty = (efekty = [], um = "") => efekty.some(e => e.rodzaj === "pula" && e.cel === um && e.rodzajBroni === "uniwersalna"
+  && ["sila", "zrecznosc"].includes(e.naPoziom) && e.zawsze !== false);
+
+/**
  * Wiersze zamiany umiejętności (do zaznaczenia w oknie ataku): Uniwersalna = jako broń Lekka albo Ciężka,
  * Krótka = test Walki Wręcz. Wartość to różnica poziomów umiejętności (nowa − obecna), a z `atrybut` i `pule`
  * także różnica atrybutów: test idzie atrybutem nowej umiejętności (Uniwersalna jako Ciężka: Siła + Broń Ciężka).
@@ -155,10 +163,12 @@ export const obrazeniaImprowizowanej = (przedmioty = []) => Math.max(0, ...[...p
  * @param {Record<string, number>} poziomy  poziom (z bonusem) umiejętności postaci
  * Przedłużenie Pięści (`improwizowana`: atak bronią improwizowaną postaci z tym skryptem): Walka Wręcz przy każdej
  * innej umiejętności broni, zaznaczona (`aktywne`), gdy daje co najmniej tyle kości.
- * @param {{atrybut?: string, pule?: Record<string, number>, improwizowana?: boolean}} [test]  atrybut ataku i pule atrybutów postaci
+ * `obaAtrybuty`: Specjalizacja w Broni Uniwersalnej (maObaAtrybuty). Siła i Zręczność są w puli przed zamianą i po niej,
+ * więc różnica to same umiejętności.
+ * @param {{atrybut?: string, pule?: Record<string, number>, improwizowana?: boolean, obaAtrybuty?: boolean}} [test]  atrybut ataku i pule atrybutów postaci
  * @returns {{zamiana: string, etykieta: string, wartosc: number, atrybut?: string, aktywne?: boolean}[]}
  */
-export function zamianyUmiejetnosci(um, rodzaje = [], poziomy = {}, { atrybut = "", pule = null, improwizowana = false } = {}) {
+export function zamianyUmiejetnosci(um, rodzaje = [], poziomy = {}, { atrybut = "", pule = null, improwizowana = false, obaAtrybuty = false } = {}) {
   const w = [];
   const zAtrybutem = nowa => {
     const nowy = UMIEJETNOSCI[nowa]?.atrybut;
@@ -168,7 +178,7 @@ export function zamianyUmiejetnosci(um, rodzaje = [], poziomy = {}, { atrybut = 
   const atr = nowa => zAtrybutem(nowa) ? { atrybut: zAtrybutem(nowa).atrybut } : {};
   if (rodzaje.includes("uniwersalna") && (um === "bronLekka" || um === "bronCiezka")) {
     const nowa = um === "bronLekka" ? "bronCiezka" : "bronLekka";
-    w.push({ zamiana: nowa, etykieta: `EL.Walka.uniwersalna.${nowa}`, wartosc: roznica(nowa), ...atr(nowa) });
+    w.push({ zamiana: nowa, etykieta: `EL.Walka.uniwersalna.${nowa}`, wartosc: obaAtrybuty ? (poziomy[nowa] ?? 0) - (poziomy[um] ?? 0) : roznica(nowa), ...atr(nowa) });
   }
   if (rodzaje.includes("krotka") && um && um !== "walkaWrecz") {
     w.push({ zamiana: "walkaWrecz", etykieta: "EL.Walka.krotkaWrecz", wartosc: roznica("walkaWrecz"), ...atr("walkaWrecz") });

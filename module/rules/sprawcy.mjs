@@ -22,6 +22,14 @@ export const poziomyOd = (sprawcy = {}, autor = "", poziom = 0) => Math.min(n(sp
 export const nalozylKtos = (sprawcy = {}, uuidy = []) => Object.entries(sprawcy ?? {}).some(([u, ile]) => n(ile) > 0 && uuidy.includes(u));
 
 /**
+ * Czy cel ataku jest kimś innym niż źródło Urazy (kara 2 kości do ataków przeciw innym celom). Nieznane źródło albo brak
+ * celu: false, bo tego system nie wie i karę zaznacza człowiek. Przy kilku Urazach atak na każde ze źródeł jest bez kary.
+ * @param {string[]} zrodla  uuid świata postaci, od których jest Uraza (walka/sprawcy.mjs → zrodlaStanu)
+ * @param {string} cel  uuid świata celu
+ */
+export const celPozaUraza = (zrodla = [], cel = "") => zrodla.length > 0 && !!cel && !zrodla.includes(cel);
+
+/**
  * Uścisk Raka: ile razy w turze wolno go użyć, czyli ile poziomów Unieruchomienia ta postać nałożyła na wrogów.
  * @param {{sprawcy: object, poziom: number}[]} cele  stan Unieruchomienie innych postaci na scenie
  * @param {string} ja  uuid świata postaci

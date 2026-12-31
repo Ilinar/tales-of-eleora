@@ -6,7 +6,7 @@ import { naCzat } from "../czat/wiadomosci.mjs";
 import { byloFizyczne, najnizszeZdrowie } from "../rules/rany.mjs";
 import { utworzKarteRany } from "../czat/rana.mjs";
 import { daneKrwawienia, moznaNalozyc, obrazeniaKrwawienia, odejmijPoziom, trudnoscTamowania, podniesienieKrwawienia } from "../rules/krwawienie.mjs";
-import { stanyEfektu, sumaStanow, zmienListeStanow, rozlozPoziom } from "../rules/efekty-czasowe.mjs";
+import { stanyEfektu, sumaStanow, zmienListeStanow, rozlozPoziom, znacznikiZostaja } from "../rules/efekty-czasowe.mjs";
 import { dodajCelowanie, dodajCelowanieWielu, znajdzWpis, kosciPrecyzji, MAX_CELOWANIA } from "../rules/celowanie.mjs";
 import { celowanieJakPrecyzja, celeZamachu, wieleOznaczen, celeAkcjiCelowania } from "../rules/atuty.mjs";
 import { pamiecWalki, pierwszyStan, odczytajPamiec, kluczTury, kluczRundy, zapiszZdarzenia, ileZdarzen, zdarzeniaOkresu, potrzebujePamieci, warunekPamieci,
@@ -159,6 +159,18 @@ export class EleoraActor extends Actor {
       const dane = await ActiveEffect.implementation.fromStatusEffect(id);
       dane.updateSource({ name: this.#nazwaStanu(id, p), ...flagi });
       await ActiveEffect.implementation.create(dane, { parent: this });
+    }
+  }
+
+  /**
+   * Koniec tury postaci: niewykorzystane znaczniki Inspiracji i Osłabienia znikają (config.STANY → `znikaPoTurze`), także
+   * nałożone w tej turze. Zostają w efektach, które same trwają dłużej (rules/efekty-czasowe.mjs → znacznikiZostaja).
+   */
+  async zdejmijZnacznikiPoTurze() {
+    for (const id of Object.keys(STANY).filter(k => STANY[k].znikaPoTurze)) {
+      if (this.efektStanu(id)) await this.#ustawOsobny(id, 0);
+      const efekty = this.items.filter(i => i.type === "efekt" && !znacznikiZostaja(i.system) && (i.system.stany ?? []).some(s => s.stan === id));
+      for (const i of efekty) await this.#zmienStanEfektu(i, id, 0);
     }
   }
 

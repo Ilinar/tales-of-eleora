@@ -6,16 +6,16 @@ rodzaj: bojowa
 koszt: 20
 efekty:
   - pula: bronLekka
-    naPoziom: bronCiezka
+    naPoziom: sila
     rodzajBroni: uniwersalna
   - pula: bronCiezka
-    naPoziom: bronLekka
+    naPoziom: zrecznosc
     rodzajBroni: uniwersalna
 ---
 Wykupując tę zdolność, wybierz jeden rodzaj broni (patrz Rodzaje broni w Ekwipunku) lub broń improwizowaną – używając broni tego rodzaju, otrzymujesz dodatkowy bonus.
 
 Ta zdolność może być kupiona kilka razy – za każdym razem dla innego rodzaju broni.
 
-**Uniwersalna** – Gdy korzystasz z tej broni jako z broni Lekkiej, możesz dodać poziom Broni Ciężkiej jako premię do Ataku – i na odwrót.
+**Uniwersalna** – Gdy korzystasz z tej broni jako z broni Lekkiej, do Ataku możesz dodać poziom swojej Siły, a gdy korzystasz z niej jako z broni Ciężkiej – poziom swojej Zręczności.
 
-*W Foundry: okno ataku bronią Uniwersalną ma pozycję „Specjalizacja w Broni: Uniwersalna”, która dodaje poziom drugiej umiejętności (przy Broni Lekkiej poziom Broni Ciężkiej i na odwrót). Przy tej premii nie zaznaczaj zamiany „jako broń Ciężka” albo „jako broń Lekka”: pula i tak wychodzi taka sama.*
+*W Foundry: okno ataku bronią Uniwersalną ma pozycję „Specjalizacja w Broni: Uniwersalna”, która dodaje Siłę, gdy broń jest Lekka, a Zręczność, gdy jest Ciężka. Możesz też zaznaczyć zamianę „jako broń Ciężka” albo „jako broń Lekka”: system zmieni wtedy umiejętność, a obie cechy dalej liczą się w ataku.*

@@ -353,7 +353,7 @@ Najważniejsze mechanizmy:
 **Efekt rośnie z wynikiem (wersja 0.10.0):**
 - Przy każdym efekcie z liczbą i przy każdym stanie w części „Efekt nakładany na cel” jest pole **„rośnie z wynikiem”**.
   Bez zaznaczenia efekt działa raz, tak jak dotąd. Zaznaczony liczy się tyle razy, ile mówi wynik:
-  - okrzyk: tyle razy, ile Zaliczeń (np. Obelga z Szałem i zaznaczonym Atakiem +1: przy 7 sukcesach cel dostaje Szał
+  - okrzyk: tyle razy, ile Zaliczeń (np. Obelga z Urazą i Atakiem −1: przy 7 sukcesach cel dostaje Urazę
     i Atak +2);
   - zaklęcie: tyle razy, ile Wzmocnień wybrano w oknie rzutu;
   - atak bronią albo zdolnością, która jest atakiem: raz za każde przebicie na tym celu. Pole „Za każde ile przebić”
@@ -1530,7 +1530,7 @@ Zmienione wpisy trzeba dodać do postaci na nowo z kompendium.
 - [ ] Litania Palącego Wrogów: po użyciu test liczy +1 obrażeń za każde Podpalenie na celu.
 - [ ] Hiena, Warg, Kokon, Obrona Obrońcy: z celem (klawisz T) bez wymaganego stanu albo z Reakcją obronną w tej turze
       system pokazuje ostrzeżenie, ale pozwala użyć.
-- [ ] Oprawca z Pognębieniem: gdy Przerażony wróg rusza się w zasięgu broni białej, w czacie jest karta Ataku Okazyjnego.
+- [ ] Oprawca z Pognębieniem: po „Nałóż” z Okrzyku na wroga w czacie jest karta Ataku Okazyjnego.
 - [ ] Litania Świętego Ognia i Krwawe Gusła (Szeptun, poziom 7, przycisk na karcie każdych Guseł): „Nałóż” zadaje tyle
       obrażeń, ile poziomów Podpalenia albo Krwawienia ma cel; cel bez tego stanu nic nie traci.
 - [ ] Wilk i Wilk Alfa: drugie Rozszarpanie podnosi poziom Krwawienia, które już jest, zamiast dodać nowe; przy
@@ -1764,6 +1764,21 @@ Tak samo działa krytyczna porażka w walce, czyli rzut bez żadnego sukcesu: pr
 - [ ] **Trofeum z Niedźwiedzia i Sprawności Bojowe** w walce liczą reakcje same: po dwóch Szybkich Przeładowaniach Łuku Długiego okno ataku ma przy
       nich „2”. Po ataku liczenie zaczyna się od nowa. Trofeum i Sprawności, które są już na karcie, dodajcie jeszcze raz z kompendium.
 - [ ] **Falująca Zasłona** otwiera test Występów, a „Nałóż na siebie” daje tyle Obrony, ile sukcesów. Atut też dodajcie jeszcze raz.
+
+### Zmiany zasad ze strony (do sprawdzenia przy stole)
+
+Okrzyki, typy Herolda i Specjalizację, które są już na karcie, dodajcie jeszcze raz z kompendium.
+
+- [ ] **Obelga** daje Urazę. Gdy obrażona postać atakuje kogoś innego niż krzyczący, okno ataku samo zaznacza kary.
+- [ ] **Groźba** zmniejsza Ruch przeciwnika. Przerażona postać dostaje przypomnienie, gdy stanie obok źródła, a Wyzwolenie
+      Hartem ma Trudność 2.
+- [ ] **Inspiracja i Osłabienie**: 3 znaczniki to 3 kości, po teście zostają 2, a na końcu tury postaci reszta znika.
+- [ ] **Dwa takie same Okrzyki** na jednej postaci: działa tylko silniejszy.
+- [ ] **Specjalizacja: broń Uniwersalna**: przy ataku Bronią Lekką dochodzi Siła, a przy Broni Ciężkiej Zręczność.
+- [ ] **Oprawca**: od 3 poziomu po „Nałóż” z Okrzyku jest karta z Atakiem Okazyjnym, od 6 trafienia w tej turze dają Okrzykowi
+      Wzmocnienia, a od 10 pierwszy taki atak w turze nie zużywa Reakcji.
+- [ ] **Chorąży**: po Przygotowaniu Okrzyk na Sztandar wraca kartą na początku następnej tury.
+- [ ] **Kołczan** jest w kompendium przedmiotów, a opis pływania, wspinaczki i niszczenia przedmiotów w kompendium zasad.
 
 ### Czego automat nie sprawdził (do sprawdzenia przy stole)
 

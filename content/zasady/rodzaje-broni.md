@@ -6,7 +6,7 @@ nazwa: Rodzaje broni
 
 **Dwuręczna**: aby korzystać z tej broni, trzeba trzymać ją w obu dłoniach.
 
-**Dystansowa**: broń dalekiego zasięgu, każdy strzał zużywa amunicję.
+**Dystansowa**: broń dalekiego zasięgu, każdy strzał zużywa amunicję. Żeby z niej korzystać, trzeba mieć Kołczan z Pociskami.
 
 **Kawaleryjska**: skonstruowana do walki z grzbietu wierzchowca. Walcząc pieszo: −5 kostek do testów ataku.
 

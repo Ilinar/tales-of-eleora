@@ -14,6 +14,4 @@ czasowy:
       wartosc: 1
       rosnie: true
 ---
-Wykonaj test Perswazji. Za każde 3 sukcesy dodaj jedną kostkę do testów Hartu wybranemu sojusznikowi.
-
-*W Foundry: „Nałóż” daje sojusznikowi +1 do Hartu i +1 do Zwinności za każde Zaliczenie.*
+Wykonaj test Perswazji – za każde 3 sukcesy dodaj 1 do Hartu i Zwinności wybranemu sojusznikowi.

@@ -10,10 +10,10 @@ czasowy:
   tury: 1
   efekty:
     - statystyka: ruch
-      wartosc: 1
+      wartosc: -1
       rosnie: true
   stany:
     - stan: przerazenie
       poziom: 1
 ---
-Wykonaj test Zastraszania przeciw Hartowi przeciwnika – przeciwnik jest Przerażony. Za każde 3 sukcesy zwiększ Podstawowy Ruch przeciwnika o 1.
+Wykonaj test Zastraszania przeciw Hartowi przeciwnika – przeciwnik jest Przerażony. Za każde 3 sukcesy zmniejsz Podstawowy Ruch przeciwnika o 1.

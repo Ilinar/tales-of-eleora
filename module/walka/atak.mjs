@@ -39,12 +39,13 @@ import { zaslonaPrzeciwWObronie, zaslaniaSie } from "../rules/pochodne.mjs";
 import { zdarzenieReakcji, zdarzenieReakcjiAtaku, zdarzenieOkazjiBroni, prowokacjaPrzeladowania } from "../rules/zdarzenia-akcji.mjs";
 import { przyciskiOkazji } from "./zdarzenia-magii.mjs";
 import { bronPrzewagi, warunkiZMetrow } from "./zdarzenia-akcji.mjs";
-import { nalozylKtos, seriaPoAtaku } from "../rules/sprawcy.mjs";
+import { nalozylKtos, seriaPoAtaku, celPozaUraza } from "../rules/sprawcy.mjs";
+import { zrodlaStanu } from "./sprawcy.mjs";
 import { atakUstami, zuzyjZUst } from "../rules/tatuaze.mjs";
 import { poUzyciuPreparatu, nakladaniePoTrafieniu, atakDoObrony } from "../rules/skrypty.mjs";
 import { znacznikObrony, mocPoAtaku, wierszLaknienia, laknieniePoObronie, zaznaczAnalize } from "./znaczniki.mjs";
 import { NA_WYLOT_METRY, STRZALY_Z_BLISKA_METRY, OBRAZENIA_STRZALOW_Z_BLISKA, efektyLinii, roleNaLinii, reakcjaNaLinii, strzalPrzezLinie, zuzywaRozproszenie } from "../rules/linia.mjs";
-import { PIESCI, karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci, ATAKI_IMPROWIZOWANEJ, poStrzale, poPrzeladowaniu, inneWRekach, brakujacaSila, zdarzeniaMlyna,
+import { PIESCI, maObaAtrybuty, karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci, ATAKI_IMPROWIZOWANEJ, poStrzale, poPrzeladowaniu, inneWRekach, brakujacaSila, zdarzeniaMlyna,
   bronStrozyciela, efektParowaniaStrozyciela, premiaParowaniaStrozyciela, KLUCZ_PAROWANIA_STROZYCIELA } from "../rules/bron.mjs";
 
 /** Czy to naturalny atak bestii (bestia bez wybranej broni). */
@@ -274,7 +275,9 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   // Test idzie atrybutem nowej umiejętności (Uniwersalna jako Ciężka: Siła), więc wiersz liczy też różnicę atrybutów.
   // Przedłużenie Pięści: broń improwizowana testem Walki Wręcz, bez kary za broń improwizowaną.
   const przedluzenie = !!item?.system.improwizowana && !!skryptPostaci(aktor, "przedluzeniePiesci");
-  for (const z of zamianyUmiejetnosci(um, r, poziomy, { atrybut, pule: puleAtrybutow(s), improwizowana: przedluzenie })) w.push({ etykieta: z.etykieta, wartosc: z.wartosc, aktywne: !!z.aktywne, wyklucza: "zamiana",
+  // Specjalizacja w Broni Uniwersalnej dodaje drugi z atrybutów (Siłę albo Zręczność), więc po zamianie liczą się te same dwa.
+  const obaAtrybuty = maObaAtrybuty(s.atuty ?? [], um);
+  for (const z of zamianyUmiejetnosci(um, r, poziomy, { atrybut, pule: puleAtrybutow(s), improwizowana: przedluzenie, obaAtrybuty })) w.push({ etykieta: z.etykieta, wartosc: z.wartosc, aktywne: !!z.aktywne, wyklucza: "zamiana",
     ...(z.atrybut ? { opis: game.i18n.format("EL.Walka.zamianaAtrybutu", { atrybut: L(ATRYBUTY[z.atrybut].etykieta) }) } : {}) });
 
   // Dystans: kara za każde pełne 20 m. Z pozycji żetonów (pierwszy cel), a bez nich do zaznaczenia ręcznie.
@@ -355,7 +358,9 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
     w.push({ etykieta: game.i18n.format("EL.Walka.podwojnyStrzalNazwa", { bron: item.name }), wartosc: 0, aktywne: false, premiaBroni: ile,
       podwojnyStrzal: true, opis: game.i18n.format("EL.Walka.podwojnyStrzal", { ile }) });
   }
-  if (aktor.maStan("uraza")) w.push({ etykieta: "EL.Walka.uraza", wartosc: mody.uraza, aktywne: false });
+  // Uraza: kara w ataku na kogoś innego niż jej źródło, zaznaczona sama, gdy źródło i cel są znane (walka/sprawcy.mjs).
+  const pozaUraza = celPozaUraza(zrodlaStanu(aktor, "uraza"), cel.aktor ? uuidSwiata(fromUuidSync(cel.aktor, { strict: false })) : "");
+  if (aktor.maStan("uraza")) w.push({ etykieta: "EL.Walka.uraza", wartosc: mody.uraza, aktywne: pozaUraza });
 
   // Atuty: kości do ataku (cel „atak”, umiejętność albo atrybut ataku), zamiana atrybutu umiejętności (Zręczny
   // Pięściarz) i umiejętności (Taniec Ostrzy), zmiana typu obrażeń (np. Tatuaż Skorpiona) i działanie broni (przebicie, stany, +obrażenia).
@@ -372,7 +377,7 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
     celPowalony: !!celAktor?.maStan?.("powalenie"), celUnieruchomiony: !!celAktor?.maStan?.("unieruchomienie"),
     // Unieruchomienie nałożył Zwierzęcy Towarzysz (Wystawienie, Alfa): sprawcy zapisani w stanie (rules/sprawcy.mjs).
     celUnieruchomionyPrzezTowarzysza: !!celAktor?.maStan?.("unieruchomienie") && nalozylKtos(celAktor.sprawcyStanu?.("unieruchomienie"), uuidySfory(aktor)),
-    celKrwawi: !!celAktor?.maStan?.("krwawienie"), celZraniony: maRany(celAktor?.system),
+    celKrwawi: !!celAktor?.maStan?.("krwawienie"), celZraniony: maRany(celAktor?.system), celPozaUraza: pozaUraza,
     celZaskoczony: !!(celAktor?.maStan?.("zaskoczenie") || celAktor?.maStan?.("rozproszenie") || zaskoczenie?.aktywne),
     celBestia: celAktor?.type === "bestia", celCelowanie: (wpis?.poziom ?? 0) > 0, ...wlasne.spelnione, ...zPolozenia }),
     { ...wlasne.liczby, ...(polozenie ? { metryDoCelu: polozenie.metryMiedzy } : {}), ...liczbyOkrzykow(aktor, cel.aktor),
@@ -929,6 +934,9 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   const ksztalt = ksztaltAtaku(item, zdolnosc, aktor);
   const bron = ksztalt?.obrazenia !== undefined ? { ...daneBroni(item, aktor), obrazenia: ksztalt.obrazenia } : daneBroni(item, aktor);
   const cele = zaznaczoneCele(aktor);
+  // Rzeźnia (Oprawca): pierwsze Pognębienie w turze nie wlicza się do limitu Ataków Okazyjnych.
+  const pozaLimitem = !!zdolnosc?.nazwa && (aktor.system.skrypty ?? []).some(x => x.skrypt === "rzeznia" && x.zrodlo === zdolnosc.nazwa)
+    && !aktor.licznikZdarzen()(zdarzenieUzycia(zdolnosc.nazwa), "tura");
   // Zakaz ataku po zdolności w tej turze (Turacka Zasłona): śledzi, nie blokuje, więc samo ostrzeżenie.
   for (const s of aktor.system.skrypty ?? []) {
     const zakaz = SKRYPTY_ATUTOW[s.skrypt]?.zakazAtaku;
@@ -959,7 +967,7 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   osobno ? game.i18n.format("EL.Atak.osobneTesty", { zrodlo: zdolnosc.nazwa, ile: cele.length }) : "", ...uwagi,
   // Wymagana Siła broni (Białe Łuki): ostrzeżenie, gdy Siła postaci jest za niska (śledzi, nie blokuje).
   brakujacaSila(item?.system?.wymaganaSila, aktor.system.atrybuty?.sila?.pula) ? game.i18n.format("EL.Uwaga.wymaganaSila", { bron: item.name, sila: item.system.wymaganaSila }) : "",
-  ...(okazyjny ? uwagiTuCieMam(aktor, cele) : []), okazyjny ? uwagaDrugiejOkazji(aktor, item) : "", uwagaIdealnegoMomentu(aktor, zdolnosc, cele), ...uwagiWNiebo(cele, atakWrecz(item, bron))].filter(Boolean).join(" ");
+  ...(okazyjny ? uwagiTuCieMam(aktor, cele) : []), okazyjny && !pozaLimitem ? uwagaDrugiejOkazji(aktor, item) : "", uwagaIdealnegoMomentu(aktor, zdolnosc, cele), ...uwagiWNiebo(cele, atakWrecz(item, bron))].filter(Boolean).join(" ");
   const wspolne = { aktor, item, bron, zdolnosc, okazyjny, koszt, ulgi, wiersze, zaskoczenie, wszystkieCele: cele };
 
   const pierwszy = await rzutAtaku(wspolne, osobno ? [cele[0]] : cele, {
@@ -973,8 +981,7 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   // tego celu (rules/celowanie.mjs → wierszeDlaCelu).
   if (osobno) {
     for (const c of cele.slice(1)) {
-      const w = wierszeDlaCelu(wynik.wybor?.wiersze ?? [], wierszeAtaku(aktor, item, bron, [c], { okazyjny, zdolnosc }),
-        { maStan: id => (aktor.stany?.[id] ?? 0) > 0 }).map(x => ({ ...x, nazwa: x.nazwa ?? game.i18n.localize(x.etykieta) }));
+      const w = wierszeDlaCelu(wynik.wybor?.wiersze ?? [], wierszeAtaku(aktor, item, bron, [c], { okazyjny, zdolnosc })).map(x => ({ ...x, nazwa: x.nazwa ?? game.i18n.localize(x.etykieta) }));
       const r = await rzutAtaku(wspolne, [c], { podtytul: c.nazwa,
         gotowyWybor: { wiersze: w, trudnosc: 0, wsparcie: 0, kosci: sumaPuli(w), spor: null, wzmocnienia: null, warunki: wynik.karta?.warunki ?? [] } });
       if (r) rzuty.push(r);
@@ -1009,7 +1016,7 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   // Podwójny strzał (Dwugłos): dodatkowe Ładowanie to jedna Akcja więcej (śledzi, nie blokuje).
   if (zaznaczone.some(w => w.podwojnyStrzal)) zmiany["system.akcje.wartosc"] = (zmiany["system.akcje.wartosc"] ?? aktor.system.akcje.wartosc) - 1;
   // Atak dystansowy osobno (`atak:dystans`): Pikujący Sokół po dwóch takich atakach w turze (WARUNKI_GDY.dwaAtakiDystansowe).
-  await zapiszDzialanie(aktor, ulgi, ["atak", ...(atakWrecz(item, bron) ? [] : ["atak:dystans"]), ...zdarzeniaMlyna(item?.name), ...(okazyjny ? ["atakOkazyjny", zdarzenieOkazjiBroni(item?.id)] : []), ...(zdolnosc?.nazwa ? [zdarzenieUzycia(zdolnosc.nazwa)] : []),
+  await zapiszDzialanie(aktor, ulgi, ["atak", ...(atakWrecz(item, bron) ? [] : ["atak:dystans"]), ...zdarzeniaMlyna(item?.name), ...(okazyjny ? ["atakOkazyjny", ...(pozaLimitem ? [] : [zdarzenieOkazjiBroni(item?.id)])] : []), ...(zdolnosc?.nazwa ? [zdarzenieUzycia(zdolnosc.nazwa)] : []),
     ...(koszt === "reakcja" ? [zdarzenieReakcjiAtaku(okazyjny, zdolnosc?.nazwa)] : []),
     ...(zaznaczone.some(w => w.rozpadImprowizowanej) ? ["wDrzazgi"] : []),
     ...(zaznaczone.some(w => w.brudnaSztuczka) ? [zdarzenieUzycia("Brudne Sztuczki")] : []),

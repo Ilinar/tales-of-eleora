@@ -59,8 +59,14 @@ export const OKRZYK_BESTII = { przeciw: "hart", wymagane: 3, auto: 0, wszyscy: t
 /** Tu cię mam (Prowokator): tyle różnych Okrzyków musi działać na przeciwnika. */
 export const TU_CIE_MAM_OKRZYKI = 3;
 
+/** Ten sam Okrzyk pod inną nazwą: „Trafna Obelga” to Obelga Prowokatora. */
+const TE_SAME_OKRZYKI = { "trafna obelga": "obelga" };
+
 /** Nazwa Okrzyku do porównań: bez wykrzyknika, małe litery („Do Ataku!” = „do ataku”). */
-const nazwaOkrzyku = s => String(s ?? "").replace(/[!?.]/g, "").replace(/\s+/g, " ").trim().toLocaleLowerCase("pl");
+const nazwaOkrzyku = s => {
+  const nazwa = String(s ?? "").replace(/[!?.]/g, "").replace(/\s+/g, " ").trim().toLocaleLowerCase("pl");
+  return TE_SAME_OKRZYKI[nazwa] ?? nazwa;
+};
 
 /**
  * Okrzyki działające na postać. Wpis efektu: `klucz` (uuid przedmiotu, który go nałożył), `nazwa` (nazwa tego
@@ -76,6 +82,29 @@ export function okrzykiNaPostaci(efekty = [], twojeOkrzyki = []) {
   const twoje = new Set(aktywne.filter(e => twojeOkrzyki.includes(e.klucz)).map(e => e.klucz));
   const rozne = new Set(aktywne.filter(e => e.okrzyk || twojeOkrzyki.includes(e.klucz)).map(e => nazwaOkrzyku(e.nazwa)).filter(Boolean));
   return { twoje: twoje.size, rozne: rozne.size };
+}
+
+/** Stany, które po drugim takim samym Okrzyku się sumują (drugie „Tam!” daje Odsłonięcie 2). */
+const SUMUJE_SIE = ["odsloniecie"];
+
+/** Jak silny jest efekt Okrzyku: suma jego liczb i poziomów stanów. Służy tylko do porównania dwóch takich samych Okrzyków. */
+export const silaOkrzyku = ({ efekty = [], stany = [] } = {}) => [...(efekty ?? []).map(e => Math.abs(n(e.wartosc))), ...(stany ?? []).map(s => n(s.poziom))]
+  .reduce((a, x) => a + x, 0);
+
+/**
+ * „Jedna postać nie może być dotknięta dwoma takimi samymi Okrzykami – działa tylko ten silniejszy.” Taki sam to Okrzyk
+ * o tej samej nazwie, od kogokolwiek. Przy równej sile zostaje nowy (jego czas liczy się od teraz).
+ * @param {{nazwa: string, efekty?: object[], stany?: object[]}} nowy
+ * @param {{id: string, nazwa: string, okrzyk?: boolean, aktywna?: boolean, efekty?: object[], stany?: object[]}[]} naPostaci
+ * @returns {{silniejszy: string|null, zastap: string[], sumuje: boolean}}  `silniejszy`: id efektu, który zostaje zamiast
+ *   nowego; `zastap`: id słabszych do usunięcia; `sumuje`: ten Okrzyk dodaje poziomy, więc nic się nie porównuje
+ */
+export function takiSamOkrzyk(nowy, naPostaci = []) {
+  if ((nowy.stany ?? []).some(s => SUMUJE_SIE.includes(s.stan))) return { silniejszy: null, zastap: [], sumuje: true };
+  const nazwa = nazwaOkrzyku(nowy.nazwa);
+  const takie = naPostaci.filter(e => e.okrzyk && e.aktywna !== false && nazwaOkrzyku(e.nazwa) === nazwa);
+  const silniejszy = takie.find(e => silaOkrzyku(e) > silaOkrzyku(nowy));
+  return { silniejszy: silniejszy?.id ?? null, zastap: silniejszy ? [] : takie.map(e => e.id), sumuje: false };
 }
 
 /**
@@ -118,14 +147,15 @@ export const okrzykiNaCeluWTurze = (nazwy = [], licznik, klucz) =>
  *   (`oslabienie`: ile poziomów dołożyć);
  * - `rozbrojenie`: Oszołomienie, gdy działa na nią co najmniej ROZBROJENIE_OKRZYKI Okrzyków o różnych nazwach i jeszcze go nie ma;
  * - `dorzniecie`: wiadomość z darmowym atakiem, gdy w tej turze dotknąłeś jej DORZNIECIE_OKRZYKI różnymi Okrzykami,
- *   raz na turę (`bylo`: Dorżnięcie zaproponowane już w tej turze).
+ *   raz na turę (`bylo`: Dorżnięcie zaproponowane już w tej turze);
+ * - `pognebienie`: karta z Atakiem Okazyjnym na przeciwnika, na którego zadziałał Okrzyk.
  * @param {object[]} skrypty  skrypty krzyczącego
  * @param {{twoje: number, rozne: number, oslabienie?: number, oszolomiony?: boolean, wTurze?: number, bylo?: boolean, sojusznik?: boolean}} cel
- * @returns {{oslabienie: {zrodlo: string, ile: number, poziom: number}|null, oszolomienie: {zrodlo: string}|null, dorzniecie: {zrodlo: string}|null}}
+ * @returns {{oslabienie: {zrodlo: string, ile: number, poziom: number}|null, oszolomienie: {zrodlo: string}|null, dorzniecie: {zrodlo: string}|null, pognebienie: {zrodlo: string}|null}}
  */
 export function skutkiOkrzyku(skrypty = [], { twoje = 0, rozne = 0, oslabienie = 0, oszolomiony = false, wTurze = 0, bylo = false, sojusznik = false } = {}) {
   const s = nazwa => (skrypty ?? []).find(x => x?.skrypt === nazwa) ?? null;
-  const w = { oslabienie: null, oszolomienie: null, dorzniecie: null };
+  const w = { oslabienie: null, oszolomienie: null, dorzniecie: null, pognebienie: null };
   if (sojusznik) return w;
   const zag = s("zagubienie");
   const poziom = Math.min(ZAGUBIENIE_MAX, n(twoje));
@@ -134,6 +164,8 @@ export function skutkiOkrzyku(skrypty = [], { twoje = 0, rozne = 0, oslabienie =
   if (roz && !oszolomiony && n(rozne) >= ROZBROJENIE_OKRZYKI) w.oszolomienie = { zrodlo: roz.zrodlo };
   const dor = s("dorzniecie");
   if (dor && !bylo && n(wTurze) >= DORZNIECIE_OKRZYKI) w.dorzniecie = { zrodlo: dor.zrodlo };
+  const pog = s("pognebienie");
+  if (pog) w.pognebienie = { zrodlo: pog.zrodlo };
   return w;
 }
 

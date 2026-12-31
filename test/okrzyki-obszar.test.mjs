@@ -75,17 +75,17 @@ test("Obdarowanie: Okrzyki na Sztandar od początku ostatniej własnej tury Chor
 });
 
 test("lista akcji: Sztandar daje pozycję „Wbij albo podnieś Sztandar” (akcja Interakcji), Pieśń i Obdarowanie to reakcje z działaniem", () => {
-  for (const s of ["sztandar", "silaSymbolu", "celowaPiesn"]) assert.ok(SKRYPTY_ATUTOW[s], s);
+  for (const s of ["sztandar", "silaSymbolu", "celowaPiesn", "wiecznySztandar"]) assert.ok(SKRYPTY_ATUTOW[s], s);
   assert.equal(WYWOLANIA_ZDOLNOSCI["Pieśń"], "piesn");
   assert.equal(WYWOLANIA_ZDOLNOSCI["Obdarowanie"], "obdarowanie");
   const typ = { id: "t1", name: "Chorąży", type: "typ", system: { opis: "" } };
   const items = [
     typ,
     { id: "z1", name: "Sztandar", type: "zdolnosc", system: { poziom: 1, zrodlo: "t1", skrypt: "sztandar", opis: "<p>Otrzymujesz Sztandar.</p>", efekty: [] } },
-    { id: "z7", name: "Obdarowanie", type: "zdolnosc", system: { poziom: 7, zrodlo: "t1", skrypt: "",
+    { id: "z9", name: "Obdarowanie", type: "zdolnosc", system: { poziom: 9, zrodlo: "t1", skrypt: "",
       opis: "<blockquote><p><strong>Obdarowanie</strong> (reakcja)<br>W ramach reakcji możesz nałożyć efekty.</p></blockquote>", efekty: [] } }
   ];
-  const lista = zdolnosciPostaci({ archetypy: [{ archetyp: null, typ, poziom: 7 }], items });
+  const lista = zdolnosciPostaci({ archetypy: [{ archetyp: null, typ, poziom: 9 }], items });
   const wbij = lista.find(z => z.nazwa === "Wbij albo podnieś Sztandar");
   assert.ok(wbij);
   assert.equal(wbij.wywolanie, "sztandar");

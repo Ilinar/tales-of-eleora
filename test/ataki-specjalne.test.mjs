@@ -216,14 +216,15 @@ test("Nacięcie: osobny test na każdy cel z Celowaniem tego celu", async () => 
     { etykieta: "EL.Walka.celowanie", wartosc: 1, zCelowania: true },
     { etykieta: "EL.Stan.odsloniecie.nazwa", wartosc: 1, zCelowania: true }
   ];
-  const w = wierszeDlaCelu(wybrane, celu, { maStan: () => false });
+  const w = wierszeDlaCelu(wybrane, celu);
   assert.deepEqual(w.map(x => [x.etykieta, x.wartosc, x.aktywne]), [
     ["Siła", 3, true], ["EL.Walka.flanka", 1, true], ["Inspiracja", 2, false],
     ["EL.Walka.celowanie", 1, true], ["EL.Stan.odsloniecie.nazwa", 1, false]]);
   // Cel bez Celowania nie dostaje kości Celowania pierwszego celu.
   assert.equal(wierszeDlaCelu(wybrane, [{ etykieta: "Siła", wartosc: 3 }]).some(x => x.zCelowania), false);
-  // Inspiracja działa dalej, dopóki postać ma znacznik.
-  assert.equal(wierszeDlaCelu(wybrane, []).find(x => x.etykieta === "Inspiracja").aktywne, true);
+  // Inspiracja: po pierwszym rzucie został 1 znacznik, więc w drugim jest 1 kość.
+  const i = wierszeDlaCelu(wybrane, [{ etykieta: "Inspiracja", wartosc: 1, zuzywa: true, stan: "inspiracja" }]).find(x => x.etykieta === "Inspiracja");
+  assert.deepEqual([i.aktywne, i.wartosc], [true, 1]);
 });
 
 test("Nacięcie: Łza Szczęścia i premia za pierwsze trafienie tylko przy pierwszym celu", async () => {

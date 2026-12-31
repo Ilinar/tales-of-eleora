@@ -20,7 +20,7 @@ import { efektOkrzyku } from "../rules/magia.mjs";
 import { etykietaCelu } from "../apps/arkusz-przedmiotu.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { dzialaPrzezEfekt } from "../rules/obszary-skutki.mjs";
-import { poNalozeniuOkrzyku, maPolaczenie, polaczenie } from "./okrzyki.mjs";
+import { poNalozeniuOkrzyku, okrzykJuzDziala, maPolaczenie, polaczenie } from "./okrzyki.mjs";
 import { poNalozeniuTrucizny } from "./trucizny.mjs";
 import { tatuazePostaci, aktywowaneTatuaze, mniejZatruciaTatuazu, obrazeniaPoTatuazu, zdarzeniaTatuazy } from "../rules/tatuaze.mjs";
 import { opisKoncaStanu, silaPostaci } from "../czat/koniec-stanu.mjs";
@@ -370,7 +370,9 @@ function przeliczDlaCelu(message, d, nr, cel, reczne = null) {
   const { razy: razyBez, reczny } = razyDlaCelu({ zKarty, ramka: d, reczne });
   // Łaska rzucającego na celu: jedno darmowe Wzmocnienie Wezwania (Święty Pasterz, Podwójnie Błogosławiony).
   // Dźwięk Emocji (Bard): postać obok rzucającego dostaje z Wyładowania jedno Wzmocnienie więcej.
-  const razy = razyBez + (celZLaska(d, cel) ? 1 : 0) + premiaSasiadow(d, sasiadUzywajacego(d, cel));
+  const razy = razyBez + (celZLaska(d, cel) ? 1 : 0) + premiaSasiadow(d, sasiadUzywajacego(d, cel))
+    // Rozjuszenie (Oprawca): darmowe Wzmocnienia zapisane przy celu w chwili Okrzyku (walka/magia.mjs → rozjuszenie).
+    + (Number(d.cele?.find(c => c.aktor === cel)?.wzmocnienia) || 0);
   const pomnozony = pomnozEfekt(d, razy, STANY);
   // Bez karty ataku (reakcja Unieruchomienie, np. Gryfa) liczba wpisana w polu „Ile razy” to Przebicia.
   const dane = silaZPrzebic ? { ...pomnozony, przebicie: przebicie ?? razy } : pomnozony;
@@ -629,6 +631,12 @@ async function nalozZmiany(message, aktor, d, { samo, ponownie }) {
   // (Odsłonięcie z drugiego „Tam!”), dodają poziom do starego (rules/efekty-czasowe.mjs → stanyPoNalozeniu).
   // Ponowne nałożenie z tej samej wiadomości (mocniejszy wynik) tylko wymienia wpis.
   const stareEfekty = aktor.items.filter(i => i.type === "efekt" && i.system.klucz === d.klucz);
+  // Dwa takie same Okrzyki na jednej postaci: działa tylko silniejszy, od kogokolwiek jest (walka/okrzyki.mjs).
+  const takiSam = okrzykJuzDziala(d, aktor);
+  if (takiSam?.silniejszy) {
+    await naCzat(F("EL.Okrzyk.silniejszy", { nazwa: esc(aktor.name), okrzyk: esc(d.nazwa) }), { aktor, whisper: samo && message.whisper.length ? [...message.whisper] : null });
+    return true;
+  }
   // Odporność celu na stan (efekt `odpornoscNaStan`): ten stan nie wchodzi, a czat mówi dlaczego (actor.odpornyNa).
   const odporne = new Set(d.stany.map(s => s.stan).filter(id => odpornoscNaStan(aktor.system.atuty ?? [], id)));
   if (!ponownie) for (const id of odporne) await aktor.odpornyNa(id);
@@ -643,7 +651,7 @@ async function nalozZmiany(message, aktor, d, { samo, ponownie }) {
   const doDodania = dodanaSila?.stan ?? null;
   const stany = stanyPoNalozeniu(stanyZEfektem(d).filter(s => !odporne.has(s.stan))
     .map(s => ({ stan: s.stan, poziom: s.poziom, ...(s === doDodania ? { sila: dodanaSila.po, bezPoziomu: true } : sila(s) > 0 ? { sila: sila(s) } : {}) })),
-    ponownie ? [] : stareEfekty.map(i => i.system), STANY);
+    ponownie || (takiSam && !takiSam.sumuje) ? [] : stareEfekty.map(i => i.system), STANY);
   // Zmiana Siły bez nowego stanu (Wyzwolenie po porażce): null, gdy żaden efekt celu nie zna Siły.
   const zmianaSily = !ponownie && Number(d.zmianaSily) ? await aktor.zmienSileUnieruchomienia(Number(d.zmianaSily)) : null;
   // Podniesienie poziomów stanów celu (Przeklinający Wrogów): jak każdy otrzymany stan, więc odporność też działa.
@@ -667,7 +675,7 @@ async function nalozZmiany(message, aktor, d, { samo, ponownie }) {
       uzywajacy: (trwanie.trwaDo ? d.aktor : d.liczy || d.aktor) || "",
       jednorazowy: d.jednorazowy ?? "", trwaDo: trwanie.trwaDo, trwaZeStanem: d.trwaZeStanem ?? "", skrypty: d.skrypty ?? []
     };
-    const stare = stareEfekty.map(i => i.id);
+    const stare = [...new Set([...stareEfekty.map(i => i.id), ...(takiSam?.zastap ?? [])])];
     if (stare.length) await aktor.deleteEmbeddedDocuments("Item", stare);
     // Rodzaj receptury: Alchemiczna Skóra liczy tatuaże, które ten efekt aktywował (data/actor.mjs).
     await aktor.createEmbeddedDocuments("Item", [{ name: d.nazwa, type: "efekt", img: d.img || IKONY_PRZEDMIOTOW.efekt, system,

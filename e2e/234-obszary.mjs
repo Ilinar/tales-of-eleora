@@ -81,7 +81,7 @@ await krok("przygotuj", async () => {
     { name: WROG, typ: "bn", disp: -1, items: [["bron", "Sztylet", { system: { zalozona: true } }]] },
     { name: WROG2, typ: "bn", disp: -1, items: [["bron", "Sztylet", { system: { zalozona: true } }]] },
     { name: SOJ, gracz: true, disp: 1, items: [["bron", "Sztylet", { system: { zalozona: true } }]] },
-    { name: CHOR, items: [["archetypy", "Herold", {}, "archetyp"], ["archetypy", "Chorąży", { system: { poziom: 7 } }, "typ"]] },
+    { name: CHOR, items: [["archetypy", "Herold", {}, "archetyp"], ["archetypy", "Chorąży", { system: { poziom: 9 } }, "typ"]] },
     { name: HIENA, bestia: "Hiena", disp: -1 },
     { name: DAMO, bestia: "Damokosz", disp: -1 }
   ]);

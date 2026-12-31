@@ -40,6 +40,7 @@ import { zarejestrujZnaczniki } from "./walka/znaczniki.mjs";
 import { zarejestrujZnakReakcji } from "./walka/znak-reakcji.mjs";
 import { zarejestrujOsaczenie } from "./walka/osaczenie.mjs";
 import { zarejestrujNastawienie, poprawNastawienie } from "./postac/nastawienie.mjs";
+import { zarejestrujKosciZnacznikow, poprawKosciZnacznikow } from "./postac/kosci-znacznikow.mjs";
 import { TWORZENIE_DOMYSLNE } from "./rules/tworzenie.mjs";
 import * as testy from "./walka/testy.mjs";
 import * as atak from "./walka/atak.mjs";
@@ -80,6 +81,7 @@ Hooks.once("init", () => {
   DocumentSheetConfig.registerSheet(Item, SYSTEM_ID, ArkuszPrzedmiotu, { makeDefault: true, label: "EL.Arkusz.przedmiot" });
 
   zarejestrujNastawienie();
+  zarejestrujKosciZnacznikow();
   game.settings.register(SYSTEM_ID, "trybObrony", {
     name: "EL.Ustawienia.trybObrony", hint: "EL.Ustawienia.trybObronyOpis",
     scope: "world", config: true, type: String, default: "sporny",
@@ -220,6 +222,7 @@ Hooks.once("ready", async () => {
   // Postacie, których archetypy nie mają jeszcze zdolności jako osobnych przedmiotów.
   if (game.users.activeGM?.isSelf) for (const a of game.actors) uzgodnijZdolnosci(a);
   await poprawNastawienie().catch(err => console.error(`${SYSTEM_ID} | nastawienie żetonów`, err));
+  await poprawKosciZnacznikow().catch(err => console.error(`${SYSTEM_ID} | kości znaczników`, err));
   // Podstawowe akcje do listy akcji i reakcji na karcie; otwarte karty dostają je po odświeżeniu.
   await wczytajPodstawoweAkcje();
   // Obszary zaklęć z kompendiów dla starszych kopii zaklęć na kartach postaci.

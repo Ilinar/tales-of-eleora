@@ -31,15 +31,22 @@ efekty:
   - darmowe: atak
     opis: Na przeciwnika, którego w tej turze dotknąłeś dwoma różnymi Okrzykami. Raz na turę.
     odPoziomu: 9
-  # Poziom 10 – Rzeźnia: Pognębienie (Atak Okazyjny na ruszającego się Przerażonego przeciwnika) jest darmowe.
+  # Poziom 10 – Rzeźnia: pierwsze Pognębienie w turze jest darmowe (skrypt rzeznia: poza limitem Ataków Okazyjnych).
   - darmowe: atakOkazyjny
-    opis: Pognębienie, gdy Przerażony przeciwnik rusza się w zasięgu twojej broni.
+    opis: Pierwsze Pognębienie w turze, gdy twój Okrzyk zadziałał na przeciwnika.
+    gdy: razNaTure
     odPoziomu: 10
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
-  # Poziom 3 – Pognębienie: Przerażony przeciwnik rusza się w zasięgu twojej broni białej, karta z Atakiem Okazyjnym.
+  # Poziom 3 – Pognębienie: Okrzyk nałożony na przeciwnika daje kartę z Atakiem Okazyjnym na niego.
   - skrypt: pognebienie
     odPoziomu: 3
+  # Poziom 6 – Rozjuszenie: darmowe Wzmocnienie Okrzyku za każde trafienie celu w tej turze.
+  - skrypt: rozjuszenie
+    odPoziomu: 6
+  # Poziom 10 – Rzeźnia: pierwsze Pognębienie w turze bez Reakcji i poza limitem Ataków Okazyjnych.
+  - skrypt: rzeznia
+    odPoziomu: 10
   # Poziom 1 – Wyzwanie: trafienie daje na karcie ataku przycisk „Wyzwanie” na trafionego.
   - skrypt: wyzwanie
     odPoziomu: 1
@@ -61,9 +68,9 @@ W ramach Okrzyku możesz wykonać Podstawowy Ruch.
 
 ## Poziom 3 – Pognębienie
 
-Każdy ruch Przerażonego przeciwnika w zasięgu twojej broni prowokuje Atak Okazyjny.
+Zawsze gdy twój Okrzyk zadziała na przeciwnika, możesz wykonać na niego Atak Okazyjny.
 
-*W Foundry: gdy na mapie przeciwnik ze stanem Przerażenie rusza się w zasięgu twojej broni białej, czat pokazuje kartę z przyciskiem Ataku Okazyjnego. Bez mapy albo przy ruchu, którego nie widać na mapie, kliknij „Atak Okazyjny” na liście reakcji sam.*
+*W Foundry: gdy nałożysz efekt Okrzyku na przeciwnika przyciskiem „Nałóż”, czat pokaże kartę z przyciskiem Ataku Okazyjnego. Przycisk wskazuje tego przeciwnika jako cel i zużywa Reakcję. Czy masz go w zasięgu broni, sprawdź sam. Przy Okrzyku bez przycisku „Nałóż” kliknij „Atak Okazyjny” na liście reakcji.*
 
 ## Poziom 4 – Utrata Woli
 
@@ -79,9 +86,9 @@ Możesz wybrać siebie na cel swoich Okrzyków opartych na Zastraszaniu, aby dot
 
 ## Poziom 6 – Rozjuszenie
 
-Możesz wykonać Obelgę na samego siebie – nie musisz pokonywać własnego Hartu – wszystkie sukcesy liczą się jako przebicia.
+Za każdy Atak, którym trafisz przeciwnika, twój Okrzyk użyty na tym przeciwniku do końca tury otrzymuje jedno darmowe Wzmocnienie.
 
-*W Foundry: rzuć Obelgę bez zaznaczonego celu. Karta w czacie ma wtedy przycisk „Nałóż na siebie”: Szał i premia do Ataku liczona od wszystkich sukcesów. Przy 1 albo 2 sukcesach przycisku nie ma, więc Szał nałóż sam z HUD-u żetonu.*
+*W Foundry: wskaż przeciwnika jako cel i rzuć Okrzyk. Okno ma wtedy zaznaczoną pozycję „Rozjuszenie” z liczbą twoich trafień w tej turze, a „Nałóż” dolicza tyle Wzmocnień do wyniku. System liczy trafienia tylko w walce i tylko wtedy, gdy obrażenia zadano przyciskiem z karty ataku.*
 
 ## Poziom 7 – Wyzywająca Postawa
 
@@ -103,6 +110,6 @@ Jeśli dotknąłeś przeciwnika dwoma różnymi Okrzykami w jednej turze, możes
 
 ## Poziom 10 – Rzeźnia
 
-Twoje Pognębienia są darmowe.
+Pierwsze Pognębienie w każdej turze jest darmowe i nie wlicza się do limitu Ataków Okazyjnych.
 
-*W Foundry: zamiast Ataku Okazyjnego z listy reakcji kliknij przycisk „Rzeźnia” wśród darmowych działań. Otwiera okno ataku i nie zużywa Reakcji.*
+*W Foundry: przycisk na karcie Pognębienia przy pierwszym użyciu w turze sam nie zużywa Reakcji, a przy następnych już tak. To samo robi przycisk „Rzeźnia” wśród darmowych działań: podświetla się, dopóki nie użyjesz go w tej turze.*

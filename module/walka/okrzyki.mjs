@@ -1,11 +1,13 @@
 /**
  * Okrzyki na postaciach w grze (rules/okrzyki.mjs): efekty Okrzyków na karcie, skutki skryptów Herolda po „Nałóż”
- * (Zagubienie, Rozbrojenie, Dorżnięcie) i Podtrzymanie po trafieniu. Zmiany na cudzych kartach robi ten, kto nakłada
+ * (Zagubienie, Rozbrojenie, Dorżnięcie, Pognębienie), wybór silniejszego z dwóch takich samych Okrzyków i Podtrzymanie
+ * po trafieniu. Zmiany na cudzych kartach robi ten, kto nakłada
  * efekt (aktywny MG, walka/efekty-czasowe.mjs), a Podtrzymanie prośbą do MG.
  */
 import { SYSTEM_ID } from "../config.mjs";
-import { okrzykiNaPostaci, skutkiOkrzyku, zdarzenieOkrzykuNa, okrzykiNaCeluWTurze, podtrzymaneEfekty } from "../rules/okrzyki.mjs";
+import { okrzykiNaPostaci, takiSamOkrzyk, skutkiOkrzyku, zdarzenieOkrzykuNa, okrzykiNaCeluWTurze, podtrzymaneEfekty } from "../rules/okrzyki.mjs";
 import { stronaNastawienia } from "../rules/polozenie.mjs";
+import { zetonWWalce } from "./polozenie.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { wykonaj, wykonajUMG, zarejestruj, uprawniony } from "../czat/socket.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
@@ -19,8 +21,20 @@ const skrypt = (a, nazwa) => (a?.system?.skrypty ?? []).find(s => s.skrypt === n
 export function efektyOkrzykow(aktor) {
   return (aktor?.items ?? []).filter(i => i.type === "efekt" && i.system.klucz).map(i => {
     const zrodlo = fromUuidSync(i.system.klucz, { strict: false });
-    return { id: i.id, klucz: i.system.klucz, nazwa: zrodlo?.name ?? i.name, okrzyk: zrodlo?.type === "okrzyk", aktywna: i.system.aktywna, tury: i.system.tury };
+    return { id: i.id, klucz: i.system.klucz, nazwa: zrodlo?.name ?? i.name, okrzyk: zrodlo?.type === "okrzyk", aktywna: i.system.aktywna, tury: i.system.tury,
+      efekty: i.system.efekty, stany: i.system.stany };
   });
+}
+
+/**
+ * Taki sam Okrzyk już działa na postać `cel` (rules/okrzyki.mjs → takiSamOkrzyk); null, gdy nakładany efekt nie jest z Okrzyku.
+ * @param {{klucz: string, efekty: object[], stany: object[]}} d  dane nakładania
+ * @param {Actor} cel
+ */
+export function okrzykJuzDziala(d, cel) {
+  const item = fromUuidSync(d.klucz ?? "", { strict: false });
+  if (item?.type !== "okrzyk") return null;
+  return takiSamOkrzyk({ nazwa: item.name, efekty: d.efekty, stany: d.stany }, efektyOkrzykow(cel));
 }
 
 /** Strona postaci z nastawienia jej żetonu (żeton na scenie albo prototyp): 1 przyjazna, 0 neutralna, -1 wroga. */
@@ -45,7 +59,7 @@ export async function poNalozeniuOkrzyku(d, cel) {
   if (item?.type !== "okrzyk") return;
   const krzyczacy = fromUuidSync(d.aktor, { strict: false });
   const skrypty = krzyczacy?.system?.skrypty ?? [];
-  if (!["zagubienie", "rozbrojenie", "dorzniecie"].some(k => skrypty.some(s => s.skrypt === k))) return;
+  if (!["zagubienie", "rozbrojenie", "dorzniecie", "pognebienie"].some(k => skrypty.some(s => s.skrypt === k))) return;
   const sojusznik = poTejSamejStronie(krzyczacy, cel);
   if (sojusznik) return;
   const twoje = twojeOkrzyki(krzyczacy);
@@ -74,6 +88,12 @@ export async function poNalozeniuOkrzyku(d, cel) {
     await wykonaj("zapiszZdarzenia", { aktor: krzyczacy.uuid, zdarzenia: ["dorzniecie"] }, krzyczacy.isOwner);
     await naCzat(`<p>${F("EL.Okrzyk.dorzniecie", { zrodlo: e(w.dorzniecie.zrodlo), nazwa: e(krzyczacy.name), cel: e(cel.name) })}</p>`,
       { aktor: krzyczacy, flagi: { dorzniecie: { aktor: krzyczacy.uuid, cel: cel.uuid, zrodlo: w.dorzniecie.zrodlo } } });
+  }
+  // Pognębienie (Oprawca): Atak Okazyjny na przeciwnika, na którego zadziałał Okrzyk (przycisk: walka/zdarzenia-magii.mjs).
+  if (w.pognebienie) {
+    const dane = { kto: e(krzyczacy.name), cel: e(cel.name), zrodlo: e(w.pognebienie.zrodlo) };
+    await naCzat(`<p>${F("EL.Okrzyk.pognebienie", dane)}</p>`, { aktor: krzyczacy, flagi: { okazjeMagii: { przyciski: [{ kto: krzyczacy.uuid,
+      token: zetonWWalce(cel)?.uuid ?? "", zasieg: "wrecz", pognebienie: true, etykieta: F("EL.ZdarzeniaMagii.okazjaPrzycisk", { nazwa: krzyczacy.name }) }] } } });
   }
 }
 

@@ -709,7 +709,7 @@ Obrońcy („dodaj swoje Parowanie do Obrony towarzysza”): `pula: obrona`, `wa
 `rosnie: true` przy efekcie z liczbą albo przy stanie znaczy „za każde…”. W okrzyku liczy się tyle razy, ile Zaliczeń,
 w zaklęciu tyle, ile Wzmocnień, w ataku tyle, ile przebić na danym celu. Atut, zdolność i receptura bez rzutu liczą się
 tyle razy, ile gracz wpisze w czacie przy przycisku „Nałóż”. Tak samo okrzyk z `wymagane: 0`, a okrzyk z `przebicia: true` liczy przebicia celu. Część bez `rosnie` działa raz. Przykład Obelgi („postać
-wpada w Szał. Za każde 3 sukcesy zwiększ Atak postaci o 1”): Szał bez `rosnie`, `pula: atak` z `wartosc: 1`
+otrzymuje Urazę. Za każde 3 sukcesy zwiększ karę Urazy do Ataku o 1”): Uraza bez `rosnie`, `pula: atak` z `wartosc: -1`
 i `rosnie: true`.
 
 Stany: `flankowanie` (każdy atak na postać jak z Pełnej Flanki, Omamienie), `inspiracja`, `krwawienie`, `nieprzytomnosc`, `odsloniecie`, `osaczenie`, `oslabienie`, `oszolomienie`,
@@ -1120,7 +1120,10 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `kontrola` | po Przygotowaniu ruch przeciwnika w zasięgu ataku Zwierzęcego Towarzysza daje kartę z przypomnieniem o „Okazji!” | `archetypy/wladca-bestii/treser.md` |
 | `znienacka` | ruch zakończony na Pełnej Flance przeciwnika daje kartę z Atakiem Okazyjnym na niego | `archetypy/lotr/rzezimieszek.md` |
 | `pogon` | przeciwnik, który wychodzi z zasięgu broni białej postaci, daje kartę z przypomnieniem o Pogoni | `archetypy/kawalerzysta/turak.md` |
-| `pognebienie` | przeciwnik ze stanem Przerażenie, który rusza się w zasięgu broni białej postaci, daje kartę z przyciskiem Ataku Okazyjnego | `archetypy/herold/oprawca.md` |
+| `pognebienie` | Okrzyk postaci nałożony na przeciwnika daje kartę z przyciskiem Ataku Okazyjnego na niego | `archetypy/herold/oprawca.md` |
+| `rzeznia` | pierwsze Pognębienie w turze nie zużywa Reakcji i nie liczy się do limitu Ataków Okazyjnych | `archetypy/herold/oprawca.md` |
+| `rozjuszenie` | Okrzyk na przeciwnika dostaje darmowe Wzmocnienie za każde trafienie go w tej turze | `archetypy/herold/oprawca.md` |
+| `wiecznySztandar` | po Przygotowaniu Okrzyk na Sztandar wraca kartą na początku następnej tury postaci | `archetypy/herold/chorazy.md` |
 | `zamet` | pierwszy ruch po reakcji Zamęt wypisuje w czacie postacie mijane po drodze | `archetypy/herold/wichrzyciel.md` |
 | `smycz` | początek tury obok postaci pod Zaklęciem Umysłu postaci zapisuje Przygotowanie w pamięci walki | `archetypy/mag/roza-cieni.md` |
 | `niewinnosc` | okno ataku na postać ostrzega, gdy stoi ona obok postaci pod jej Zaklęciem Umysłu | `archetypy/mag/roza-cieni.md` |
@@ -1291,7 +1294,7 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 - `gdy` (tylko razem z `zawsze: false`): warunek, który system sprawdza sam. Gdy jest spełniony, pozycja w oknie rzutu
   jest już zaznaczona, a stała premia działa bez zaznaczania na karcie; gdy nie, wszystko zostaje do zaznaczenia ręcznie.
   `szal`: postać ma stan Szał (Bezpieczny Szał, Niewrażliwy Szał); `celPowalony`, `celUnieruchomiony`: pierwszy cel ataku
-  ma stan Powalenie albo Unieruchomienie (Nieruchomy Cel); `celUnieruchomionyPrzezTowarzysza`: pierwszy cel ma Unieruchomienie nałożone przyciskiem stanu na karcie ataku Zwierzęcego Towarzysza postaci, a w oknie towarzysza członka jego Sfory (Wystawienie, Alfa); `celKrwawi`, `celZaskoczony`: pierwszy cel ma stan Krwawienie albo
+  ma stan Powalenie albo Unieruchomienie (Nieruchomy Cel); `celUnieruchomionyPrzezTowarzysza`: pierwszy cel ma Unieruchomienie nałożone przyciskiem stanu na karcie ataku Zwierzęcego Towarzysza postaci, a w oknie towarzysza członka jego Sfory (Wystawienie, Alfa); `celPozaUraza`: postać ma Urazę, a pierwszy cel nie jest jej źródłem (Obelga); `celKrwawi`, `celZaskoczony`: pierwszy cel ma stan Krwawienie albo
   Zaskoczenie (Łaknienie Krwi, Zaskoczenie rysia); `celZraniony`: pierwszy cel ma jakiekolwiek obrażenia Fizyczne albo
   Obuchowe (Łaknienie Krwi lwa i kruka); `celBestia`: pierwszy cel jest bestią (Polowanie); `celCelowanie`:
   atakujący ma na pierwszym celu swój znacznik Celowania (Kruczy Spryt, Sokoli Wzrok). Warunki celu działają tylko przy efektach okna ataku:

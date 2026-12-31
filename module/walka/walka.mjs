@@ -37,6 +37,7 @@ import { wrodzyUczestnicy } from "../rules/nokaut.mjs";
 import { przytomny } from "./polozenie.mjs";
 import { odliczEfekty, koniecEfektowWalki } from "./efekty-czasowe.mjs";
 import { odliczObszaryTury } from "./obszary.mjs";
+import { poczatekTurySztandaru } from "./obszary-okrzyki.mjs";
 import { skutkiTury } from "./obszary-skutki.mjs";
 import { poczatekTuryGniewuMorza } from "./zdarzenia-zapisane.mjs";
 // Akcje i reakcje w pamięci walki: hooki ruchu żetonów i broni (moduł zapisuje je sam).
@@ -241,6 +242,8 @@ export class EleoraCombat extends Combat {
     if (aktor) await poczatekTuryMagii(aktor).catch(err => console.error(`${SYSTEM_ID} | magia na początku tury`, err));
     // Kapłan z trwającą Litanią: karta „Wezwania trwają” (efekty Wezwań od nowa, bez Wzmocnień).
     if (aktor) await poczatekTuryWiary(aktor).catch(err => console.error(`${SYSTEM_ID} | Wezwania na początku tury`, err));
+    // Wieczny Sztandar (Chorąży): karta z powtórzonym Okrzykiem na Sztandar (walka/obszary-okrzyki.mjs).
+    if (aktor) await poczatekTurySztandaru(aktor).catch(err => console.error(`${SYSTEM_ID} | Wieczny Sztandar na początku tury`, err));
     // Echo (Lirnik) i przypomnienie o Iluzjach (Szarzy Magowie): walka/zdarzenia-magii.mjs. Tylko w pierwszej turze
     // postaci w rundzie (jak skutkiTury): druga tura bestii nie liczy Guseł od nowa i nie powtarza przypomnienia.
     if (aktor && !pierwszaTuraId(combatant)) await poczatekTuryZdarzenMagii(aktor).catch(err => console.error(`${SYSTEM_ID} | zdarzenia magii na początku tury`, err));
@@ -276,6 +279,9 @@ export class EleoraCombat extends Combat {
     // Krwawienie i Podpalenie zmieniają pule jak przyciski z czatu: ta sama kolejka, żeby nie wpadły w środek ich zapisu
     // zmian albo cofania (czat/socket.mjs → wKolejceZastosowan).
     if (aktor.system?.akcje && game.settings.get(SYSTEM_ID, "stanyNaKoniecTury")) await wKolejceZastosowan(() => stanyNaKoniecTury(aktor));
+    // Niewykorzystane znaczniki Inspiracji i Osłabienia znikają z końcem tury (documents/actor.mjs).
+    if (aktor.system?.zdrowie) await wKolejceZastosowan(() => aktor.zdejmijZnacznikiPoTurze())
+      .catch(err => console.error(`${SYSTEM_ID} | znaczniki na końcu tury`, err));
     await odliczEfekty(this, aktor, "koniec");
     // Błąd przy magii nie może zatrzymać tury.
     await koniecTuryMagii(aktor).catch(err => console.error(`${SYSTEM_ID} | magia na końcu tury`, err));

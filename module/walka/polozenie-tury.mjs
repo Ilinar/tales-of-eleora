@@ -7,11 +7,14 @@
  * - Smycz (Róża Cieni): początek tury obok postaci pod jej Zaklęciem Umysłu zapisuje Przygotowanie w pamięci walki.
  * - Lęk przed rodzajem broni i typem Bestii: początek tury obok takiego przeciwnika daje kartę z przypomnieniem
  *   o Odskoku (rodzaj albo typ w nawiasie w nazwie atutu, wpisany przy dodaniu atutu do postaci).
+ * - Przerażenie: początek tury obok jego źródła daje kartę z przypomnieniem o Odskoku.
  */
 import { SYSTEM_ID, RODZAJE_BRONI, RODZAJE_RECEPTUR } from "../config.mjs";
 import { sasiaduja, wyborZNazwy, pasujeWybor } from "../rules/polozenie.mjs";
 import { siatkaSceny, prostokat, wrogieNaScenie, podZaklecieUmyslu, zetonWWalce } from "./polozenie.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
+import { uuidSwiata } from "../rules/towarzysze.mjs";
+import { zrodlaStanu } from "./sprawcy.mjs";
 
 const F = (k, d) => game.i18n.format(k, d);
 const e = s => foundry.utils.escapeHTML(String(s ?? ""));
@@ -28,6 +31,16 @@ function zetonISiatka(combatant) {
 
 /** Przeciwnicy stojący obok żetonu (dokumenty). */
 const wrogowieObok = ({ zeton, siatka, Z }) => wrogieNaScenie(zeton).filter(t => sasiaduja(Z, prostokat(t, siatka), siatka));
+
+/**
+ * Źródło Przerażenia postaci stojące obok prostokąta `Z` (żeton tej samej sceny); null, gdy go tam nie ma, postać nie jest
+ * Przerażona albo źródła system nie zna (stan nałożony ręcznie).
+ */
+export function zrodloPrzerazeniaObok(aktor, zeton, siatka, Z) {
+  if (!aktor?.maStan?.("przerazenie")) return null;
+  const zrodla = zrodlaStanu(aktor, "przerazenie");
+  return zeton.parent.tokens.find(t => t.id !== zeton.id && !t.hidden && t.actor && zrodla.includes(uuidSwiata(t.actor)) && sasiaduja(Z, prostokat(t, siatka), siatka)) ?? null;
+}
 
 /** Lęk przed Alchemią: nazwy do porównania z wyborem (nazwa receptury, jej rodzaj i folder, np. „Petardy”). */
 export const nazwyPreparatu = receptura => [receptura.name, RODZAJE_RECEPTUR[receptura.system.rodzaj]?.nazwaFolderu ?? "",
@@ -55,6 +68,8 @@ export async function poczatekTuryPolozenia(combatant) {
       await naCzat(`<p>${e(F("EL.Polozenie.smycz", { kto: aktor.name, cel: obok.name, zrodlo: smycz.zrodlo }))}</p>`, { aktor });
     }
   }
+  const straszny = zrodloPrzerazeniaObok(aktor, m.zeton, m.siatka, m.Z);
+  if (straszny) await naCzat(`<p>${e(F("EL.Polozenie.przerazenieObok", { kto: aktor.name, zrodlo: straszny.name }))}</p>`, { aktor });
   const leki = skrypty.filter(s => s.skrypt === "lekPrzedBronia" || s.skrypt === "lekPrzedBestia");
   if (!leki.length) return;
   const obok = wrogowieObok(m);

@@ -257,7 +257,7 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
      samego Minstrela? Przyjęte: do początku jego następnej tury (jak Okrzyk); Minstrel jest poza obszarem, bo
      Współodczuwanie (poziom 4) pozwala dopiero objąć Okrzykiem siebie. „Za każde 3 sukcesy”: liczone od wszystkich
      sukcesów testu, więc 3 sukcesy dają już 2 m.
-106. **Obdarowanie** (Chorąży, poziom 7): „Okrzyków użytych w tej turze”: w turze, w której postać weszła w obszar,
+106. **Obdarowanie** (Chorąży, poziom 9): „Okrzyków użytych w tej turze”: w turze, w której postać weszła w obszar,
      czy od ostatniej tury Chorążego? Postać zwykle wchodzi w swojej turze, a wtedy w tej turze Okrzyków nie było.
      Przyjęte: Okrzyki na Sztandar od początku ostatniej tury Chorążego, tak długo jak trwa efekt Okrzyku.
 107. **Sztandar** (Chorąży, poziom 1): wbicie Sztandaru to akcja Interakcji, a ile kosztuje wyciągnięcie go z ziemi?
@@ -329,7 +329,7 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
 10. **Hart przy Wyzwoleniu z Przerażenia**: Statystyki: „Twój poziom Hartu jest równy sumie twojej Woli i Intelektu”,
     Spotkania: „W testach Hartu przeciw Wpływowi dodaj Splendor do puli kostek”. System dolicza Splendor do Hartu
     zawsze (tak ustalił Ilinar). Czy Splendor liczy się też przy Wyzwoleniu z Przerażenia („po wykonaniu reakcji
-    Wyzwolenia za pomocą Hartu o trudności 3”)? Przyjęte: tak.
+    Wyzwolenia za pomocą Hartu o trudności 2”)? Przyjęte: tak.
 11. **Wzmocnienia Wiary z sukcesów** („automatycznie wzmocnione gdy czarujący wyrzuci ilość sukcesów będącą
     wielokrotnością poziomu zaklęcia”): ile Wzmocnień daje dwukrotność poziomu, jedno czy dwa? Przyjęte: Wzmocnienia =
     pełne wielokrotności poziomu minus jedna (pierwsza wielokrotność to sam sukces), więc przy poziomie 2 cztery sukcesy
@@ -401,7 +401,7 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
 40. **Ściana**: Wzmocnienie ma słowo w słowo opis z Wgniecenia („wymusza na celu ruch o 5 metrów w dół…”). Jak
     działa Wzmocnienie Ściany? Przyjęte: tylko opis.
 41. **Przerażenie** (Intencja Umysłu): brak „Rodzaj: Zaklęcie Umysłu”. Czy cel dostaje stan Przerażenie, skoro słowo
-    każe użyć reakcji Ucieczki, a stan akcji Ruchu? Przyjęte: bez rodzaju zaklęcia i bez stanu, tylko opis.
+    co turę każe użyć reakcji Ucieczki, a stan tylko obok źródła? Przyjęte: bez rodzaju zaklęcia i bez stanu, tylko opis.
 42. **Uchwyt**: czy cel jest Unieruchomiony (stan z karami) i czym się wyzwala, Hartem czy Siłą i Zręcznością?
     Przyjęte: tylko opis.
 43. **Chwyt**: czy „siła Unieruchomienia” to Trudność Wyzwolenia, czy poziom stanu? Przyjęte: Trudność Wyzwolenia,
@@ -608,13 +608,10 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
 - **Omamienie** jako jedyny okrzyk z listy w „Walce” ma „za każde 3 przebicia”, inne mają „za każde 3 sukcesy”. Czy to
   pomyłka? Przyjęte: w Omamieniu liczą się przebicia, jak w okrzykach z atutów (Przerażenie, Prowokacja); pozostałe
   okrzyki sporne liczą sukcesy.
-- **Groźba**: strona mówi „Za każde 3 sukcesy zmniejsz Podstawowy Ruch przeciwnika o 1”, a okrzyk wpisany w Foundry
-  zwiększa Ruch przeciwnika. Które brzmienie obowiązuje? Przyjęte: zwiększa, jak we wpisie z Foundry.
-- **Otucha**: strona daje sojusznikowi „jedną kostkę do testów Hartu” za każde 3 sukcesy, a okrzyk wpisany w Foundry
-  daje +1 do Hartu i +1 do Zwinności. Czy Otucha działa też na Zwinność? Przyjęte: tak, jak we wpisie z Foundry.
-- **Stan z okrzyku** (Szał z Obelgi, Przerażenie z Groźby, Uraza z Zagrożenia): Rozstrzygnięte (odpowiedzi graczy,
-  gracze 4 · RE-6): znika razem z okrzykiem na początku następnej tury krzyczącego; Szał z Obelgi też, nawet gdy
-  postać już zaatakowała.
+- **Groźba**: Rozstrzygnięte (strona): zmniejsza Podstawowy Ruch przeciwnika o 1 za każde 3 sukcesy.
+- **Otucha**: Rozstrzygnięte (strona): dodaje 1 do Hartu i 1 do Zwinności za każde 3 sukcesy.
+- **Stan z okrzyku** (Uraza z Obelgi i Zagrożenia, Przerażenie z Groźby): Rozstrzygnięte (odpowiedzi graczy,
+  gracze 4 · RE-6): znika razem z okrzykiem na początku następnej tury krzyczącego.
 - **Okrzyk Do Ataku** („1 punkt premii do tego Ataku” za każde 2 sukcesy): kość do puli ataku czy punkt obrażeń?
   Przyjęte: kość do puli ataku sojusznika.
 - **Maść z Wadeszu** „obniża Intelekt”: o ile? Przyjęte: −1 kość w testach Intelektem.
@@ -777,7 +774,7 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
 - **Licencjonowany Mag** mówi o umiejętności „Magia”, której nie ma; chodzi o Arkana (gracze 26).
 
 ### Archetypy
-- **Chorąży** (Herold): poziomy 8 i 9 mają sam nagłówek.
+- **Chorąży** (Herold), poziomy 8 i 9: Rozstrzygnięte (strona): 8 to Za mną, 9 to Obdarowanie.
 - **Zawadiaka**, poziom 8 nazywa się „Zawadiacki Przygotowanie”; pewnie powinno być „Zawadiackie Przygotowanie”.
   W systemie zostaje nazwa ze strony.
 - **Mag**, poziom 10 odsyła do Zduszenia, którego strona nigdzie nie opisuje. Mag mówi też, że poziom Słów Mocy
@@ -1229,3 +1226,17 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
 284. **Owinięcie**: czy jego Unieruchomienie to ta sama reakcja co na Kiścieniu, czyli z Siłą równą Przebiciom? Przyjęte: tak.
 285. **Więcej Prochu i Sprawności Bojowe**: czy premia czeka na strzał także do następnej tury? Przyjęte: tak, opis mówi tylko
      o „następnym ataku”.
+
+## Okrzyki i znaczniki
+
+286. **Inspiracja i Osłabienie**: znaczniki „znikają na końcu najbliższej tury postaci”. Czy także ten, który postać dostała
+     w swojej turze? Przyjęte: tak.
+287. **Rozjuszenie** (Oprawca 6): „Za każdy Atak, którym trafisz przeciwnika”: w tej turze czy w całej walce? Przyjęte: w tej
+     turze, a każdy Okrzyk na tego przeciwnika do końca tury dostaje tyle Wzmocnień, ile było trafień.
+288. **Pognębienie** (Oprawca 3): czy Okrzyk „zadziała”, gdy przeciwnik ma już na sobie silniejszy taki sam Okrzyk? Przyjęte:
+     nie.
+289. **Wieczny Sztandar** (Chorąży 7): czy powtórzony Okrzyk wymaga nowego testu i na kogo działa? Przyjęte: bez testu, na tych,
+     którzy stoją w obszarze Sztandaru na początku następnej tury Chorążego.
+290. **Obelga i Zagrożenie naraz**: obie dają Urazę i karę do Ataku. Czy kary się dodają? Przyjęte: Uraza liczy się raz, a kary za
+     sukcesy z obu Okrzyków się dodają.
+291. **Kołczan**: strona nie podaje jego Ciężaru. Przyjęte: 0.

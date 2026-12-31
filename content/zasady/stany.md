@@ -2,7 +2,7 @@
 typ: dziennik
 nazwa: Stany (Przypadłości)
 ---
-**Inspiracja**: +2 kostki do następnego testu. Do 3 znaczników, każdy do osobnego testu.
+**Inspiracja**: +1 kostka do testów za każdy znacznik, najwyżej 3 znaczniki. Test, w którym liczy się premia, zdejmuje 1 znacznik, więc premia maleje z każdym testem. Niewykorzystane znaczniki znikają na końcu najbliższej tury postaci.
 
 **Krwawienie**: 1 pkt obrażeń za poziom na końcu każdej z 3 kolejnych tur. Postać może mieć najwyżej 3 Krwawienia naraz. Każde liczy swój czas osobno, a razem zadają najwyżej 3 obrażenia na turę. Zatamowanie: test Medycyny (TR 2, +1 za każde kolejne Krwawienie); jeden udany test tamuje wszystkie Krwawienia.
 
@@ -12,7 +12,7 @@ nazwa: Stany (Przypadłości)
 
 **Osaczenie**: Gdy przy postaci stoi co najmniej 4 przeciwników: −2 do Obrony.
 
-**Osłabienie**: −2 kostki do następnego testu; przy teście zdejmuje się jeden znacznik. Do 3 znaczników.
+**Osłabienie**: −1 kostka do testów za każdy znacznik, najwyżej 3 znaczniki. Każdy test z karą zdejmuje 1 znacznik, więc kara maleje z każdym testem. Pozostałe znaczniki znikają na końcu najbliższej tury postaci.
 
 **Oszołomienie**: W swojej turze postać może wykonać tylko jedną akcję zamiast dwóch. Obrażenia Obuchowe zamieniają się w Fizyczne.
 
@@ -24,17 +24,19 @@ nazwa: Stany (Przypadłości)
 
 **Powalenie**: Postać leży: −2 kostki do Obrony i testów fizycznych, ruch do 1 m. Wstanie wymaga akcji Ruchu.
 
-**Przerażenie**: Na początku tury postać ucieka w linii prostej od źródła (Bieganie). Kończy się po oddaleniu o 10 m lub Wyzwoleniu (Hart, TR 3).
+**Przerażenie**: Postać nie może skończyć ruchu na polu obok źródła Przerażenia. Jeśli zaczyna turę obok niego, musi wykonać Odskok. Kończy się po Wyzwoleniu (Hart, TR 2).
 
 **Rozkojarzenie**: −2 kostki do testów opartych na atrybutach Psychicznych (Charyzma, Intelekt, Intuicja, Wola).
 
 **Rozproszenie**: Przy następnym ataku przeciw niej postać jest traktowana jak Zaskoczona.
 
-**Szał**: +2 kostki do Ataku, odporność na Przerażenie. Na początku tury postać musi atakować; kończy się, gdy nie zaatakuje, lub po Wyzwoleniu (Hart, TR 3).
+**Szał**: +2 kostki do Ataku, odporność na Przerażenie. Każdą turę postać zaczyna od Ataku na najbliższą postać, nawet sojusznika. Gdy nikt nie stoi obok, wykonuje Szarżę albo biegnie do najbliższej postaci. Kończy się, gdy w turze nie było Ataku, lub po Wyzwoleniu (Hart, TR 3).
 
-**Unieruchomienie**: −1 kostka do testów fizycznych i Obrony za nałożenie, brak ruchu. Do 3 nałożeń; wyrwanie się wymaga reakcji Wyzwolenia.
+**Unieruchomienie**: −1 kostka do testów fizycznych i Obrony za nałożenie, brak ruchu. Do 3 nałożeń; wyrwanie się wymaga reakcji Wyzwolenia. Postać Unieruchomiona porusza się razem z tą, która ją trzyma.
 
 **Uraza**: −2 kostki do ataków przeciw celom innym niż źródło Urazy.
+
+**Wyczerpanie**: znacznik działa jak punkt Zmęczenia: −1 kostka do wszystkich testów, w tym Obrony. Kolejne znaczniki się dodają, liczą się do limitu 5 punktów Zmęczenia i znikają wszystkie razem na końcu następnej tury postaci.
 
 **Zaskoczenie**: Postać nie może wykonać reakcji Obronnej; bez wolnej reakcji ataki przeciw niej zadają +1 obrażenie.
 

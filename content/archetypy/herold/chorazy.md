@@ -23,6 +23,9 @@ skrypty:
   # Poziom 5 – Siła Symbolu: Okrzyk na Sztandar ma też przyciski „Nałóż” z kością do Ataku albo do Obrony.
   - skrypt: silaSymbolu
     odPoziomu: 5
+  # Poziom 7 – Wieczny Sztandar: po Przygotowaniu następny Okrzyk na Sztandar wraca na początku następnej tury.
+  - skrypt: wiecznySztandar
+    odPoziomu: 7
 ---
 ## Poziom 1 – Sztandar
 
@@ -64,7 +67,19 @@ Twoje okrzyki na twój Sztandar wpływają na wszystkie pola na 2 metry od Sztan
 
 *W Foundry: obszar Sztandaru ma od tego poziomu promień 2 m. Sztandar położony wcześniej zostaje taki, jaki był: podnieś go i wbij jeszcze raz albo usuń go w panelu „Obszary na mapie”.*
 
-## Poziom 7 – Obdarowanie
+## Poziom 7 – Wieczny Sztandar
+
+Po użyciu Przygotowania twój następny Okrzyk na Sztandar jest powtarzany na początku następnej tury. Tylko jeden Okrzyk może zostać w ten sposób przeniesiony na następną turę.
+
+*W Foundry: w walce użyj Przygotowania z listy akcji, a potem rzuć Okrzyk z pozycją „Na Sztandar”. Na początku twojej następnej tury czat pokaże kartę z przyciskami „Nałóż” tego Okrzyku dla wszystkich, którzy stoją wtedy w obszarze Sztandaru. Nowego testu nie ma: liczy się wynik z poprzedniej tury. Gdy przygotujesz tak dwa Okrzyki, wraca nowszy.*
+
+## Poziom 8 – Za mną
+
+Zawsze gdy używasz Okrzyku Do Sztandaru, możesz wykonać Ruch – efekt Okrzyku Do Sztandaru rozliczany jest po tym Ruchu.
+
+*W Foundry: przy tym Okrzyku najpierw przesuń swój żeton. Ten ruch nie zużywa Akcji. Dopiero potem rusza się sojusznik.*
+
+## Poziom 9 – Obdarowanie
 
 Zawsze gdy postać wchodzi w obszar twojego Sztandaru, możesz wykonać na niej reakcję Obdarowania:
 
@@ -72,10 +87,6 @@ Zawsze gdy postać wchodzi w obszar twojego Sztandaru, możesz wykonać na niej 
 > W ramach reakcji możesz nałożyć efekty wszystkich Okrzyków użytych w tej turze na Sztandar.
 
 *W Foundry: gdy inna postać wejdzie w obszar twojego Sztandaru, czat pokazuje kartę z przyciskiem „Obdarowanie”. Kliknąć go może MG albo właściciel Chorążego: przycisk wskazuje tę postać jako cel i używa reakcji z twojej listy akcji. Karta reakcji ma przyciski „Nałóż” wszystkich udanych Okrzyków na Sztandar od początku twojej ostatniej tury. System pamięta je tylko w walce. Karta nie przychodzi, gdy to ty podejdziesz Sztandarem do postaci: wtedy wskaż ją klawiszem T i użyj „Obdarowania” z listy reakcji.*
-
-## Poziom 8 –
-
-## Poziom 9 –
 
 ## Poziom 10 – Potęga Wpływu
 

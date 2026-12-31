@@ -98,9 +98,9 @@ export function zrodlaZeStanow(stany, zakresy, wartosci = {}) {
     if (!def?.kosci || !(poziom > 0)) continue;
     for (const k of def.kosci) {
       if (!zakresy.includes(k.zakres)) continue;
-      // Stany zużywane (Inspiracja, Osłabienie) działają jednym znacznikiem na test, reszta mnoży się przez poziom.
+      // Każdy znacznik się liczy, także zużywany (Inspiracja, Osłabienie): 3 znaczniki to 3 kości, a test zdejmuje jeden.
       const kosci = wartosci[id]?.[k.zakres] ?? k.wartosc;
-      const wartosc = k.zuzywa ? kosci : kosci * poziom;
+      const wartosc = kosci * poziom;
       z.push({ etykieta: `EL.Stan.${id}.nazwa`, wartosc, stan: id, zuzywa: !!k.zuzywa });
     }
   }

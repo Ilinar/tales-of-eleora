@@ -146,20 +146,24 @@ export function wynikiWobecCelu(wyniki, kosciCelowania = 0, nr = 0) {
 /**
  * Pozycje rzutu na kolejny cel ataku z osobnym testem na każdy cel (Nacięcie): wybór z okna pierwszego celu, ale
  * pozycje z Celowania (`zCelowania`) liczone dla tego celu (`wierszeCelu`). Pozycję z Celowania odznaczoną w oknie
- * gracz odznaczył też dla pozostałych celów. Stan zużywany przez test (Inspiracja, Osłabienie) działa, dopóki postać
- * ma jego znacznik (`maStan`).
+ * gracz odznaczył też dla pozostałych celów. Stan zużywany przez test (Inspiracja, Osłabienie) ma tyle kości, ile
+ * znaczników zostało po poprzednim rzucie (z `wierszeCelu`), a bez znaczników znika.
  * @param {object[]} wybrane      pozycje wybrane w oknie (pierwszy cel)
  * @param {object[]} wierszeCelu  pozycje okna ataku policzone dla tego celu
- * @param {{maStan?: (id: string) => boolean}} [o]
  * @returns {object[]}
  */
-export function wierszeDlaCelu(wybrane, wierszeCelu, { maStan = () => true } = {}) {
+export function wierszeDlaCelu(wybrane, wierszeCelu) {
   const odznaczone = new Set(wybrane.filter(w => w.zCelowania && w.aktywne === false).map(w => w.etykieta));
   // Łza Szczęścia (jedna Łza na jeden test) i premia za pierwsze trafienie po przygotowaniu (raz po przygotowaniu,
   // gracze 28) liczą się tylko w rzucie na pierwszy cel.
   const jednorazowa = w => w.lzaSzczescia || w.pierwszeTrafienie;
-  const wspolne = wybrane.filter(w => !w.zCelowania)
-    .map(w => w.aktywne && (jednorazowa(w) || (w.zuzywa && w.stan && !maStan(w.stan))) ? { ...w, aktywne: false } : w);
+  const wspolne = wybrane.filter(w => !w.zCelowania).map(w => {
+    if (!w.aktywne) return w;
+    if (jednorazowa(w)) return { ...w, aktywne: false };
+    if (!w.zuzywa || !w.stan) return w;
+    const teraz = wierszeCelu.find(x => x.stan === w.stan && x.zuzywa);
+    return teraz ? { ...w, wartosc: teraz.wartosc } : { ...w, aktywne: false };
+  });
   const celowanie = wierszeCelu.filter(w => w.zCelowania)
     .map(w => ({ ...w, aktywne: w.aktywne !== false && !odznaczone.has(w.etykieta) }));
   return [...wspolne, ...celowanie];

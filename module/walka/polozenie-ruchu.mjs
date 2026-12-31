@@ -28,6 +28,7 @@ import { bronPrzeladowana } from "../rules/skrypty.mjs";
 import { premieStatystyk, puleAtrybutow } from "../rules/atuty.mjs";
 import { siatkaSceny, prostokat, przytomny, wrogieNaScenie, uzbrojony } from "./polozenie.mjs";
 import { obszaryNaScenie } from "./obszary.mjs";
+import { zrodloPrzerazeniaObok } from "./polozenie-tury.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { zdarzeniaPoRuchu } from "./zdarzenia-zapisane.mjs";
 
@@ -132,13 +133,6 @@ async function skutkiRuchu(zeton, droga, walka, skutki) {
       });
       if (tow && raz("kontrola", g.uuid, zeton.uuid)) await naCzat(`<p>${e(F("EL.Polozenie.kontrola", { kto: zeton.name, straznik: g.name, towarzysz: tow.name, zrodlo: kontrola.zrodlo }))}</p>`, { aktor: g });
     }
-    // Pognębienie (Oprawca): Przerażony przeciwnik rusza się w zasięgu broni białej.
-    const pognebienie = skrypt(g, "pognebienie");
-    if (pognebienie && aktor.maStan?.("przerazenie")) {
-      const z = zasiegWrecz(g);
-      if (z !== null && ruchWZasiegu(zasiegi(z)) && raz("pognebienie", g.uuid, zeton.uuid))
-        await kartaOkazji(F("EL.Polozenie.pognebienie", { kto: zeton.name, straznik: g.name, zrodlo: pognebienie.zrodlo }), g, zeton);
-    }
     // Pogoń: wyjście z zasięgu broni białej.
     const pogon = skrypt(g, "pogon");
     if (pogon) {
@@ -147,6 +141,10 @@ async function skutkiRuchu(zeton, droga, walka, skutki) {
         await naCzat(`<p>${e(F("EL.Polozenie.pogon", { kto: zeton.name, straznik: g.name, zrodlo: pogon.zrodlo }))}</p>`, { aktor: g });
     }
   }
+  // Przerażenie: ruch skończony obok jego źródła (śledzi, nie blokuje).
+  const straszny = zrodloPrzerazeniaObok(aktor, zeton, siatka, pola.at(-1));
+  if (straszny && raz("przerazenie", straszny.uuid, zeton.uuid))
+    await naCzat(`<p>${e(F("EL.Polozenie.przerazenieKoniecRuchu", { kto: zeton.name, zrodlo: straszny.name }))}</p>`, { aktor });
   await znienacka(zeton, siatka, raz);
   await zamet(zeton, pola, siatka, skutki);
   await petla(zeton, pola, siatka, tura, raz);

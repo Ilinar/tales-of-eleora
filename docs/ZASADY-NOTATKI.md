@@ -89,8 +89,8 @@ Rozstrzyga zawsze aktualny tekst na stronie. Ten plik służy tylko jako ściąg
 - Tura: 2 Akcje + 1 Reakcja. W Turze Zaskoczenia: 1 Akcja + 1 Reakcja.
 - **Runda** to cykl tur wszystkich postaci; „Runda jednego gracza” trwa od początku jego Tury do początku następnej.
   **Okrzyk** działa na 3 m i trwa do końca rundy, czyli do początku następnej tury krzyczącego; ten sam okrzyk dwa razy
-  na jednej postaci nie działa (liczy się silniejszy). Stan nałożony okrzykiem (np. Szał z Obelgi) znika razem
-  z okrzykiem, także gdy postać już zaatakowała (gracze 4). Ogólny czas Przypadłości „do końca następnej tury
+  na jednej postaci nie działa (liczy się silniejszy). Stan nałożony okrzykiem (np. Uraza z Obelgi) znika razem
+  z okrzykiem (gracze 4). Ogólny czas Przypadłości „do końca następnej tury
   wywołującego” mają tylko okrzyki; stan z własnym końcem trwa do niego (Unieruchomienie do Wyzwolenia, także po
   śmierci sprawcy), a stan bez czasu, dopóki postać go nie usunie (gracze 9). Krwawienie, Ogłuszenie i inne stany
   liczą tury postaci, która je ma.
@@ -102,8 +102,8 @@ Rozstrzyga zawsze aktualny tekst na stronie. Ten plik służy tylko jako ściąg
   - przeszkoda: −3 kości;
   - płaz: −3 kości, obrażenia Ogłuszające;
   - celowanie: +1 kość za każde użycie, maksymalnie +3;
-  - szarża: zasady ruchu bez zmian (min. 4 m), ale bez premii za metry; po Szarży można wykonać Atak Okazyjny na
-    postać w zasięgu broni białej (lista zmian, grudzień 2026);
+  - szarża: ruch kończy się odcinkiem co najmniej 5 m w linii prostej; po Szarży można wykonać Atak Okazyjny na
+    postać w zasięgu broni białej;
   - flanka: pełna +2, półflanka +1;
   - trudny teren: 1 m kosztuje 2 m;
   - ciemność: −2 kości.
@@ -123,7 +123,7 @@ Rozstrzyga zawsze aktualny tekst na stronie. Ten plik służy tylko jako ściąg
 - **Drzewcowa**: −2 kości przy ataku na sąsiednie pole. **Kawaleryjska**: −5 kości bez wierzchowca. **Szermiercza**: +2 kości,
   gdy nie używasz innej broni ani tarczy. **Półtoraręczna**: oburącz +1 obrażenie. **Rzemieniowa**: przeciwnik nie może
   Parować. **Uniwersalna**: może być używana jako broń Ciężka albo Lekka. **Krótka**: atak może być testem Walki Wręcz.
-  **Miotana**: zasięg 10 m. **Dystansowa**: zużywa naboje; nie wolno sąsiadować z celem.
+  **Miotana**: zasięg 10 m. **Dystansowa**: zużywa pociski z Kołczanu; nie wolno sąsiadować z celem.
 - Broń improwizowana (strona Walka): −2 kości, rozpada się po 3 atakach; obrażenia 1/2/3 według rodzaju.
 - Reakcje broni: **Precyzja** („wybierz przeciwnika – następny atak prócz bonusu z Celowania ominie 1 punkt Pancerza”),
   **Potężny Atak** („następny atak w tej turze zada dodatkowe obrażenia równe połowie poziomu twojej Siły (zaokrąglając w górę)”).
@@ -135,7 +135,7 @@ Rozstrzyga zawsze aktualny tekst na stronie. Ten plik służy tylko jako ściąg
 | Stan | Działanie | Limit |
 |---|---|---|
 | Krwawienie | 1 obrażenie na koniec każdej z 3 tur. Każde Krwawienie liczy się osobno, z własnym czasem; razem najwyżej 3 obrażenia na turę. Tamowanie: Medycyna, Trudność 2, +1 za każde kolejne; jeden udany test tamuje wszystkie (odpowiedzi graczy, gracze 7 i 8) | 3 |
-| Osłabienie | −2 kości do następnego testu | 3 |
+| Osłabienie | −1 kość za znacznik; test zdejmuje jeden, reszta znika na końcu tury postaci | 3 |
 | Osaczenie | 4 sąsiadujących przeciwników: −2 do Obrony | |
 | Oślepienie | Wyczuwa tylko sąsiednie pola; nie atakuje niesąsiadujących na początku rundy; ataki na nią z niesąsiednich pól jak z Zaskoczenia. Bez kar do kości (lista zmian, grudzień 2026). W systemie: sąsiedztwo z pozycji żetonów w chwili ataku, nie na początku rundy | |
 | Powalenie | −2 do Obrony i testów fizycznych, ruch 1 m. Wstanie kosztuje akcję Ruchu | |
@@ -144,11 +144,13 @@ Rozstrzyga zawsze aktualny tekst na stronie. Ten plik służy tylko jako ściąg
 | Szał | +2 kości do Ataku, odporność na Przerażenie, musi atakować najbliższą postać | |
 | Podpalenie | 1 obrażenie Fiz. za poziom na koniec tury. Każda akcja Interakcji zmniejsza poziom o 3 | |
 | Zaskoczenie | brak reakcji obronnej | |
-| Inspiracja | +2 kości | 3 |
+| Inspiracja | +1 kość za znacznik; test zdejmuje jeden, reszta znika na końcu tury postaci | 3 |
+| Przerażenie | nie kończy ruchu obok źródła; na początku tury obok niego musi wykonać Odskok. Wyzwolenie: Hart, Trudność 2 | |
+| Uraza | −2 kości do ataków na kogoś innego niż źródło | |
 | Oszołomienie | 1 akcja zamiast 2 | |
 | Zmęczenie | −1 kość do testów (także Obrony). Po 5. punkcie utrata przytomności | 5 |
 
-Bez opisu w tym wyciągu: Wyczerpanie (działa jak Zmęczenie), Paraliż, Nieprzytomność, Przerażenie, Uraza.
+Bez opisu w tym wyciągu: Wyczerpanie (działa jak Zmęczenie), Paraliż, Nieprzytomność.
 
 ## Alchemia i Zwierzęcy Towarzysze (ustalenia)
 - Obszary preparatów (podręcznik, Receptury alchemiczne, ustalił Ilinar): Oliwa 3 × 3 pola, Pył 5 × 5, Petarda
