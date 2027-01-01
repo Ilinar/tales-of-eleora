@@ -21,6 +21,6 @@ Tworzysz kamienne dłonie zaciskające się wokół kostek wszystkich postaci w 
 
 **Przesycenie:** Każde Przesycenie zaklęcia zwiększa obszar jego działania o jeden metr.
 
-*W Foundry: zaznacz postacie w obszarze i kliknij „Nałóż” na karcie Wyładowania: dostają Unieruchomienie, a pole „Ile razy” ma liczbę Wzmocnień (każde to poziom Unieruchomienia więcej). Opis na stronie urywa się w zdaniu o teście Hartu, więc wpis przyjmuje zasadę Zaklęć Umysłu. Zaklęcie trwa, dopóki cel się nie wyzwoli: Trudność Wyzwolenia to 4 i 1 więcej za każde Wzmocnienie, a każdy sukces nieudanego testu obniża ją o 1. Cel rzuca Wyzwolenie z karty (Hart), a Trudności pilnuje MG. Po udanym Wyzwoleniu usuń efekt z karty celu. Strona nie podaje podstawowego czasu działania, więc efekt nie ma limitu tur, a wpis pomija dłuższy czas z Wzmocnień.*
+*W Foundry: zaznacz postacie w obszarze i kliknij „Nałóż” na karcie Wyładowania: dostają Unieruchomienie, a pole „Liczba Wzmocnień” jest już wypełnione (każde to poziom Unieruchomienia więcej). Opis na stronie urywa się w zdaniu o teście Hartu, więc wpis przyjmuje zasadę Zaklęć Umysłu. Zaklęcie trwa, dopóki cel się nie wyzwoli: Trudność Wyzwolenia to 4 i 1 więcej za każde Wzmocnienie, a każdy sukces nieudanego testu obniża ją o 1. Cel rzuca Wyzwolenie z karty (Hart), a Trudności pilnuje MG. Po udanym Wyzwoleniu usuń efekt z karty celu. Strona nie podaje podstawowego czasu działania, więc efekt nie ma limitu tur, a wpis pomija dłuższy czas z Wzmocnień.*
 
 Źródło: Postać, część „Emanacje”.

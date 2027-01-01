@@ -88,10 +88,10 @@ Trudność Nałożenia Dłoni spada o 1. Ponadto możesz w jego ramach wykonać 
 
 Od tej pory każde Wzmocnienie Inwokacji Obronnej zwiększa Obronę sojuszników w jej zasięgu o dwa.
 
-*W Foundry: gdy nakładasz efekt Inwokacji Obronnej, wpisz w polu „Ile razy” dwa razy więcej, niż ma Wzmocnień: Obrona rośnie o 2 za każde.*
+*W Foundry: gdy nakładasz efekt Inwokacji Obronnej, wpisz w polu „Liczba Wzmocnień” dwa razy więcej, niż ma Wzmocnień: Obrona rośnie o 2 za każde.*
 
 ## Poziom 10 – Święty Pasterz
 
 Gdy inkantujesz Wezwanie, każdy sojusznik objęty efektem twojej Łaski otrzymuje darmowe Wzmocnienie.
 
-*W Foundry: gdy klikasz „Nałóż” przy twoim Wezwaniu, postać z efektem „Łaska” nałożonym przez ciebie dostaje efekt z „Ile razy” większym o 1. Łaskę daje przycisk „Nałóż” przy zdolności Łaska (Kapłan, poziom 2). Czy postać z Łaską jest twoim sojusznikiem, system nie sprawdza.*
+*W Foundry: gdy klikasz „Nałóż” przy twoim Wezwaniu, postać z efektem „Łaska” nałożonym przez ciebie dostaje efekt z liczbą Wzmocnień większą o 1. Łaskę daje przycisk „Nałóż” przy zdolności Łaska (Kapłan, poziom 2). Czy postać z Łaską jest twoim sojusznikiem, system nie sprawdza.*

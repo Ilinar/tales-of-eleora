@@ -370,6 +370,8 @@ export class SlowoData extends foundry.abstract.TypeDataModel {
       // musiało paść jedno z podanych (Przez Wodę: Spojrzenie). Okno Inkantacji ostrzega (rules/arkana.mjs → uwagiFormuly).
       formuly: new f.ArrayField(new f.StringField({ required: true, blank: true })),
       wymagaSlow: new f.ArrayField(new f.StringField({ required: true, blank: true })),
+      // `razyZ: metry`: część efektu z `rosnie` rośnie za każdy metr, który wpisuje gracz, nie za Wzmocnienie (Słowa Nastii).
+      razyZ: tekst(),
       czasowy: czasowy(), obszar: obszarZaklecia(), skutkiObszaru: skutkiObszaru()
     };
   }

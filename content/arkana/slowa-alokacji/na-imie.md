@@ -10,6 +10,6 @@ Największą trudnością tej formy alokacji jest fakt, że czarujący musi zna�
 
 **Wzmocnienie:** Każde Wzmocnienie pozwala raz Wzmocnić wszystkie pozostałe słowa mocy użyte w tej Formule.
 
-*W Foundry: darmowe Wzmocnienia pozostałych słów dopisz w polu „Ile razy” przy każdym z nich na karcie efektów. To, czy postać zna Magiczne Imię celu, rozstrzyga MG.*
+*W Foundry: darmowe Wzmocnienia pozostałych słów dopisz w polu „Liczba Wzmocnień” przy każdym z nich na karcie efektów. To, czy postać zna Magiczne Imię celu, rozstrzyga MG.*
 
 Źródło: Postać, część „Magia Arkanów”.

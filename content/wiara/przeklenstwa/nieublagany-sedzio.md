@@ -24,6 +24,6 @@ Wezwania tej Litanii nakładają karę 2 kostek do testów Wyzwolenia
 
 **Wzmocnienie:** Każde wzmocnienie nakłada dodatkowe 2 kostki kary.
 
-*W Foundry: zaznacz postacie w obszarze Inwokacji i kliknij „Nałóż” na karcie, która pojawi się po udanej Inkantacji: do początku twojej następnej tury mają karę do rzutów Hartu i Zwinności, czyli do Wyzwolenia. Pole „Ile razy” ma liczbę Wzmocnień. Kara działa też przy innych rzutach Hartu i Zwinności; wtedy odznacz ją w oknie rzutu. U Kapłana, który trzyma kolejność Litanii, karta z przyciskiem „Nałóż” wraca na początku każdej jego tury, aż do Doksologii, bez Wzmocnień.*
+*W Foundry: zaznacz postacie w obszarze Inwokacji i kliknij „Nałóż” na karcie, która pojawi się po udanej Inkantacji: do początku twojej następnej tury mają karę do rzutów Hartu i Zwinności, czyli do Wyzwolenia. Pole „Liczba Wzmocnień” jest już wypełnione. Kara działa też przy innych rzutach Hartu i Zwinności; wtedy odznacz ją w oknie rzutu. U Kapłana, który trzyma kolejność Litanii, karta z przyciskiem „Nałóż” wraca na początku każdej jego tury, aż do Doksologii, bez Wzmocnień.*
 
 Źródło: Postać, część „Magia Wiary”.

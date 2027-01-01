@@ -20,6 +20,6 @@ Promieniująca z ciebie pewność zwiększa Hart dotkniętych zaklęciem postaci
 
 **Przesycenie:** Każde przesycenie zaklęcia zwiększa obszar ataku o 1 metr.
 
-*W Foundry: zaznacz postacie w obszarze i kliknij „Nałóż” na karcie Wyładowania: ich Hart jest wyższy, a pole „Ile razy” ma liczbę Wzmocnień. Strona nie podaje, o ile rośnie Hart, więc wpis przyjmuje 1, tak jak przy Wzmocnieniu. Efekt nie ma limitu tur: zaklęcie Umysłu kończy Wyzwolenie o Trudności 2 i 1 więcej za każde Wzmocnienie; potem usuń efekt z karty celu.*
+*W Foundry: zaznacz postacie w obszarze i kliknij „Nałóż” na karcie Wyładowania: ich Hart jest wyższy, a pole „Liczba Wzmocnień” jest już wypełnione. Strona nie podaje, o ile rośnie Hart, więc wpis przyjmuje 1, tak jak przy Wzmocnieniu. Efekt nie ma limitu tur: zaklęcie Umysłu kończy Wyzwolenie o Trudności 2 i 1 więcej za każde Wzmocnienie; potem usuń efekt z karty celu.*
 
 Źródło: Postać, część „Emanacje”.

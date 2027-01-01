@@ -19,6 +19,6 @@ To zaklęcie pozwala Zmraża postać lub przedmiot z poziomem 1.
 
 **Przesycenie:** Każde wzmocnienie zaklęcia zwiększa obszar zaklęcia o 1 metr.
 
-*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż stożek długi na 1 metr (jedno pole przed tobą). Ustaw kursor na swoim polu, bo stożek zaczyna się na polu obok. Kółko myszy z wciśniętym Ctrl go obraca. Postacie w obszarze staną się celami. Kliknij przy nich „Nałóż” na tej samej karcie: dostają Zmrożenie, a pole „Ile razy” ma liczbę Wzmocnień. Za każde Przesycenie system wydłuża stożek o 1 metr.*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż stożek długi na 1 metr (jedno pole przed tobą). Ustaw kursor na swoim polu, bo stożek zaczyna się na polu obok. Kółko myszy z wciśniętym Ctrl go obraca. Postacie w obszarze staną się celami. Kliknij przy nich „Nałóż” na tej samej karcie: dostają Zmrożenie, a pole „Liczba Wzmocnień” jest już wypełnione. Za każde Przesycenie system wydłuża stożek o 1 metr.*
 
 Źródło: Postać, część „Emanacje”.

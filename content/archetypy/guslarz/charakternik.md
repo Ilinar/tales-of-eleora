@@ -76,7 +76,7 @@ Za każde Wzmocnienie Inwokacji dodaj 2 kostki do testów Przeklętego Dotyku.
 
 Jeśli użyłeś dwóch Przeklętych Wezwań w jednej turze, twoje akcje Guseł będą dotyczyć ich obu.
 
-*W Foundry: przy Gusłach popraw pole „Ile razy” i nałóż efekt jeszcze raz na kartach obu Przekleństw.*
+*W Foundry: przy Gusłach popraw pole „Liczba Wzmocnień” i nałóż efekt jeszcze raz na kartach obu Przekleństw.*
 
 ## Poziom 8 – Przeklęty Plon
 

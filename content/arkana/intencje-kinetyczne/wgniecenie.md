@@ -19,6 +19,6 @@ W odróżnieniu od nacisku wgniecenie wyzwala potężną moc kinetyczną, która
 
 **Wzmocnienie:** Każde wzmocnienie wymusza na celu ruch o 5 metrów w dół – co można przełożyć na 5 obrażeń Ogłuszających.
 
-*W Foundry: „Nałóż” na karcie efektów formuły powala zaznaczone cele i zadaje im obrażenia za Wzmocnienia; pole „Ile razy” ma liczbę Wzmocnień tego słowa. Powalenie zdejmij z karty, gdy postać wstanie.*
+*W Foundry: „Nałóż” na karcie efektów formuły powala zaznaczone cele i zadaje im obrażenia za Wzmocnienia; pole „Liczba Wzmocnień” jest już wypełnione. Powalenie zdejmij z karty, gdy postać wstanie.*
 
 Źródło: Postać, część „Magia Arkanów”.

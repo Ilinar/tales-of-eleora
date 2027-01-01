@@ -89,7 +89,7 @@ Gdy sąsiadujesz z postacią pod wpływem twojego Zaklęcia Umysłu, nie możesz
 
 Twoje Intencje Zaklęć Umysłu otrzymują darmowe Wzmocnienie.
 
-*W Foundry: przy Inkantacji Intencji Umysłu okno dolicza 1 darmowe Wzmocnienie do pola „Ile razy”. Nie podnosi ono Trudności, a karta czatu pokazuje, że było darmowe.*
+*W Foundry: przy Inkantacji Intencji Umysłu okno dolicza 1 darmowe Wzmocnienie do pola „Liczba Wzmocnień”. Nie podnosi ono Trudności, a karta czatu pokazuje, że było darmowe.*
 
 ## Poziom 10 – Władczynie Marionetek
 

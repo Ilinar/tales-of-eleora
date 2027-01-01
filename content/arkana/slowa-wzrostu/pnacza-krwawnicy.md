@@ -20,6 +20,6 @@ Ze Alokowanych przez ciebie Konarów wyrastają pnącza Krwawnicy, które ranią
 
 **Wzmocnienie:** Każde wzmocnienie zwiększa obrażenia o 3 i poziom krwawienia o 1.
 
-*W Foundry: zaznacz postacie obok Konarów i kliknij „Nałóż” na karcie efektów formuły: dostają obrażenia i Krwawienie (poziom 1), a pole „Ile razy” ma liczbę Wzmocnień tego słowa. Za każde Wzmocnienie podnieś poziom Krwawienia o 1 na karcie celu.*
+*W Foundry: zaznacz postacie obok Konarów i kliknij „Nałóż” na karcie efektów formuły: dostają obrażenia i Krwawienie (poziom 1), a pole „Liczba Wzmocnień” jest już wypełnione. Za każde Wzmocnienie podnieś poziom Krwawienia o 1 na karcie celu.*
 
 Źródło: Postać, część „Magia Arkanów”.

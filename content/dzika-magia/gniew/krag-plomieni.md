@@ -27,6 +27,6 @@ Zadajesz 5 punkt Obrażeń Fizycznych i nakładasz 3 Podpalasz wszystkie Sąsiad
 
 **Podniesienie:** Podniesienie tego zaklęcia zwiększa obszar zaklęcia o 1.
 
-*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania (aura o promieniu 1 metra wokół ciebie), a sąsiadujące postacie staną się celami. Odznacz siebie i kliknij „Nałóż” na karcie Wyładowania: dostają obrażenia i Podpalenie, a pole „Ile razy” ma liczbę Wzmocnień. Za każde Przesycenie system powiększa promień aury o 1 metr.*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania (aura o promieniu 1 metra wokół ciebie), a sąsiadujące postacie staną się celami. Odznacz siebie i kliknij „Nałóż” na karcie Wyładowania: dostają obrażenia i Podpalenie, a pole „Liczba Wzmocnień” jest już wypełnione. Za każde Przesycenie system powiększa promień aury o 1 metr.*
 
 Źródło: Postać, część „Emanacje”.

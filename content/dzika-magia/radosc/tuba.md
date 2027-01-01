@@ -20,6 +20,6 @@ Otrzymujesz jedną kostkę do następnego testu Perswazji.
 
 **Przesycenie:** Każde przesycenie zwiększa obszar, dotykając również postaci w obszarze.
 
-*W Foundry: kliknij „Nałóż na siebie” na karcie Wyładowania: masz premię do testów Perswazji, a pole „Ile razy” ma liczbę Wzmocnień. Premia działa tylko w następnym teście: po nim usuń efekt z karty. Postacie z Przesyceń rozstrzyga MG.*
+*W Foundry: kliknij „Nałóż na siebie” na karcie Wyładowania: masz premię do testów Perswazji, a pole „Liczba Wzmocnień” jest już wypełnione. Premia działa tylko w następnym teście: po nim usuń efekt z karty. Postacie z Przesyceń rozstrzyga MG.*
 
 Źródło: Postać, część „Emanacje”.

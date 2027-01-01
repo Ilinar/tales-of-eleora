@@ -17,6 +17,6 @@ To zaklęcie pozwala podpalić sąsiadujące z czarownikiem pole.
 
 **Przesycenie:** Każde przesycenie zaklęcia zwiększa obszar zaklęcia o 1 metr w wybranym kierunku.
 
-*W Foundry: „Nałóż” na karcie Wyładowania podpala zaznaczone cele, a pole „Ile razy” ma liczbę Wzmocnień. Obszar z Przesyceń zaznacza gracz.*
+*W Foundry: „Nałóż” na karcie Wyładowania podpala zaznaczone cele, a pole „Liczba Wzmocnień” jest już wypełnione. Obszar z Przesyceń zaznacza gracz.*
 
 Źródło: Postać, część „Emanacje”.

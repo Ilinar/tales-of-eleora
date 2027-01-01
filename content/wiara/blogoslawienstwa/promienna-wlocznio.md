@@ -19,6 +19,6 @@ Wezwania Świetlistej Włóczni zwiększają zasięg broni każdego w jego zasi�
 
 **Wzmocnienie:** Każde wzmocnienie zwiększa zasięg broni o 1.
 
-*W Foundry: zaznacz postacie w obszarze Inwokacji i kliknij „Nałóż” na karcie, która pojawi się po udanej Inkantacji: zasięg ich broni białej rośnie o 1 metr i o 1 metr za każde Wzmocnienie, do początku twojej następnej tury. Pole „Ile razy” ma liczbę Wzmocnień. Okno ataku później ostrzega o celu poza zasięgiem. Czy Wezwanie zwiększa też zasięg broni dystansowej, strona nie mówi; wtedy dolicz go ręcznie. U Kapłana, który trzyma kolejność Litanii, karta z przyciskiem „Nałóż” wraca na początku każdej jego tury, aż do Doksologii, bez Wzmocnień.*
+*W Foundry: zaznacz postacie w obszarze Inwokacji i kliknij „Nałóż” na karcie, która pojawi się po udanej Inkantacji: zasięg ich broni białej rośnie o 1 metr i o 1 metr za każde Wzmocnienie, do początku twojej następnej tury. Pole „Liczba Wzmocnień” jest już wypełnione. Okno ataku później ostrzega o celu poza zasięgiem. Czy Wezwanie zwiększa też zasięg broni dystansowej, strona nie mówi; wtedy dolicz go ręcznie. U Kapłana, który trzyma kolejność Litanii, karta z przyciskiem „Nałóż” wraca na początku każdej jego tury, aż do Doksologii, bez Wzmocnień.*
 
 Źródło: Postać, część „Magia Wiary”.

@@ -16,6 +16,6 @@ Wszystkie pola oraz znajdujące się na nich przedmioty i postacie na obszarze P
 
 **Wzmocnienie:** Każde wzmocnienie zwiększa poziom podpalenia o 1.
 
-*W Foundry: to Wolne Słowo nie zajmuje miejsca w formule; wypowiedz je przed Projekcją. Na karcie efektów formuły zaznacz postacie w obszarze Projekcji i kliknij „Nałóż” przy Ogniu: dostają Podpalenie 1 i o 1 poziom więcej za każde Wzmocnienie (pole „Ile razy”). Podpalone pola i przedmioty pilnuje MG.*
+*W Foundry: to Wolne Słowo nie zajmuje miejsca w formule; wypowiedz je przed Projekcją. Na karcie efektów formuły zaznacz postacie w obszarze Projekcji i kliknij „Nałóż” przy Ogniu: dostają Podpalenie 1 i o 1 poziom więcej za każde Wzmocnienie (pole „Liczba Wzmocnień”). Podpalone pola i przedmioty pilnuje MG.*
 
 Źródło: Postać, część „Magia Arkanów”.

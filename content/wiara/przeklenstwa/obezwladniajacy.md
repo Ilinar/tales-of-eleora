@@ -24,6 +24,6 @@ Wezwania tej Litanii zmniejszają Hart i Zręczność wszystkich w zasięgu o 1.
 
 **Wzmocnienie:** Każde wzmocnienie zwiększa karę o 1.
 
-*W Foundry: zaznacz postacie w obszarze Inwokacji i kliknij „Nałóż” na karcie, która pojawi się po udanej Inkantacji: do początku twojej następnej tury mają Hart niższy o 1 i Zręczność niższą o 1 poziom, a karta sama przelicza to, co ze Zręczności wynika (np. Unik). Pole „Ile razy” ma liczbę Wzmocnień. Gdy efekt minie, poziom wraca. U Kapłana, który trzyma kolejność Litanii, karta z przyciskiem „Nałóż” wraca na początku każdej jego tury, aż do Doksologii, bez Wzmocnień.*
+*W Foundry: zaznacz postacie w obszarze Inwokacji i kliknij „Nałóż” na karcie, która pojawi się po udanej Inkantacji: do początku twojej następnej tury mają Hart niższy o 1 i Zręczność niższą o 1 poziom, a karta sama przelicza to, co ze Zręczności wynika (np. Unik). Pole „Liczba Wzmocnień” jest już wypełnione. Gdy efekt minie, poziom wraca. U Kapłana, który trzyma kolejność Litanii, karta z przyciskiem „Nałóż” wraca na początku każdej jego tury, aż do Doksologii, bez Wzmocnień.*
 
 Źródło: Postać, część „Magia Wiary”.

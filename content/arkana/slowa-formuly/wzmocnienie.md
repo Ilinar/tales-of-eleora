@@ -8,6 +8,6 @@ To Wolne Słowa może zostać użyte po wypowiedzeniu dowolnego słowa Intencji 
 
 **Wzmocnienie:** Każde wzmocnienie tego słowa, wzmacnia poprzednie słowo o dodatkowy raz.
 
-*W Foundry: to Wolne Słowo nie zajmuje miejsca w formule. Na karcie efektów dopisz w polu „Ile razy” przy wzmocnionym słowie 1 i jeszcze 1 za każde Wzmocnienie tego słowa.*
+*W Foundry: to Wolne Słowo nie zajmuje miejsca w formule. Na karcie efektów dopisz w polu „Liczba Wzmocnień” przy wzmocnionym słowie 1 i jeszcze 1 za każde Wzmocnienie tego słowa.*
 
 Źródło: Postać, część „Magia Arkanów”.

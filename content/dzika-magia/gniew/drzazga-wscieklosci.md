@@ -20,6 +20,6 @@ Po wyładowaniu tego zaklęcia wystrzeliwujesz pocisk lecący w linii prostej i 
 
 **Przesycenie:** Przesycenie tego wystrzelenie kolejnego pocisku w kierunku kolejnej postaci znajdującej się w zasięgu 5 metrów. Jeśli wszystkie postacie w zasięgu zaklęcia zostały trafione co najmniej jedną drzazgą, kolejna drzazga ponownie trafia w najbliższą postać.
 
-*W Foundry: zaznacz najbliższą postać w zasięgu 5 metrów i kliknij „Nałóż” na karcie Wyładowania: dostaje obrażenia, a pole „Ile razy” ma liczbę Wzmocnień. Każde Przesycenie to kolejna drzazga: zaznacz następną postać i kliknij „Nałóż na zaznaczone”, a gdy drzazga wraca do postaci już trafionej, kliknij jej przycisk jeszcze raz. Każde kliknięcie przy tej samej postaci nakłada efekt jeszcze raz, a napis przy przycisku pokazuje, ile razy już trafił (prawy klik na napisie cofa ostatnie nałożenie).*
+*W Foundry: zaznacz najbliższą postać w zasięgu 5 metrów i kliknij „Nałóż” na karcie Wyładowania: dostaje obrażenia, a pole „Liczba Wzmocnień” jest już wypełnione. Każde Przesycenie to kolejna drzazga: zaznacz następną postać i kliknij „Nałóż na zaznaczone”, a gdy drzazga wraca do postaci już trafionej, kliknij jej przycisk jeszcze raz. Każde kliknięcie przy tej samej postaci nakłada efekt jeszcze raz, a napis przy przycisku pokazuje, ile razy już trafił (prawy klik na napisie cofa ostatnie nałożenie).*
 
 Źródło: Postać, część „Emanacje”.

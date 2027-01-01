@@ -17,6 +17,6 @@ To słowo magii rani wszystkie istoty w obszarze zaklęcia, zadając 10 punkt Ob
 
 **Wzmocnienie:** Każde wzmocnienie zwiększa zadawane obrażenia o 10.
 
-*W Foundry: „Nałóż” na karcie efektów formuły zadaje obrażenia zaznaczonym celom, a pole „Ile razy” ma liczbę Wzmocnień tego słowa.*
+*W Foundry: „Nałóż” na karcie efektów formuły zadaje obrażenia zaznaczonym celom, a pole „Liczba Wzmocnień” jest już wypełnione.*
 
 Źródło: Postać, część „Magia Arkanów”.

@@ -4,7 +4,8 @@ typ: slowo
 nazwa: Żywe Drzewa
 rodzajZaklecia: wzrostu
 poziom: 6
-# Żywe Drzewa: 2 obrażenia Ogłuszające (typ obuchowe) za każdy metr ruchu konaru. „Ile razy” to tu liczba metrów.
+# Żywe Drzewa: 2 obrażenia Ogłuszające (typ obuchowe) za każdy metr ruchu konaru. W czacie wpisuje się liczbę metrów.
+razyZ: metry
 czasowy:
   obrazenia:
     - typ: obuchowe
@@ -15,6 +16,6 @@ Możesz natychmiast poruszyć każdym z Konarów Rośliny o dowolną liczbę met
 
 **Wzmocnienie:** Każde wzmocnienie tego zaklęcia pozwala wykonać kolejnych ruch
 
-*W Foundry: przesuń konary na mapie sam. Gdy konar skończy ruch na polu postaci, zaznacz ją, w polu „Ile razy” przy słowie Żywe Drzewa wpisz, o ile metrów przesunął się konar, i kliknij „Nałóż”: postać dostaje 2 obrażenia Ogłuszające za każdy metr (obrażenia Ogłuszające system liczy jako Obuchowe). Pole najpierw pokazuje liczbę Wzmocnień, a one tylko wydłużają ruch, więc zawsze wpisz metry. Oszołomienie na jedną turę od 4 obrażeń nakłada gracz, a kolejne ruchy za Wzmocnienia rozlicz osobno, każdy z własnymi metrami.*
+*W Foundry: przesuń konary na mapie sam. Gdy konar skończy ruch na polu postaci, zaznacz ją, w polu „Liczba metrów” przy słowie Żywe Drzewa wpisz, o ile metrów przesunął się konar, i kliknij „Nałóż”: postać dostaje 2 obrażenia Ogłuszające za każdy metr (obrażenia Ogłuszające system liczy jako Obuchowe). Pole najpierw pokazuje liczbę Wzmocnień, a one tylko wydłużają ruch, więc zawsze wpisz metry. Oszołomienie na jedną turę od 4 obrażeń nakłada gracz, a kolejne ruchy za Wzmocnienia rozlicz osobno, każdy z własnymi metrami.*
 
 Źródło: Postać, część „Magia Arkanów”.

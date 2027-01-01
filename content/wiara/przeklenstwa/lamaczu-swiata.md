@@ -24,6 +24,6 @@ Wezwania tej modlitwy, zmniejszają Pancerz i Odporność 1 wszystkich w jej obs
 
 **Wzmocnienie:** Każde wzmocnienie zmniejsza Pancerz i Odporność wszystkich w obszarze o 1.
 
-*W Foundry: zaznacz postacie w obszarze Inwokacji i kliknij „Nałóż” na karcie, która pojawi się po udanej Inkantacji: ich Pancerz i Odporność są o 1 niższe do początku twojej następnej tury. Pole „Ile razy” ma liczbę Wzmocnień. U Kapłana, który trzyma kolejność Litanii, karta z przyciskiem „Nałóż” wraca na początku każdej jego tury, aż do Doksologii, bez Wzmocnień.*
+*W Foundry: zaznacz postacie w obszarze Inwokacji i kliknij „Nałóż” na karcie, która pojawi się po udanej Inkantacji: ich Pancerz i Odporność są o 1 niższe do początku twojej następnej tury. Pole „Liczba Wzmocnień” jest już wypełnione. U Kapłana, który trzyma kolejność Litanii, karta z przyciskiem „Nałóż” wraca na początku każdej jego tury, aż do Doksologii, bez Wzmocnień.*
 
 Źródło: Postać, część „Magia Wiary”.

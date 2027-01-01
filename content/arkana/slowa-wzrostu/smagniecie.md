@@ -4,8 +4,9 @@ typ: slowo
 nazwa: Smagnięcie
 rodzajZaklecia: wzrostu
 poziom: 2
-# Smagnięcie: 1 obrażenie Ogłuszające (typ obuchowe) za każdy metr ruchu konaru. „Ile razy” to tu liczba metrów.
+# Smagnięcie: 1 obrażenie Ogłuszające (typ obuchowe) za każdy metr ruchu konaru. W czacie wpisuje się liczbę metrów.
 # Przyjęto, że „za każdy pokonany metr” dotyczy obrażeń i Odrzucenia, bo inaczej próg 4 obrażeń byłby nieosiągalny.
+razyZ: metry
 czasowy:
   obrazenia:
     - typ: obuchowe
@@ -17,6 +18,6 @@ Jeśli to zaklęcie zada co najmniej 4 obrażeń jednej postaci Oszałamia ją n
 
 **Wzmocnienie:** Każde wzmocnienie Słów Nastii zwiększa odległość o jaką możesz poruszyć Nasycaną roślinę o 2 metr.
 
-*W Foundry: przesuń konary na mapie sam. Gdy konar skończy ruch na polu postaci, zaznacz ją, w polu „Ile razy” przy słowie Smagnięcie wpisz, o ile metrów przesunął się konar, i kliknij „Nałóż”: postać dostaje 1 obrażenie Ogłuszające za każdy metr (obrażenia Ogłuszające system liczy jako Obuchowe). Pole najpierw pokazuje liczbę Wzmocnień, a one tylko wydłużają ruch, więc zawsze wpisz metry. Odrzucenie o 1 metr za każdy metr ruchu konaru zrób na mapie, a Oszołomienie na jedną turę od 4 obrażeń nakłada gracz.*
+*W Foundry: przesuń konary na mapie sam. Gdy konar skończy ruch na polu postaci, zaznacz ją, w polu „Liczba metrów” przy słowie Smagnięcie wpisz, o ile metrów przesunął się konar, i kliknij „Nałóż”: postać dostaje 1 obrażenie Ogłuszające za każdy metr (obrażenia Ogłuszające system liczy jako Obuchowe). Pole najpierw pokazuje liczbę Wzmocnień, a one tylko wydłużają ruch, więc zawsze wpisz metry. Odrzucenie o 1 metr za każdy metr ruchu konaru zrób na mapie, a Oszołomienie na jedną turę od 4 obrażeń nakłada gracz.*
 
 Źródło: Postać, część „Magia Arkanów”.

@@ -59,7 +59,7 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   akcji ze strony dostaje przycisk. Emanację gracz wyładowuje w sekcji Dzika Magia, a opis ostrzega, żeby nie klikać
   obu. Inna możliwość: ramka bez przycisku. Zmiana: `content/archetypy/czarownik/bard.md`.
 - **Obszar zaklęcia** trwa jedną turę; gracz przedłuża go w panelu „Obszary na mapie”. Gusła, Piętno i Łaska zostają
-  ramką z opisem (Gusła i Piętno: +1 i +2 w polu „Ile razy”). Zmiana: `module/walka/obszary.mjs`, treść zdolności.
+  ramką z opisem (Gusła i Piętno: +1 i +2 w polu „Liczba Wzmocnień”). Zmiana: `module/walka/obszary.mjs`, treść zdolności.
 - **Premia Instrumentu do Koncentracji** (Bard): tylko u postaci z Muzyką Duszy, sama; liczy się najlepszy noszony
   przedmiot z kośćmi do Występów albo atut Pieśniarz, bez sumowania; Muzyk nie jest Instrumentem. Kości Instrumentu
   są też w oknie Pieśni do zaznaczenia. Zmiana: `premiaInstrumentu` w `module/rules/bard.mjs`, `inkantujPiesn`
@@ -75,7 +75,7 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Nieudane Wyładowanie**: Zerwanie i osobny Wybuch Mocy dla każdej skupionej emocji; nieudana Emanacja złożona daje
   jeden Wybuch z sumą Mocy, a gracz wybiera tabelę jednej z emocji. Wyładowanie bez pasującej Emanacji pyta
   o potwierdzenie i zrywa zaklęcie bez testu. Zmiana: `wybuchyPoZerwaniu` w `module/rules/emocje.mjs`.
-- **Dzika Emanacja** (Przesycenia na Wzmocnienia, 3 za 1) to podpowiedź na karcie; „Ile razy” poprawia gracz. Inna
+- **Dzika Emanacja** (Przesycenia na Wzmocnienia, 3 za 1) to podpowiedź na karcie; pole „Liczba Wzmocnień” poprawia gracz. Inna
   możliwość: drugi przycisk „Nałóż” z przeliczeniem. Zmiana: `wyladowanieMocy`, liczba
   w `MAGIA.emocje.przesyceniaNaWzmocnienie`.
 - **Przypisany poziom Emanacji**: od poziomu Emanacji do puli Intuicji, najwyżej 6. Zmiana: `poziomyPrzypisania`.
@@ -141,7 +141,7 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   Gwałtowny Wzrost daje kość do rzutów z Siłą zamiast poziomu Siły (efekt nakładany nie zmienia poziomu atrybutu).
   Chitynowy Pancerz: +2 Zasłony i Parowania (tarcza 3 przy podstawie 1). Zmiana: `content/arkana/projekcje-transformacji/`.
 - **Nastie** (Walnięcie, Smagnięcie, Trzaśnięcie, Przyciśnięcie, Żywe Drzewa): obrażenia za metr ruchu konaru,
-  gracz wpisuje metry w polu „Ile razy”. Inna możliwość: osobne pole w kodzie. Zmiana: `content/arkana/slowa-wzrostu/`.
+  gracz wpisuje metry w polu „Liczba metrów”. Inna możliwość: osobne pole w kodzie. Zmiana: `content/arkana/slowa-wzrostu/`.
 - **Niedźwiedzia Łapa**: ramkę „**Zamach** (reakcja)” zapisano jako „**Zamach (reakcja)**”, żeby nie dawała
   przycisku każdemu magowi, który zna słowo; Zamach dostaje cel Przemiany z efektu. Zmiana:
   `content/arkana/projekcje-transformacji/niedzwiedzia-lapa.md`.
@@ -155,7 +155,7 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   formuły nakładają efekty na zaznaczone cele same, z liczbą Wzmocnień z rzutu. Karta formuły nakłada sama tylko słowa
   nowe od poprzedniej karty (także nieudane, bo nieudane słowo i tak działa); starsze mają „Nałóż” do kliknięcia.
   Karta Wywołania nie nakłada sama, bo Wezwania w podstawowej formie zastąpiłyby mocniejsze efekty z Litanii.
-  Darmowe Wzmocnienia gracz dopisuje potem w polu „Ile razy”, a przycisk nakłada mocniejszy wynik jeszcze raz.
+  Darmowe Wzmocnienia gracz dopisuje potem w polu „Liczba Wzmocnień”, a przycisk nakłada mocniejszy wynik jeszcze raz.
   Inne możliwości: tylko słowa udane albo efekty rosnące ze Wzmocnieniami zawsze do kliknięcia. Zmiana:
   `kartaEfektow` w `module/walka/arkana.mjs`, `kartaWiary` w `module/walka/wiara.mjs`, `nakladaSamo`
   w `module/rules/efekty-czasowe.mjs`.
@@ -201,7 +201,7 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   formuły dotąd, a nowe są wyróżnione. Inna możliwość: tylko słowa nowe od poprzedniej karty. Zmiana:
   `kartaWyzwolenia` w `module/rules/arkana.mjs`.
 - **Darmowe Wzmocnienia z innych słów** (Alokacje, Wolne Słowo Wzmocnienie, Powtórzenie, Rozszarpanie): wybrano,
-  że gracz dopisuje je w polu „Ile razy” przy słowie na karcie efektów. Inna możliwość: system liczy je sam według
+  że gracz dopisuje je w polu „Liczba Wzmocnień” przy słowie na karcie efektów. Inna możliwość: system liczy je sam według
   słów w formule. Zmiana: `kartaWyzwolenia`.
 - **Ponowienie Wezwań Kapłana**: wybrano kartę „Wezwania trwają” na początku tury Kapłana z „Nałóż” przy każdym
   Wezwaniu. Inna możliwość: system sam odnawia efekty na postaciach, które dostały je wcześniej. Zmiana:
@@ -238,7 +238,7 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Zamknięcie** system rozpoznaje po nazwie słowa. Inna możliwość: osobne pole w pliku słowa. Zmiana:
   `czyZamkniecie` w `module/rules/arkana.mjs`.
 - **Darmowe Wzmocnienia z innych słów** (Na Siebie, Wzmocnienie, Powtórzenie i podobne) gracz dopisuje sam w polu
-  „Ile razy”; mówią o tym dopiski „W Foundry” w plikach słów. Kości za Wzmocnienia Pocisku system liczy sam. Inna
+  „Liczba Wzmocnień”; mówią o tym dopiski „W Foundry” w plikach słów. Kości za Wzmocnienia Pocisku system liczy sam. Inna
   możliwość: system liczy je sam. Zmiana: `module/walka/arkana.mjs`.
 - **Ikony** Słowa Mocy (`icons/svg/sun.svg`) i Formuły (`icons/svg/book.svg`) wybrane bez sprawdzenia w Foundry.
   Zmiana: `IKONY_PRZEDMIOTOW` w `module/config.mjs`.
@@ -1044,7 +1044,7 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   karcie, ale dawne zaklęcie nie wraca. Inna możliwość: nie pozwolić wydać kości. Zmiana: `przywrocZaklecie`
   w `module/walka/heroizm-magii.mjs`, `uzyjHeroizmu` w `module/czat/karty.mjs`.
 - **Kość Heroizmu na udanym Wyładowaniu, Pieśni albo modlitwie** podnosi tylko wynik na karcie: Wzmocnień i Przesyceń
-  nie dolicza, bo karta z „Nałóż” już powstała. Brakujące gracz wpisuje w polu „Ile razy”. Skupienie dolicza Moc zawsze.
+  nie dolicza, bo karta z „Nałóż” już powstała. Brakujące gracz wpisuje w polu „Liczba Wzmocnień”. Skupienie dolicza Moc zawsze.
   Inna możliwość: nowa karta z większą liczbą. Zmiana: funkcje `zarejestrujPorazke` w `module/walka/wiara.mjs` i `emocje.mjs`.
 - **Wrogie żetony postaci graczy i ich towarzyszy raz zmieniają się na przyjazne** przy pierwszym uruchomieniu świata z tą wersją, bo
   Foundry tworzy każdy żeton jako wrogi i bez tego nikt nikogo nie osacza. Później MG może ustawić żeton dowolnie.
@@ -1328,7 +1328,7 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   i podsuwa go, także przy Shift. Zmiana: `okrzykZPozycji` w `module/walka/magia.mjs`, pole `wybory.okrzyki` postaci.
 - **Łaska** (Kapłan 2): przycisk „Nałóż” daje celowi efekt „Łaska” do początku następnej tury Kapłana. Efekt
   podnosi wybrany atrybut o 2 poziomy. Zmiana: `czasowy` w `content/archetypy/kaplan/_archetyp.md`.
-- **Święty Pasterz i Podwójnie Błogosławiony**: „Ile razy” +1 dla celu Wezwania z Łaską tego samego Kapłana. System nie
+- **Święty Pasterz i Podwójnie Błogosławiony**: pole „Liczba Wzmocnień” ma 1 więcej dla celu Wezwania z Łaską tego samego Kapłana. System nie
   sprawdza sojusznika (Kapelan) ani zasięgu Inwokacji i Poświęconej Ziemi (Żerca). Zmiana: `daneLaski` w
   `module/walka/efekty-czasowe.mjs`.
 - **Szepty i Dodatkowy Głos** (Szeptun 2): Szepty to efekt-znacznik bez czasu; Dodatkowy Głos wymienia postacie na
@@ -1502,7 +1502,7 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   sama), a nie obrażenia „Na linii” jak przy Błyskawicy. Okno ataku je wypisuje i nie ogranicza liczby celów, a gracz
   wskazuje je klawiszem T. Inna możliwość: wskazywać je samoczynnie. Zmiana: `ksztaltAtaku` w `module/walka/atak.mjs`.
 - **Dźwięk Emocji liczy sąsiedztwo z mapy przy kliknięciu „Nałóż”**: bez mapy albo gdy MG ogląda inną scenę niż ta
-  z żetonami, Wzmocnienia nie przybywa i gracz poprawia „Ile razy” sam. Dotyczy tylko efektów, które rosną ze
+  z żetonami, Wzmocnienia nie przybywa i gracz poprawia pole „Liczba Wzmocnień” sam. Dotyczy tylko efektów, które rosną ze
   Wzmocnieniami. Zmiana: `sasiadUzywajacego` w `module/walka/efekty-czasowe.mjs`, `premiaSasiadow`
   w `module/rules/efekty-rodzaje.mjs`.
 - **Radosna Ofiara to pozycja okna Wyładowania**, którą zaznacza gracz; system nie sprawdza, czy było przed nią

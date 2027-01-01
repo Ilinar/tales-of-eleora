@@ -106,7 +106,7 @@ Zawsze gdy używasz Guseł, każdy dotknięty nimi przeciwnik natychmiast otrzym
 
 Za każde 3 postacie dotknięte twoimi Szeptami twoje Wezwania otrzymują 1 darmowe Wzmocnienie.
 
-*W Foundry: okno Inkantacji Wezwania ma pozycję „Zbiorowe Omamy” (1 darmowe Wzmocnienie). Zaznacz ją, gdy pod wpływem twoich Szeptów są co najmniej 3 postacie. Przy 6 i więcej postaciach dodaj resztę Wzmocnień w polu „Ile razy” na karcie Wezwania.*
+*W Foundry: okno Inkantacji Wezwania ma pozycję „Zbiorowe Omamy” (1 darmowe Wzmocnienie). Zaznacz ją, gdy pod wpływem twoich Szeptów są co najmniej 3 postacie. Przy 6 i więcej postaciach dodaj resztę Wzmocnień w polu „Liczba Wzmocnień” na karcie Wezwania.*
 
 ## Poziom 10 – Nieustające Szepty
 

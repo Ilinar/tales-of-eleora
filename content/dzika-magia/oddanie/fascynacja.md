@@ -23,6 +23,6 @@ Wszystkie postacie w stożku o zasięgu 3 metrów zaczynają się tobą intereso
 
 **Przesycenie:** Każde Przesycenie zwiększa obszar zaklęcia o 1 metr.
 
-*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż stożek długi na 3 metry, a postacie w nim staną się celami. „Nałóż” na karcie Wyładowania daje zaznaczonym postaciom w stożku znacznik Odsłonięcia i jeden więcej za każde Wzmocnienie, a pole „Ile razy” ma liczbę Wzmocnień. Premię 2 kości do Perswazji przeciw nim i 2 więcej za każde Wzmocnienie wpisujesz w oknie testu. Za każde Przesycenie system wydłuża stożek o 1 metr. Strona nie podaje wymagań tej Emanacji; system przyjmuje 1 Strachu i 1 Radości, po równo do Poziomu 2 (pytanie do autora).*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż stożek długi na 3 metry, a postacie w nim staną się celami. „Nałóż” na karcie Wyładowania daje zaznaczonym postaciom w stożku znacznik Odsłonięcia i jeden więcej za każde Wzmocnienie, a pole „Liczba Wzmocnień” jest już wypełnione. Premię 2 kości do Perswazji przeciw nim i 2 więcej za każde Wzmocnienie wpisujesz w oknie testu. Za każde Przesycenie system wydłuża stożek o 1 metr. Strona nie podaje wymagań tej Emanacji; system przyjmuje 1 Strachu i 1 Radości, po równo do Poziomu 2 (pytanie do autora).*
 
 Źródło: Postać, część „Emanacje”.

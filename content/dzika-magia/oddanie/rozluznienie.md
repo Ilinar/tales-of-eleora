@@ -24,6 +24,6 @@ Promieniująca z ciebie rozluźniająca mgiełka owodując iż wszystkie postaci
 
 **Przesycenie:** Każde przesycenie zwiększa zasięg zaklęcia o 1 metr.
 
-*W Foundry: „Nałóż” na karcie Wyładowania daje zaznaczonym postaciom w obszarze karę do testów Percepcji, a pole „Ile razy” ma liczbę Wzmocnień. Efekt nie ma limitu tur: zdejmij go z karty celu, gdy postać się wyzwoli albo zaklęcie się skończy. Zasięg z Przesyceń zaznacza gracz.*
+*W Foundry: „Nałóż” na karcie Wyładowania daje zaznaczonym postaciom w obszarze karę do testów Percepcji, a pole „Liczba Wzmocnień” jest już wypełnione. Efekt nie ma limitu tur: zdejmij go z karty celu, gdy postać się wyzwoli albo zaklęcie się skończy. Zasięg z Przesyceń zaznacza gracz.*
 
 Źródło: Postać, część „Emanacje”.

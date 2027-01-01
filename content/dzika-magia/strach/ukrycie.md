@@ -26,6 +26,6 @@ Otrzymujesz 2 kostkę premii do testów Ukrywania i Obrony. Za to do końca trwa
 
 **Przesycenie:** Każde Przesycenie zaklęcia zwiększa czas trwania zaklęcia o 1 turę.
 
-*W Foundry: kliknij „Nałóż na siebie” na karcie Wyładowania: masz premię do Ukrywania i Obrony, a pole „Ile razy” ma liczbę Wzmocnień. Strona nie podaje czasu działania, więc efekt trwa do początku twojej następnej tury. Zakaz ruchu, Ataku i Wyzwolenia pilnuje gracz, a turę więcej za każde Przesycenie dolicza MG.*
+*W Foundry: kliknij „Nałóż na siebie” na karcie Wyładowania: masz premię do Ukrywania i Obrony, a pole „Liczba Wzmocnień” jest już wypełnione. Strona nie podaje czasu działania, więc efekt trwa do początku twojej następnej tury. Zakaz ruchu, Ataku i Wyzwolenia pilnuje gracz, a turę więcej za każde Przesycenie dolicza MG.*
 
 Źródło: Postać, część „Emanacje”.

@@ -19,6 +19,6 @@ To potężne Słowo Mocy powoduje, że cele bądź cel są naciskane ze wszystki
 
 **Wzmocnienie:** Każde wzmocnienie zwiększa moc zaklęcia a zatem nacisk na każdą z postaci – ten uścisk zwiększa trudność wyzwolenia o 5 i zadaje 5 obrażeń Ogłuszających.
 
-*W Foundry: „Nałóż” na karcie efektów formuły paraliżuje zaznaczone cele i zadaje im obrażenia za Wzmocnienia; pole „Ile razy” ma liczbę Wzmocnień tego słowa. Trudność Wyzwolenia to 5 i o 5 więcej za każde Wzmocnienie; pilnuje jej MG. Po udanym Wyzwoleniu usuń efekt z karty celu.*
+*W Foundry: „Nałóż” na karcie efektów formuły paraliżuje zaznaczone cele i zadaje im obrażenia za Wzmocnienia; pole „Liczba Wzmocnień” jest już wypełnione. Trudność Wyzwolenia to 5 i o 5 więcej za każde Wzmocnienie; pilnuje jej MG. Po udanym Wyzwoleniu usuń efekt z karty celu.*
 
 Źródło: Postać, część „Magia Arkanów”.

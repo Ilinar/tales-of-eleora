@@ -27,6 +27,6 @@ Siła twojej pogardy wgniata przeciwników w ziemie. Wszystkie postacie w stożk
 
 **Wzmocnienie:** Każde wzmocnienie zaklęcia zwiększa obrażenia o 5.
 
-*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż stożek długi na 3 metry. Ustaw kursor na swoim polu, bo stożek zaczyna się na polu obok. Kółko myszy z wciśniętym Ctrl go obraca. Postacie w stożku staną się celami. „Nałóż” na tej samej karcie zadaje im obrażenia i je powala, a pole „Ile razy” ma liczbę Wzmocnień. 3 dodatkowe obrażenia postaci w Ciężkim Pancerzu zadaje gracz. Powalenie zdejmij z karty, gdy postać wstanie. Za każde Przesycenie system wydłuża stożek o 2 metry.*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż stożek długi na 3 metry. Ustaw kursor na swoim polu, bo stożek zaczyna się na polu obok. Kółko myszy z wciśniętym Ctrl go obraca. Postacie w stożku staną się celami. „Nałóż” na tej samej karcie zadaje im obrażenia i je powala, a pole „Liczba Wzmocnień” jest już wypełnione. 3 dodatkowe obrażenia postaci w Ciężkim Pancerzu zadaje gracz. Powalenie zdejmij z karty, gdy postać wstanie. Za każde Przesycenie system wydłuża stożek o 2 metry.*
 
 Źródło: Postać, część „Emanacje”.

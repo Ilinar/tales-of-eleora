@@ -17,6 +17,6 @@ Ze Alokowanych przez ciebie Konarów wyrastają złociste kwiaty Pradrzewa – l
 
 **Wzmocnienie:** Każde wzmocnienie pozwala wyleczyć dodatkowe 3 punkty Obrażeń Fizycznych.
 
-*W Foundry: zaznacz postacie obok Konarów i kliknij „Nałóż” na karcie efektów formuły: leczy je, a pole „Ile razy” ma liczbę Wzmocnień tego słowa. Leczenie liczy się do Magicznego Leczenia.*
+*W Foundry: zaznacz postacie obok Konarów i kliknij „Nałóż” na karcie efektów formuły: leczy je, a pole „Liczba Wzmocnień” jest już wypełnione. Leczenie liczy się do Magicznego Leczenia.*
 
 Źródło: Postać, część „Magia Arkanów”.

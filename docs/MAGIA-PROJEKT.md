@@ -173,7 +173,7 @@ Tabele Wybuchu Mocy: 4 emocje po 6 wyników.
     „Nałóż” zadaje je przez `aktor.zadajObrazenia` (Pancerz i Odporność działają, chyba że `nieuniknione`), a leczenie
     dolicza do Magicznego Leczenia;
   - `razy` w danych ramki „Nałóż”: ile razy rośnie część z `rosnie`, zapisane przy rzucie (Wzmocnienia danego słowa,
-    Wzmocnienia z sukcesów Wiary, przebicia Pieśni). Pole „Ile razy” przy ramce jest wtedy wypełnione tą liczbą
+    Wzmocnienia z sukcesów Wiary, przebicia Pieśni). Pole „Liczba Wzmocnień” przy ramce jest wtedy wypełnione tą liczbą
     i można ją poprawić (darmowe Wzmocnienia). Dziś liczbę bierze `ileRazy` z całej karty
     (`module/rules/efekty-czasowe.mjs`), a jedna karta efektów formuły ma wiele słów z różnymi Wzmocnieniami.
 - **Cele**: jak dziś, żetony zaznaczone w chwili rzutu, a gdy ich nie było, przyciski „Nałóż na siebie” i „na
@@ -275,7 +275,7 @@ według grup. Istniejących kompendiów nie przenosimy; `zaklecia` zostaje.
    (3 nieuniknione Fizyczne). Gdy słowo pasuje do pierwszego miejsca formuły, zaczyna nową formułę.
 5. Po słowie rodzaju z `wyzwala` (gdy formuła ma już Alokację) powstaje karta efektów: wszystkie słowa tej formuły
    dotąd, z Wzmocnieniami i ramką „Nałóż” przy każdym, które ma `czasowy`. Słowa nowe od poprzedniej karty są
-   wyróżnione. Pole „Ile razy” przy słowie ma jego Wzmocnienia; darmowe Wzmocnienia (z Alokacji, Wzmocnienia,
+   wyróżnione. Pole „Liczba Wzmocnień” przy słowie ma jego Wzmocnienia; darmowe Wzmocnienia (z Alokacji, Wzmocnienia,
    Powtórzenia, Rozszarpania) gracz dopisuje w tym polu.
 6. Koniec formuły (ostatnie miejsce bez „(+)”, Zamknięcie, „Zakończ” przy `przerwanie`): stan inkantacji czyszczony,
    Koncentracja wraca do wyjściowej, czat pisze, że zaklęcie się skończyło. Zamknięcie przed Alokacją kończy formułę
@@ -529,10 +529,10 @@ Inwokacji.
 
 | Mechanizm | Przykłady | Jak |
 |---|---|---|
-| Przyciski na liście akcji | Magiczne Gesty, Ofiarowanie, Rozładowanie, Oczyszczenie, Wywołanie | ramka w treści daje przycisk z wbudowanym działaniem (`WYWOLANIA_ZDOLNOSCI`); Gusła, Piętno i Łaska zostają ramką z opisem: gracz dopisuje Wzmocnienia w polu „Ile razy” albo zmienia atrybut ręcznie |
+| Przyciski na liście akcji | Magiczne Gesty, Ofiarowanie, Rozładowanie, Oczyszczenie, Wywołanie | ramka w treści daje przycisk z wbudowanym działaniem (`WYWOLANIA_ZDOLNOSCI`); Gusła, Piętno i Łaska zostają ramką z opisem: gracz dopisuje Wzmocnienia w polu „Liczba Wzmocnień” albo zmienia atrybut ręcznie |
 | Premie w kościach | Ulubione Słowo, Specjalizacja Magiczna, Magia Eksperymentalna, Mieszanie Zaklęć, Mistrzostwo Przenoszenia, Siła Wspólnoty | `pula: magia` z `zawsze: false` albo z `zaKazde`, zawężona polami `forma`, `grupa`, `rodzajZaklecia`, `zaklecie` |
 | Bez spadku Koncentracji | Wolne Słowa (Wolni 2), Ciągłość Inkantacji, Pełna Kontrola, Egzorta, Trans | `inkantacja: bezKoncentracji` z zawężeniem; pozycja okna zachowuje Koncentrację (bez pozycji, gdy Magiczne Gesty są przygotowane) |
-| Darmowe Wzmocnienia | Telekineza, Nierozerwalny Uścisk, Potężna Inwokacja, Głos Boga, Mistrzostwo Pieśni, Potęga Światła | `inkantacja: wzmocnienie` z zawężeniem; dochodzą do „Ile razy” i do rozmiaru obszaru, nie do Trudności; karta czatu pisze, ile było darmowych |
+| Darmowe Wzmocnienia | Telekineza, Nierozerwalny Uścisk, Potężna Inwokacja, Głos Boga, Mistrzostwo Pieśni, Potęga Światła | `inkantacja: wzmocnienie` z zawężeniem; dochodzą do pola „Liczba Wzmocnień” i do rozmiaru obszaru, nie do Trudności; karta czatu pisze, ile było darmowych |
 | Niższy poziom zaklęcia | Szkoła Iluzji, Arcypętanie, Biała Magia, Ulubiony Kształt, Intuicyjna Przemiana | `inkantacja: poziom` (najniżej 1), z zawężeniem i `naPoziom`; działa w Arkanach, Wierze i zwykłych zaklęciach (Trudność z Poziomu, koszt Wzmocnienia, Wzmocnienia Wiary z sukcesów), nie w Emanacjach i Pieśniach |
 | Limity | Upust Emocji, Potężne Rozładowanie | `limit: rozladowanie`; bez takich efektów system bierze limit z nazw zdolności (starsze postacie) |
 | Przedmioty ze zdolności | Podstawowa Formuła i Podstawowa Inwokacja z archetypu, Formuły bractw, Przemiana, Nasycenie, Chwyt, Dłoń Bryzara, Inwokacje typów | pole poziomu `przedmioty`; `module/postac/rozwoj.mjs` dodaje je raz z kompendiów Arkana, Wiara, Dzika Magia i Zaklęcia, gdy postać osiąga poziom (flaga `przedmiotyPoziomow` pamięta dodane) |

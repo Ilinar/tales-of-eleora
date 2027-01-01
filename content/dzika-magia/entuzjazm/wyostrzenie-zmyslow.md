@@ -25,6 +25,6 @@ Otrzymujesz 3 kostkę premii do testów Percepcji i jedną kostkę do testów po
 
 **Przesycenie:** Każde przesycenie zaklęcia zwiększa obszar zaklęcia o 1 metr.
 
-*W Foundry: zaznacz swój żeton i kliknij „Nałóż” na karcie Wyładowania: dostajesz premię do testów Percepcji, a pole „Ile razy” ma liczbę Wzmocnień. Premię 1 kości i 1 więcej za każde Wzmocnienie do testów w czasie reakcji wpisujesz w oknie testu. Efekt nie ma limitu tur: zdejmij go z karty, gdy zaklęcie się skończy. Gdy masz Przesycenia, karta ma też przycisk „Połóż obszar”: aura wokół ciebie o promieniu tylu metrów, ile masz Przesyceń, idzie razem z twoim żetonem. Wtedy premię dostają też postacie w aurze, gdy klikniesz przy nich „Nałóż”.*
+*W Foundry: zaznacz swój żeton i kliknij „Nałóż” na karcie Wyładowania: dostajesz premię do testów Percepcji, a pole „Liczba Wzmocnień” jest już wypełnione. Premię 1 kości i 1 więcej za każde Wzmocnienie do testów w czasie reakcji wpisujesz w oknie testu. Efekt nie ma limitu tur: zdejmij go z karty, gdy zaklęcie się skończy. Gdy masz Przesycenia, karta ma też przycisk „Połóż obszar”: aura wokół ciebie o promieniu tylu metrów, ile masz Przesyceń, idzie razem z twoim żetonem. Wtedy premię dostają też postacie w aurze, gdy klikniesz przy nich „Nałóż”.*
 
 Źródło: Postać, część „Emanacje”.

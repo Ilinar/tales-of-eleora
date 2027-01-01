@@ -26,6 +26,6 @@ Wypluwasz toksyczne opary, które Zaskakują wszystkich przeciwników w obszarze
 
 **Podniesienie:** Podniesienie tego zaklęcia zwiększa obszar działania o 1 metr.
 
-*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż stożek długi na 1 metr (jedno pole przed tobą). Ustaw kursor na swoim polu, bo stożek zaczyna się na polu obok. Kółko myszy z wciśniętym Ctrl go obraca. Przeciwnicy w obszarze staną się celami. „Nałóż” na tej samej karcie daje im Zaskoczenie i 5 punktów Zatrucia, a pole „Ile razy” ma liczbę Wzmocnień. Zaskoczenie nie ma limitu tur, bo strona nie podaje czasu: zdejmij stan z karty, gdy minie. Za każde Przesycenie system wydłuża stożek o 1 metr.*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż stożek długi na 1 metr (jedno pole przed tobą). Ustaw kursor na swoim polu, bo stożek zaczyna się na polu obok. Kółko myszy z wciśniętym Ctrl go obraca. Przeciwnicy w obszarze staną się celami. „Nałóż” na tej samej karcie daje im Zaskoczenie i 5 punktów Zatrucia, a pole „Liczba Wzmocnień” jest już wypełnione. Zaskoczenie nie ma limitu tur, bo strona nie podaje czasu: zdejmij stan z karty, gdy minie. Za każde Przesycenie system wydłuża stożek o 1 metr.*
 
 Źródło: Postać, część „Emanacje”.

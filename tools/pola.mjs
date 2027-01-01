@@ -94,7 +94,7 @@ export const POLA = {
   slowo: {
     rodzajZaklecia: { typ: "wybor", opcje: RODZAJE_ZAKLEC, pusty: true }, poziom: liczba, trudnosc: liczba,
     spor: { typ: "wybor", opcje: ["obrona"], pusty: true }, odchylenie: { typ: "tak/nie" }, pozaFormula: { typ: "tak/nie" },
-    poSlowach: { typ: "nazwy" }, formuly: { typ: "nazwy" }, wymagaSlow: { typ: "nazwy" },
+    poSlowach: { typ: "nazwy" }, formuly: { typ: "nazwy" }, wymagaSlow: { typ: "nazwy" }, razyZ: { typ: "wybor", opcje: ["metry"], pusty: true },
     wymagania: tekst, czasowy: { typ: "czasowy" }, obszar: { typ: "obszar" }, skutkiObszaru: SKUTKI
   },
   formula: {

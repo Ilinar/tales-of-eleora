@@ -101,7 +101,7 @@ Zawsze gdy Inwokujesz Litanię, możesz wykonać darmowy Podstawowy Ruch. Ten Ru
 
 Od tej pory, zawsze gdy uda ci się inkantacja Inwokacji, możesz dodać do niej jedno darmowe Wzmocnienie.
 
-*W Foundry: okno Inkantacji Inwokacji dolicza darmowe Wzmocnienie do pola „Ile razy”. Odznacz pozycję, jeśli go nie chcesz.*
+*W Foundry: okno Inkantacji Inwokacji dolicza darmowe Wzmocnienie do pola „Liczba Wzmocnień”. Odznacz pozycję, jeśli go nie chcesz.*
 
 ## Poziom 6 – Wzrost Mocy
 
@@ -131,4 +131,4 @@ Podnieś poziom umiejętności Perswazja o jeden Poziom.
 
 Twoje Błogosławieństwa (zarówno Inwokacje, jak i Wezwania) zawsze otrzymują jedno darmowe Wzmocnienie.
 
-*W Foundry: okno Inkantacji Inwokacji i Wezwania Błogosławieństwa dolicza jedno darmowe Wzmocnienie do pola „Ile razy”.*
+*W Foundry: okno Inkantacji Inwokacji i Wezwania Błogosławieństwa dolicza jedno darmowe Wzmocnienie do pola „Liczba Wzmocnień”.*

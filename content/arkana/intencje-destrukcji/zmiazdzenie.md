@@ -25,6 +25,6 @@ To potężne zaklęcie miażdży pancerz każdej postaci w obszarze zaklęcia. K
 
 **Wzmocnienie:** Każde wzmocnienie zadaje 2 dodatkowe Obrażenia Fizyczne miażdży dodatkowy punkt Pancerza.
 
-*W Foundry: „Nałóż” na karcie efektów formuły zmniejsza Pancerz zaznaczonych celów, a potem zadaje im obrażenia; pole „Ile razy” ma liczbę Wzmocnień tego słowa. Utrata Pancerza zostaje na karcie celu jako efekt: po walce usuń go z karty. Naprawę zbroi i powrót Pancerza po długim odpoczynku pilnuje MG.*
+*W Foundry: „Nałóż” na karcie efektów formuły zmniejsza Pancerz zaznaczonych celów, a potem zadaje im obrażenia; pole „Liczba Wzmocnień” jest już wypełnione. Utrata Pancerza zostaje na karcie celu jako efekt: po walce usuń go z karty. Naprawę zbroi i powrót Pancerza po długim odpoczynku pilnuje MG.*
 
 Źródło: Postać, część „Magia Arkanów”.

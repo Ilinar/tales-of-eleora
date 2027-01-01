@@ -18,6 +18,6 @@ To słowo magii to nośnik morderczej intencji mającej zmasakrować wszystkie i
 
 **Wzmocnienie:** Każde wzmocnienie powoduje ponowną aktywacje tego słowa i słów żywiołów w tej formule.
 
-*W Foundry: „Nałóż” na karcie efektów formuły zadaje zaznaczonym celom obrażenia obu aktywacji naraz, a pole „Ile razy” ma liczbę Wzmocnień tego słowa. Pancerz system odejmuje raz od sumy. Ponowne aktywacje słów Żywiołów z tej formuły rozlicza gracz.*
+*W Foundry: „Nałóż” na karcie efektów formuły zadaje zaznaczonym celom obrażenia obu aktywacji naraz, a pole „Liczba Wzmocnień” jest już wypełnione. Pancerz system odejmuje raz od sumy. Ponowne aktywacje słów Żywiołów z tej formuły rozlicza gracz.*
 
 Źródło: Postać, część „Magia Arkanów”.

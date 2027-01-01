@@ -59,7 +59,7 @@ Dłoń Bryzara to projekcja typowa dla Granatowych Magów. Jej nazwa pochodzi od
 
 Twoje intencje Zaklęć Kinetycznych zawsze otrzymują 2 darmowe wzmocnienia.
 
-*W Foundry: przy Inkantacji Intencji Kinetycznej okno dolicza 2 darmowe Wzmocnienia do pola „Ile razy”. Nie podnoszą Trudności, a karta czatu pokazuje, ile z nich było darmowych.*
+*W Foundry: przy Inkantacji Intencji Kinetycznej okno dolicza 2 darmowe Wzmocnienia do pola „Liczba Wzmocnień”. Nie podnoszą Trudności, a karta czatu pokazuje, ile z nich było darmowych.*
 
 ## Poziom 3 – Formuła Bryzara
 

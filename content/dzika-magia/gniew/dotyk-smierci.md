@@ -19,6 +19,6 @@ Ta emanacja działa na jedną z sąsiadujących postaci – zadając 10 nieunikn
 
 **Przesycenie:** Każde wzmocnienie zwiększa obrażenia o 5.
 
-*W Foundry: zaznacz sąsiadującą postać i kliknij „Nałóż” na karcie Wyładowania: dostaje obrażenia z pominięciem Pancerza, a pole „Ile razy” ma liczbę Wzmocnień. Strona opisuje wzrost obrażeń w części „Przesycenie”, ale mówi o wzmocnieniach. Gdy MG uzna, że chodzi o Przesycenia, wpisz w pole „Ile razy” ich liczbę.*
+*W Foundry: zaznacz sąsiadującą postać i kliknij „Nałóż” na karcie Wyładowania: dostaje obrażenia z pominięciem Pancerza, a pole „Liczba Wzmocnień” jest już wypełnione. Strona opisuje wzrost obrażeń w części „Przesycenie”, ale mówi o wzmocnieniach. Gdy MG uzna, że chodzi o Przesycenia, wpisz w pole „Liczba Wzmocnień” ich liczbę.*
 
 Źródło: Postać, część „Emanacje”.

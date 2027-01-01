@@ -5,7 +5,7 @@
 import { SYSTEM_ID, ATRYBUTY, IKONY_PRZEDMIOTOW, STANY, TYPY_OBRAZEN, WARTOSCI_UZYWAJACEGO, UMIEJETNOSCI, GRUPY_DARMOWEGO_POZIOMU } from "../config.mjs";
 import {
   maCzasowy, zatrucieReceptury, poTurze, ktoOdlicza, celeNakladania, efektyRzucajacego, listaNakladania, kluczNalozenia, juzNalozono, nalozonoCoNajmniej, rosnie, ileRazy, przebicieSporuOkrzyku,
-  liczbaRazy, pomnozEfekt, warunekZAtaku, wartosciUzywajacego, koniecPrzyUzyciu, razyDlaCelu, obrazeniaNakladane, razyZnane, nakladaSamo, stanyPoNalozeniu, zdrowieSpadloDoZera,
+  liczbaRazy, licznikPola, pomnozEfekt, warunekZAtaku, wartosciUzywajacego, koniecPrzyUzyciu, razyDlaCelu, obrazeniaNakladane, razyZnane, nakladaSamo, stanyPoNalozeniu, zdrowieSpadloDoZera,
   obrazeniaRzucajacego, obrazeniaDlaCelu
 } from "../rules/efekty-czasowe.mjs";
 import { policzObrazenia } from "../rules/obrazenia.mjs";
@@ -32,7 +32,7 @@ import { czyWezwanie } from "../rules/wiara.mjs";
 import { normalizuj } from "../rules/arkana.mjs";
 import { EMOCJE, MAGIA, LECZENIA, ZDEJMOWANIE, SKRYPTY_ATUTOW } from "../config.mjs";
 import { inicjatywaPoObnizeniu } from "../rules/inicjatywa.mjs";
-import { oknoDialogu } from "../wyglad.mjs";
+import { oknoDialogu, zeStrzalkami } from "../wyglad.mjs";
 import { uuidSwiata } from "../rules/towarzysze.mjs";
 import { nazwaIluzji, NIEZNANY_SPRAWCA } from "../rules/wyzwolenie.mjs";
 import { nalozeniaZPol, efektObszaru } from "../rules/obszary.mjs";
@@ -149,6 +149,8 @@ export function daneNakladania(aktor, item, { razy = null } = {}) {
     stany: foundry.utils.deepClone(czasowy?.stany ?? []),
     obrazenia: [...obrazeniaZPremia(obrazeniaRzucajacego(foundry.utils.deepClone(czasowy?.obrazenia ?? []), pule), TYPY_ZAKLEC.includes(item.type) ? premiaObrazenZaklec(aktor.system?.atuty ?? []) : 0),
       ...(zatrucie > 0 ? [{ typ: "zatrucie", wartosc: zatrucie, nieuniknione: false, rosnie: false }] : [])], ...(Number.isInteger(razy) ? { razy: Math.max(0, razy) } : {}),
+    // Napis przy polu z liczbą: „Liczba Wzmocnień” zamiast „Ile razy”.
+    ...(licznikPola(item) ? { licznik: licznikPola(item) } : {}),
     ...(item.type === "bron" ? { bron: true, prog: item.system.progEfektu } : {}),
     // Źródło ze skutkami na początku tury (skutkiObszaru: poczatekTuryEfektu i podobne): wpis zostaje jako znacznik.
     ...(znacznik ? { znacznik: true } : {}),
@@ -1314,8 +1316,8 @@ function ramkaNakladania(message, html, d, nr) {
   if (reczne) {
     const etykieta = document.createElement("label");
     etykieta.className = "ile-razy";
-    etykieta.dataset.tooltip = "EL.Efekt.ileRazyOpis";
-    etykieta.append(`${L("EL.Efekt.ileRazy")} `, pole);
+    etykieta.dataset.tooltip = d.licznik ? `EL.Efekt.licznikOpis.${d.licznik}` : "EL.Efekt.ileRazyOpis";
+    etykieta.append(`${L(d.licznik ? `EL.Efekt.licznik.${d.licznik}` : "EL.Efekt.ileRazy")} `, zeStrzalkami(pole));
     div.append(etykieta);
   }
   div.append(przyciski);

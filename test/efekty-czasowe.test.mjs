@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   maCzasowy, poTurze, celeNakladania, efektyRzucajacego, listaNakladania, kluczNalozenia, stanyEfektu, zmienListeStanow, rozlozPoziom,
   juzNalozono, nalozonoCoNajmniej, rosnie, ileRazy, liczbaRazy, pomnozEfekt, ktoOdlicza, domyslnyKoniec, warunekZAtaku,
-  razyDlaCelu, obrazeniaNakladane, przebicieSporuOkrzyku, razyZnane, nakladaSamo
+  razyDlaCelu, obrazeniaNakladane, przebicieSporuOkrzyku, licznikPola, razyZnane, nakladaSamo
 } from "../module/rules/efekty-czasowe.mjs";
 import { STANY } from "../module/config.mjs";
 import { efektyAtutow, premieStatystyk } from "../module/rules/atuty.mjs";
@@ -264,4 +264,11 @@ test("samoczynne nakładanie: karty Arkanów i Wiary (bez karty testu, ze znaczn
   // Karta testu (proste zaklęcie, atak): liczba z karty; pusty efekt (0 Wzmocnień przy samej części rosnącej) nie.
   assert.equal(nakladaSamo(efekt, { reczny: false, pusty: false }, { karta: true }), true);
   assert.equal(nakladaSamo(efekt, { reczny: false, pusty: true }, { karta: true }), false);
+});
+
+test("napis przy polu z liczbą: zaklęcia liczą Wzmocnienia, chyba że wpis mówi inaczej", () => {
+  for (const type of ["zaklecie", "slowo", "modlitwa", "litania", "emanacja", "piesn"]) assert.equal(licznikPola({ type, system: { razyZ: "" } }), "wzmocnienia");
+  assert.equal(licznikPola({ type: "emanacja", system: { razyZ: "przesycenia" } }), "przesycenia");
+  assert.equal(licznikPola({ type: "slowo", system: { razyZ: "metry" } }), "metry");
+  for (const type of ["bron", "okrzyk", "cecha", "zdolnosc", "receptura"]) assert.equal(licznikPola({ type, system: {} }), "");
 });

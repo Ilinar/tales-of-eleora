@@ -71,7 +71,7 @@ Po użyciu akcji Ofiarowania możesz zdecydować, by twoje Wyładowanie dotyczy�
 
 Inkantując Wyładowanie, możesz zdecydować się wyładować Emanację dowolnego poziomu niższego niż Skumulowana Moc – ta emanacja zostanie odpowiednio wzmocniona.
 
-*W Foundry: przed kliknięciem „Wyładowanie” przypisz Emanację na liście Emanacji do poziomu równego skupionej Mocy. Okno ją wtedy podpowie, a różnica poziomów doda się jako Wzmocnienia. Lista pozwala wybrać poziom najwyżej równy Intuicji. Przy wyższej Mocy dopisz brakujące Wzmocnienia w polu „Ile razy” przy przycisku „Nałóż”.*
+*W Foundry: przed kliknięciem „Wyładowanie” przypisz Emanację na liście Emanacji do poziomu równego skupionej Mocy. Okno ją wtedy podpowie, a różnica poziomów doda się jako Wzmocnienia. Lista pozwala wybrać poziom najwyżej równy Intuicji. Przy wyższej Mocy dopisz brakujące Wzmocnienia w polu „Liczba Wzmocnień” przy przycisku „Nałóż”.*
 
 ## Poziom 6 – Uzdrowienie
 

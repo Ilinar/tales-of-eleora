@@ -17,6 +17,6 @@ Wezwania tej Litanii nakładają 3 punkty Zatrucia.
 
 **Wzmocnienie:** Każde wzmocnienie nakłada dodatkowe 3 punkty Zatrucia.
 
-*W Foundry: zaznacz postacie w obszarze Inwokacji i kliknij „Nałóż” na karcie, która pojawi się po udanej Inkantacji: każda dostaje 3 punkty Zatrucia i 3 więcej za każde Wzmocnienie. Pole „Ile razy” ma liczbę Wzmocnień. Zatrucie ponad Wytrzymałość celu system zamienia na nieuniknione Obrażenia Fizyczne. U Kapłana, który trzyma kolejność Litanii, karta z przyciskiem „Nałóż” wraca na początku każdej jego tury, aż do Doksologii, bez Wzmocnień.*
+*W Foundry: zaznacz postacie w obszarze Inwokacji i kliknij „Nałóż” na karcie, która pojawi się po udanej Inkantacji: każda dostaje 3 punkty Zatrucia i 3 więcej za każde Wzmocnienie. Pole „Liczba Wzmocnień” jest już wypełnione. Zatrucie ponad Wytrzymałość celu system zamienia na nieuniknione Obrażenia Fizyczne. U Kapłana, który trzyma kolejność Litanii, karta z przyciskiem „Nałóż” wraca na początku każdej jego tury, aż do Doksologii, bez Wzmocnień.*
 
 Źródło: Postać, część „Magia Wiary”.

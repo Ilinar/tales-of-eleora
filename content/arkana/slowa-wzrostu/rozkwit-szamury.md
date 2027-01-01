@@ -22,6 +22,6 @@ Ze Alokowanych przez ciebie Konarów wyrastają kwiaty Szamury których pyłek O
 
 **Wzmocnienie:** Każde wzmocnienie zwiększa obrażenia o 1.
 
-*W Foundry: zaznacz postacie obok Konarów i kliknij „Nałóż” na karcie efektów formuły: dostają obrażenia (Ogłuszające system liczy jako Obuchowe) i są oślepione do początku twojej następnej tury, czyli do końca rundy; pole „Ile razy” ma liczbę Wzmocnień tego słowa.*
+*W Foundry: zaznacz postacie obok Konarów i kliknij „Nałóż” na karcie efektów formuły: dostają obrażenia (Ogłuszające system liczy jako Obuchowe) i są oślepione do początku twojej następnej tury, czyli do końca rundy; pole „Liczba Wzmocnień” jest już wypełnione.*
 
 Źródło: Postać, część „Magia Arkanów”.

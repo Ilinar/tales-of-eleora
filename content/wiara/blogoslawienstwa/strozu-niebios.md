@@ -41,6 +41,6 @@ Wezwanie daje premię 2 kostek do wszystkich testów podejmowanych w ramach pods
 
 **Wzmocnienie:** Każde wzmocnienie zwiększa premię o kolejne 2 kostki.
 
-*W Foundry: zaznacz postacie w obszarze Inwokacji i kliknij „Nałóż” na karcie, która pojawi się po udanej Inkantacji: do początku twojej następnej tury mają premię do Uniku, Parowania, Odskoku i Ataku Okazyjnego, czyli do podstawowych reakcji z testem. Pole „Ile razy” ma liczbę Wzmocnień. Premię ma też każdy test Sterowania w tym czasie: system nie odróżnia testu w reakcji od innego. U Kapłana, który trzyma kolejność Litanii, karta z przyciskiem „Nałóż” wraca na początku każdej jego tury, aż do Doksologii, bez Wzmocnień.*
+*W Foundry: zaznacz postacie w obszarze Inwokacji i kliknij „Nałóż” na karcie, która pojawi się po udanej Inkantacji: do początku twojej następnej tury mają premię do Uniku, Parowania, Odskoku i Ataku Okazyjnego, czyli do podstawowych reakcji z testem. Pole „Liczba Wzmocnień” jest już wypełnione. Premię ma też każdy test Sterowania w tym czasie: system nie odróżnia testu w reakcji od innego. U Kapłana, który trzyma kolejność Litanii, karta z przyciskiem „Nałóż” wraca na początku każdej jego tury, aż do Doksologii, bez Wzmocnień.*
 
 Źródło: Postać, część „Magia Wiary”.

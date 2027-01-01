@@ -7,7 +7,7 @@ import { rozstrzygnijZamiany, wybranoRzut, sumaPuli, bezKosci, obrazeniaWiersza 
 import { trudnoscZaklecia } from "../rules/magia.mjs";
 import { policzWiersz, jedenZGrupy, testNiepotrzebny } from "../rules/atuty.mjs";
 import { odmianaSukcesow } from "../rules/wynik.mjs";
-import { oknoDialogu } from "../wyglad.mjs";
+import { oknoDialogu, zeStrzalkami } from "../wyglad.mjs";
 
 const zeZnakiem = v => `${v < 0 ? "−" : "+"}${Math.abs(v)}`;
 
@@ -124,6 +124,7 @@ export async function oknoTestu({ tytul, wiersze, trudnosc = true, domyslnaTrudn
       form.addEventListener("input", odswiez);
       form.addEventListener("change", odswiez);
       odswiez();
+      for (const pole of form.querySelectorAll("[data-strzalki]")) zeStrzalkami(pole);
       // Zmiana Wzmocnień przelicza Trudność (gracz może ją potem jeszcze poprawić ręcznie).
       form.querySelector("[name=wzmocnienia]")?.addEventListener("input", ev => {
         const pole = form.querySelector("[name=trudnosc]");

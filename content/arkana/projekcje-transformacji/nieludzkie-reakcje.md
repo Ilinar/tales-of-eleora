@@ -17,6 +17,6 @@ To słowo powoduje, wzmocnienie wszystkich zmysłów postaci w obszarze zaklęci
 
 **Wzmocnienie:** Każde wzmocnienie pozwala wykonać jedną dodatkową reakcję.
 
-*W Foundry: zaznacz postacie w obszarze zaklęcia i kliknij „Nałóż” na karcie efektów formuły: każda ma jedną Reakcję na turę więcej i jeszcze jedną za każde Wzmocnienie (pole „Ile razy” ma liczbę Wzmocnień tego słowa). Efekt nie ma limitu tur: usuń go z karty celu, gdy zaklęcie się skończy.*
+*W Foundry: zaznacz postacie w obszarze zaklęcia i kliknij „Nałóż” na karcie efektów formuły: każda ma jedną Reakcję na turę więcej i jeszcze jedną za każde Wzmocnienie (pole „Liczba Wzmocnień” jest już wypełnione). Efekt nie ma limitu tur: usuń go z karty celu, gdy zaklęcie się skończy.*
 
 Źródło: Postać, część „Magia Arkanów”.

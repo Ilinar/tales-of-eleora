@@ -17,6 +17,6 @@ To słowo magii rani wszystkie istoty w obszarze zaklęcia, zadając 2 punkt Obr
 
 **Wzmocnienie:** Każde wzmocnienie zwiększa zadawane obrażenia o 2.
 
-*W Foundry: „Nałóż” na karcie efektów formuły zadaje obrażenia zaznaczonym celom, a pole „Ile razy” ma liczbę Wzmocnień tego słowa. Podwójne obrażenia materii nieożywionej (drzwi, ściany, przedmioty) liczy MG.*
+*W Foundry: „Nałóż” na karcie efektów formuły zadaje obrażenia zaznaczonym celom, a pole „Liczba Wzmocnień” jest już wypełnione. Podwójne obrażenia materii nieożywionej (drzwi, ściany, przedmioty) liczy MG.*
 
 Źródło: Postać, część „Magia Arkanów”.

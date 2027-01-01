@@ -20,6 +20,6 @@ Zadaje 3 Obrażenia Fizyczne na wszystkim postacią znajdujących się na 3 sąs
 
 **Przesycenie:** Każde wzmocnienie zwiększa zasięg Dzikiego Cięcia o 2 metry.
 
-*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż rząd trzech pól tuż przed sobą, klikając środkowe z nich. Kółko myszy z wciśniętym Ctrl go obraca. Postacie w obszarze staną się celami. Kliknij przy nich „Nałóż” na tej samej karcie: dostają obrażenia, a pole „Ile razy” ma liczbę Wzmocnień. Za każde Przesycenie system poszerza ten rząd o 2 metry, po jednym polu z każdego końca.*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż rząd trzech pól tuż przed sobą, klikając środkowe z nich. Kółko myszy z wciśniętym Ctrl go obraca. Postacie w obszarze staną się celami. Kliknij przy nich „Nałóż” na tej samej karcie: dostają obrażenia, a pole „Liczba Wzmocnień” jest już wypełnione. Za każde Przesycenie system poszerza ten rząd o 2 metry, po jednym polu z każdego końca.*
 
 Źródło: Postać, część „Emanacje”.

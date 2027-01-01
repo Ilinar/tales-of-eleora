@@ -19,6 +19,6 @@ Ze Alokowanych przez ciebie Konarów wyrastają kwiaty Sennika, których pyłek 
 
 **Wzmocnienie:** Każde wzmocnienie zwiększa otrzymywane Zmęczenie o 2.
 
-*W Foundry: zaznacz postacie obok Konarów i kliknij „Nałóż” na karcie efektów formuły: dostają Zmęczenie do końca obecnej tury, a pole „Ile razy” ma liczbę Wzmocnień tego słowa. System liczy najwyżej 5 punktów Zmęczenia.*
+*W Foundry: zaznacz postacie obok Konarów i kliknij „Nałóż” na karcie efektów formuły: dostają Zmęczenie do końca obecnej tury, a pole „Liczba Wzmocnień” jest już wypełnione. System liczy najwyżej 5 punktów Zmęczenia.*
 
 Źródło: Postać, część „Magia Arkanów”.

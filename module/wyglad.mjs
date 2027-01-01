@@ -18,6 +18,35 @@ export function oknoDialogu(opcje = {}) {
   return { ...opcje, classes: [...new Set([...KLASY_OKNA, ...klasy])] };
 }
 
+/**
+ * Strzałki w górę i w dół przy polu z liczbą. Klik zmienia liczbę o 1 w granicach pola i wysyła `input`, tak jak wpisanie ręką.
+ * @param {HTMLInputElement} pole
+ * @returns {HTMLElement}  pole razem ze strzałkami; pole, które już jest na stronie, zostaje w swoim miejscu
+ */
+export function zeStrzalkami(pole) {
+  const ramka = document.createElement("span");
+  ramka.className = "pole-ze-strzalkami";
+  if (pole.parentNode) pole.replaceWith(ramka);
+  const strzalki = document.createElement("span");
+  strzalki.className = "strzalki";
+  for (const [ikona, metoda, opis] of [["up", "stepUp", "wiecej"], ["down", "stepDown", "mniej"]]) {
+    const przycisk = document.createElement("button");
+    przycisk.type = "button";
+    przycisk.tabIndex = -1;
+    przycisk.ariaLabel = game.i18n.localize(`EL.Efekt.${opis}`);
+    przycisk.innerHTML = `<i class="fa-solid fa-caret-${ikona}"></i>`;
+    przycisk.addEventListener("click", ev => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      pole[metoda]();
+      pole.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    strzalki.append(przycisk);
+  }
+  ramka.append(pole, strzalki);
+  return ramka;
+}
+
 /** Pakiety, których kompendia dostają pergamin. */
 const NASZE_PAKIETY = new Set([SYSTEM_ID, CORE_ID]);
 

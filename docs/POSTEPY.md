@@ -543,7 +543,7 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
   Nieudana nic nie skupia. Bard z Instrumentem (albo atutem Pieśniarz) ma premię Instrumentu w Koncentracji, a okno
   Pieśni dolicza Ciągłość i Mistrzostwo Pieśni.
 - **Zdolności magiczne.** Okno zaklęcia każdej formy pokazuje pozycje ze zdolności: bez utraty Koncentracji (Wolne
-  Słowa), darmowe Wzmocnienia doliczane do pola „Ile razy” bez podnoszenia Trudności (Telekineza, Potężna Inwokacja,
+  Słowa), darmowe Wzmocnienia doliczane do pola „Liczba Wzmocnień” bez podnoszenia Trudności (Telekineza, Potężna Inwokacja,
   Głos Boga) i niższy poziom zaklęcia (Szkoła Iluzji). Ulubione Słowo to pozycja +2 kości do zaznaczenia. Mag dostaje
   Podstawową Formułę, a Kapłan i Guślarz Podstawową Inwokację, gdy osiągną pierwszy poziom. Upust Emocji i Potężne
   Rozładowanie podnoszą limit Rozładowania, a Rozładowanie, Oczyszczenie i Wywołanie z listy akcji działają od razu.
@@ -1420,7 +1420,7 @@ usuńcie je i przeciągnijcie jeszcze raz z kompendium. Wyjątkiem są tarcze: p
 
 - [ ] Wolny Mag na poziomie 2: Inkantacja Wolnego Słowa ma zaznaczoną pozycję „Wolne Słowa”, a po rzucie Koncentracja
       nie spada. Przy przygotowanych Magicznych Gestach tej pozycji nie ma.
-- [ ] Granatowy Mag na poziomie 2: Intencja Kinetyczna ma pozycję „Telekineza”; przy „Ile razy” 1 karta czatu pokazuje
+- [ ] Granatowy Mag na poziomie 2: Intencja Kinetyczna ma pozycję „Telekineza”; przy polu „Liczba Wzmocnień” równym 1 karta czatu pokazuje
       3 Wzmocnienia (w tym 2 darmowe), a Trudność rośnie tylko za jedno.
 - [ ] Szary Mag na poziomie 4: Słowo Iluzji poziomu 3 pokazuje w oknie „(dla ciebie poziom 2)”.
 - [ ] Nowy Mag dostaje Podstawową Formułę, a Kapłan i Guślarz Podstawową Inwokację; po usunięciu przedmiot nie wraca.

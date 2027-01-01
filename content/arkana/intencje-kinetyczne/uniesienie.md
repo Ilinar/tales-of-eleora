@@ -20,6 +20,6 @@ Moc magiczna podnosi wszystko do góry, czyniąc przedmioty i postacie lżejszym
 
 **Wzmocnienie:** Za każde wzmocnienie pozwala poruszyć się o jeden dodatkowy metr.
 
-*W Foundry: „Nałóż” na karcie efektów formuły zwiększa Ruch zaznaczonych postaci do początku twojej następnej tury, czyli do końca rundy; pole „Ile razy” ma liczbę Wzmocnień tego słowa.*
+*W Foundry: „Nałóż” na karcie efektów formuły zwiększa Ruch zaznaczonych postaci do początku twojej następnej tury, czyli do końca rundy; pole „Liczba Wzmocnień” jest już wypełnione.*
 
 Źródło: Postać, część „Magia Arkanów”.

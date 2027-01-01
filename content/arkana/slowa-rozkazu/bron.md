@@ -17,6 +17,6 @@ Wymuszasz na wybranej postaci będącej pod wpływem twojego Zaklęcia Umysłu p
 
 **Wzmocnienie:** Każe Wzmocnienie zwiększa Obronę postaci o 1.
 
-*W Foundry: Słowa Rozkazu nie są częścią formuły: rzuć je z sekcji Arkana na karcie, gdy choć jedna postać jest pod wpływem twojego Zaklęcia Umysłu. Przy Wzmocnieniach zaznacz postać i kliknij „Nałóż” na karcie słowa w czacie: ma Obronę wyższą o 1 za każde Wzmocnienie (pole „Ile razy”). Następny Atak na wybraną sąsiednią postać trafia w nią; pilnuje tego MG. Po tym Ataku usuń efekt z karty postaci. Po każdym słowie Rozkazu Trudność Wyzwolenia tej postaci spod twojego Zaklęcia Umysłu spada o 1, a gdy dojdzie do 0, postać od razu się wyzwala; pilnuje tego MG.*
+*W Foundry: Słowa Rozkazu nie są częścią formuły: rzuć je z sekcji Arkana na karcie, gdy choć jedna postać jest pod wpływem twojego Zaklęcia Umysłu. Przy Wzmocnieniach zaznacz postać i kliknij „Nałóż” na karcie słowa w czacie: ma Obronę wyższą o 1 za każde Wzmocnienie (pole „Liczba Wzmocnień”). Następny Atak na wybraną sąsiednią postać trafia w nią; pilnuje tego MG. Po tym Ataku usuń efekt z karty postaci. Po każdym słowie Rozkazu Trudność Wyzwolenia tej postaci spod twojego Zaklęcia Umysłu spada o 1, a gdy dojdzie do 0, postać od razu się wyzwala; pilnuje tego MG.*
 
 Źródło: Postać, część „Magia Arkanów”.

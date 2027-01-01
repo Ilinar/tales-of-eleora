@@ -23,6 +23,6 @@ To słowo magii rani wszystkie istoty w obszarze zaklęcia, zadając 2 punkt Obr
 
 **Wzmocnienie:** Każde wzmocnienie zwiększa zadawane obrażenia o 2 i dodatkowy znacznik Odsłonięcia.
 
-*W Foundry: „Nałóż” na karcie efektów formuły zadaje obrażenia zaznaczonym celom i daje im znaczniki Odsłonięcia (najwyżej 3), a pole „Ile razy” ma liczbę Wzmocnień tego słowa. Znaczniki znikają same przy pierwszym ataku na tę postać.*
+*W Foundry: „Nałóż” na karcie efektów formuły zadaje obrażenia zaznaczonym celom i daje im znaczniki Odsłonięcia (najwyżej 3), a pole „Liczba Wzmocnień” jest już wypełnione. Znaczniki znikają same przy pierwszym ataku na tę postać.*
 
 Źródło: Postać, część „Magia Arkanów”.

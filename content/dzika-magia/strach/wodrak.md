@@ -21,6 +21,6 @@ Do póki zaklęcie trwa na początku każdej swojej tury możesz poruszyć Wodra
 
 **Przesycenie:** Każde przesycenie zaklęcia zwiększa obszar zaklęcia o 1 metr.
 
-*W Foundry: zaznacz postacie w pierwszej strefie i kliknij „Nałóż” na karcie Wyładowania: dostają obrażenia, a pole „Ile razy” ma liczbę Wzmocnień. Postacie w drugiej strefie odepchnij o 3 pola i 2 metry więcej za każde Wzmocnienie, przesuwając żetony. Ruch Wodraka w kolejnych turach rozstrzyga MG. Zaklęcie trwa, dopóki cel się nie wyzwoli (Trudność Wyzwolenia 5 i 1 więcej za każde Wzmocnienie).*
+*W Foundry: zaznacz postacie w pierwszej strefie i kliknij „Nałóż” na karcie Wyładowania: dostają obrażenia, a pole „Liczba Wzmocnień” jest już wypełnione. Postacie w drugiej strefie odepchnij o 3 pola i 2 metry więcej za każde Wzmocnienie, przesuwając żetony. Ruch Wodraka w kolejnych turach rozstrzyga MG. Zaklęcie trwa, dopóki cel się nie wyzwoli (Trudność Wyzwolenia 5 i 1 więcej za każde Wzmocnienie).*
 
 Źródło: Postać, część „Emanacje”.

@@ -311,6 +311,12 @@ export function razyDlaCelu({ zKarty = null, ramka = null, reczne = null } = {})
   return { razy: liczbaRazy(reczne), reczny: true };
 }
 
+/** Rodzaje przedmiotów, które są zaklęciami i rosną za Wzmocnienia. */
+const Z_WZMOCNIENIAMI = ["zaklecie", "slowo", "modlitwa", "litania", "emanacja", "piesn"];
+
+/** Co liczy pole przy „Nałóż”: „wzmocnienia”, „przesycenia” albo „metry” (pole `razyZ`); „”: zwykłe „Ile razy”. */
+export const licznikPola = item => item?.system?.razyZ || (Z_WZMOCNIENIAMI.includes(item?.type) ? "wzmocnienia" : "");
+
 /**
  * Czy liczbę „ile razy” znamy bez człowieka: z karty (Zaliczenia, Wzmocnienia, przebicia) albo zapisaną przy rzucie
  * w danych ramki (`razy`: Wzmocnienia słowa Arkanów, Wzmocnienia z sukcesów Wiary). Pole „Ile razy” może ją jeszcze

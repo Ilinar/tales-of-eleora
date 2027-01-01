@@ -11,6 +11,6 @@ Tego słowa możesz użyć w dowolnym momencie (nawet jeśli w okolicy nie ma ro
 
 **Wzmocnienie:** Za każde wzmocnienie tego słowa otrzymujesz jedno darmowe wzmocnienie do wszystkich wypowiedzianych po nim słów Wzrostu.
 
-*W Foundry: słowo nie ma przycisku „Nałóż”. Darmowe Wzmocnienia dla słów Wzrostu dopisz w polu „Ile razy” przy tych słowach na karcie efektów. Poziom niższy o 1 przy istniejącym drzewie lub krzaku uwzględnij sam w oknie testu.*
+*W Foundry: słowo nie ma przycisku „Nałóż”. Darmowe Wzmocnienia dla słów Wzrostu dopisz w polu „Liczba Wzmocnień” przy tych słowach na karcie efektów. Poziom niższy o 1 przy istniejącym drzewie lub krzaku uwzględnij sam w oknie testu.*
 
 Źródło: Postać, część „Magia Arkanów”.

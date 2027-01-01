@@ -23,6 +23,6 @@ Wystrzeliwujesz 4 Igieł Zgorszenia w linii prostej przed siebie. Podziel igły 
 
 **Podniesienie:** Za każde Przesycenie wystrzeliwujesz dodatkową igłę.
 
-*W Foundry: „Nałóż” na karcie Wyładowania zadaje zaznaczonym postaciom obrażenia jednej Igły, a pole „Ile razy” ma liczbę Wzmocnień. Podziel Igły między postacie w linii, zaznacz trafione postacie i kliknij przycisk każdej z nich tyle razy, ile Igieł dostała. Każde kliknięcie przy tej samej postaci nakłada efekt jeszcze raz, a napis przy przycisku pokazuje, ile razy już trafił (prawy klik na napisie cofa ostatnie nałożenie). Dodatkowe Igły z Podniesień (Przesyceń) dolicza gracz. Strona podaje Poziom 2, a wymagania dają razem 5 punktów (4 Gniewu i 1 Smutku), więc karta podpowie tę Emanację dopiero po przypisaniu jej do poziomu 5 lub wyższego (pytanie do autora).*
+*W Foundry: „Nałóż” na karcie Wyładowania zadaje zaznaczonym postaciom obrażenia jednej Igły, a pole „Liczba Wzmocnień” jest już wypełnione. Podziel Igły między postacie w linii, zaznacz trafione postacie i kliknij przycisk każdej z nich tyle razy, ile Igieł dostała. Każde kliknięcie przy tej samej postaci nakłada efekt jeszcze raz, a napis przy przycisku pokazuje, ile razy już trafił (prawy klik na napisie cofa ostatnie nałożenie). Dodatkowe Igły z Podniesień (Przesyceń) dolicza gracz. Strona podaje Poziom 2, a wymagania dają razem 5 punktów (4 Gniewu i 1 Smutku), więc karta podpowie tę Emanację dopiero po przypisaniu jej do poziomu 5 lub wyższego (pytanie do autora).*
 
 Źródło: Postać, część „Emanacje”.

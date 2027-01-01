@@ -17,6 +17,6 @@ Wezwania Ozdrowieńczych Promieni leczą 2 punkty Obrażeń Fizycznych zdrowia k
 
 **Wzmocnienie:** Każde wzmocnienie leczy 2 dodatkowy punkt obrażeń.
 
-*W Foundry: zaznacz postacie w obszarze Inwokacji i kliknij „Nałóż” na karcie, która pojawi się po udanej Inkantacji: każda leczy 2 punkty obrażeń i 2 więcej za każde Wzmocnienie. Pole „Ile razy” ma liczbę Wzmocnień. Leczenie liczy się do Magicznego Leczenia celu i zdejmuje najpierw obrażenia Fizyczne. U Kapłana, który trzyma kolejność Litanii, karta z przyciskiem „Nałóż” wraca na początku każdej jego tury, aż do Doksologii, bez Wzmocnień.*
+*W Foundry: zaznacz postacie w obszarze Inwokacji i kliknij „Nałóż” na karcie, która pojawi się po udanej Inkantacji: każda leczy 2 punkty obrażeń i 2 więcej za każde Wzmocnienie. Pole „Liczba Wzmocnień” jest już wypełnione. Leczenie liczy się do Magicznego Leczenia celu i zdejmuje najpierw obrażenia Fizyczne. U Kapłana, który trzyma kolejność Litanii, karta z przyciskiem „Nałóż” wraca na początku każdej jego tury, aż do Doksologii, bez Wzmocnień.*
 
 Źródło: Postać, część „Magia Wiary”.

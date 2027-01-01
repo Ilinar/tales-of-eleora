@@ -20,6 +20,6 @@ Tworzysz litr wody. To zaklęcie pozwala ugasić 1 poziom Podpalenia
 
 **Przesycenie:** Każde wzmocnienie zaklęcia zwiększa obszar zaklęcia o 1 metr.
 
-*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż stożek długi na 1 metr (jedno pole przed tobą). Ustaw kursor na swoim polu, bo stożek zaczyna się na polu obok. Kółko myszy z wciśniętym Ctrl go obraca. Postacie w obszarze staną się celami. Kliknij przy nich „Nałóż” na tej samej karcie: każda z nich traci 1 poziom Podpalenia i 2 więcej za każde Wzmocnienie (pole „Ile razy”). Efekt Oliwy znika razem z ugaszonym Podpaleniem. Za każde Przesycenie system wydłuża stożek o 1 metr.*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż stożek długi na 1 metr (jedno pole przed tobą). Ustaw kursor na swoim polu, bo stożek zaczyna się na polu obok. Kółko myszy z wciśniętym Ctrl go obraca. Postacie w obszarze staną się celami. Kliknij przy nich „Nałóż” na tej samej karcie: każda z nich traci 1 poziom Podpalenia i 2 więcej za każde Wzmocnienie (pole „Liczba Wzmocnień”). Efekt Oliwy znika razem z ugaszonym Podpaleniem. Za każde Przesycenie system wydłuża stożek o 1 metr.*
 
 Źródło: Postać, część „Emanacje”.

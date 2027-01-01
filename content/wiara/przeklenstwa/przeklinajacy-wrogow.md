@@ -18,6 +18,6 @@ Wezwania tej Litanii nakładają dodatkowy poziom do wszystkich posiadanych prze
 
 **Wzmocnienie:** Każde wzmocnienie nakłada dodatkowy Poziom każdej z tych przypadłości.
 
-*W Foundry: zaznacz cele i kliknij „Nałóż” na karcie, która pojawi się po udanej Inkantacji: każda Przypadłość z poziomami, którą cel już ma, rośnie o 1 poziom i o 1 więcej za każde Wzmocnienie (pole „Ile razy” ma liczbę Wzmocnień), a czat wypisuje zmiany. Odporność celu na stan działa. Prawy klik na napisie „Nałożono” cofa zmianę. U Kapłana, który trzyma kolejność Litanii, karta z przyciskiem „Nałóż” wraca na początku każdej jego tury, aż do Doksologii, bez Wzmocnień.*
+*W Foundry: zaznacz cele i kliknij „Nałóż” na karcie, która pojawi się po udanej Inkantacji: każda Przypadłość z poziomami, którą cel już ma, rośnie o 1 poziom i o 1 więcej za każde Wzmocnienie (pole „Liczba Wzmocnień” jest już wypełnione), a czat wypisuje zmiany. Odporność celu na stan działa. Prawy klik na napisie „Nałożono” cofa zmianę. U Kapłana, który trzyma kolejność Litanii, karta z przyciskiem „Nałóż” wraca na początku każdej jego tury, aż do Doksologii, bez Wzmocnień.*
 
 Źródło: Postać, część „Magia Wiary”.

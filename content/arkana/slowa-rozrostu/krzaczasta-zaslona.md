@@ -20,6 +20,6 @@ Te słowo Mocy powoduje, że ze stworzonych przez Ciebie Konarów wyrastają ga�
 
 **Wzmocnienie:** Każde wzmocnienie zwiększa premię do Obrony o 1.
 
-*W Foundry: zaznacz postać na zasłoniętym polu i kliknij „Nałóż” na karcie efektów formuły: ma kość więcej do Obrony do początku twojej następnej tury, czyli do końca rundy, i jeszcze jedną za każde Wzmocnienie (pole „Ile razy” ma liczbę Wzmocnień tego słowa).*
+*W Foundry: zaznacz postać na zasłoniętym polu i kliknij „Nałóż” na karcie efektów formuły: ma kość więcej do Obrony do początku twojej następnej tury, czyli do końca rundy, i jeszcze jedną za każde Wzmocnienie (pole „Liczba Wzmocnień” jest już wypełnione).*
 
 Źródło: Postać, część „Magia Arkanów”.

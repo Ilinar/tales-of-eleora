@@ -21,6 +21,6 @@ To słowo magii wywołuje potężny trzask. To zaklęcie zadaje 5 obrażenia Og�
 
 **Wzmocnienie:** Każde wzmocnienie zwiększa zadawane obrażenia o 3.
 
-*W Foundry: „Nałóż” na karcie efektów formuły zadaje obrażenia zaznaczonym celom i daje im znacznik Rozproszenia, a pole „Ile razy” ma liczbę Wzmocnień tego słowa. Znacznik znika sam przy następnym ataku na tę postać.*
+*W Foundry: „Nałóż” na karcie efektów formuły zadaje obrażenia zaznaczonym celom i daje im znacznik Rozproszenia, a pole „Liczba Wzmocnień” jest już wypełnione. Znacznik znika sam przy następnym ataku na tę postać.*
 
 Źródło: Postać, część „Magia Arkanów”.

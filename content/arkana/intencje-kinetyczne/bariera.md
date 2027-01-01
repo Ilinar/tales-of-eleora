@@ -23,6 +23,6 @@ W podstawowej wersji działa natychmiastowo, a więc do końcu rundy.
 
 **Wzmocnienie:** Każde wzmocnienie pozwala zwiększyć tę premię o 2.
 
-*W Foundry: zaznacz postacie, które w całości stoją w obszarze, i kliknij „Nałóż” na karcie efektów formuły: dostają premię do Obrony do początku twojej następnej tury, czyli do końca rundy. Pole „Ile razy” ma liczbę Wzmocnień tego słowa.*
+*W Foundry: zaznacz postacie, które w całości stoją w obszarze, i kliknij „Nałóż” na karcie efektów formuły: dostają premię do Obrony do początku twojej następnej tury, czyli do końca rundy. Pole „Liczba Wzmocnień” jest już wypełnione.*
 
 Źródło: Postać, część „Magia Arkanów”.

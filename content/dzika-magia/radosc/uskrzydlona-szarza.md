@@ -21,6 +21,6 @@ Ty i sąsiadujące z tobą postacie możecie natychmiast wykonać Ruch Podstawow
 
 **Przesycenie:** Każde przesycenie zaklęcia zwiększa obszar ataku o 1 metr.
 
-*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania (aura o promieniu 1 metra wokół ciebie), a ty i sąsiadujące postacie staniecie się celami. Za każde Przesycenie system powiększa promień aury o 1 metr. Przy Wzmocnieniach kliknij „Nałóż” na tej karcie: do końca twojej tury wasz Atak Okazyjny ma kość więcej za każde Wzmocnienie (pole „Ile razy” ma liczbę Wzmocnień). Ruch Podstawowy, metr więcej za każde Wzmocnienie, wykonuje każda postać, przesuwając żeton, a Atak Okazyjny z karty postaci.*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania (aura o promieniu 1 metra wokół ciebie), a ty i sąsiadujące postacie staniecie się celami. Za każde Przesycenie system powiększa promień aury o 1 metr. Przy Wzmocnieniach kliknij „Nałóż” na tej karcie: do końca twojej tury wasz Atak Okazyjny ma kość więcej za każde Wzmocnienie (pole „Liczba Wzmocnień” jest już wypełnione). Ruch Podstawowy, metr więcej za każde Wzmocnienie, wykonuje każda postać, przesuwając żeton, a Atak Okazyjny z karty postaci.*
 
 Źródło: Postać, część „Emanacje”.

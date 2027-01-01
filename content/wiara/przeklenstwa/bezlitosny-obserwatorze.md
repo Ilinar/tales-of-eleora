@@ -19,6 +19,6 @@ To Wezwanie przyznaje karę jednej kostki do testów Medycyny.
 
 **Wzmocnienie:** Każde wzmocnienie zwiększa premię o 1.
 
-*W Foundry: zaznacz postacie w obszarze Inwokacji i kliknij „Nałóż” na karcie, która pojawi się po udanej Inkantacji: dostają karę do testów Medycyny do początku twojej następnej tury. Pole „Ile razy” ma liczbę Wzmocnień. Wzmocnienie zwiększa karę, choć strona pisze o premii. U Kapłana, który trzyma kolejność Litanii, karta z przyciskiem „Nałóż” wraca na początku każdej jego tury, aż do Doksologii, bez Wzmocnień.*
+*W Foundry: zaznacz postacie w obszarze Inwokacji i kliknij „Nałóż” na karcie, która pojawi się po udanej Inkantacji: dostają karę do testów Medycyny do początku twojej następnej tury. Pole „Liczba Wzmocnień” jest już wypełnione. Wzmocnienie zwiększa karę, choć strona pisze o premii. U Kapłana, który trzyma kolejność Litanii, karta z przyciskiem „Nałóż” wraca na początku każdej jego tury, aż do Doksologii, bez Wzmocnień.*
 
 Źródło: Postać, część „Magia Wiary”.

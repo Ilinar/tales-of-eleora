@@ -19,6 +19,6 @@ W podstawowej wersji działa natychmiastowo, a więc do końcu rundy.
 
 **Wzmocnienie:** Za każde wzmocnienie powoduje większy nacisk – nakładając kolejny punkt Zmęczenia
 
-*W Foundry: „Nałóż” na karcie efektów formuły nakłada Zmęczenie na zaznaczone postacie do początku twojej następnej tury, czyli do końca rundy; pole „Ile razy” ma liczbę Wzmocnień tego słowa.*
+*W Foundry: „Nałóż” na karcie efektów formuły nakłada Zmęczenie na zaznaczone postacie do początku twojej następnej tury, czyli do końca rundy; pole „Liczba Wzmocnień” jest już wypełnione.*
 
 Źródło: Postać, część „Magia Arkanów”.

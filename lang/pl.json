@@ -996,7 +996,7 @@
     "Magia": {
       "nazwa": "Magia",
       "bezKoncentracjiOpis": "Ta inkantacja nie kosztuje Koncentracji: zaklęcie trwa, a Koncentracja zostaje bez zmian.",
-      "darmoweOpis": "Darmowe Wzmocnienia: {ile}. Dochodzą do wybranych w polu „Ile razy” i nie podnoszą Trudności.",
+      "darmoweOpis": "Darmowe Wzmocnienia: {ile}. Dochodzą do wybranych w polu „Liczba Wzmocnień” i nie podnoszą Trudności.",
       "wTymDarmowe": "w tym darmowe:",
       "poziomDlaCiebie": "(dla ciebie poziom {poziom})",
       "moc": "Moc",
@@ -1111,7 +1111,7 @@
       "brakEmanacji": "Do skupionej Mocy nie pasuje żadna Emanacja, więc Wyładowanie wywoła Wybuch Mocy. Wyładować mimo to?",
       "brakNaLiscie": "Brak Emanacji. Kliknij +, żeby wybrać Emanację z listy albo stworzyć własną.",
       "kartaWyladowania": "{nazwa} wyładowuje Emanację „{emanacja}”. Wzmocnienia: {wzmocnienia}, Przesycenia: {przesycenia}.",
-      "dzikaEmanacja": "Dzika Emanacja: za każde {co} Przesycenia możesz raz Wzmocnić Emanację (najwyżej {ile} razy). Wtedy popraw pole „Ile razy”. Wymienione Przesycenia nie powiększają obszaru, więc zmniejsz go przed położeniem.",
+      "dzikaEmanacja": "Dzika Emanacja: za każde {co} Przesycenia możesz raz Wzmocnić Emanację (najwyżej {ile} razy). Wtedy popraw pole „Liczba Wzmocnień”. Wymienione Przesycenia nie powiększają obszaru, więc zmniejsz go przed położeniem.",
       "radosnaOfiaraOpis": "Po Ofiarowaniu: efekt Wyładowania trafi tylko na sojuszników (to samo nastawienie żetonu) i na ciebie. Przeciwników z zaznaczenia i z obszaru system pominie.",
       "rozladowanie": "Rozładowanie",
       "rozladowanieOpis": "Reakcja: zdejmij punkty Mocy jednej emocji i wyzwól jej efekt. W nawiasie najwięcej punktów naraz.",
@@ -2518,7 +2518,7 @@
       "ferwor": "{zrodlo}: drugie Wezwanie postaci {nazwa} w tej turze. Możesz wykonać Atak Okazyjny na przeciwnika w zasięgu broni (wskaż go i kliknij przycisk).",
       "silaPlywu": "{zrodlo}: druga Projekcja w tej turze trafia postać {cel}, która zostaje Powalona.",
       "echo": "{zrodlo}: {nazwa} wywołuje ostatnie Wezwanie ({wezwanie}). Zaznacz cele i kliknij „Nałóż na zaznaczone”.",
-      "wibrujaceEcho": "{zrodlo}: Wezwanie ma 1 Wzmocnienie (pole „Ile razy”).",
+      "wibrujaceEcho": "{zrodlo}: Wezwanie ma 1 Wzmocnienie (pole „Liczba Wzmocnień”).",
       "iluzje": "{zrodlo}: Iluzje {nazwa} z Pustej Formuły ({iluzje}) wygasną bez Słowa {slowo} w tej turze (w reakcji).",
       "wiezy": "{zrodlo}: {nazwa} próbuje wyzwolić się z Łańcucha i otrzymuje {ile} nieuniknionych obrażeń Obuchowych.",
       "rozkaz": "{zrodlo}: {nazwa} wyzwala się spod zaklęcia {zaklecie}. {mag} może w reakcji inkantować na tę postać Słowo Rozkazu.",
@@ -2657,6 +2657,13 @@
         "inne": "Zaznaczone: liczy się tyle razy, ile wpiszesz w czacie przy przycisku „Nałóż”. Gdy zdolność jest atakiem, raz za każde tyle przebić na tym celu, ile podaje pole „Za każde ile przebić”. Bez zaznaczenia działa raz."
       },
       "coIle": "Za każde ile przebić", "coIleOpis": "Przy ataku część, która rośnie z wynikiem, liczy się raz za każde tyle przebić. 1: za każde przebicie.",
+      "licznik": { "wzmocnienia": "Liczba Wzmocnień", "przesycenia": "Liczba Przesyceń", "metry": "Liczba metrów" },
+      "licznikOpis": {
+        "wzmocnienia": "Tyle razy liczy się część efektu, która rośnie za Wzmocnienia. Liczba z rzutu jest już wpisana, możesz ją poprawić.",
+        "przesycenia": "Tyle razy liczy się część efektu, która rośnie za Przesycenia. Liczba z rzutu jest już wpisana, możesz ją poprawić.",
+        "metry": "Wpisz, o ile metrów przesunął się konar. Obrażenia liczą się za każdy metr."
+      },
+      "wiecej": "O 1 więcej", "mniej": "O 1 mniej",
       "ileRazy": "Ile razy", "ileRazyOpis": "Tyle razy liczy się część efektu, która rośnie z wynikiem (np. za każde 3 sukcesy w teście rzuconym osobno).",
       "ileTur": "tury: {ile}", "bezLimitu": "bez limitu tur",
       "dziala": "Efekt działa", "przelacz": "Włącz albo wyłącz efekt bez usuwania go z karty",

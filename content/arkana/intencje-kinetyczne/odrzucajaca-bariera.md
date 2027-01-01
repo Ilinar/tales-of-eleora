@@ -19,6 +19,6 @@ To zaklęcie działa analogicznie do Bariery, z tym że premia do obrony wynosi 
 
 **Wzmocnienie:** Każde wzmocnienie zwiększa premię do obrony o 4 wymusza na celu ruch o dodatkowe 4 metry.
 
-*W Foundry: zaznacz postacie, które w całości stoją w obszarze, i kliknij „Nałóż” na karcie efektów formuły: dostają premię do Obrony do początku twojej następnej tury, czyli do końca rundy. Pole „Ile razy” ma liczbę Wzmocnień tego słowa. Kto atakuje postać pod barierą, tego odsuwa gracz o 4 metry i o kolejne 4 za każde Wzmocnienie.*
+*W Foundry: zaznacz postacie, które w całości stoją w obszarze, i kliknij „Nałóż” na karcie efektów formuły: dostają premię do Obrony do początku twojej następnej tury, czyli do końca rundy. Pole „Liczba Wzmocnień” jest już wypełnione. Kto atakuje postać pod barierą, tego odsuwa gracz o 4 metry i o kolejne 4 za każde Wzmocnienie.*
 
 Źródło: Postać, część „Magia Arkanów”.

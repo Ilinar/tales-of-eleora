@@ -17,6 +17,6 @@ Wszystkie postacie dotknięte Unieruchomione przez twoją Projekcję Pętającą
 
 **Wzmocnienie:** Każde wzmocnienie zwiększa obrażenia o 4.
 
-*W Foundry: to Wolne Słowo nie zajmuje miejsca w formule. Użyj go, gdy choć jedna postać jest dotknięta twoim Słowem Pętającym. Zaznacz wszystkie postacie Unieruchomione przez twoją Projekcję Pętającą i kliknij „Nałóż”: dostają 4 obrażenia Ogłuszające i 4 więcej za każde Wzmocnienie (pole „Ile razy”). W trwającej Formule Pętającej przycisk „Nałóż” przy tym słowie jest na następnej karcie efektów, po kolejnej Intencji albo Zamknięciu. Gdy formuła już się skończyła, system karty nie pokaże: wtedy odejmij obrażenia z karty celu.*
+*W Foundry: to Wolne Słowo nie zajmuje miejsca w formule. Użyj go, gdy choć jedna postać jest dotknięta twoim Słowem Pętającym. Zaznacz wszystkie postacie Unieruchomione przez twoją Projekcję Pętającą i kliknij „Nałóż”: dostają 4 obrażenia Ogłuszające i 4 więcej za każde Wzmocnienie (pole „Liczba Wzmocnień”). W trwającej Formule Pętającej przycisk „Nałóż” przy tym słowie jest na następnej karcie efektów, po kolejnej Intencji albo Zamknięciu. Gdy formuła już się skończyła, system karty nie pokaże: wtedy odejmij obrażenia z karty celu.*
 
 Źródło: Postać, część „Magia Arkanów”.

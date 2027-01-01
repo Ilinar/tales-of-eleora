@@ -30,7 +30,7 @@ skrypty:
   # Poziom 5 – Echo: na początku tury karta z ostatnim Wezwaniem, gdy od poprzedniej tury padły dwa różne Gusła.
   - skrypt: echo
     odPoziomu: 5
-  # Poziom 8 – Wibrujące Echo: karta Echa ma 1 Wzmocnienie w polu „Ile razy”.
+  # Poziom 8 – Wibrujące Echo: karta Echa ma 1 Wzmocnienie w polu „Liczba Wzmocnień”.
   - skrypt: wibrujaceEcho
     odPoziomu: 8
 ---
@@ -91,7 +91,7 @@ Gdy użyjesz akcji Tańca Śmierci na Unieruchomionych przeciwnikach, Wymuszony 
 
 Zawsze gdy twoje Echo zadziała, dodaj jedno wzmocnienie do wywołanego Wezwania.
 
-*W Foundry: karta Echa ma już 1 w polu „Ile razy”, więc Wezwanie ma to Wzmocnienie po kliknięciu „Nałóż”.*
+*W Foundry: karta Echa ma już 1 w polu „Liczba Wzmocnień”, więc Wezwanie ma to Wzmocnienie po kliknięciu „Nałóż”.*
 
 ## Poziom 9 – Niekończące się tany
 
@@ -103,4 +103,4 @@ Efekty Hipnotycznego Brzmienia i Dance Macabre są dwa razy silniejsze.
 
 Twoje Hipnotyczne Brzmienie i Kojąca Melodia i Dance Macabre Wzmacniają Wezwania tak jak klasyczne Gusła.
 
-*W Foundry: po Hipnotycznym Brzmieniu albo Tańcu Śmierci zwiększ pole „Ile razy” na karcie Wezwania o 1 i nałóż efekt jeszcze raz na wszystkie cele. Nowy efekt zastąpi poprzedni, ale obrażenia Wezwania drugi raz nie dochodzą: różnicę obrażeń ze Wzmocnienia MG zadaje ręcznie. „Kojącej Melodii” strona nie opisuje: pytanie do autora.*
+*W Foundry: po Hipnotycznym Brzmieniu albo Tańcu Śmierci zwiększ pole „Liczba Wzmocnień” na karcie Wezwania o 1 i nałóż efekt jeszcze raz na wszystkie cele. Nowy efekt zastąpi poprzedni, ale obrażenia Wezwania drugi raz nie dochodzą: różnicę obrażeń ze Wzmocnienia MG zadaje ręcznie. „Kojącej Melodii” strona nie opisuje: pytanie do autora.*

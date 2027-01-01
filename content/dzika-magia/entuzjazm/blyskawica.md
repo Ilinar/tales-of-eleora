@@ -23,6 +23,6 @@ Wystrzeliwujesz przed siebie wiązkę energii elektrycznej zadający 4 obrażeni
 
 **Przesycenie:** Każde Przesycenie powoduje że Błyskawica odbija się do kolejnej najbliższej postaci w odległości do 3 metrów.
 
-*W Foundry: „Nałóż” na karcie Wyładowania zadaje obrażenia pierwszej trafionej postaci, a pole „Ile razy” ma liczbę Wzmocnień. Za każde Przesycenie Błyskawica odbija się do kolejnej najbliższej postaci w odległości do 3 metrów: zaznacz ją i kliknij „Nałóż na zaznaczone”. Odbicie w postać, którą Błyskawica już trafiła, to kolejne kliknięcie jej przycisku. Każde kliknięcie przy tej samej postaci nakłada efekt jeszcze raz, a napis przy przycisku pokazuje, ile razy już trafił (prawy klik na napisie cofa ostatnie nałożenie).*
+*W Foundry: „Nałóż” na karcie Wyładowania zadaje obrażenia pierwszej trafionej postaci, a pole „Liczba Wzmocnień” jest już wypełnione. Za każde Przesycenie Błyskawica odbija się do kolejnej najbliższej postaci w odległości do 3 metrów: zaznacz ją i kliknij „Nałóż na zaznaczone”. Odbicie w postać, którą Błyskawica już trafiła, to kolejne kliknięcie jej przycisku. Każde kliknięcie przy tej samej postaci nakłada efekt jeszcze raz, a napis przy przycisku pokazuje, ile razy już trafił (prawy klik na napisie cofa ostatnie nałożenie).*
 
 Źródło: Postać, część „Emanacje”.

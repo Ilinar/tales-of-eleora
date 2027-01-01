@@ -16,6 +16,6 @@ To słowo mocy zadaje 2 punkt obrażeń Ogłuszających wszystkim istotom znajdu
 
 **Wzmocnienie:** Każde wzmocnienie zwiększa zadawane obrażenia o 1.
 
-*W Foundry: „Nałóż” na karcie efektów formuły zadaje obrażenia zaznaczonym celom, a pole „Ile razy” ma liczbę Wzmocnień tego słowa. Oszołomienie od 5 obrażeń Ogłuszających nakłada gracz.*
+*W Foundry: „Nałóż” na karcie efektów formuły zadaje obrażenia zaznaczonym celom, a pole „Liczba Wzmocnień” jest już wypełnione. Oszołomienie od 5 obrażeń Ogłuszających nakłada gracz.*
 
 Źródło: Postać, część „Magia Arkanów”.

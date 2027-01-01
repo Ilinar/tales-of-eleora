@@ -22,6 +22,6 @@ Wywołujesz potężny huk który zadaje 3 obrażenia Ogłuszające
 
 **Przesycenie:** Każde wzmocnienie zaklęcia zwiększa obszar zaklęcia o 1 metr.
 
-*W Foundry: „Nałóż” na karcie Wyładowania zadaje obrażenia zaznaczonym postaciom w obszarze, a pole „Ile razy” ma liczbę Wzmocnień. Przesycenie (na stronie opisane słowem „wzmocnienie”) zwiększa obszar: zaznacza go gracz.*
+*W Foundry: „Nałóż” na karcie Wyładowania zadaje obrażenia zaznaczonym postaciom w obszarze, a pole „Liczba Wzmocnień” jest już wypełnione. Przesycenie (na stronie opisane słowem „wzmocnienie”) zwiększa obszar: zaznacza go gracz.*
 
 Źródło: Postać, część „Emanacje”.

@@ -17,6 +17,6 @@ Ze Alokowanych przez ciebie Konarów wyrastają ostre Ciernie, zadając 2 punkt 
 
 **Wzmocnienie:** Każde wzmocnienie zwiększa obrażenia o 2.
 
-*W Foundry: zaznacz postacie obok Konarów i kliknij „Nałóż” na karcie efektów formuły: dostają obrażenia, a pole „Ile razy” ma liczbę Wzmocnień tego słowa.*
+*W Foundry: zaznacz postacie obok Konarów i kliknij „Nałóż” na karcie efektów formuły: dostają obrażenia, a pole „Liczba Wzmocnień” jest już wypełnione.*
 
 Źródło: Postać, część „Magia Arkanów”.

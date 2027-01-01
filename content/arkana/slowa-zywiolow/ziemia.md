@@ -16,6 +16,6 @@ Projekcja dotknięta tym zaklęciem staje się kamienna trafienie nią zadaje do
 
 **Wzmocnienie:** Każde wzmocnienie zwiększa obrażenia Ogłuszające o 1.
 
-*W Foundry: to Wolne Słowo nie zajmuje miejsca w formule; wypowiedz je przed Projekcją. Na karcie efektów formuły zaznacz postacie trafione Projekcją i kliknij „Nałóż” przy Ziemi: dostają 1 obrażenie Ogłuszające i 1 więcej za każde Wzmocnienie (pole „Ile razy”).*
+*W Foundry: to Wolne Słowo nie zajmuje miejsca w formule; wypowiedz je przed Projekcją. Na karcie efektów formuły zaznacz postacie trafione Projekcją i kliknij „Nałóż” przy Ziemi: dostają 1 obrażenie Ogłuszające i 1 więcej za każde Wzmocnienie (pole „Liczba Wzmocnień”).*
 
 Źródło: Postać, część „Magia Arkanów”.

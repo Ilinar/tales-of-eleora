@@ -19,6 +19,6 @@ Wszystkie postacie w zasięgu zaklęcia metrów zostają uleczone z 3 Obrażeń 
 
 **Przesycenie:** Każde przesycenie zaklęcia zwiększa obszar zaklęcia o 1 metr.
 
-*W Foundry: zaznacz postacie w zasięgu i kliknij „Nałóż” na karcie Wyładowania: leczą obrażenia, a pole „Ile razy” ma liczbę Wzmocnień. Leczenie dolicza się do Magicznego Leczenia celu.*
+*W Foundry: zaznacz postacie w zasięgu i kliknij „Nałóż” na karcie Wyładowania: leczą obrażenia, a pole „Liczba Wzmocnień” jest już wypełnione. Leczenie dolicza się do Magicznego Leczenia celu.*
 
 Źródło: Postać, część „Emanacje”.

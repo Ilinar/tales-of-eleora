@@ -25,6 +25,6 @@ To słowo magii rani wszystkie istoty w obszarze zaklęcia, zadając 5 punkt Obr
 
 **Wzmocnienie:** Każde wzmocnienie zwiększa zadawane obrażenia o 5 i dokłada dodatkowe 3 punkty zmęczenia.
 
-*W Foundry: „Nałóż” na karcie efektów formuły zadaje obrażenia zaznaczonym celom i nakłada im Zmęczenie, a pole „Ile razy” ma liczbę Wzmocnień tego słowa. System liczy najwyżej 5 punktów Zmęczenia. Zmęczenie zostaje, dopóki ktoś nie zdejmie go z karty celu.*
+*W Foundry: „Nałóż” na karcie efektów formuły zadaje obrażenia zaznaczonym celom i nakłada im Zmęczenie, a pole „Liczba Wzmocnień” jest już wypełnione. System liczy najwyżej 5 punktów Zmęczenia. Zmęczenie zostaje, dopóki ktoś nie zdejmie go z karty celu.*
 
 Źródło: Postać, część „Magia Arkanów”.

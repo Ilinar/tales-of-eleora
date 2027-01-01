@@ -13,6 +13,6 @@ Ta inwokacja w swojej podstawowej wersji działa tylko na inkantującego ją Kap
 
 **Wzmocnienie:** Każde wzmocnienie tej Inwokacji daje darmowe Wzmocnienie wszystkim wypowiedzianym po niej Wezwaniom.
 
-*W Foundry: Inwokacja sama nie ma efektu. Po udanej Inkantacji panel Magia pokazuje trwającą Litanię i liczbę Wzmocnień. Karty Wezwań w tej Litanii mają „Nałóż” tylko na ciebie, a pole „Ile razy” ma już darmowe Wzmocnienia z tej Inwokacji (karta pisze ile). Gdy w walce inkantujesz Wezwanie obok uzbrojonego przeciwnika, karta w czacie pisze, że ta Inwokacja wyklucza Atak Okazyjny.*
+*W Foundry: Inwokacja sama nie ma efektu. Po udanej Inkantacji panel Magia pokazuje trwającą Litanię i liczbę Wzmocnień. Karty Wezwań w tej Litanii mają „Nałóż” tylko na ciebie, a pole „Liczba Wzmocnień” ma już darmowe Wzmocnienia z tej Inwokacji (karta pisze ile). Gdy w walce inkantujesz Wezwanie obok uzbrojonego przeciwnika, karta w czacie pisze, że ta Inwokacja wyklucza Atak Okazyjny.*
 
 Źródło: Postać, typ Paladyn.

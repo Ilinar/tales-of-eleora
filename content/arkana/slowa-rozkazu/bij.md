@@ -18,6 +18,6 @@ Wymuszasz na wybranej postaci będącej pod wpływem twojego Zaklęcia Umysłu w
 
 **Wzmocnienie:** Każe Wzmocnienie daje premię dwóch kostek do Ataku.
 
-*W Foundry: Słowa Rozkazu nie są częścią formuły: rzuć je z sekcji Arkana na karcie, gdy choć jedna postać jest pod wpływem twojego Zaklęcia Umysłu. Przy Wzmocnieniach zaznacz postać i kliknij „Nałóż” na karcie słowa w czacie: do końca twojej tury ma 2 kości więcej do Ataku za każde Wzmocnienie (pole „Ile razy”). Atak na postać w jej zasięgu wykonuje MG z karty postaci. Po każdym słowie Rozkazu Trudność Wyzwolenia tej postaci spod twojego Zaklęcia Umysłu spada o 1, a gdy dojdzie do 0, postać od razu się wyzwala; pilnuje tego MG.*
+*W Foundry: Słowa Rozkazu nie są częścią formuły: rzuć je z sekcji Arkana na karcie, gdy choć jedna postać jest pod wpływem twojego Zaklęcia Umysłu. Przy Wzmocnieniach zaznacz postać i kliknij „Nałóż” na karcie słowa w czacie: do końca twojej tury ma 2 kości więcej do Ataku za każde Wzmocnienie (pole „Liczba Wzmocnień”). Atak na postać w jej zasięgu wykonuje MG z karty postaci. Po każdym słowie Rozkazu Trudność Wyzwolenia tej postaci spod twojego Zaklęcia Umysłu spada o 1, a gdy dojdzie do 0, postać od razu się wyzwala; pilnuje tego MG.*
 
 Źródło: Postać, część „Magia Arkanów”.

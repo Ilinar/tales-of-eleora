@@ -17,6 +17,6 @@ To słowo powoduje, że celowi wyrasta Ogon – który pozwala lepiej zachować 
 
 **Wzmocnienie:** Każde wzmocnienie zwiększa bonus do akrobatyki o kolejną kość.
 
-*W Foundry: zaznacz cel Przemiany i kliknij „Nałóż” na karcie efektów formuły: cel ma 2 kości więcej do testów Akrobatyki i kość więcej za każde Wzmocnienie (pole „Ile razy” ma liczbę Wzmocnień tego słowa). Efekt nie ma limitu tur: usuń go z karty celu, gdy zaklęcie się skończy.*
+*W Foundry: zaznacz cel Przemiany i kliknij „Nałóż” na karcie efektów formuły: cel ma 2 kości więcej do testów Akrobatyki i kość więcej za każde Wzmocnienie (pole „Liczba Wzmocnień” jest już wypełnione). Efekt nie ma limitu tur: usuń go z karty celu, gdy zaklęcie się skończy.*
 
 Źródło: Postać, część „Magia Arkanów”.

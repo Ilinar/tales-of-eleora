@@ -19,6 +19,6 @@ To Wezwanie podnosi Zręczność o 1 poziom.
 
 **Wzmocnienie:** Każde wzmocnienie zwiększa premię o 1.
 
-*W Foundry: zaznacz postacie w obszarze Inwokacji i kliknij „Nałóż” na karcie, która pojawi się po udanej Inkantacji: do początku twojej następnej tury mają Zręczność wyższą o 1 poziom, a karta sama przelicza to, co z niej wynika (np. Unik). Pole „Ile razy” ma liczbę Wzmocnień. Gdy efekt minie, poziom wraca. U Kapłana, który trzyma kolejność Litanii, karta z przyciskiem „Nałóż” wraca na początku każdej jego tury, aż do Doksologii, bez Wzmocnień.*
+*W Foundry: zaznacz postacie w obszarze Inwokacji i kliknij „Nałóż” na karcie, która pojawi się po udanej Inkantacji: do początku twojej następnej tury mają Zręczność wyższą o 1 poziom, a karta sama przelicza to, co z niej wynika (np. Unik). Pole „Liczba Wzmocnień” jest już wypełnione. Gdy efekt minie, poziom wraca. U Kapłana, który trzyma kolejność Litanii, karta z przyciskiem „Nałóż” wraca na początku każdej jego tury, aż do Doksologii, bez Wzmocnień.*
 
 Źródło: Postać, część „Magia Wiary”.
