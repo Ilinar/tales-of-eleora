@@ -1889,7 +1889,8 @@ Postać, która kupiła te atuty wcześniej, potrzebuje najpierw przycisku „Od
   każdej z nich. Każda zaznaczona odejmuje 2 kości. Przy ciosie tych pozycji nie ma.
 - [ ] Po trafieniu karta podaje obrażenia każdej broni osobno, z jej nazwą. Przebicia liczą się raz.
 - [ ] Wszystkie rzucone bronie są na liście „Rzucone” i mają ten sam napis. Zmienia się u wszystkich, gdy zmienicie wynik na karcie.
-- [ ] Broń z liczbą w polu „Amunicja”: w oknie wpisuje się, ile sztuk leci. Tyle ubywa z tej liczby.
+- [ ] Broń z liczbą w polu „Amunicja”: w oknie wpisuje się, ile sztuk leci. Tyle ubywa z tej liczby. Zwykły cios
+  nic nie zabiera, a po rzucie ostatniej sztuki broń wychodzi z ręki.
 
 ### Czego automat nie sprawdził (do sprawdzenia przy stole)
 

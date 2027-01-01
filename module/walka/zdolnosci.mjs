@@ -40,7 +40,7 @@ import { jestGuslem } from "../rules/zdarzenia-magii.mjs";
 import { ostrzezenieWarunku, jakUnik, unikPrzypadlosci, dobycie, wyborPostawySowy } from "./zdarzenia-akcji.mjs";
 import { zdarzenieReakcji } from "../rules/zdarzenia-akcji.mjs";
 import { ostrzezenieUsciskuRaka } from "./sprawcy.mjs";
-import { rzuconeBronie, podniesZListy } from "./podnoszenie.mjs";
+import { rzuconeBronie, podniesZListy, trwaPodnoszenie } from "./podnoszenie.mjs";
 import { zdejmujePoUzyciu } from "../rules/znaczniki.mjs";
 import { normalizuj } from "../rules/arkana.mjs";
 import { gniewMorza, odrzucenie, garscPylu } from "./zdarzenia-zapisane.mjs";
@@ -181,6 +181,7 @@ async function uzyjPozycji(aktor, z, item, { szybki = false, wariant = null, rze
   // Dobycie broni miotanej (Specjalizacja: Miotana) i Odebranie: podnoszą rzuconą broń, a koszt i zapis Dobycia robi samo
   // Dobycie (walka/podnoszenie.mjs). Bez rzuconej broni zostaje zwykłe ogłoszenie pozycji.
   const podnosi = { wyrwanieMiotanej: "reakcja", odebranie: "darmowa" }[item?.system?.skrypt];
+  if (podnosi && trwaPodnoszenie(aktor)) return null;
   if (podnosi && podnosi === z.koszt?.rodzaj && rzuconeBronie(aktor).length) return podniesZListy(aktor, { nazwa: z.nazwa, koszt: podnosi, szybki });
   // Pozycja z warunkiem z pamięci walki (Płynny Ruch po Dobyciu): bez warunku tylko ostrzeżenie.
   ostrzezenieWarunku(aktor, z);

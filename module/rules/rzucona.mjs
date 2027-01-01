@@ -8,6 +8,21 @@
 import { policzObrazenia } from "./obrazenia.mjs";
 
 /** Pole `rzut` broni, która nie jest rzucona. */
+/**
+ * Czy atak zabiera sztukę z pola „Amunicja”. Broń, którą można rzucić albo zadać cios, traci ją tylko przy rzucie.
+ * @param {boolean|null} rzut  wybór z okna ataku; null: system nie rozróżnia rzutu od ciosu (łuk, bestia)
+ */
+export const zuzywaSztuke = (system, rzut = null) => Number(system?.amunicja) > 0 && rzut !== false;
+
+/**
+ * Zmiana broni po zużyciu sztuk. Po rzucie ostatniej (`rzut`) broń wychodzi z ręki: 0 w polu „Amunicja” znaczy też
+ * „broń bez sztuk”, więc w ręku liczyłaby się dalej jak zwykła, niewyczerpana broń.
+ */
+export function poZuzyciuSztuk(system, ile, rzut = false) {
+  const zostalo = Math.max(0, (Number(system?.amunicja) || 0) - ile);
+  return { "system.amunicja": zostalo, ...(rzut && !zostalo ? { "system.zalozona": false } : {}) };
+}
+
 export const PUSTY_RZUT = Object.freeze({ karta: "", dalsze: Object.freeze([]), cel: "", token: "", nazwa: "", stan: "" });
 
 /**

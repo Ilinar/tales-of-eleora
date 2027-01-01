@@ -57,7 +57,7 @@ Gdy decyzja się zmienia, przepisz ją tutaj na nowo. Starej wersji nie zostawia
   kilka celów kości z Celowania liczą się tylko wobec pierwszego. Nacięcie rzuca osobno na każdy cel, z jego własnym
   Celowaniem.
 - **Skrzydła (Mazari):** gracz zaznacza w oknie ataku, którymi broniami rzuca. Każda liczy się na karcie osobno, ze swoimi
-  obrażeniami, i trafia na listę „Rzucone”.
+  obrażeniami, i trafia na listę „Rzucone”. Broń z liczbą w polu „Amunicja” zamiast tego traci sztuki.
 - **„Podnieś” obsługuje cztery atuty:** Specjalizacja w Broni Miotanej daje na karcie w czacie przycisk obrażeń bez Pancerza, Krwawe
   Wyrwanie przycisk z Krwawieniem, Odruch Obronny przycisk darmowej Zasłony, a Odebranie podnosi broń bez Reakcji.
 - **Kości z Precyzji** ustawia się na karcie postaci. Pierwsza to zwykłe Celowanie w limicie 3, następne są ponad limit.

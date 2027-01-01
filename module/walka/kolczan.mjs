@@ -5,6 +5,7 @@
  *
  * Karta ataku pisze, ile pocisków zostało. Prawy klik na tym napisie oddaje pocisk (czat/cofanie.mjs).
  */
+import { mozliwyRzut } from "../rules/bron.mjs";
 import { kolczanDoStrzalu, pociski, pojemnoscKolczanu } from "../rules/miejsca.mjs";
 import { zapiszZastosowanie, zarejestrujRodzajCofania } from "../czat/cofanie.mjs";
 import { kartaZWiadomosci, zapiszKarte } from "../czat/karty.mjs";
@@ -14,7 +15,7 @@ const KLUCZ = "pocisk";
 /** Czy atak tą bronią bierze pocisk z Kołczanu: `strzal`, a gdy jest skąd wziąć, `kolczan`. */
 export function kolczanAtaku(aktor, item) {
   const s = item?.system;
-  const strzal = !!s && aktor.type !== "bestia" && !s.bezBroni && !s.naturalna && !(s.amunicja > 0)
+  const strzal = !!s && aktor.type !== "bestia" && !s.bezBroni && !s.naturalna && !(s.amunicja > 0) && !mozliwyRzut(s)
     && (s.kategoria === "dystansowa" || (s.rodzaje ?? []).includes("dystansowa"));
   return { strzal, kolczan: strzal ? kolczanDoStrzalu(aktor.items) : null };
 }

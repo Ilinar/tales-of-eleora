@@ -33,6 +33,10 @@ export function zarejestrujEkwipunek() {
   Hooks.on("preCreateItem", item => {
     if (!TYPY.includes(item.type) || !item.parent || item.parent.type === "bestia") return;
     const pole = poleReki(item);
+    // Kopia rzuconej broni na innej postaci: tamten rzut jej nie dotyczy, więc trafia do uzbrojenia.
+    const rzucil = item.type === "bron" && item._source.system.miejsce === "rzucona"
+      ? game.messages.get(item._source.system.rzut?.karta)?.getFlag(SYSTEM_ID, "karta")?.aktor : null;
+    if (rzucil && rzucil !== item.parent.uuid) item.updateSource({ system: { miejsce: "uzbrojenie", zalozona: false, rzut: { ...PUSTY_RZUT, dalsze: [] } } });
     item.updateSource({ sort: naKoncu(item.parent), ...(pole && item._source.system.miejsce !== "uzbrojenie" ? { [`system.${pole}`]: false } : {}) });
   });
 }

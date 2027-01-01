@@ -81,6 +81,20 @@ export function zarejestrujPodnoszenie() {
 
 /* ---------- Podnoszenie ---------- */
 
+/** Postacie, które właśnie podnoszą broń: szybki drugi klik nie zużywa drugiej Reakcji i nie daje drugiej karty. */
+const wTrakcie = new Set();
+/**
+ * Pozycja z listy akcji zostaje na niej po podniesieniu i bez rzuconej broni jest zwykłą reakcją. Klik tuż po zapisie to
+ * dalej ten sam podwójny klik, więc jeszcze przez tyle milisekund nic nie robi.
+ */
+const PO_PODNIESIENIU = 500;
+export const trwaPodnoszenie = aktor => wTrakcie.has(aktor.uuid);
+async function bezDrugiegoKliku(aktor, praca, chwila = 0) {
+  if (trwaPodnoszenie(aktor)) return null;
+  wTrakcie.add(aktor.uuid);
+  try { return await praca(); } finally { setTimeout(() => wTrakcie.delete(aktor.uuid), chwila); }
+}
+
 /**
  * Rzucone rzeczy, które właśnie trafiają do ręki (woła zdarzenia-akcji.mjs → dobycie, przed zapisem). Ostrzega, gdy
  * przeciwnik z wbitą bronią według mapy nie stoi obok; bez mapy i bez jego żetonu nie ostrzega.
@@ -109,7 +123,9 @@ export function kartaPodniesienia(aktor, rzeczy) {
  * @returns {Promise<(ReturnType<typeof skadBron> & {wiadomosc: ChatMessage|null})|null>}  skąd broń przyszła i karta
  *   Dobycia; null, gdy broń nie została podniesiona
  */
-export async function podnies(aktor, item, { koszt = "reakcja" } = {}) {
+export const podnies = (aktor, item, o) => bezDrugiegoKliku(aktor, () => podniesBron(aktor, item, o));
+
+async function podniesBron(aktor, item, { koszt = "reakcja" } = {}) {
   if (item.system.miejsce !== "rzucona") return null;
   const skad = skadBron(item);
   let wiadomosc = null;
@@ -132,7 +148,9 @@ export const rzuconeBronie = aktor => aktor.items.filter(i => i.type === "bron" 
  * @param {{nazwa: string, koszt: "reakcja"|"darmowa", szybki?: boolean}} o  `nazwa`: nazwa pozycji, tytuł okna
  * @returns {Promise<ReturnType<typeof podnies>|null>}
  */
-export async function podniesZListy(aktor, { nazwa, koszt, szybki = false }) {
+export const podniesZListy = (aktor, o) => bezDrugiegoKliku(aktor, () => podniesWybrana(aktor, o), PO_PODNIESIENIU);
+
+async function podniesWybrana(aktor, { nazwa, koszt, szybki = false }) {
   const bronie = rzuconeBronie(aktor);
   const e = foundry.utils.escapeHTML;
   const id = szybki || bronie.length < 2 ? bronie[0]?.id : await foundry.applications.api.DialogV2.wait(oknoDialogu({
@@ -143,5 +161,5 @@ export async function podniesZListy(aktor, { nazwa, koszt, szybki = false }) {
       callback: (ev, b) => b.form?.querySelector("input[name=rzucona]:checked")?.value ?? null }]
   }));
   const item = id ? aktor.items.get(id) : null;
-  return item ? podnies(aktor, item, { koszt }) : null;
+  return item ? podniesBron(aktor, item, { koszt }) : null;
 }

@@ -1,10 +1,19 @@
 // Uwagi z testów wersji 0.16: klik w wiersz okna testu, pozycje bez pola liczby, „Skąd te obrażenia”, rozwijane wpisy PD,
 // Celowanie na karcie bestii i przeciąganie przedmiotów do schowka.
 // MG + Gracz, z mapą: node 320-wygoda.mjs [wyrażenie kroku]. Postacie „T24 Łucznik” i „T24 Wilk” powstają na nowo.
-import { start, utworz, scena, celuj, oknoAtaku, okno, obrona, zamknijOknoTestu, czekaj, az, li, motyw, kontrast, ile, P, OUT } from "./pomoc-240.mjs";
+import { start, utworz, scena, celuj, oknoAtaku, okno, obrona, uzyj, walka, zamknijOknoTestu, czekaj, az, li, motyw, kontrast, ile, P, OUT } from "./pomoc-240.mjs";
 
 const { R, mg, gr, krok, koniec } = await start("320", { gracz: true });
 const LUK = P + "Łucznik", WILK = P + "Wilk", TROFEUM = "Trofeum z Niedźwiedzia";
+/** Trofeum liczy Reakcje Bojowe od ostatniego ataku, więc przed atakiem postać używa jednej w walce. */
+async function reakcjaBojowa() {
+  const { id } = await walka(mg, [[LUK, 30], [WILK, 10]]);
+  await az(() => gr.evaluate(([id, n]) => game.combats.get(id)?.started && game.actors.getName(n).idWalki === id, [id, LUK]));
+  // Naładowanego łuku nie da się przeładować, więc ta reakcja by się nie liczyła.
+  await mg.evaluate(async n => { const a = game.actors.getName(n); await a.update({ "system.reakcje.wartosc": 1 }); await a.items.getName("Łuk Krótki").update({ "system.naladowanie": 0 }); }, LUK);
+  const n0 = await gr.evaluate(() => game.messages.size), z = await uzyj(gr, LUK, { nazwa: "Szybkie Przeładowanie", szybki: true }); if (z.brak) throw new Error("brak Szybkiego Przeładowania: " + z.lista);
+  await az(() => gr.evaluate(n => game.messages.size > n, n0)); await czekaj(900);
+}
 const klik = l => l.first().evaluate(e => e.click());
 const system = (n, sciezka) => mg.evaluate(([n, s]) => foundry.utils.deepClone(foundry.utils.getProperty(game.actors.getName(n).system, s)), [n, sciezka]);
 
@@ -27,11 +36,11 @@ await krok("przygotuj", async () => {
 });
 
 await krok("a okno testu", async () => {
-  await celuj(gr, WILK);
+  await reakcjaBojowa(); await celuj(gr, WILK);
   await gr.evaluate(n => { const a = game.actors.getName(n); game.eleora.atak.atakuj(a, a.items.getName("Łuk Krótki")); }, LUK);
   const o = okno(gr); await o.waitFor(); await czekaj(500);
   const w = o.locator("tr[data-wiersz]", { hasText: TROFEUM });
-  R.ok("a1 trofeum bez pola liczby, z napisem", await w.locator("input[type=number]").count() === 0 && (await w.locator(".premia").innerText()).trim() === "+1 obrażenie", await w.innerText());
+  R.ok("a1 trofeum: liczba reakcji zamiast pola kości, z napisem", await w.locator("input[type=number]").count() === 1 && await w.locator("input.ile").inputValue() === "1" && (await w.locator("td.wartosc").innerText()).trim() === "+1 obrażenie", await w.innerText());
   const pole = w.locator("input[type=checkbox]"), przed = await pole.isChecked();
   await w.locator("td.nazwa").click();
   R.ok("a2 klik w nazwę zaznacza pozycję", await pole.isChecked() === !przed);
@@ -44,7 +53,7 @@ await krok("a okno testu", async () => {
 });
 
 await krok("b skąd obrażenia", async () => {
-  await celuj(gr, WILK);
+  await reakcjaBojowa(); await celuj(gr, WILK);
   const { id } = await oknoAtaku(gr, LUK, "Łuk Krótki", { wyslij: true, kosc: ile(6),
     ustaw: o => o.locator("tr[data-wiersz]", { hasText: TROFEUM }).locator("input[type=checkbox]").check() });
   await obrona(mg, id, 0, "brak");

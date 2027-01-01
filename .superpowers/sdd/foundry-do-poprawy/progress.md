@@ -1,8 +1,15 @@
 # Postęp: uwagi „Foundry do poprawy”
 
-Zrobione etapy: 1–6. W Foundry sprawdzone etapy 4, 5 i 6 (`e2e/323-tworzenie.mjs`, `e2e/324-odswiezanie.mjs`, `e2e/325-ekwipunek.mjs`). Z etapów 1–3 uruchomiono tylko `e2e/320-wygoda.mjs`: 15 z 17, a kroki a1 i b1 (Trofeum z Niedźwiedzia) trzeba sprawdzić, bo najpewniej nie znają zliczania reakcji z etapu 2. `e2e/321-reakcje.mjs` i `e2e/322-zasady.mjs` jeszcze nie były uruchomione. Etap 7 w toku. Różnice między stroną a systemem: `docs/ROZNICE-WALKA.md`, czekają na przejrzenie.
+Zrobione wszystkie etapy: 1–7. Nowe zestawy `e2e/320`–`326` przechodzą w Foundry, tak samo `72-bron`. Zostały pełna próba przed wydaniem i przejrzenie różnic między stroną a systemem (`docs/ROZNICE-WALKA.md`).
 
 **Do sprawdzenia przed wydaniem:**
+- Po etapie 7 uruchomiono `320`, `325`, `326` i `72-bron`, a `321` i `322` tuż przed poprawkami po przeglądzie. Zostają `323`, oba `324`,
+  `60-kreator`, `73-rozwoj`, `77-atuty`, `91-poczatek`, `120-okrzyki`, `140-odpowiedzi`, `170-zdolnosci-410`, `280-okrzyki-bestii`, `310-okno-wykup`.
+- Skrzydła sprawdzono atutem z tym samym skryptem, nie na Mazari z Drogą Sokoła na 10. poziomie.
+- Do Foundry kopiować tylko przy wyłączonym serwerze: inaczej system skopiuje się w części.
+- Skrzydła doliczają premię do obrażeń broni (np. Oburącz przy Toporku) także do każdej dodatkowej broni (`wynikCelu` w
+  `module/czat/karty.mjs`). Tak było już wcześniej.
+- W opisie wydania napisać: na starych postaciach cechy przy podnoszeniu broni działają dopiero po „Odśwież z kompendium”.
 - `108-kompendia` nie dochodzi do końca (nie pobiera pliku) i zgłasza 2 błędy w folderach atutów. Przyczyny nikt nie szukał.
 - `73-rozwoj`: krok „poprawka −20” raz przechodzi, raz nie. `91-poczatek`: komunikat „does not exist” w konsoli, gdy rzecz zniknie
   z karty tuż po dodaniu (`module/postac/odswiezanie.mjs`).
@@ -18,8 +25,6 @@ Decyzje Ilinara i zakres każdego etapu są niżej.
 - „Odśwież z kompendium”: porównanie w `module/rules/odswiezanie.mjs`, zapis w `module/postac/odswiezanie.mjs`. Nowe pole, które należy do gracza
   (np. miejsce broni z etapu 6), trzeba dopisać do `STAN_GRACZA`. Znane ograniczenie: gdy kompendium przeniesie okrzyk na wyższy poziom typu,
   odświeżenie usunie go z karty bez uprzedzenia na liście (na razie takiej zmiany w treści nie ma).
-- Etap 7: wartość „rzucona” w polu `miejsce`, lista „Rzucone” i przycisk „Podnieś” już są (`module/rules/miejsca.mjs`, `podnies`
-  w `module/postac/ekwipunek.mjs`). „Podnieś” na razie nie zużywa Reakcji. Brakuje ustawiania „rzucona” po rzucie i napisu, gdzie broń jest.
 
 ## Context
 

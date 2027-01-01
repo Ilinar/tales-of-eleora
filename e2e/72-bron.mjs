@@ -1,8 +1,10 @@
-import { przegladarka, zaloguj, Raport, kosci, arkusz, OUT, czekaj, az, eq, karta, rzut, li, akt, dialog, zKompendium, motyw } from "./pom.mjs";
+import { przegladarka, zaloguj, Raport, kosci, arkusz, OUT, czekaj, az, eq, karta, rzut, li, akt, dialog, zKompendium, motyw, menu } from "./pom.mjs";
 const R = new Raport(), b = await przegladarka(), p = await zaloguj(b, "Gracz2"), N = "T7 Broń";
 const TYLKO = process.argv[2]; const krok = async (n, f) => { if (TYLKO && !new RegExp(TYLKO).test(n)) return; try { await f(); } catch (e) { R.ok(n, false, e.message.replace(/\u001b\[\d+m/g,"").slice(-700)); await p.screenshot({ path: OUT + `72-${n}.png` }); } };
 const a = () => akt(p, N), ust = d => p.evaluate(([n, d]) => game.actors.getName(n).update(d), [N, d]), wiersz = t => k.locator(".tabela-atakow tbody tr", { hasText: t });
 for (const n of ["Miecz", "Łuk Długi", "Bola", "Halabarda"]) { const o = await zKompendium(p, "bron", n) ?? await p.evaluate(async n => { const q = game.packs.get("tales-of-eleora-core.bron"), i = (await q.getIndex()).find(x => x.name.toLowerCase() === n.toLowerCase()); return i ? (await q.getDocument(i._id)).toObject() : null; }, n); if (await p.evaluate(([N, n]) => game.actors.getName(N).items.some(i => i.name.toLowerCase() === n.toLowerCase()), [N, n])) continue; if (!o) { R.ok(`broń ${n} jest w kompendium`, false); continue; } await p.evaluate(([n, o]) => game.actors.getName(n).createEmbeddedDocuments("Item", [o]), [N, o]); }
+// Poprzednie uruchomienie zostawia część broni poza ręką.
+await p.evaluate(n => { const a = game.actors.getName(n); return a.updateEmbeddedDocuments("Item", a.items.filter(i => i.type === "bron" && !i.system.bezBroni).map(i => ({ _id: i.id, "system.miejsce": "uzbrojenie", "system.zalozona": true, "system.naladowanie": 0, "system.zacieta": false }))); }, N);
 const k = await arkusz(p, N); await k.locator("[data-action=zakladka][data-zakladka=bitwa]").click(); await kosci(p, [6, 5, 1]);
 const reset = () => ust({ "system.akcje.wartosc": 2, "system.reakcje.wartosc": 1 });
 await krok("A i R", async () => {
@@ -21,10 +23,11 @@ await krok("łuk", async () => {
   await w.locator("[data-action=ladowanie]").click(); await az(async () => /1\/2/.test(await w.innerText())); await w.locator("[data-action=ladowanie]").click({ button: "right" }); R.ok("znaczek: klik dodaje, prawy cofa", await az(async () => /0\/2/.test(await w.innerText())));
 });
 await krok("zacięcie", async () => {
+  await p.evaluate(n => { const a = game.actors.getName(n); return a.deleteEmbeddedDocuments("Item", a.items.filter(i => i.type === "bron" && /Muszkiet/i.test(i.name)).map(i => i.id)); }, N);
   const o = await p.evaluate(async () => { const q = game.packs.get("tales-of-eleora-core.bron"); for (const i of await q.getDocuments()) if (i.system.rodzaje.includes("palna") || i.system.przeladowanie && /Muszkiet/i.test(i.name)) if (/Muszkiet/i.test(i.name)) return i.toObject(); }); o.system.naladowanie = 2;
   await p.evaluate(([n, o]) => game.actors.getName(n).createEmbeddedDocuments("Item", [o]), [N, o]); await czekaj(500); await kosci(p, [1]); await ust({ "system.heroizm.wartosc": 2 });
   const w = wiersz(/Muszkiet/); await kosci(p, [6, 1, 1, 1, 1, 1, 1, 1]); const kz = await rzut(p, N, () => w.locator("[data-action=atak][data-koszt=akcja]").click()); R.ok("palna < 3 sukcesy: zacięta 0/4", await az(async () => /Zacięta\s*0\/4/i.test(await w.innerText())), await w.innerText());
-  await li(p, kz.id).locator("[data-akcja=heroizm]").click(); R.ok("Kość Heroizmu zdejmuje zacięcie", await az(async () => !/Zacięta/i.test(await w.innerText())), await w.innerText()); await kosci(p, [6, 5, 1]);
+  await menu(p, kz.id, "Użyj Kości Heroizmu"); R.ok("Kość Heroizmu zdejmuje zacięcie", await az(async () => !/Zacięta/i.test(await w.innerText())), await w.innerText()); await kosci(p, [6, 5, 1]);
 });
 await krok("dymki cech", async () => {
   for (const n of ["Bola", "Halabarda"]) { const ka = await rzut(p, N, () => wiersz(n).locator("[data-koszt=akcja]").click()); const c = await li(p, ka.id).locator("[data-tooltip]").evaluateAll(l => l.filter(e => !e.matches("button,img") ).map(e => [e.textContent.trim(), e.dataset.tooltip, e.dataset.tooltipHtml])); R.ok(`${n}: cechy mają dymki`, c.length > 0 && c.every(x => x[1] || x[2]), c); }
@@ -45,5 +48,5 @@ await krok("Pięści", async () => {
   await p.evaluate(n => game.actors.getName(n).items.getName("Pięści").delete(), N); R.ok("po usunięciu wraca „Atak bez broni”", await az(async () => await wiersz("Atak bez broni").count() === 1));
 });
 await krok("wąska karta", async () => { for (const m of ["light", "dark"]) { await motyw(p, m); await k.evaluate(e => foundry.applications.instances.get(e.id).setPosition({ width: 620, height: 900, left: 5, top: 5 })); await czekaj(1500);
-  const zle = await k.locator(".akcja-reakcja").evaluateAll(l => l.filter(d => { const [x, y] = [...d.children].map(e => e.getBoundingClientRect()); return Math.abs(x.top - y.top) > 2 || y.right > d.closest(".ramka").getBoundingClientRect().right; }).length); R.ok(`${m}: A i R obok siebie`, zle === 0, zle); await k.screenshot({ path: OUT + `72-waska-${m}.png` }); } });
+  const zle = await k.locator(".akcja-reakcja").evaluateAll(l => l.filter(d => d.children.length > 1).filter(d => { const [x, y] = [...d.children].map(e => e.getBoundingClientRect()); return Math.abs(x.top - y.top) > 2 || y.right > d.closest(".ramka").getBoundingClientRect().right; }).length); R.ok(`${m}: A i R obok siebie`, zle === 0, zle); await k.screenshot({ path: OUT + `72-waska-${m}.png` }); } });
 R.ok("bez błędów w konsoli", !p.bledy.length, p.bledy.slice(0, 5)); R.podsumuj(); await b.close(); process.exit(0);

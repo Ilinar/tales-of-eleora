@@ -651,7 +651,7 @@ Potrafisz wykorzystać pociski wbite w przeciwnika, by zwiększyć zadawane obra
 
 Potrafisz wyrzucić kilka broni miotanych naraz w ramach jednego Ataku – za każdą dodatkową używaną broń otrzymujesz karę 2 kostek do testu Ataku. Możesz trzymać więcej niż jedną broń miotaną w jednej dłoni – każda musi być dobyta. Jeśli trafisz, zadajesz podstawowe obrażenia każdą użytą bronią, Przebicia traktuj jako dodatkowe obrażenia.
 
-*W Foundry: gdy rzucasz bronią miotaną, okno ataku ma pozycję z nazwą każdej innej broni miotanej, którą trzymasz w ręku. Zaznacz te, którymi rzucasz: każda odejmuje 2 kości. Przy broni z liczbą w polu „Amunicja” wpisz też, ile sztuk leci. Po trafieniu karta ataku dolicza każdą broń osobno, z jej własnymi obrażeniami i Przebiciem Pancerza. Pancerz zmniejsza każdą pozycję osobno, a Przebicia liczą się raz. Wszystkie rzucone bronie trafiają na listę „Rzucone”. Stany i truciznę karta ataku liczy tylko z broni, którą atakujesz.*
+*W Foundry: gdy rzucasz bronią miotaną, okno ataku ma pozycję z nazwą każdej innej broni miotanej, którą trzymasz w ręku. Zaznacz te, którymi rzucasz: każda odejmuje 2 kości. Przy broni z liczbą w polu „Amunicja” wpisz też, ile sztuk leci. Po trafieniu karta ataku dolicza każdą broń osobno, z jej własnymi obrażeniami i Przebiciem Pancerza. Pancerz zmniejsza każdą pozycję osobno, a Przebicia liczą się raz. Rzucone bronie trafiają na listę „Rzucone”, a broń z liczbą w polu „Amunicja” traci tyle sztuk, ile poleciało. Stany i truciznę karta ataku liczy tylko z broni, którą atakujesz.*
 
 ## Droga – Tygrys
 

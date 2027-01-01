@@ -153,6 +153,32 @@ await krok("h Zwróć przy pełnych miejscach", async () => {
   R.ok("h3 Reakcja zostaje", (await stan(gr, N)).R === s0.R);
 });
 
+await krok("j broń z kilkoma sztukami", async () => {
+  await przygotuj([["bron", "Nóż", { amunicja: 2 }]], { odleglosc: 1 });
+  const id = await rzuc("Nóż");
+  R.ok("j1 cios nie zabiera sztuki i karta o niej nie pisze", (await bron("Nóż")).amunicja === 2 && !(await tekst(gr, id)).includes("Pozostała amunicja"), [await bron("Nóż"), await tekst(gr, id)]);
+  const id2 = await rzuc("Nóż", { ustaw: l => zaznacz(l, "Rzut") });
+  R.ok("j2 rzut zabiera sztukę", await czekajNaBron("Nóż", b => b.amunicja === 1 && b.reka) && /Pozostała amunicja: 1/.test(await tekst(gr, id2)), [await bron("Nóż"), await tekst(gr, id2)]);
+  await rzuc("Nóż", { ustaw: l => zaznacz(l, "Rzut") });
+  R.ok("j3 po ostatniej sztuce broń nie jest w ręku ani na liście „Rzucone”", await czekajNaBron("Nóż", b => b.amunicja === 0 && !b.reka && b.miejsce !== "rzucona"), await bron("Nóż"));
+});
+
+await krok("k podwójny klik na liście akcji", async () => {
+  await przygotuj([["bron", "Nóż", { miejsce: "rzucona", zalozona: false }], SPECJALIZACJA]);
+  const s0 = await stan(gr, N), n = await gr.evaluate(() => game.messages.size);
+  await zListy(gr, N, "Dobycie broni miotanej", { klik: false });
+  // Trzy kliki co 200 ms: także taki, który trafia tuż po zapisaniu podniesienia.
+  R.ok("k0 przycisk jest na liście", await gr.evaluate(async n => {
+    const b = () => [...game.actors.getName(n).sheet.element.querySelectorAll(".ramka.zdolnosci button[data-akcja=zdolnosc]")].find(b => b.textContent.includes("Dobycie broni miotanej"));
+    const jest = !!b();
+    for (let i = 0; i < 3; i++) { b()?.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); await new Promise(r => setTimeout(r, 200)); }
+    return jest;
+  }, N));
+  await wReku("Nóż"); await czekaj(1500);
+  const s1 = await stan(gr, N), ile2 = await gr.evaluate(() => game.messages.size) - n;
+  R.ok("k1 jedna Reakcja i jedna karta", s1.R === s0.R - 1 && ile2 === 1 && await wReku("Nóż"), [s0, s1, ile2]);
+});
+
 if (BEZMAPY) await kazdy("bez mapy", async () => {
   await przygotuj([["bron", "Nóż"]]);
   await oknoAtaku(gr, N, "Nóż", { wyslij: true, kosc: ile(3), ustaw: o => zaznacz(o, "Rzut") });

@@ -14,7 +14,7 @@ import { wierszeWynikuAtaku, daneKolejnejBroni, kolejneBronie } from "../module/
 import { wynikCelu } from "../module/czat/karty.mjs";
 import { SKRYPTY_ATUTOW } from "../module/config.mjs";
 import { bronRzutu } from "../module/rules/rzut.mjs";
-import { stanRzuconej, rzuconaZKarty, kartyRzutu, kluczNapisu, skadBron, obrazeniaWyrwania, PUSTY_RZUT } from "../module/rules/rzucona.mjs";
+import { stanRzuconej, rzuconaZKarty, kartyRzutu, kluczNapisu, skadBron, obrazeniaWyrwania, PUSTY_RZUT, zuzywaSztuke, poZuzyciuSztuk } from "../module/rules/rzucona.mjs";
 
 const TRESC = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "content");
 const tresc = sciezka => dokument(sciezka, rozbierz(fs.readFileSync(path.join(TRESC, sciezka), "utf8")));
@@ -269,4 +269,20 @@ test("kilka broni z jednej karty: każda pamięta tę samą kartę i ten sam sta
   const rzut = { ...PUSTY_RZUT, karta: "k1", ...stanRzuconej([cel("Wilk", true)]) };
   const bronie = [{ miejsce: "rzucona", rzut }, { miejsce: "rzucona", rzut }, { miejsce: "uzbrojenie", rzut }, { miejsce: "rzucona", rzut: { ...rzut, karta: "k2" } }];
   assert.deepEqual(bronie.map(s => rzuconaZKarty(s, "k1")), [true, true, false, false]);
+});
+
+/* ---------- Broń z kilkoma sztukami w jednym wpisie ---------- */
+
+test("sztukę zabiera rzut, a cios nie; łuk i bestia po staremu", () => {
+  assert.equal(zuzywaSztuke({ amunicja: 5 }, true), true);
+  assert.equal(zuzywaSztuke({ amunicja: 5 }, false), false);
+  assert.equal(zuzywaSztuke({ amunicja: 5 }), true);
+  assert.equal(zuzywaSztuke({ amunicja: 0 }, true), false);
+  assert.equal(zuzywaSztuke(undefined), false);
+});
+
+test("po rzucie ostatniej sztuki broń wychodzi z ręki, a łuk bez strzał zostaje", () => {
+  assert.deepEqual(poZuzyciuSztuk({ amunicja: 5 }, 2, true), { "system.amunicja": 3 });
+  assert.deepEqual(poZuzyciuSztuk({ amunicja: 2 }, 3, true), { "system.amunicja": 0, "system.zalozona": false });
+  assert.deepEqual(poZuzyciuSztuk({ amunicja: 1 }, 1), { "system.amunicja": 0 });
 });

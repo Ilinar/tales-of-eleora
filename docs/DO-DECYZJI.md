@@ -1004,8 +1004,10 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   po walce. Inna możliwość: „Zwróć” działa tylko poza walką. Zmiana: `zwroc` w `module/postac/ekwipunek.mjs`.
 - **Rzut jedną bronią w kilka celów (Nacięcie)**: broń utkwi w pierwszym trafionym, w kolejności celów. Inna możliwość: w ostatnim
   trafionym. Zmiana: `stanRzuconej` w `module/rules/rzucona.mjs`.
-- **Broń miotana z liczbą w polu „Amunicja”** (np. 5 noży w jednym wpisie) po rzucie traci jedną sztukę i zostaje w ręku. Rzuconych
-  sztuk nie ma na liście „Rzucone”. Inna możliwość: każda rzucona sztuka to osobny wpis. Zmiana: `atakuj` w `module/walka/atak.mjs`.
+- **Broń miotana z liczbą w polu „Amunicja”** (np. 5 noży w jednym wpisie) po rzucie traci jedną sztukę i zostaje w ręku.
+  Cios sztuk nie zabiera. Po rzucie ostatniej sztuki broń wychodzi z ręki. Rzuconych sztuk nie ma na liście „Rzucone”. Inna możliwość: każda rzucona sztuka to osobny wpis. Zmiana: `atakuj` w `module/walka/atak.mjs`.
+- **Na Przestrzał i Na Wylot działają też przy rzucie bronią miotaną**, bo opis mówi o atakach na linii strzału, a rzut jest atakiem
+  dystansowym. Inna możliwość: tylko strzał z broni dystansowej. Zmiana: `strzalPrzezLinie` w `module/rules/linia.mjs`.
 - **„Odebranie” działa przy każdej rzuconej broni.** System nie sprawdza, czy postać kończy ruch obok niej, tylko przypomina o tym
   w dymku przycisku. Inna możliwość: przycisk tylko wtedy, gdy żeton stoi obok miejsca, w którym leży broń, ale tego miejsca
   system nie zapisuje. Zmiana: `podnies` w `module/walka/podnoszenie.mjs`.

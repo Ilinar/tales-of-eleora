@@ -44,6 +44,7 @@ import { zrodlaStanu } from "./sprawcy.mjs";
 import { atakUstami, zuzyjZUst } from "../rules/tatuaze.mjs";
 import { kolczanAtaku, pociskNaKarte, zabierzPocisk } from "./kolczan.mjs";
 import { zmianaPoRzucie, odswiezRzucona } from "./podnoszenie.mjs";
+import { zuzywaSztuke, poZuzyciuSztuk } from "../rules/rzucona.mjs";
 import { poUzyciuPreparatu, nakladaniePoTrafieniu, atakDoObrony } from "../rules/skrypty.mjs";
 import { znacznikObrony, mocPoAtaku, wierszLaknienia, laknieniePoObronie, zaznaczAnalize } from "./znaczniki.mjs";
 import { NA_WYLOT_METRY, STRZALY_Z_BLISKA_METRY, OBRAZENIA_STRZALOW_Z_BLISKA, efektyLinii, roleNaLinii, reakcjaNaLinii, strzalPrzezLinie, zuzywaRozproszenie } from "../rules/linia.mjs";
@@ -290,9 +291,9 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
 
   // Dystans: kara za każde pełne 20 m. Z pozycji żetonów (pierwszy cel), a bez nich do zaznaczenia ręcznie.
   // Atut może zwiększyć zasięg broni dystansowej i miotanej (statystyka „zasiegDystansowy”, Dystans): kara liczy się od
-  // dalszej odległości. Broń miotana użyta wręcz stoi blisko celu, więc i tak nie ma kary.
+  // dalszej odległości. Broń miotana jest dystansowa tylko przy rzucie (rzutów bestii system nie rozróżnia).
   const dystansowa = !!item && !item.system.bezBroni && !bron.bestia
-    && (item.system.kategoria === "dystansowa" || r.includes("dystansowa") || r.includes("miotana"));
+    && (item.system.kategoria === "dystansowa" || r.includes("dystansowa") || (r.includes("miotana") && (rzut || aktor.type === "bestia")));
   const zasieg = dystansowa ? Math.max(0, premieStatystyk(s.atuty ?? [], puleAtrybutow(s)).zasiegDystansowy ?? 0) : 0;
   const odleglosc = cele[0]?.odleglosc ?? null;
   const kara = odleglosc === null ? 0 : karaDystansu(odleglosc, mody.dystans, zasieg);
@@ -1079,14 +1080,17 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   // Skrzydła: zaznaczone bronie lecą razem z główną, z tej samej karty (podnoszenie.mjs).
   const razem = kolejneBronie(wynik.wybor?.wiersze);
   const sztuk = id => razem.filter(b => b.id === id).reduce((suma, b) => suma + b.ile, 0);
-  if (item && item.system.amunicja > 0) zmianyBroni["system.amunicja"] = Math.max(0, item.system.amunicja - 1 - sztuk(item.id));
+  if (item && zuzywaSztuke(item.system, warianty.rzut ? pierwszy.rzut : null)) Object.assign(zmianyBroni, poZuzyciuSztuk(item.system, 1 + sztuk(item.id), pierwszy.rzut));
   const pozostale = razem.map(b => aktor.items.get(b.id)).filter(i => i && i.id !== item?.id);
   const wyrzucone = [...(wyrzucona ? [item] : []), ...pozostale.filter(i => !(i.system.amunicja > 0))];
-  const zmianyPozostalych = pozostale.map(i => ({ _id: i.id, ...(i.system.amunicja > 0 ? { "system.amunicja": Math.max(0, i.system.amunicja - sztuk(i.id)) } : poRzucie) }));
+  const zmianyPozostalych = pozostale.map(i => ({ _id: i.id, ...(i.system.amunicja > 0 ? poZuzyciuSztuk(i.system, sztuk(i.id), true) : poRzucie) }));
   const strzal = pierwszy.bron.sledziLadowanie ? poStrzale(item.system, wynik.ocena.sukcesy, pierwszy.bron.zaciecie) : null;
   if (strzal) Object.assign(zmianyBroni, { "system.naladowanie": strzal.naladowanie, "system.zacieta": strzal.zacieta });
   const zapis = [...(naKarcie && Object.keys(zmianyBroni).length ? [{ _id: item.id, ...zmianyBroni }] : []), ...zmianyPozostalych];
+  // Ostatnia sztuka z wpisu poleciała: broń wychodzi z ręki, więc gracz dostaje o tym znać.
+  const wyczerpane = zapis.filter(z => z["system.amunicja"] === 0 && z["system.zalozona"] === false).map(z => aktor.items.get(z._id).name);
   if (zapis.length) await aktor.updateEmbeddedDocuments("Item", zapis);
+  if (wyczerpane.length) ui.notifications.info(game.i18n.format("EL.Rzucona.ostatniaSztuka", { bron: wyczerpane.join(", ") }));
   // Cel mógł się obronić, zanim broń dostała zapis: stan liczy się jeszcze raz z aktualnej karty.
   for (const i of wyrzucone) await odswiezRzucona(i, wynik.message?.id);
   if (kolczan) await zabierzPocisk(aktor, kolczan, wynik.message);
@@ -1213,6 +1217,7 @@ async function rzutAtaku(wspolne, cele, { szybki = false, podtytul = "", gotowyW
     przedRzutem: wybor => {
       if (doWyboru) rzut = wybranoRzut(wybor.wiersze);
       if (warianty.rzut) atak.rzutBronia = rzut;
+      if (!zuzywaSztuke(item?.system, warianty.rzut ? rzut : null)) atak.amunicja = null;
       const { zaskoczenie, linia } = rzut ? warianty.rzut : warianty.cios;
       zapiszLinie(linia);
       // Zawiązanie Walką, Odpowiedz strzałem!, Dobijający strzał: Ataki Okazyjne postaci spoza ataku (pole celu `okazjeZSceny`).

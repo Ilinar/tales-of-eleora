@@ -392,7 +392,7 @@
       "drugieObrazenia": "Drugie obrażenia",
       "zasieg": "Zasięg",
       "amunicja": "Amunicja",
-      "amunicjaOpis": "Każdy atak odejmuje 1. Zostaw 0, jeśli broń nie używa amunicji albo bierze pociski z Kołczanu.",
+      "amunicjaOpis": "Każdy atak odejmuje 1, a przy broni miotanej tylko rzut. Zostaw 0, jeśli broń nie używa amunicji albo bierze pociski z Kołczanu.",
       "modStaly": "Stały modyfikator",
       "ataki": "Ataki",
       "atakiOpis": "Ile razy zaatakowano tą bronią improwizowaną. Po 3 atakach się rozpada.",
@@ -1515,6 +1515,7 @@
       "odruchDymek": "Zasłona do początku następnej tury. Nie zużywasz Akcji ani Reakcji.",
       "odruchUzyty": "Zasłona użyta",
       "nieObok": "{bron}: broń utkwiła w: {cel}, a ta postać nie stoi obok ciebie. System pozwala ją wyrwać.",
+      "ostatniaSztuka": "{bron}: to była ostatnia sztuka. Tej broni nie masz już w ręku.",
       "atak": "{bron}: ta broń jest rzucona. Najpierw ją podnieś. System pozwala atakować dalej."
     },
     "Kolczan": {
