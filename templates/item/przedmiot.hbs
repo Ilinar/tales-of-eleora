@@ -79,6 +79,25 @@
       <label data-tooltip="EL.Przedmiot.podrozWoznicaOpis">{{localize "EL.Przedmiot.podrozWoznica"}} <input type="number" name="system.podrozWoznica" value="{{s.podrozWoznica}}" min="0"></label>
       <label class="pelny" data-tooltip="EL.Atut.skryptOpis">{{localize "EL.Atut.skrypt"}} <select name="system.skrypt">{{selectOptions opcjeSkryptow selected=s.skrypt}}</select></label>
     </div>
+    <details class="efekt-nakladany zawartosc-pakietu" data-id="system.pakiet" data-upusc="system.pakiet">
+      <summary>{{localize "EL.Pakiet.nazwa"}}{{#if maPakiet}}: <strong>{{localize "EL.Pakiet.jest"}}</strong>{{/if}}</summary>
+      <p class="wskazowka">{{localize "EL.Pakiet.opis"}}</p>
+      {{#each nazwyZestawu}}
+      <div class="wpis rzecz-pakietu">
+        <span class="nazwa" data-tooltip="EL.Pakiet.zNazwyOpis">{{this}}</span>
+        {{#if @root.edytowalny}}<a data-action="usunNazweZestawu" data-indeks="{{@index}}" data-tooltip="EL.Pakiet.usun"><i class="fa-solid fa-xmark"></i></a>{{/if}}
+      </div>
+      {{/each}}
+      {{#each rzeczyPakietu}}
+      <div class="wpis rzecz-pakietu">
+        {{#if img}}<img src="{{img}}" alt="">{{/if}}
+        <span class="nazwa" data-tooltip="{{typ}}">{{nazwa}}</span>
+        {{#if sztuki}}<label>{{localize "EL.Przedmiot.ilosc"}} <input type="number" name="system.pakiet.{{@index}}.system.ilosc" value="{{ilosc}}" min="1" step="1"></label>{{/if}}
+        {{#if @root.edytowalny}}<a data-action="usunWpis" data-sciezka="system.pakiet" data-indeks="{{@index}}" data-tooltip="EL.Pakiet.usun"><i class="fa-solid fa-xmark"></i></a>{{/if}}
+      </div>
+      {{/each}}
+      {{#if edytowalny}}<p class="upusc-tutaj">{{localize "EL.Pakiet.upusc"}}</p>{{/if}}
+    </details>
     {{/if}}
 
     {{#if typ_cecha}}

@@ -1,5 +1,5 @@
 /** Dane zakładki Ekwipunek dla szablonu templates/actor/ekwipunek.hbs. Układ rzeczy liczy rules/miejsca.mjs. */
-import { rozlozEkwipunek, rodzajPojemnika, zawartoscZestawu, pociski, pojemnoscKolczanu } from "../rules/miejsca.mjs";
+import { rozlozEkwipunek, rodzajPojemnika, czyZestaw, pociski, pojemnoscKolczanu } from "../rules/miejsca.mjs";
 import { MIEJSCA_NA_RZECZY } from "../config.mjs";
 import { odmianaSukcesow } from "../rules/wynik.mjs";
 import { opisRzuconej } from "../walka/podnoszenie.mjs";
@@ -58,7 +58,7 @@ export function widokEkwipunku(aktor, obrazenia) {
       w.kolczan = { jest, miesci, procent: Math.round(jest / miesci * 100) };
       w.info = "";
     }
-    if (zawartoscZestawu(i).length && Number(d.ilosc) > 0) w.zestaw = true;
+    if (czyZestaw(i) && Number(d.ilosc) > 0) w.zestaw = true;
     // Przełącznik „noszone” tam, gdzie coś zmienia: pancerz, pasy, ubiór i ozdoby oraz przedmioty z efektami.
     const naSobie = miejsce === "naSobie";
     const pole = i.type === "pancerz" ? "zalozony" : miejsce === "bezMiejsca" ? (d.bezBroni ? "" : "zalozona")

@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { rozlozEkwipunek, podzialSztuk, miejscaSztuk, przeniesSztuke, usunSztuke, pasujeDoPasa, miejscePoUpuszczeniu, zmianaReki, pociski, pojemnoscKolczanu,
-  kolczanDoStrzalu, rozlozZestaw, nazwyZrodlowe, zawartoscZestawu } from "../module/rules/miejsca.mjs";
+  kolczanDoStrzalu, rozlozZestaw, nazwyZrodlowe, zawartoscZestawu, kopiePakietu, kopiaDoPakietu, rzeczZPakietu, czyZestaw } from "../module/rules/miejsca.mjs";
 import { ATRYBUTY } from "../module/config.mjs";
 import { zakupy } from "../module/rules/zakupy.mjs";
 import { policzPochodne } from "../module/rules/pochodne.mjs";
@@ -150,6 +150,27 @@ test("Kołczan: 20 pocisków na sztukę, strzał bierze z pierwszego noszonego, 
   const pusty = przedmiot("Kołczan", { pociski: 0 }), pelny = przedmiot("Kołczan", { pociski: 5 }), odlozony = przedmiot("Kołczan", { miejsce: "schowek" });
   assert.equal(kolczanDoStrzalu([odlozony, pusty, pelny]), pelny);
   assert.equal(kolczanDoStrzalu([odlozony, pusty]), null);
+});
+
+test("własny pakiet: kopia bez stanu z karty, notatka MG zostaje", () => {
+  const miecz = kopiaDoPakietu({ name: "Miecz", type: "bron", img: "m.webp", flags: { "tales-of-eleora": { skroty: {} } }, system: { miejsce: "pas", zalozona: true, obrazenia: 3, trucizna: { dawki: 2 }, notatkaMG: "x" } }, "Compendium.a");
+  assert.deepEqual(miecz, { name: "Miecz", type: "bron", img: "m.webp", system: { miejsce: "uzbrojenie", zalozona: false, obrazenia: 3, notatkaMG: "x" }, zrodlo: "Compendium.a" });
+  assert.deepEqual(kopiaDoPakietu({ name: "Mikstura", type: "receptura", system: { ilosc: 0, wPasie: 1 } }).system, { ilosc: 1 });
+  assert.equal(kopiaDoPakietu({ name: "Lina", type: "przedmiot", system: { miejsce: "schowek", ilosc: 4 } }).system.ilosc, 4);
+  assert.equal(kopiaDoPakietu({ name: "Pierścień", type: "przedmiot", system: { miejsce: "ozdoba" } }).system.miejsce, "ozdoba");
+  assert.deepEqual(rzeczZPakietu(miecz)._stats, { compendiumSource: "Compendium.a" });
+});
+
+test("własny pakiet: nazwy i kopie razem, a ze schowka wszystko trafia do schowka", () => {
+  const kopie = [["Lina", "przedmiot", { ilosc: 3 }], ["Miecz", "bron", { zalozona: true }], ["Mikstura", "receptura", { ilosc: 2 }], ["Kolczuga", "pancerz", {}]]
+    .map(([name, type, system]) => kopiaDoPakietu({ name, type, system }));
+  const pakiet = przedmiot("Skrzynia", { zawartosc: ["Plecak"], pakiet: kopie });
+  assert.ok(czyZestaw(pakiet) && !czyZestaw(przedmiot("Skrzynia")) && !czyZestaw(bron("Miecz")));
+  const rozloz = dane => rozlozZestaw(dane, [przedmiot("Plecak"), ...kopiePakietu(dane).map(rzeczZPakietu)], "p1").map(r => r.system);
+  const [, lina, miecz, mikstura] = rozloz(pakiet);
+  assert.deepEqual([lina.miejsce, lina.ilosc, miecz.miejsce, miecz.zalozona, mikstura.ilosc], ["plecak", 3, "uzbrojenie", false, 2]);
+  const schowek = rozloz(przedmiot("Skrzynia", { ...pakiet.system, miejsce: "schowek" }));
+  assert.deepEqual([schowek[1].miejsce, schowek[2].miejsce, schowek[3].wSchowku, "miejsce" in schowek[4]], ["schowek", "schowek", 2, false]);
 });
 
 test("Zestaw Podróżny: trzy rzeczy z jego znacznikiem, za cenę zestawu", () => {

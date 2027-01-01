@@ -70,6 +70,16 @@ test("plik dla Podręcznika nie ma notatek MG, także w cechach bestii", () => {
   assert.equal(wpisy[0].system.opis, "Ostry");
 });
 
+test("własny pakiet: ostrzeżenie zamiast pola w pliku, notatki rzeczy z pakietu też zostają w świecie", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "eleora-"));
+  const skrzynia = { name: "Skrzynia Zbója", type: "przedmiot", img: "", system: { opis: "", ilosc: 1,
+    pakiet: [{ name: "Sztylet Zbója", type: "bron", img: "", system: { notatkaMG: "Przeklęty" }, zrodlo: "" }] } };
+  const plik = eksport(skrzynia);
+  assert.ok(!JSON.stringify(plik).includes("Przeklęty"));
+  const r = importuj(plik, { tresc: dir });
+  assert.ok(JSON.stringify(r).includes("Sztylet Zbója"));
+});
+
 test("POLA_ZAWSZE zgadza się z wartościami domyślnymi modeli danych", async () => {
   class Pole { constructor(a = {}) { this.o = a; } }
   class Schemat {
@@ -79,7 +89,7 @@ test("POLA_ZAWSZE zgadza się z wartościami domyślnymi modeli danych", async (
   class Lista { constructor(_, o = {}) { this.o = o; } }
   globalThis.foundry = {
     abstract: { TypeDataModel: class {} },
-    data: { fields: { NumberField: Pole, StringField: Pole, HTMLField: Pole, BooleanField: Pole, SchemaField: Schemat, ArrayField: Lista } }
+    data: { fields: { NumberField: Pole, StringField: Pole, HTMLField: Pole, BooleanField: Pole, SchemaField: Schemat, ArrayField: Lista, ObjectField: Pole } }
   };
   const m = await import("../module/data/items.mjs");
   const modele = {

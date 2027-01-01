@@ -5,8 +5,9 @@ export const WERSJA_EKSPORTU = 1;
 
 /** Rozmiar i obraz żetonu bestii: pliki treści ich nie mają, ale import o nich ostrzega. */
 const zeton = t => ({ width: t?.width ?? 1, height: t?.height ?? 1, img: t?.texture?.src ?? "" });
-/** Notatki MG nie trafiają do pliku: pliki treści są publiczne. */
-const bezNotatek = ({ notatkaMG, ...system } = {}) => system;
+/** Notatki MG nie trafiają do pliku, bo pliki treści są publiczne. Dotyczy to też rzeczy we własnym pakiecie. */
+const bezNotatek = ({ notatkaMG, ...system } = {}) => system.pakiet?.length
+  ? { ...system, pakiet: system.pakiet.map(r => ({ ...r, system: bezNotatek(r.system) })) } : system;
 const wpis = ({ name, type, img, system }) => ({ name, type, img, system: bezNotatek(system) });
 
 /**

@@ -1474,7 +1474,7 @@
       "bezMiejsca": "Nie zajmuje miejsca",
       "zuzyte": "Zużyte (ilość 0)",
       "rozpakuj": "Rozpakuj",
-      "rozpakujOpis": "Zestaw zmieni się w swoje rzeczy: Plecak, a w nim resztę.",
+      "rozpakujOpis": "Pakiet zniknie, a na karcie pojawią się rzeczy z niego. Jeśli jest wśród nich Plecak, przedmioty trafią do środka.",
       "rozpakowany": "{nazwa} rozpakowany. Na karcie są teraz: {lista}.",
       "zdejmijPas": "Zdejmij pas. Trafi do „Na sobie” jako zdjęty, a rzeczy z niego wrócą na zwykłe miejsca.",
       "usunSztukeOpis": "Usuń jedną sztukę",
@@ -1548,6 +1548,16 @@
       "podrozOpis": "Wierzchowiec albo pojazd: tyle pierwszych godzin podróży nie daje Zmęczenia (wierzchowiec 4, pojazd 8). Przedmiot z liczbą większą od 0 jest na liście w oknie „Podróż”.",
       "podrozWoznica": "Podróż bez Zmęczenia dla woźnicy (godziny)",
       "podrozWoznicaOpis": "Pojazd: tyle pierwszych godzin podróży nie daje Zmęczenia woźnicy (zwykle 4, jak na wierzchowcu). 0: pojazd nie ma osobnej pozycji dla woźnicy."
+    },
+    "Pakiet": {
+      "nazwa": "Zawartość pakietu",
+      "jest": "do rozpakowania",
+      "opis": "Przedmiot z zawartością ma na karcie postaci „Rozpakuj”: pakiet znika, a na karcie pojawiają się rzeczy z listy. Ciężar i cenę pakietu wpisz niżej, bo same się nie liczą.",
+      "upusc": "Przeciągnij tu przedmiot, broń, pancerz, tarczę albo recepturę. Do pakietu trafi kopia.",
+      "usun": "Wyjmij z pakietu",
+      "zNazwyOpis": "Rzecz z kompendium o tej nazwie",
+      "nieRzecz": "„{nazwa}” nie trafi do pakietu. Można do niego włożyć przedmiot, broń, pancerz, tarczę i recepturę.",
+      "samWSobie": "Pakietu nie można włożyć do niego samego."
     },
     "Cecha": {
       "rodzaj": "Rodzaj",

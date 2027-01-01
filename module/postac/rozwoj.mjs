@@ -40,7 +40,7 @@ import {
 import { bezCzesci, roznicaPoczatku } from "../rules/odswiezanie.mjs";
 import { darmoweAtuty, darmowyAtut, czekajaceDarmowe, czekajaceZaklecia, zbedneZaklecia, zaNiskiAtrybut, ZNAK_ATUTU, ZNAK_SLOWA, ZNAK_ZAKLECIA } from "../rules/darmowe.mjs";
 import { formatCeny } from "../rules/zakupy.mjs";
-import { nazwaZrodlowa, nazwyZrodlowe, rozlozZestaw, zawartoscZestawu } from "../rules/miejsca.mjs";
+import { nazwaZrodlowa, czyZestaw, kopiePakietu, nazwyZrodlowe, rozlozZestaw, rzeczZPakietu, zawartoscZestawu } from "../rules/miejsca.mjs";
 import { brawuraPoZmianieLimitu } from "../rules/heroizm.mjs";
 import { ukryjWarianty, wariantyPustego, kosztGrupy, czyPusty } from "../rules/warianty.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
@@ -973,14 +973,13 @@ async function przedmiotyPoNazwie(nazwy, flags, kompendia = KOMPENDIA_EKWIPUNKU)
 }
 
 /**
- * Dane rzeczy z zestawu (rules/miejsca.mjs → rozlozZestaw) z kompendium. Null: to nie zestaw albo brakuje którejś rzeczy;
+ * Dane rzeczy z zestawu (rules/miejsca.mjs → rozlozZestaw): po nazwie z kompendium i kopie z własnego pakietu. Null: to nie zestaw albo brakuje którejś rzeczy;
  * wtedy zestaw zostaje na karcie taki, jaki jest, a `brak` (gdy podany) dostaje nazwy brakujących.
  */
 export async function rozpakowanyZestaw(dane, brak = []) {
-  const nazwy = zawartoscZestawu(dane);
-  if (!nazwy.length) return null;
+  if (!czyZestaw(dane)) return null;
   const rzeczy = [];
-  for (const nazwa of nazwy) {
+  for (const nazwa of zawartoscZestawu(dane)) {
     const doc = await znajdzWKompendiach(nazwa);
     if (!doc) brak.push(nazwa);
     else {
@@ -989,6 +988,7 @@ export async function rozpakowanyZestaw(dane, brak = []) {
       rzeczy.push(rzecz);
     }
   }
+  rzeczy.push(...kopiePakietu(dane).map(rzeczZPakietu));
   return brak.length ? null : rozlozZestaw(dane, rzeczy, foundry.utils.randomID());
 }
 

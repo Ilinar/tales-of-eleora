@@ -12,6 +12,7 @@ import { parsujKoszt } from "../rules/zdolnosci.mjs";
 import { maZdolnosc } from "../rules/rozwoj.mjs";
 import { maCzasowy, BEZ_LICZBY, KONIEC_EFEKTU, bezLiczby as efektBezLiczby } from "../rules/efekty-czasowe.mjs";
 import { scal, zmianaPola } from "../rules/sciezki.mjs";
+import { zawartoscZestawu, kopiePakietu, kopiaDoPakietu, czyZestaw, maSztuki, TYPY_W_PAKIECIE } from "../rules/miejsca.mjs";
 import { maPoczatek } from "../rules/poczatek.mjs";
 import { TYPY_RZECZY, nazwyRzeczy, nazwyAtutow, znajdzWKompendiach } from "../postac/rozwoj.mjs";
 import { odnosnikiWymagan } from "../postac/wymagania.mjs";
@@ -157,7 +158,8 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
     actions: {
       zapiszOpis,
       dodajWpis: ArkuszPrzedmiotu.#dodajWpis,
-      usunWpis: ArkuszPrzedmiotu.#usunWpis
+      usunWpis: ArkuszPrzedmiotu.#usunWpis,
+      usunNazweZestawu: ArkuszPrzedmiotu.#usunNazweZestawu
     }
   };
 
@@ -305,6 +307,10 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       opcjeDrog: item.type === "typ" && item.system.drogi.length
         ? { "": game.i18n.localize("EL.Brak"), ...Object.fromEntries(item.system.drogi.map(d => [d.nazwa, d.nazwa])) } : null,
       opisHTML: await foundry.applications.ux.TextEditor.implementation.enrichHTML(item.system.opis, { relativeTo: item, secrets: item.isOwner }),
+      // Zawartość pakietu: nazwy (zestawy ze strony) i kopie przeciągnięte do okna. Notatek MG rzeczy z pakietu tu nie ma.
+      maPakiet: czyZestaw(item),
+      nazwyZestawu: zawartoscZestawu(item),
+      rzeczyPakietu: kopiePakietu(item).map(r => ({ nazwa: r.name, img: r.img, typ: `TYPES.Item.${r.type}`, sztuki: maSztuki(r), ilosc: r.system.ilosc })),
       // Notatki MG: gracz nie dostaje w oknie ani treści, ani śladu, że są.
       notatkiMG: game.user.isGM ? {
         tekst: item.system.notatkaMG,
@@ -363,11 +369,28 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
     if (dane?.type !== "Item" || !this.isEditable) return;
     const item = await fromUuid(dane.uuid);
     if (!item) return;
+    if (sciezka === "system.pakiet") return this.#doPakietu(item);
     if (!TYPY_RZECZY.includes(item.type)) return ui.notifications.warn(game.i18n.format("EL.Poczatek.nieRzecz", { nazwa: item.name }));
     if (!await znajdzWKompendiach(item.name)) ui.notifications.warn(game.i18n.format("EL.Poczatek.pozaKompendium", { nazwa: item.name }));
     await this.submit();
     const lista = foundry.utils.getProperty(this.document._source, sciezka).filter(Boolean);
     await this.document.update({ [sciezka]: [...lista, item.name] });
+  }
+
+  /** Rzecz upuszczona na „Zawartość pakietu”: trafia tam jej kopia, a oryginał zostaje, gdzie był. */
+  async #doPakietu(item) {
+    const pakiet = this.document;
+    if (!TYPY_W_PAKIECIE.includes(item.type)) return ui.notifications.warn(game.i18n.format("EL.Pakiet.nieRzecz", { nazwa: item.name }));
+    if (item.uuid === pakiet.uuid) return ui.notifications.warn(game.i18n.localize("EL.Pakiet.samWSobie"));
+    await this.submit();
+    const zrodlo = item.pack ? item.uuid : item._stats?.compendiumSource;
+    // Zestaw Podróżny ze starszej karty ma zawartość tylko po nazwie: zapisz ją, żeby nie zniknęła przy zmianie nazwy.
+    await pakiet.update({ "system.zawartosc": zawartoscZestawu(pakiet), "system.pakiet": [...pakiet.toObject().system.pakiet, kopiaDoPakietu(item.toObject(), zrodlo)] });
+  }
+
+  static async #usunNazweZestawu(ev, el) {
+    await this.submit();
+    await this.document.update({ "system.zawartosc": zawartoscZestawu(this.document).toSpliced(Number(el.dataset.indeks), 1) });
   }
 
   /**

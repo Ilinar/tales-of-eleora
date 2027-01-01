@@ -143,7 +143,7 @@ export async function dobadz(aktor, item, { bezReakcji = false } = {}) {
 /** „Zwróć”: rzucona broń wraca do uzbrojenia bez kosztu, ale nie do ręki. „Podnieś” jest w walka/podnoszenie.mjs. */
 export const zwroc = item => item.update({ "system.miejsce": "uzbrojenie", [`system.${poleReki(item)}`]: false, sort: naKoncu(item.parent) });
 
-/** „Rozpakuj” przy zestawie ze starszej karty: jeden zestaw zmienia się w swoje rzeczy. */
+/** „Rozpakuj” przy zestawie i własnym pakiecie: jeden zestaw zmienia się w swoje rzeczy. */
 export async function rozpakuj(aktor, item) {
   if (!(Number(item.system.ilosc) > 0)) return;
   const dane = item.toObject(), brak = [];
@@ -155,10 +155,21 @@ export async function rozpakuj(aktor, item) {
     if (brak.length) ui.notifications.warn(F("EL.Rozwoj.brakEkwipunku", { lista: brak.join(", ") }));
     return;
   }
-  await aktor.createEmbeddedDocuments("Item", rzeczy);
+  // Preparat dokłada się do receptury, którą postać już ma na karcie, żeby nie było jej dwa razy.
+  const nowe = [], dolozone = new Map();
+  for (const r of rzeczy) {
+    const jest = r.type === "receptura" && aktor.items.find(i => i.type === "receptura" && i.name === r.name);
+    if (!jest) { nowe.push(r); continue; }
+    const z = dolozone.get(jest.id) ?? { _id: jest.id, "system.ilosc": jest.system.ilosc, "system.wSchowku": jest.system.wSchowku };
+    z["system.ilosc"] += r.system.ilosc ?? 0;
+    z["system.wSchowku"] += r.system.wSchowku ?? 0;
+    dolozone.set(jest.id, z);
+  }
+  if (dolozone.size) await aktor.updateEmbeddedDocuments("Item", [...dolozone.values()]);
+  if (nowe.length) await aktor.createEmbeddedDocuments("Item", nowe);
   if (kilka) await item.update({ "system.ilosc": item.system.ilosc - 1 });
   else await item.delete();
-  return naCzat(`<p>${foundry.utils.escapeHTML(F("EL.Ekwipunek.rozpakowany", { nazwa: item.name, lista: rzeczy.map(r => r.name).join(", ") }))}</p>`, { aktor });
+  return naCzat(`<p>${foundry.utils.escapeHTML(F("EL.Ekwipunek.rozpakowany", { nazwa: item.name, lista: rzeczy.map(r => r.system?.ilosc > 1 ? `${r.name} ×${r.system.ilosc}` : r.name).join(", ") }))}</p>`, { aktor });
 }
 
 /** Kosz przy preparacie: znika jedna sztuka z tego miejsca, receptura zostaje na karcie. */

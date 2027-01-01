@@ -19,9 +19,13 @@ const MEDYCZNE_Z_NAZWY = ["bandaż", "opatrunek", "apteczka"];
 
 /** Rodzaj pojemnika (klucz z config.POJEMNIKI) albo „”. */
 export const rodzajPojemnika = item => item?.type !== "przedmiot" ? "" : item.system?.pojemnik || POJEMNIKI_Z_NAZWY[klucz(item.name)] || "";
-/** Nazwy rzeczy, na które rozkłada się zestaw; pusta lista, gdy to nie zestaw. */
+/** Nazwy rzeczy, na które rozkłada się zestaw; pusta lista, gdy to nie zestaw. Kopie z własnego pakietu są osobno (kopiePakietu). */
 export const zawartoscZestawu = item => item?.type !== "przedmiot" ? []
   : item.system?.zawartosc?.length ? [...item.system.zawartosc] : ZESTAWY_Z_NAZWY[klucz(item.name)] ?? [];
+/** Rzeczy z własnego pakietu (pole `pakiet`): całe kopie, a nie nazwy. */
+export const kopiePakietu = item => item?.type === "przedmiot" ? item.system?.pakiet ?? [] : [];
+/** Czy przedmiot da się rozpakować. */
+export const czyZestaw = item => zawartoscZestawu(item).length > 0 || kopiePakietu(item).length > 0;
 /** Rzecz medyczna mieści się w Pasie Alchemika tak samo jak preparat. */
 export const medyczny = item => item?.type === "przedmiot" && (!!item.system?.medyczny || MEDYCZNE_Z_NAZWY.includes(klucz(item.name)));
 
@@ -251,11 +255,47 @@ export function nazwyZrodlowe(items) {
   }).map(nazwaZrodlowa);
 }
 
+/** Typy rzeczy, które można włożyć do własnego pakietu. */
+export const TYPY_W_PAKIECIE = ["przedmiot", "bron", "pancerz", "tarcza", "receptura"];
+/** Typy, przy których pakiet liczy sztuki; broń, pancerz i tarcza to zawsze jedna rzecz. */
+export const maSztuki = rzecz => rzecz.type === "przedmiot" || rzecz.type === "receptura";
+
+/**
+ * Kopia rzeczy do własnego pakietu, bez stanu z karty: nie jest w ręku ani założona, nie leży w plecaku, w pasie ani
+ * w schowku, nie ma trucizny, rzutu ani znaczników (początek gry, zestaw, skróty do odświeżania).
+ * @param {object} dane  toObject() rzeczy
+ * @param {string} [zrodlo]  adres wpisu kompendium
+ */
+export function kopiaDoPakietu({ name, type, img, system = {} }, zrodlo = "") {
+  const s = structuredClone(system);
+  if (type === "przedmiot") {
+    if (["plecak", "pas", "schowek"].includes(s.miejsce)) s.miejsce = "podreczny";
+    delete s.aktywna;
+  }
+  if (type === "bron") {
+    for (const pole of ["trucizna", "rzut", "naladowanie", "zacieta"]) delete s[pole];
+    Object.assign(s, { miejsce: "uzbrojenie", zalozona: false });
+  }
+  if (type === "tarcza") Object.assign(s, { miejsce: "uzbrojenie", uzywana: false });
+  if (type === "pancerz") s.zalozony = false;
+  if (type === "receptura") for (const pole of ["wPlecaku", "wPasie", "wSchowku"]) delete s[pole];
+  if (maSztuki({ type })) s.ilosc = Math.max(1, calk(s.ilosc));
+  return { name, type, img: img ?? "", system: s, zrodlo: zrodlo ?? "" };
+}
+
+/** Kopia z pakietu → dane nowej rzeczy na karcie. Pusty obrazek zostaje pominięty, żeby rzecz dostała zwykłą ikonę typu. */
+export const rzeczZPakietu = ({ name, type, img, system, zrodlo }) => ({ name, type, ...(img ? { img } : {}), system: structuredClone(system ?? {}),
+  ...(zrodlo ? { _stats: { compendiumSource: zrodlo } } : {}) });
+
+/** Rzecz, która trafia prosto do schowka: nie jest w ręku ani na postaci, a preparaty leżą w nim wszystkie. */
+const doSchowka = r => r.type === "receptura" ? { wSchowku: calk(r.system?.ilosc) }
+  : { miejsce: "schowek", ...(r.type === "bron" ? { zalozona: false } : r.type === "tarcza" ? { uzywana: false } : {}) };
+
 /**
  * Dane rzeczy, na które rozkłada się jeden zestaw. Rzeczy trafiają do Plecaka z zestawu, a zestaw ze schowka
  * rozkłada się w schowku. Znacznik początku gry przechodzi na każdą z nich.
  * @param {object} dane    dane zestawu (toObject)
- * @param {object[]} rzeczy  dane rzeczy z kompendium
+ * @param {object[]} rzeczy  dane rzeczy z kompendium i z własnego pakietu
  * @param {string} id      nowe id zestawu
  */
 export function rozlozZestaw(dane, rzeczy, id) {
@@ -265,7 +305,7 @@ export function rozlozZestaw(dane, rzeczy, id) {
   return rzeczy.map(r => {
     const doPlecaka = zPlecakiem && r.type === "przedmiot" && miejscePoUpuszczeniu(r, "plecak") === "plecak";
     return { ...r,
-      system: { ...r.system, ...(wSchowku ? { miejsce: "schowek" } : doPlecaka ? { miejsce: "plecak" } : {}) },
+      system: { ...r.system, ...(wSchowku && r.type !== "pancerz" ? doSchowka(r) : doPlecaka ? { miejsce: "plecak" } : {}) },
       flags: { ...r.flags, [SYSTEM_ID]: { ...r.flags?.[SYSTEM_ID], ...(flagi.odPoczatku ? { odPoczatku: flagi.odPoczatku } : {}),
         zestaw: { id, nazwa: dane.name, cena: dane.system?.cena ?? "", img: dane.img ?? "" } } }
     };

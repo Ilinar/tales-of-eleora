@@ -252,6 +252,9 @@ export class PrzedmiotData extends foundry.abstract.TypeDataModel {
       // na które rozkłada się zestaw, `pociski`: ile pocisków zostało w Kołczanie.
       pojemnik: tekst(), naMiejsce: liczba(0, { min: 0 }), medyczny: new f.BooleanField({ initial: false }),
       zawartosc: new f.ArrayField(new f.StringField({ required: true, blank: false })),
+      // Własny pakiet: całe kopie rzeczy przeciągniętych do okna przedmiotu (rules/miejsca.mjs → kopiaDoPakietu). W plikach
+      // treści go nie ma: tam zestaw opisuje `zawartosc`. `zrodlo`: adres wpisu kompendium, z którego rzecz pochodzi.
+      pakiet: new f.ArrayField(new f.SchemaField({ name: tekst(), type: tekst(), img: tekst(), system: new f.ObjectField(), zrodlo: tekst() })),
       pociski: liczba(POCISKI_KOLCZANU, { min: 0 }),
       ilosc: liczba(1, { min: 0 }),
       splendor: liczba(0),

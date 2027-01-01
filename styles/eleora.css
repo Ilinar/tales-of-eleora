@@ -74,6 +74,12 @@
 /* „Zapisz opis”: widoczny tylko pod otwartym edytorem. */
 .eleora .zapisz-opis { display: none; width: auto; margin: 0.3rem 0 0 auto; padding: 0 0.8rem; }
 .eleora prose-mirror[open] + .zapisz-opis { display: block; }
+.eleora .rzecz-pakietu { align-items: center; }
+.eleora .rzecz-pakietu img { flex: none; width: 24px; height: 24px; border: none; object-fit: cover; }
+.eleora .rzecz-pakietu .nazwa { flex: 1; }
+.eleora .rzecz-pakietu label { flex: none; }
+.eleora .rzecz-pakietu input[type="number"] { width: 3.5rem; }
+.eleora .upusc-tutaj { margin: 0.4rem 0; padding: 0.5rem; border: 1px dashed var(--el-szary); border-radius: 4px; text-align: center; font-size: 0.85em; }
 .eleora .notatki-mg { margin-top: 0.6rem; padding: 0.2rem 0.6rem 0.5rem; border: 1px dashed var(--el-szary); border-radius: 4px; }
 
 .eleora .mody-grup { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-bottom: 0.3rem; font-size: 0.9em; }

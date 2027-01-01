@@ -439,6 +439,7 @@ export function przedmiotNaPlik(wpis) {
     if (typ === "bron" && (s.modyfikatory ?? []).some(m => !m.nazwa && m.wartosc)) ostrzezenia.push("modyfikator broni bez nazwy pominięty: nadaj mu nazwę i zapisz jeszcze raz");
     if (typ === "bron" && s.amunicja) ostrzezenia.push(`amunicja ${s.amunicja} to liczba z chwili zapisu: sprawdź w pliku, z iloma sztukami broń ma trafiać do gracza`);
     if (typ === "przedmiot" && s.ilosc !== 1) ostrzezenia.push(`ilość ${s.ilosc} to liczba z chwili zapisu: sprawdź ją w pliku`);
+    if (typ === "przedmiot" && s.pakiet?.length) ostrzezenia.push(`rzeczy przeciągnięte do pakietu nie mają miejsca w pliku: ${s.pakiet.map(r => r.name).join(", ")}. Wpisz ich nazwy w polu „zawartosc”, a każda musi mieć własny wpis`);
     if (typ === "stan" || typ === "plemie") ostrzezenia.push("jeśli wpis pochodzi z karty postaci, usuń z pliku umiejętności, które wybrał gracz, i przywróć pola wyboru");
     if (typ === "bron" && s.bezBroni) ostrzezenia.push("oznaczenie „atak bez broni” nie ma miejsca w pliku");
   }

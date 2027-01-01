@@ -13,11 +13,12 @@ class Pole { constructor(o = {}) { this.o = o; } getInitialValue() { return type
 class Tekst extends Pole { zero = ""; }
 class Liczba extends Pole { zero = 0; }
 class TakNie extends Pole { zero = false; }
+class Dowolne extends Pole { zero = {}; }
 class Obiekt { constructor(pola) { this.fields = pola; } getInitialValue(d = {}) { return Object.fromEntries(Object.entries(this.fields).map(([k, p]) => [k, d[k] ?? p.getInitialValue()])); } }
 class Lista extends Pole { constructor(element, o) { super(o); this.element = element; } getInitialValue() { return this.o.initial?.() ?? []; } }
 globalThis.foundry = {
   abstract: { TypeDataModel: class {} },
-  data: { fields: { NumberField: Liczba, StringField: Tekst, HTMLField: Tekst, BooleanField: TakNie, SchemaField: Obiekt, ArrayField: Lista } }
+  data: { fields: { NumberField: Liczba, StringField: Tekst, HTMLField: Tekst, BooleanField: TakNie, SchemaField: Obiekt, ArrayField: Lista, ObjectField: Dowolne } }
 };
 const m = await import("../module/data/items.mjs");
 const MODELE = { bron: m.BronData, pancerz: m.PancerzData, tarcza: m.TarczaData, przedmiot: m.PrzedmiotData, cecha: m.CechaData, archetyp: m.ArchetypData, typ: m.TypData, plemie: m.PlemieData,
