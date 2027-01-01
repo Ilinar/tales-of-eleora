@@ -1,6 +1,6 @@
 // Stage 5, point 1: Arkana (Mag) in real Foundry. Accounts Gamemaster + Gracz; actors "T17 …", scene "T17 Magia".
 // Run: node 160-magia-arkana.mjs [step regexp]; NOWE=1 rebuilds the actors.
-import { start, OUT, czekaj, az, eq, li, T, MOD, kosci, ile, znacznik, nowe, czekajNa, st, zeruj, panelMagii, naKarcie, inkantuj, pole, zaznacz, wiersz,
+import { start, OUT, motyw, czekaj, az, eq, li, T, MOD, kosci, ile, znacznik, nowe, czekajNa, st, zeruj, panelMagii, naKarcie, inkantuj, pole, zaznacz, wiersz,
   ocena, ramki, wRamce, arkanaNaKarcie, usunWalki, walka, tura, cel, klikPole, regiony, SLOWO, SCENA } from "./pomoc-160.mjs";
 import { przygotuj, A } from "./160-przygotuj.mjs";
 
@@ -89,6 +89,11 @@ await krok("1.3 Podstawowa Formuła słowo po słowie z Nałóż", async () => {
   R.ok("karta efektów: trzy słowa, Uderzenie z Wzmocnieniami 1", /Uderzenie · Wzmocnienia: 1/.test(k?.t ?? "") && /Pocisk/.test(k.t) && /Na Siebie/.test(k.t), k?.t);
   const rk = await az(async () => { const x = await ramki(gr, k.id); return x.length && x; });
   R.ok("„Nałóż” przy Uderzeniu, „Ile razy” = 1", rk?.some(x => x.nazwa === "Uderzenie" && x.pole === "1" && x.przyciski.some(b => b.t === `Nałóż: ${W}`)), rk);
+  const ramkaU = li(gr, k.id).locator(".eleora-nakladanie", { hasText: "Uderzenie" }).first(), strzalki = ramkaU.locator(".strzalki button");
+  await strzalki.nth(0).evaluate(e => e.click()); const wGore = await ramkaU.locator(".ile-razy input").inputValue();
+  await motyw(gr, "dark"); await li(gr, k.id).screenshot({ path: OUT + "160-strzalki.png" }); await motyw(gr, "light");
+  await strzalki.nth(1).evaluate(e => e.click());
+  R.ok("„Liczba Wzmocnień” ze strzałkami: 1, 2 i znowu 1", /Liczba Wzmocnień/.test(await ramkaU.innerText()) && wGore === "2" && await ramkaU.locator(".ile-razy input").inputValue() === "1", wGore);
   const kon = await czekajNa(gr, od, /Podstawowa Formuła” się kończy/);
   s = await st(gr, MAG);
   R.ok("koniec formuły: zaklęcie się kończy, Koncentracja wraca", !!kon && s.forma === "" && s.konMod === 0, s);
