@@ -20,6 +20,8 @@ nazwa: Stany (Przypadłości)
 
 **Paraliż**: Postać nie może wykonać żadnych akcji ani reakcji.
 
+*W Foundry: postać z Paraliżem zaczyna turę bez Akcji i Reakcji. Gdy dostanie go później, liczniki się nie zmieniają, ale każde użycie Akcji albo Reakcji pokazuje ostrzeżenie. Po zdjęciu Paraliżu Akcje i Reakcje wracają na początku następnej tury.*
+
 **Podpalenie**: Na końcu tury nieuniknione obrażenia Fizyczne równe poziomowi Podpalenia; poziom rośnie o 1 co turę, akcja Interakcji zmniejsza go o 3.
 
 **Powalenie**: Postać leży: −2 kostki do Obrony i testów fizycznych, ruch do 1 m. Wstanie wymaga akcji Ruchu.
@@ -31,6 +33,8 @@ nazwa: Stany (Przypadłości)
 **Rozproszenie**: Przy następnym ataku przeciw niej postać jest traktowana jak Zaskoczona.
 
 **Szał**: +2 kostki do Ataku, odporność na Przerażenie. Każdą turę postać zaczyna od Ataku na najbliższą postać, nawet sojusznika. Gdy nikt nie stoi obok, wykonuje Szarżę albo biegnie do najbliższej postaci. Kończy się, gdy w turze nie było Ataku, lub po Wyzwoleniu (Hart, TR 3).
+
+*W Foundry: postać w Szale nie dostaje Przerażenia, a czat pisze dlaczego. Przerażenie, które miała wcześniej, zostaje: zdejmij je sam. Ataku na najbliższą postać i końca Szału bez Ataku pilnujesz sam.*
 
 **Unieruchomienie**: −1 kostka do testów fizycznych i Obrony za nałożenie, brak ruchu. Do 3 nałożeń; wyrwanie się wymaga reakcji Wyzwolenia. Postać Unieruchomiona porusza się razem z tą, która ją trzyma.
 

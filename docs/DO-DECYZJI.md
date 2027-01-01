@@ -2029,3 +2029,9 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   ostrzegać też bestie i przy rzutach. Zmiana: `limitAtakowBronia` w `module/rules/zdarzenia-akcji.mjs`.
 - **Drugi Atak Okazyjny tą samą bronią w rundzie:** okno ostrzega każdą postać. Nie ostrzega przy Mam cię!, Prawie Róży i drugim
   ataku ze Szkoły Sowy. Zmiana: `bezLimituOkazji` w `module/rules/zdarzenia-akcji.mjs`.
+- **Paraliż w środku rundy** nie zeruje liczników: użycie Akcji albo Reakcji tylko ostrzega, a dopiero początek tury daje 0 i 0.
+  Po zdjęciu Paraliżu w trakcie tury postać czeka do następnej. Inna możliwość: zerować od razu, ale wtedy cofnięcie Paraliżu
+  musi oddać Akcje. Zmiana: `pulaTury` w `module/rules/pochodne.mjs`, `_preUpdate` w `module/documents/actor.mjs`.
+- **Szał zatrzymuje tylko nowe Przerażenie.** To, które postać miała wcześniej, zostaje, jak przy innych odpornościach. Ręcznie
+  (karta, menu żetonu) Przerażenie nadal można dodać. Inna możliwość: Szał zdejmuje Przerażenie. Zmiana: `odpornosc` w `STANY`
+  (`module/config.mjs`), `zrodlaOdpornosci` w `module/documents/actor.mjs`.

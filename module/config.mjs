@@ -168,6 +168,7 @@ export const RODZAJE_BRONI = {
  * akcja, tury Krwawienia). Bez pola: trwa, dopóki postać go nie usunie (rules/koniec-stanu.mjs).
  * `zuzywa`: test zdejmuje jeden znacznik. `znikaPoTurze`: niewykorzystane znaczniki znikają na końcu tury postaci
  * (documents/actor.mjs → zdejmijZnacznikiPoTurze). `wyzwolenie`: Trudność testu Hartu, który kończy stan.
+ * `odpornosc`: stany, które nie wchodzą na postać, dopóki ma ten stan (actor.zrodlaOdpornosci).
  */
 export const STANY = {
   // Flankowanie (Omamienie): każdy atak na postać liczy się jak z Pełnej Flanki (walka/atak.mjs).
@@ -186,7 +187,7 @@ export const STANY = {
   przerazenie:     { max: 1, ikona: "icons/svg/terror.svg", koniec: "wyzwolenie", wyzwolenie: 2 },
   rozkojarzenie:   { max: 1, ikona: "icons/svg/stoned.svg", kosci: [{ zakres: "psychiczne", wartosc: -2 }] },
   rozproszenie:    { max: 1, ikona: "icons/svg/sleep.svg", koniec: "wlasny" },
-  szal:            { max: 1, ikona: "icons/svg/explosion.svg", koniec: "wyzwolenie", wyzwolenie: 3, kosci: [{ zakres: "atak", wartosc: 2 }] },
+  szal:            { max: 1, ikona: "icons/svg/explosion.svg", koniec: "wyzwolenie", wyzwolenie: 3, kosci: [{ zakres: "atak", wartosc: 2 }], odpornosc: ["przerazenie"] },
   unieruchomienie: { max: 3, ikona: "icons/svg/trap.svg", koniec: "wyzwolenie", kosci: [{ zakres: "fizyczne", wartosc: -1 }, { zakres: "obrona", wartosc: -1 }] },
   uraza:           { max: 1, ikona: "icons/svg/hazard.svg" },
   zaskoczenie:     { max: 1, ikona: "icons/svg/mystery-man.svg" },

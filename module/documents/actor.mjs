@@ -1,5 +1,5 @@
 /** Dokument aktora: stany z poziomami, pasek Zdrowia, liczniki akcji, obrażenia. */
-import { SYSTEM_ID, ATRYBUTY, STANY, AKCJE_NA_TURE, REAKCJE_NA_TURE } from "../config.mjs";
+import { SYSTEM_ID, ATRYBUTY, STANY } from "../config.mjs";
 import { zastosujObrazenia, rozdzielZatrucie, wylecz } from "../rules/obrazenia.mjs";
 import { USTAWIENIA_TWORZENIA } from "../rules/tworzenie.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
@@ -14,14 +14,14 @@ import { pamiecWalki, pierwszyStan, odczytajPamiec, kluczTury, kluczRundy, zapis
 import { partnerzyWiezi, wlascicieleTowarzysza, uuidSwiata, aktorSwiata } from "../rules/towarzysze.mjs";
 import { pamiecTowarzysza } from "../rules/zaskoczenie.mjs";
 import { poZaslonie } from "../rules/skrypty.mjs";
-import { zaslonaPrzeciwWObronie } from "../rules/pochodne.mjs";
+import { zaslonaPrzeciwWObronie, pulaTury, zuzywaDzialanie } from "../rules/pochodne.mjs";
 import { metryZJednostekSceny } from "../rules/polozenie.mjs";
 import { klucznikWRece } from "../rules/bron.mjs";
 import { kluczDzialania } from "../rules/zdarzenia-akcji.mjs";
 import { zdarzenieBojowe } from "../rules/reakcje-bojowe.mjs";
 import { zapisZmian, odwrocenie, cofnijCelowanie, opisCofniecia } from "../rules/cofanie.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
-import { konczySieZeStanem, odpornoscNaStan } from "../rules/efekty-rodzaje.mjs";
+import { konczySieZeStanem, odpornoscNaStan, stanyOdporne } from "../rules/efekty-rodzaje.mjs";
 import { wspolnaTrudnosc, dodajZrodlo, przytnijZrodla, zrodlaZFlag, sprawcyZeZrodel, grupyStanu, planZdjecia, planTrudnosci, nazwaIluzji } from "../rules/wyzwolenie.mjs";
 
 /** Zdarzenie pamięci walki za każdy położony znacznik Celowania (WARUNKI_GDY.dwaZnacznikiCelowania). */
@@ -57,6 +57,11 @@ export class EleoraActor extends Actor {
     if ((await super._preUpdate(zmiany, opcje, user)) === false) return false;
     if (this.type === "postac" && zmiany.name && this.prototypeToken.name === this.name
       && !foundry.utils.hasProperty(zmiany, "prototypeToken.name")) foundry.utils.setProperty(zmiany, "prototypeToken.name", zmiany.name);
+    // Paraliż: postać nie może wykonać akcji ani reakcji. Każde zużycie przechodzi przez tę zmianę, więc ostrzeżenie jest
+    // w jednym miejscu (śledzi, nie blokuje). Nowa tura ustawia liczniki od nowa, więc go nie daje.
+    if (!opcje.eleoraNowaTura && this.maStan("paraliz") && zuzywaDzialanie(this.system, {
+      akcje: foundry.utils.getProperty(zmiany, "system.akcje.wartosc"), reakcje: foundry.utils.getProperty(zmiany, "system.reakcje.wartosc") }))
+      ui.notifications.warn(game.i18n.format("EL.Uwaga.paraliz", { nazwa: this.name }));
   }
 
   /** PD na start i limity atutów z ustawień świata. Wartości podane w danych (import, kopia postaci) zostają. */
@@ -665,13 +670,13 @@ export class EleoraActor extends Actor {
   }
 
   /**
-   * Nowa tura: 2 Akcje (Oszołomienie: 1) + 1 Reakcja, Zasłona przestaje działać.
+   * Nowa tura: 2 Akcje (Oszołomienie: 1) + 1 Reakcja, przy Paraliżu nic (z wpisem w czacie); Zasłona przestaje działać.
    * Bestie mają własne limity z Bestiariusza (system.akcje.max / reakcje.max).
    */
   async nowaTura({ komunikat = true, limitAkcji = Infinity, limitReakcji = Infinity } = {}) {
-    const max = Math.min(this.system.akcje.max ?? AKCJE_NA_TURE, limitAkcji);
-    const akcje = this.maStan("oszolomienie") ? Math.min(1, max) : max;
-    const reakcje = Math.min(this.system.reakcje.max ?? REAKCJE_NA_TURE, limitReakcji);
+    const paraliz = this.maStan("paraliz");
+    const { akcje, reakcje } = pulaTury({ akcje: this.system.akcje.max, reakcje: this.system.reakcje.max, limitAkcji, limitReakcji,
+      oszolomienie: this.maStan("oszolomienie"), paraliz });
     await this.update({
       "system.akcje.wartosc": akcje,
       "system.reakcje.wartosc": reakcje,
@@ -683,8 +688,9 @@ export class EleoraActor extends Actor {
       "system.walka.unieruchomienie": false,
       "system.walka.brudnaSztuczka": "",
       ...(this.system.magia ? { "system.magia.gestyGotowe": false } : {})
-    });
-    if (komunikat) await naCzat(game.i18n.format("EL.Czat.nowaTura", { nazwa: this.name, akcje }), { aktor: this });
+    }, { eleoraNowaTura: true });
+    if (paraliz) await naCzat(game.i18n.format("EL.Czat.paralizTura", { nazwa: foundry.utils.escapeHTML(this.name) }), { aktor: this });
+    else if (komunikat) await naCzat(game.i18n.format("EL.Czat.nowaTura", { nazwa: this.name, akcje }), { aktor: this });
   }
 
   /**
@@ -1004,15 +1010,25 @@ export class EleoraActor extends Actor {
   }
 
   /**
+   * Co chroni postać przed stanem: nazwy efektów `odpornoscNaStan` i stanów z polem `odpornosc` (Szał przed Przerażeniem).
+   * null: nic.
+   */
+  zrodlaOdpornosci(id) {
+    const zEfektow = odpornoscNaStan(this.system.atuty ?? [], id);
+    const zeStanow = stanyOdporne(this.stany, id).map(s => game.i18n.localize(`EL.Stan.${s}.nazwa`));
+    return zEfektow || zeStanow.length ? [...(zEfektow ?? []), ...zeStanow] : null;
+  }
+
+  /**
    * Efekt `pierwszyStan` (Zaszczytne Blizny): pierwsze poziomy stanu w walce przepadają, z wpisem na czacie.
    * @returns {Promise<number>} ile poziomów nałożyć
    */
   /**
-   * Czy postać jest odporna na stan (efekt `odpornoscNaStan`, rules/efekty-rodzaje.mjs). Gdy tak, czat pisze, że stan nie
+   * Czy postać jest odporna na stan (zrodlaOdpornosci). Gdy tak, czat pisze, że stan nie
    * wszedł i dlaczego.
    */
   async odpornyNa(id) {
-    const zrodla = odpornoscNaStan(this.system.atuty ?? [], id);
+    const zrodla = this.zrodlaOdpornosci(id);
     if (!zrodla) return false;
     const e = foundry.utils.escapeHTML;
     await naCzat(game.i18n.format("EL.OdpornoscNaStan.czat", { nazwa: e(this.name), stan: game.i18n.localize(`EL.Stan.${id}.nazwa`),

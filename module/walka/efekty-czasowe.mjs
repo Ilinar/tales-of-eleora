@@ -45,7 +45,7 @@ import { zetonWWalce, siatkaSceny, prostokat } from "./polozenie.mjs";
 import { sasiaduja } from "../rules/polozenie.mjs";
 import {
   wyboryEfektu, zastosujWyborAtrybutow, wyborStanow, planZdejmowania, zastosujLeczenie, przedluzeniaZeSkryptow, trwanieEfektu, efektyKonczace,
-  odpornoscNaStan, planPodnoszenia, premiaObrazenZaklec, obrazeniaZPremia, utrataKoncentracji, dodanieSily, trwaToZaklecie, premiaSasiadow, trafiaCelWyladowania, oddajePremie, zaczepienieBezZnaku, SWIETLISTY_ZNAK
+  planPodnoszenia, premiaObrazenZaklec, obrazeniaZPremia, utrataKoncentracji, dodanieSily, trwaToZaklecie, premiaSasiadow, trafiaCelWyladowania, oddajePremie, zaczepienieBezZnaku, SWIETLISTY_ZNAK
 } from "../rules/efekty-rodzaje.mjs";
 
 const L = k => game.i18n.localize(k);
@@ -653,8 +653,8 @@ async function nalozZmiany(message, aktor, d, { samo, ponownie }) {
     await naCzat(F("EL.Okrzyk.silniejszy", { nazwa: esc(aktor.name), okrzyk: esc(d.nazwa) }), { aktor, whisper: samo && message.whisper.length ? [...message.whisper] : null });
     return true;
   }
-  // Odporność celu na stan (efekt `odpornoscNaStan`): ten stan nie wchodzi, a czat mówi dlaczego (actor.odpornyNa).
-  const odporne = new Set(d.stany.map(s => s.stan).filter(id => odpornoscNaStan(aktor.system.atuty ?? [], id)));
+  // Odporność celu na stan (actor.zrodlaOdpornosci): ten stan nie wchodzi, a czat mówi dlaczego (actor.odpornyNa).
+  const odporne = new Set(d.stany.map(s => s.stan).filter(id => aktor.zrodlaOdpornosci(id)));
   if (!ponownie) for (const id of odporne) await aktor.odpornyNa(id);
   // Siła Unieruchomienia (Trudność Wyzwolenia) zapisana w stanie efektu (actor.silaUnieruchomienia).
   const sila = s => silaStanu(s, d);

@@ -260,6 +260,19 @@ export function policzPochodne(s, p = {}) {
 }
 
 /**
+ * Ile Akcji i Reakcji postać dostaje na początku tury: Paraliż zabiera wszystkie, Oszołomienie zostawia najwyżej jedną
+ * Akcję. `limitAkcji`, `limitReakcji`: Tura Zaskoczenia.
+ */
+export function pulaTury({ akcje = AKCJE_NA_TURE, reakcje = REAKCJE_NA_TURE, limitAkcji = Infinity, limitReakcji = Infinity, oszolomienie = false, paraliz = false } = {}) {
+  if (paraliz) return { akcje: 0, reakcje: 0 };
+  return { akcje: Math.min(akcje, limitAkcji, oszolomienie ? 1 : Infinity), reakcje: Math.min(reakcje, limitReakcji) };
+}
+
+/** Czy zmiana danych postaci zużywa Akcję albo Reakcję (licznik spada). `s`: system sprzed zmiany, `zmiany`: nowe liczniki. */
+export const zuzywaDzialanie = (s, { akcje, reakcje } = {}) => (akcje !== undefined && Number(akcje) < Number(s.akcje?.wartosc))
+  || (reakcje !== undefined && Number(reakcje) < Number(s.reakcje?.wartosc));
+
+/**
  * Wartości wyliczane bestii (Księga Bestii, „Statystyki Bestii”). Najpierw liczy się jak postać
  * (Obrona = Zręczność + Intuicja, Pancerz, stany…), potem dochodzą zasady bestii:
  * - Atak (pula) = Siła + Zręczność, Obrażenia = Siła;

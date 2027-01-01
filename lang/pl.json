@@ -3246,9 +3246,11 @@
       "resetZdrowia": "{nazwa}: reset Zdrowia.",
       "resetModyfikatorow": "{nazwa}: reset modyfikatorów.",
       "resetKoncentracji": "{nazwa}: Koncentracja wraca do wartości wyjściowej.",
+      "paralizTura": "{nazwa} jest pod działaniem Paraliżu: w tej turze nie ma Akcji ani Reakcji.",
       "zaskoczonyWTurze": "{nazwa} jest nieprzygotowany: w Turze Zaskoczenia nie działa i pozostaje Zaskoczony."
     },
     "Uwaga": {
+      "paraliz": "{nazwa} jest pod działaniem Paraliżu i nie może wykonywać akcji ani reakcji.",
       "wymaganaSila": "{bron} wymaga Siły na poziomie {sila}, a twoja jest niższa.",
       "brakMG": "Ta akcja wymaga zalogowanego MG.",
       "brakHeroizmu": "Brak Kości Heroizmu.",

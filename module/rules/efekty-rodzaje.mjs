@@ -220,6 +220,14 @@ export function odpornoscNaStan(efekty = [], stan = "") {
   return zrodla.length ? [...new Set(zrodla.map(e => e.zrodlo || ""))].filter(Boolean) : null;
 }
 
+/**
+ * Stany, które chronią postać przed innym stanem (pole `odpornosc` w STANY: Szał przed Przerażeniem).
+ * @param {Record<string, number>} stany  poziomy stanów postaci
+ * @param {string} stan  id stanu, który ma wejść
+ * @returns {string[]}  id stanów, które go zatrzymują
+ */
+export const stanyOdporne = (stany = {}, stan = "") => Object.keys(STANY).filter(id => stany[id] > 0 && STANY[id].odpornosc?.includes(stan));
+
 /* ---------- Siła Unieruchomienia ---------- */
 
 /**

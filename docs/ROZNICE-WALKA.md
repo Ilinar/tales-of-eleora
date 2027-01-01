@@ -25,9 +25,7 @@ Zasada jest w kompendium. Przy każdej pozycji można poprosić, żeby system ro
 
 - **Zajęte ręce przy Interakcji** (kara 3 kości do końca tury): karę wpisuje się w oknie testu.
 - **Unieruchomiona postać** może przesunąć żeton. Nie rusza się też sama razem z tym, kto ją trzyma.
-- **Paraliż** nie zeruje Akcji i Reakcji.
-- **Szał nie chroni przed Przerażeniem:** da się nałożyć oba stany. Ataku na najbliższą postać i końca Szału bez Ataku też
-  pilnuje gracz.
+- **Szał:** ataku na najbliższą postać i końca Szału bez Ataku pilnuje gracz.
 - **Wyzwolenie spod zaklęć Umysłu bez Przerażenia i Szału** (np. Urok, Prawda): Trudności i końca zaklęcia pilnuje MG.
 - **Iluzja:** Trudność pierwszej próby wpisuje się w oknie. System pamięta ją dopiero po nieudanym teście.
 - **Wyczerpanie** nie jest osobnym stanem do nałożenia. System liczy je jako Zmęczenie i zdejmuje sam tylko po Dzikim Ruchu.
