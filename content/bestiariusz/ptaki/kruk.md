@@ -2,6 +2,7 @@
 # Bestia z Księgi Bestii (sekcja Ptaki). Wzór pól z komentarzami: bestiariusz/wilk.md.
 typ: bestia
 nazwa: Kruk
+img: icons/creatures/birds/corvid-watchful-glowing-green.webp
 typBestii: Ptaki
 wystepowanie: ""
 trudnosc: 3

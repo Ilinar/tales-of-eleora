@@ -2,6 +2,7 @@
 # Bestia z Księgi Bestii (sekcja Ptaki). Wzór pól z komentarzami: bestiariusz/wilk.md.
 typ: bestia
 nazwa: Orzeł Biały – Srebrzyc
+img: icons/creatures/birds/raptor-hawk-flying.webp
 typBestii: Ptaki
 wystepowanie: ""
 trudnosc: 6

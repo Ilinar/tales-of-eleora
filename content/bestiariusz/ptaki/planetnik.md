@@ -3,6 +3,7 @@
 # i Reakcjami) i nie ma cech; uzupełnić, gdy autor zasad je poda.
 typ: bestia
 nazwa: Płanetnik
+img: icons/creatures/abilities/wings-birdlike-blue.webp
 typBestii: Ptaki
 wystepowanie: ""
 trudnosc: 0

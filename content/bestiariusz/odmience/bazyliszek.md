@@ -4,6 +4,7 @@
 # +2 do Obrony działa po zaznaczeniu „Obrona z Grubej Łuski” na karcie.
 typ: bestia
 nazwa: Bazyliszek
+img: icons/creatures/eyes/lizard-single-slit-green.webp
 typBestii: Odmieńce
 wystepowanie: ""
 trudnosc: 10

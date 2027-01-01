@@ -3,6 +3,7 @@
 # Pancerz i Odporność 2 z bloku daje cecha Stalowe Pióra, dlatego pola „pancerz” i „odpornosc” mają 0.
 typ: bestia
 nazwa: Strzyga
+img: icons/creatures/birds/raptor-owl-flying-moon.webp
 typBestii: Sowa
 wystepowanie: Khar, Lubor, Turia – tam, gdzie znajdują się większe niezamieszkane przez ludzi tereny.
 trudnosc: 10

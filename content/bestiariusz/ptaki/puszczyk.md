@@ -2,6 +2,7 @@
 # Bestia z Księgi Bestii (sekcja Ptaki). Wzór pól z komentarzami: bestiariusz/wilk.md.
 typ: bestia
 nazwa: Puszczyk
+img: icons/creatures/birds/raptor-owl-flying-moon.webp
 typBestii: Ptaki
 wystepowanie: ""
 trudnosc: 3

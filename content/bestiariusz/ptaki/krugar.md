@@ -2,6 +2,7 @@
 # Bestia z Księgi Bestii (sekcja Ptaki). Wzór pól z komentarzami: bestiariusz/wilk.md.
 typ: bestia
 nazwa: Krugar
+img: icons/creatures/birds/corvid-call-sound-blue.webp
 typBestii: Ptaki
 wystepowanie: ""
 trudnosc: 5
