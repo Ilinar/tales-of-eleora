@@ -1,10 +1,10 @@
 // Zasady walki, których pilnuje system: drugi atak tą samą bronią w turze, Paraliż, Szał i Przerażenie, jedna pozycja
 // obrażeń w oknie ataku, ikony bestii. Zrzuty przy ciemnym motywie.
 // MG + Gracz, z mapą: node 328-zasady-walki.mjs [wyrażenie kroku]. Postacie „T24 …” powstają na nowo.
-import { start, utworz, scena, walka, bezWalki, reset, stan, celuj, czekaj, az, motyw, kontrast, okno, oknoAtaku, nastepna, doTury, czekajWiad, ileW, P, OUT } from "./pomoc-240.mjs";
+import { start, utworz, scena, walka, bezWalki, reset, stan, celuj, czekaj, az, motyw, kontrast, okno, oknoAtaku, nastepna, doTury, czekajWiad, ileW, wyslijOkno, zamknijOknoTestu, P, OUT } from "./pomoc-240.mjs";
 
 const { R, mg, gr, krok, koniec } = await start("328", { gracz: true });
-const N = P + "Szermierz", CEL = P + "Cel";
+const N = P + "Szermierz", CEL = P + "Cel", BESTIA = P + "Bestia";
 const DRUGI = /już zaatakowała w tej turze/;
 /** Okno ataku otwarte bez wysyłania: cały tekst okna. */
 const tekstOkna = async (bron, f = null) => {
@@ -21,10 +21,10 @@ const zrzut = async (l, nazwa) => { await motyw(gr, "dark"); await czekaj(400); 
   const k = await kontrast(l); R.ok(`${nazwa}: kontrast w ciemnym motywie`, k.min >= 4.5, k); };
 
 await krok("przygotuj", async () => {
-  const brak = await utworz(mg, [{ name: N, gracz: true, items: [["bron", "Szabla"], ["bron", "Sztylet"], ["bron", "Prawa Łapka"]] }, { name: CEL, typ: "bn", disp: -1 }]);
+  const brak = await utworz(mg, [{ name: N, gracz: true, items: [["bron", "Szabla"], ["bron", "Sztylet"], ["bron", "Prawa Łapka"]] }, { name: CEL, typ: "bn", disp: -1 }, { name: BESTIA, typ: "bestia", disp: -1 }]);
   R.ok("wszystkie wpisy są w kompendiach", !brak.length, brak);
-  await scena(mg, gr, [[N, 3, 3], [CEL, 4, 3]]);
-  await reset(mg, [N, CEL]); await walka(mg, [[N, 20], [CEL, 10]]); await czekaj(800);
+  await scena(mg, gr, [[N, 3, 3], [CEL, 4, 3], [BESTIA, 3, 4]]);
+  await reset(mg, [N, CEL]); await walka(mg, [[N, 20], [CEL, 10], [BESTIA, 5]]); await czekaj(800);
 });
 
 await krok("a drugi atak tą samą bronią", async () => {
@@ -48,8 +48,8 @@ await krok("b Paraliż", async () => {
   await gr.evaluate(n => { ui.notifications.clear?.(); return game.actors.getName(n).uzyjAkcji(); }, N);
   R.ok("b2 użycie Akcji ostrzega", await az(async () => (await ostrzezenia(gr)).some(t => /Paraliżu/.test(t))), await ostrzezenia(gr));
   const przed = (await stan(mg, N)).R;
-  await gr.evaluate(n => game.actors.getName(n).uzyjReakcji(1, { wyzwolenie: true }), N); await czekaj(300);
-  R.ok("b2a Wyzwolenie przy Paraliżu nie zużywa Reakcji", (await stan(mg, N)).R === przed);
+  const rzut = await gr.evaluate(async n => !!await game.eleora.testy.testStatystyki(game.actors.getName(n), "hart", { szybki: true, reakcja: true }), N); await czekaj(500);
+  R.ok("b2a Wyzwolenie Hartem przy Paraliżu nie zużywa Reakcji", rzut && (await stan(mg, N)).R === przed, { rzut, przed });
   await nastepna(mg); const n0 = await ileW(mg); await doTury(mg, N);
   const po = await stan(mg, N);
   R.ok("b3 tura zaczyna się bez Akcji i Reakcji", po.A === 0 && po.R === 0, po);
@@ -84,6 +84,30 @@ await krok("e ikony bestii", async () => {
     const nazwy = ["Puchacz", "Puszczyk", "Sokół Turiański", "Orzeł", "Orzeł Biały – Srebrzyc", "Kruk", "Krugar", "Bazyliszek", "Strzyga", "Płanetnik"];
     return Promise.all(nazwy.map(async n => { const img = i.find(x => x.name === n)?.img ?? ""; return [n, img, (await fetch("/" + img)).ok]; })); });
   R.ok("e1 dziesięć bestii ma własną ikonę, a plik istnieje", ikony.every(([, img, jest]) => jest && /creatures/.test(img)), ikony);
+});
+
+await krok("f drugi Atak Okazyjny", async () => {
+  await reset(mg, [N, BESTIA]);
+  /** Dwa ataki o tym koszcie z rzędu: uwaga z okna drugiego. */
+  const drugi = async (p, kto, cel, bron, koszt) => {
+    let t = "";
+    for (const wyslij of [true, false]) {
+      await celuj(p, cel);
+      await p.evaluate(([n, b, koszt]) => { const a = canvas.tokens.placeables.find(t => t.name === n)?.actor ?? game.actors.getName(n);
+        game.eleora.atak.atakuj(a, b ? a.items.getName(b) : null, { koszt, okazyjny: true }); }, [kto, bron, koszt]);
+      const o = okno(p); await o.waitFor(); await czekaj(500); t = await o.innerText();
+      if (wyslij) await wyslijOkno(p); else await zamknijOknoTestu(p);
+    }
+    return t;
+  };
+  const OKAZJA = /wykonała już Atak Okazyjny w tej rundzie/;
+  R.ok("f1 bestia: bez ostrzeżenia", !OKAZJA.test(await drugi(mg, BESTIA, N, null, "reakcja")));
+  await mg.evaluate(n => game.actors.getName(n).createEmbeddedDocuments("Item", [{ name: "Litania Walki z Olbrzymami", type: "efekt",
+    system: { aktywna: true, tury: 0, skrypty: ["okazjaPoChybieniu"] } }]), N);
+  await czekaj(500);
+  R.ok("f2 skrypt Litanii działa na postaci", (await stan(mg, N)).skrypty.length > 0 || await mg.evaluate(n => game.actors.getName(n).system.skrypty.some(s => s.skrypt === "okazjaPoChybieniu"), N));
+  R.ok("f3 darmowe z Litanii: bez ostrzeżenia", !OKAZJA.test(await drugi(gr, N, CEL, "Szabla", "darmowa")));
+  R.ok("f4 zwykły Atak Okazyjny: ostrzega przy drugim", OKAZJA.test(await drugi(gr, N, CEL, "Szabla", "reakcja")));
 });
 
 await krok("sprzątanie", async () => { await bezWalki(mg); await mg.evaluate(async P => { for (const a of game.actors.filter(a => a.name.startsWith(P))) await a.delete(); }, P); });

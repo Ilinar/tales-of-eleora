@@ -1274,7 +1274,7 @@ Poprawki walki po waszych uwagach (sprawdzone automatem w Foundry):
 - [ ] Okrzyk z „Kości do puli → Hart”: po okrzyku rzut Hartu (przycisk na karcie albo Wyzwolenie) ma pozycję
       okrzyku z kośćmi, zaznaczoną, do odznaczenia.
 
-**Zasady walki, których pilnuje system** (jeszcze niesprawdzone w Foundry)
+**Zasady walki, których pilnuje system** (sprawdzone automatem w Foundry)
 
 - [ ] W walce zaatakujcie dwa razy w turze tą samą bronią białą: przy drugim ataku okno ostrzega, ale pozwala rzucić. Inna broń,
       strzał, rzut i atak bez broni: bez ostrzeżenia. Prawa Łapka ostrzega dopiero przy trzecim ataku.

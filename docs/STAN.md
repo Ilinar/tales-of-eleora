@@ -60,7 +60,6 @@ przejmie: `docs/LICZENIE-STAN.md`.
 - Kto stawia serwer Foundry dla grupy.
 
 **Do zrobienia**
-- Próba w Foundry zasad walki i ikon bestii: zestaw `328-zasady-walki` z `e2e/`.
 - Sprawdzenie przy stole: lista w `docs/POSTEPY.md`. Tam jest też to, czego nie sprawdził automat.
 
 ## Gdzie co jest
