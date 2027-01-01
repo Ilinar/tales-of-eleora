@@ -23,10 +23,7 @@ Tych zasad nie zmieniamy bez decyzji Ilinara. Źródła: `docs/DECYZJE.md` i `do
 
 Zasada jest w kompendium. Przy każdej pozycji można poprosić, żeby system robił to sam.
 
-- **Jeden Atak każdą bronią w turze.** Drugiego ataku tą samą bronią system nie zauważa. Ostrzega tylko przy drugim Ataku
-  Okazyjnym tą samą bronią.
 - **Zajęte ręce przy Interakcji** (kara 3 kości do końca tury): karę wpisuje się w oknie testu.
-
 - **Unieruchomiona postać** może przesunąć żeton. Nie rusza się też sama razem z tym, kto ją trzyma.
 - **Paraliż** nie zeruje Akcji i Reakcji.
 - **Szał nie chroni przed Przerażeniem:** da się nałożyć oba stany. Ataku na najbliższą postać i końca Szału bez Ataku też

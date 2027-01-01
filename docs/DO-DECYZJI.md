@@ -2020,3 +2020,12 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   z pakietu. Zmiana: `module/apps/arkusz-przedmiotu.mjs`.
 - **Broń, tarcza i pancerz z rozpakowanego pakietu** nie są w ręku ani założone, a preparat dolicza się do receptury, którą
   postać już ma. Zmiana: `kopiaDoPakietu` w `module/rules/miejsca.mjs`, `rozpakuj` w `module/postac/ekwipunek.mjs`.
+
+## Zasady walki, których pilnuje system
+
+- **Drugi atak tą samą bronią w turze:** okno ataku ostrzega, ale atakować można. Liczą się tylko ciosy za Akcję, także te ze
+  zdolności. Bez ostrzeżenia są strzały i rzuty (strona ogranicza je liczbą pocisków), atak bez broni, części ciała z mutacji,
+  ataki za Reakcję i darmowe oraz bestie. Kilka sztuk w jednym wpisie (pole „Amunicja”) to kilka broni. Inna możliwość:
+  ostrzegać też bestie i przy rzutach. Zmiana: `limitAtakowBronia` w `module/rules/zdarzenia-akcji.mjs`.
+- **Drugi Atak Okazyjny tą samą bronią w rundzie:** okno ostrzega każdą postać. Nie ostrzega przy Mam cię!, Prawie Róży i drugim
+  ataku ze Szkoły Sowy. Zmiana: `bezLimituOkazji` w `module/rules/zdarzenia-akcji.mjs`.

@@ -20,6 +20,31 @@ export const zdarzenieReakcjiAtaku = (okazyjny, nazwa) => zdarzenieReakcji(okazy
 /** Zdarzenie Ataku Okazyjnego tą bronią (limit jednego Ataku Okazyjnego każdą bronią, Mam cię!). */
 export const zdarzenieOkazjiBroni = id => `atakOkazyjny@${id || "bezBroni"}`;
 
+/** Nazwy atutów i ich przycisków, które pozwalają na kolejny Atak Okazyjny tą samą bronią. */
+const PRAWO_ROZY = "prawo róży";
+const DRUGA_OKAZJA = [PRAWO_ROZY, "szkoła sowy: drugi atak okazyjny"];
+
+/**
+ * Czy postaci nie dotyczy limit jednego Ataku Okazyjnego każdą bronią: Mam cię! (skrypt), Prawo Róży (każdy Atak
+ * Okazyjny) i Szkoła Sowy (tylko atak z jej przycisku).
+ * @param {{skrypty?: object[], efekty?: object[], zdolnosc?: string}} o  zdolnosc: nazwa przycisku, z którego idzie atak
+ */
+export const bezLimituOkazji = ({ skrypty = [], efekty = [], zdolnosc = "" } = {}) => skrypty.some(s => s.skrypt === "mamCie")
+  || efekty.some(e => e.rodzaj === "reakcja" && norm(e.zrodlo) === PRAWO_ROZY) || DRUGA_OKAZJA.includes(norm(zdolnosc));
+
+/** Zdarzenie akcji Ataku tą bronią białą (limit jednej akcji Ataku każdą bronią w turze). */
+export const zdarzenieAtakuBroni = id => `akcjaAtaku@${id}`;
+
+/**
+ * Ile akcji Ataku w turze można wykonać tą bronią (zasady walki: „jedną akcję Ataku każdą używaną bronią”). Bez limitu:
+ * strzał i rzut (ogranicza je liczba pocisków), preparat (`rzut.rodzaj`, rules/rzut.mjs → bronRzutu), atak bez broni, część ciała z mutacji i bestie. Kilka sztuk w jednym
+ * wpisie (pole `amunicja`: 5 noży) to kilka broni.
+ * @param {object|null} bron  dane przedmiotu broni (system); null: atak bez broni
+ * @param {{wrecz?: boolean, bestia?: boolean}} [o]  wrecz: cios, a nie strzał ani rzut
+ */
+export const limitAtakowBronia = (bron, { wrecz = false, bestia = false } = {}) =>
+  !bron || !wrecz || bestia || bron.bezBroni || bron.naturalna || bron.rzut?.rodzaj ? Infinity : Math.max(1, n(bron.atakiNaTure), n(bron.amunicja));
+
 /** Zdarzenia działań, które Nadpobudliwość porównuje, gdy w zapisie nie ma reakcji (kolejność: ważniejsze najpierw). */
 const DZIALANIA = ["atak", "inkantacja", "okrzyk", "przygotowanie", "zaslona", "przeladowanie"];
 

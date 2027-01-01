@@ -134,7 +134,8 @@ skryptów atutów, który działa tylko przy ataku tą bronią; dziś mają sens
 Zasłony, to Atak z Zaskoczenia; wzór: `bron/artefakty/srebrny-ksiezyc.md`) `kietlicz` (dodatkowe bijaki za Przebicia;
 wzór: `bron/artefakty/kietlicz.md`) i `klucznik` (Potężny Atak daje też darmową Precyzję, gdy broń nie leży w schowku;
 wzór: `bron/artefakty/klucznik.md`). `wymaganaSila` (liczba): Siła potrzebna do tej broni; przy mniejszej puli Siły okno
-ataku tą bronią ostrzega (wzór: `bron/artefakty/bialy-luk.md`). `efekty`: stałe efekty jak w atucie (np. `pula: medycyna`,
+ataku tą bronią ostrzega (wzór: `bron/artefakty/bialy-luk.md`). `atakiNaTure` (liczba, domyślnie 1): ile razy w turze można
+zaatakować tą bronią białą za Akcję, zanim okno ataku ostrzeże (wzór: `bron/artefakty/prawa-lapka.md`). `efekty`: stałe efekty jak w atucie (np. `pula: medycyna`,
 `statystyka: splendor`), działają, dopóki broń jest w Ekwipunku; z `efektyWRece: true` tylko, gdy broń jest założona
 (wzory: `bron/niezwykla/skalpel.md`, `bron/niezwykla/wasata.md`).
 

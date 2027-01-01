@@ -1273,3 +1273,6 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
 301. **Wyrwanie broni z przeciwnika**: czy kosztuje tyle samo co podniesienie broni z ziemi? Przyjęte: tak, reakcję Dobycia.
 302. **Kto może wyrwać broń**: opis Dobycia mówi tylko o podnoszeniu. Czy rzuconą broń może wyrwać z przeciwnika każdy, czy tylko
      postać ze Specjalizacją w Broni Miotanej? Przyjęte: każdy, a Specjalizacja dodaje obrażenia.
+303. **Rohatyna**: „Po wykonaniu ataku otrzymujesz premię 1 kostki do następnego ataku w tej turze”. Czy można nią zaatakować drugi raz
+     w tej samej turze, czy premia dotyczy ataku inną bronią? Przyjęte: limit jednej akcji Ataku każdą bronią zostaje, a okno ataku
+     przy drugim ataku Rohatyną ostrzega.

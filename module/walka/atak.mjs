@@ -36,7 +36,7 @@ import { tatuazePostaci, liczbaAktywnychTatuazy } from "../rules/tatuaze.mjs";
 import { postacWPyle } from "./obszary-zdolnosci.mjs";
 import { zrodlaZPrzebiegu, skryptyPrzebiegu, pozycjaZaskoczenia, zdarzeniaAtakuNaCele, oznaczenieZKrwawienia, kluczCelu } from "../rules/zaskoczenie.mjs";
 import { zaslonaPrzeciwWObronie, zaslaniaSie } from "../rules/pochodne.mjs";
-import { zdarzenieReakcji, zdarzenieReakcjiAtaku, zdarzenieOkazjiBroni, prowokacjaPrzeladowania } from "../rules/zdarzenia-akcji.mjs";
+import { zdarzenieReakcji, zdarzenieReakcjiAtaku, zdarzenieOkazjiBroni, zdarzenieAtakuBroni, limitAtakowBronia, bezLimituOkazji, prowokacjaPrzeladowania } from "../rules/zdarzenia-akcji.mjs";
 import { przyciskiOkazji } from "./zdarzenia-magii.mjs";
 import { bronPrzewagi, warunkiZMetrow } from "./zdarzenia-akcji.mjs";
 import { nalozylKtos, seriaPoAtaku, celPozaUraza } from "../rules/sprawcy.mjs";
@@ -830,12 +830,23 @@ function uwagaIdealnegoMomentu(aktor, zdolnosc, cele) {
 
 /**
  * Limit jednego Ataku Okazyjnego każdą bronią w rundzie (zasady walki): ostrzeżenie, gdy ta broń już go wykonała
- * (zapis w pamięci walki, tylko u postaci, które ją prowadzą). Mam cię! (Gwardzista) znosi limit.
+ * (zapis w pamięci walki). Mam cię!, Prawo Róży i Szkoła Sowy znoszą limit.
  */
-function uwagaDrugiejOkazji(aktor, item) {
-  if (!aktor.pamiec || (aktor.system.skrypty ?? []).some(x => x.skrypt === "mamCie")) return "";
+function uwagaDrugiejOkazji(aktor, item, zdolnosc) {
+  if (!aktor.pamiec || bezLimituOkazji({ skrypty: aktor.system.skrypty, efekty: aktor.system.atuty, zdolnosc: zdolnosc?.nazwa })) return "";
   return aktor.licznikZdarzen()(zdarzenieOkazjiBroni(item?.id), "runda") > 0
     ? game.i18n.format("EL.ZdarzeniaAkcji.drugaOkazja", { bron: item?.name ?? game.i18n.localize("EL.Bron.bezBroni") }) : "";
+}
+
+/** Ile akcji Ataku w turze dopuszcza ta broń przy ciosie albo rzucie (Infinity: bez limitu). */
+const limitBroni = (aktor, item, bron, rzut) => limitAtakowBronia(item?.system ?? null,
+  { wrecz: atakWrecz(item, bron, rzut), bestia: aktor.type === "bestia" });
+
+/** Jedna akcja Ataku każdą bronią w turze (zasady walki): ostrzeżenie, gdy ta broń wykorzystała już swój limit. */
+function uwagaDrugiegoAtaku(aktor, item, bron, rzut) {
+  const limit = limitBroni(aktor, item, bron, rzut);
+  if (!Number.isFinite(limit) || aktor.licznikZdarzen()(zdarzenieAtakuBroni(item.id), "tura") < limit) return "";
+  return game.i18n.format(limit > 1 ? "EL.ZdarzeniaAkcji.kolejnyAtakBroni" : "EL.ZdarzeniaAkcji.drugiAtakBroni", { bron: item.name, limit });
 }
 
 /**
@@ -938,7 +949,7 @@ function dodajNakladaniePoTrafieniu(aktor, nakladanie, { rzut = false } = {}) {
  * Atak policzony jako cios albo jako rzut bronią (`rzut`): położenie, pozycja Ataku z Zaskoczenia, role na linii strzału
  * i cała uwaga okna. Broń, której nie da się rzucić, ma tylko jeden wariant.
  */
-function wariantAtaku({ aktor, item, bron, cele, zdolnosc, okazyjny, pozaLimitem, osobno, ksztalt, bezPocisku }, rzut) {
+function wariantAtaku({ aktor, item, bron, cele, zdolnosc, okazyjny, koszt, pozaLimitem, osobno, ksztalt, bezPocisku }, rzut) {
   // Położenie żetonów wobec pierwszego celu (flanka, sąsiedztwo, zasięg) i Atak z Zaskoczenia z położenia każdego celu.
   const { uwagi, ...z } = polozenieAtaku(aktor, item, bron, cele, zdolnosc, { okazyjny, rzut });
   const linia = osobno ? null : z.linia;
@@ -953,7 +964,8 @@ function wariantAtaku({ aktor, item, bron, cele, zdolnosc, okazyjny, pozaLimitem
   brakujacaSila(item?.system?.wymaganaSila, aktor.system.atrybuty?.sila?.pula) ? game.i18n.format("EL.Uwaga.wymaganaSila", { bron: item.name, sila: item.system.wymaganaSila }) : "",
   // Kołczan: strzał bez pocisków tylko ostrzega (walka/kolczan.mjs).
   bezPocisku ? game.i18n.format("EL.Kolczan.brak", { bron: item.name }) : "",
-  ...(okazyjny ? uwagiTuCieMam(aktor, cele) : []), okazyjny && !pozaLimitem ? uwagaDrugiejOkazji(aktor, item) : "", uwagaIdealnegoMomentu(aktor, zdolnosc, cele), ...uwagiWNiebo(cele, atakWrecz(item, bron, rzut))].filter(Boolean).join(" ");
+  ...(okazyjny ? uwagiTuCieMam(aktor, cele) : []), okazyjny && !pozaLimitem ? uwagaDrugiejOkazji(aktor, item, zdolnosc) : "",
+  koszt === "akcja" ? uwagaDrugiegoAtaku(aktor, item, bron, rzut) : "", uwagaIdealnegoMomentu(aktor, zdolnosc, cele), ...uwagiWNiebo(cele, atakWrecz(item, bron, rzut))].filter(Boolean).join(" ");
   return { ...z, linia, uwaga };
 }
 
@@ -1011,7 +1023,7 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   // Broń miotana: rzut albo cios. Oba ataki są policzone przed oknem, a pozycja „Rzut” przełącza między nimi pozycje
   // i ostrzeżenia (rules/pule.mjs → scalWariantyRzutu). Rzutów bestii system nie rozróżnia.
   const mozeRzucic = aktor.type === "bestia" ? "" : mozliwyRzut(item?.system);
-  const dane = { aktor, item, bron, cele, zdolnosc, okazyjny, pozaLimitem, osobno, ksztalt, bezPocisku: zPociskiem && !kolczan };
+  const dane = { aktor, item, bron, cele, zdolnosc, okazyjny, koszt, pozaLimitem, osobno, ksztalt, bezPocisku: zPociskiem && !kolczan };
   const warianty = { cios: mozeRzucic === "zawsze" ? null : wariantAtaku(dane, false), rzut: mozeRzucic ? wariantAtaku(dane, true) : null };
   const wymagany = zasieg || (WRECZ_NA_WIELU.includes(zdolnosc?.skrypt) ? "wrecz" : "");
   const wspolne = { aktor, item, bron, zdolnosc, okazyjny, koszt, ulgi, wiersze, wszystkieCele: cele, pocisk: pociskNaKarte(kolczan), kolczan,
@@ -1062,14 +1074,16 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   const zaznaczone = (wynik.wybor?.wiersze ?? []).filter(w => w.aktywne);
   // Podwójny strzał (Dwugłos): dodatkowe Ładowanie to jedna Akcja więcej (śledzi, nie blokuje).
   if (zaznaczone.some(w => w.podwojnyStrzal)) zmiany["system.akcje.wartosc"] = (zmiany["system.akcje.wartosc"] ?? aktor.system.akcje.wartosc) - 1;
+  // Atak zapisuje każda postać (`wszystkie`): limity ataków jedną bronią dotyczą wszystkich, nie tylko postaci z atutem.
   // Atak dystansowy osobno (`atak:dystans`): Pikujący Sokół po dwóch takich atakach w turze (WARUNKI_GDY.dwaAtakiDystansowe).
   await zapiszDzialanie(aktor, ulgi, ["atak", ...(atakWrecz(item, bron, pierwszy.rzut) ? [] : ["atak:dystans"]), ...zdarzeniaMlyna(item?.name), ...(okazyjny ? ["atakOkazyjny", ...(pozaLimitem ? [] : [zdarzenieOkazjiBroni(item?.id)])] : []), ...(zdolnosc?.nazwa ? [zdarzenieUzycia(zdolnosc.nazwa)] : []),
     ...(koszt === "reakcja" ? [zdarzenieReakcjiAtaku(okazyjny, zdolnosc?.nazwa)] : []),
+    ...(koszt === "akcja" && Number.isFinite(limitBroni(aktor, item, bron, pierwszy.rzut)) ? [zdarzenieAtakuBroni(item.id)] : []),
     ...(zaznaczone.some(w => w.rozpadImprowizowanej) ? ["wDrzazgi"] : []),
     ...(zaznaczone.some(w => w.brudnaSztuczka) ? [zdarzenieUzycia("Brudne Sztuczki")] : []),
     ...zdarzeniaAtakuNaCele(cele),
     // Zdolność na każdy cel (`uzycie:<zdolność>@<cel>`): Krwawy Zew liczy Krwawe Skoki na różnych przeciwników.
-    ...(zdolnosc?.nazwa ? [...new Set(cele.map(kluczCelu).filter(Boolean))].map(k => `${zdarzenieUzycia(zdolnosc.nazwa)}@${k}`) : [])], { zmiany, ostatnie: ostatniePoAtaku(aktor, pierwszy) });
+    ...(zdolnosc?.nazwa ? [...new Set(cele.map(kluczCelu).filter(Boolean))].map(k => `${zdarzenieUzycia(zdolnosc.nazwa)}@${k}`) : [])], { zmiany, ostatnie: ostatniePoAtaku(aktor, pierwszy), wszystkie: true });
   // Broń: amunicja −1 (Skrzydła: tyle, ile sztuk poleciało); broń ładowana się rozładowuje, palna zacina się przy mniej niż 3 sukcesach (z pierwszego rzutu).
   // Rzucona broń wychodzi z ręki (podnoszenie.mjs). Broni usuniętej w czasie ataku nie ma już co zmieniać.
   const naKarcie = !!item && aktor.items.has(item.id);

@@ -175,6 +175,7 @@ export class BronData extends foundry.abstract.TypeDataModel {
       skrypt: tekst(),
       // Wymagana Siła (Białe Łuki: 4): okno ataku ostrzega, gdy Siła postaci jest niższa (0 = bez wymagania).
       wymaganaSila: liczba(0, { min: 0 }),
+      atakiNaTure: liczba(0, { min: 0 }),       // ile akcji Ataku w turze bez ostrzeżenia (0 = 1, jak w zasadach; Prawa Łapka: 2)
       // Efekty broni (rules/atuty.mjs): działają, dopóki broń jest w Ekwipunku (Skalpel, Karabela), a z `efektyWRece`
       // tylko założona (Wąsata).
       efekty: efekty(), efektyWRece: new f.BooleanField({ initial: false }),

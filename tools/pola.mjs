@@ -45,6 +45,8 @@ export const POLA = {
     skrypt: { ...wybor(SKRYPTY_ATUTOW), pusty: true },
     // „wymaganaSila: 4”: okno ataku tą bronią ostrzega, gdy Siła postaci jest niższa (Białe Łuki).
     wymaganaSila: liczba,
+    // „atakiNaTure: 2”: tyle akcji Ataku w turze tą bronią białą bez ostrzeżenia (Prawa Łapka). Bez pola: 1.
+    atakiNaTure: liczba,
     // „efekty”: działają, dopóki broń jest w Ekwipunku; z „efektyWRece: true” tylko założona (Wąsata: Parowanie).
     efekty: { typ: "efekty" }, efektyWRece: { typ: "tak/nie" },
     reakcje: tekst, cena: tekst, ciezar: liczba, improwizowana: { typ: "tak/nie" }, naturalna: { typ: "tak/nie" },

@@ -4,16 +4,17 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { dokument, rozbierz } from "../tools/pola.mjs";
 import {
-  zdarzenieReakcji, zdarzenieReakcjiAtaku, zdarzenieOkazjiBroni, kluczDzialania, warunekWyboru, prowokacjaRuchu, prowokacjaPrzeladowania, polaDrogi,
+  zdarzenieReakcji, zdarzenieReakcjiAtaku, zdarzenieOkazjiBroni, zdarzenieAtakuBroni, limitAtakowBronia, bezLimituOkazji, kluczDzialania, warunekWyboru, prowokacjaRuchu, prowokacjaPrzeladowania, polaDrogi,
   metryWRundzie, dodajMetry, przedmiotyDobycia, limitDobycia, ruchJakoDzialanie, DZIALANIE_RUCHU
 } from "../module/rules/zdarzenia-akcji.mjs";
-import { warunekPamieci, zapiszZdarzenia, stanPamieci, potrzebujePamieci, zdarzenieUzycia } from "../module/rules/pamiec.mjs";
+import { ileZdarzen, warunekPamieci, zapiszZdarzenia, stanPamieci, potrzebujePamieci, zdarzenieUzycia } from "../module/rules/pamiec.mjs";
 import { ulgiKosztu } from "../module/rules/ulgi.mjs";
 import { wierszeWynikuAtaku } from "../module/rules/skrypty.mjs";
 import { zdolnosciPostaci } from "../module/rules/zdolnosci.mjs";
-import { limitCelowAtaku } from "../module/rules/atuty.mjs";
+import { efektyAtutow, limitCelowAtaku } from "../module/rules/atuty.mjs";
 import { WARUNKI_GDY, LICZNIKI_ZDARZEN, SKRYPTY_ATUTOW, DARMOWE_DZIALANIA, WYWOLANIA } from "../module/config.mjs";
 
+const czytaj = plik => fs.readFileSync(new URL(`../content/${plik}`, import.meta.url), "utf8");
 const klucze = { tura: "t1", runda: "r1", wlasna: "t1" };
 const zapisz = (...listy) => listy.reduce((p, z) => zapiszZdarzenia(p, z, klucze), { walka: "w" });
 
@@ -24,6 +25,37 @@ test("zdarzenia reakcji i Ataku Okazyjnego bronią", () => {
   assert.equal(zdarzenieReakcjiAtaku(false, ""), "reakcja:atak");
   assert.equal(zdarzenieOkazjiBroni("abc"), "atakOkazyjny@abc");
   assert.equal(zdarzenieOkazjiBroni(""), "atakOkazyjny@bezBroni");
+});
+
+test("limit akcji Ataku jedną bronią w turze: tylko ciosy bronią białą", () => {
+  const wrecz = { wrecz: true };
+  assert.equal(limitAtakowBronia({ atakiNaTure: 1 }, wrecz), 1);
+  assert.equal(limitAtakowBronia({}, wrecz), 1, "broń sprzed pola");
+  assert.equal(limitAtakowBronia({ atakiNaTure: 1, amunicja: 5 }, wrecz), 5, "5 noży w jednym wpisie");
+  assert.equal(limitAtakowBronia({ atakiNaTure: 1 }, { wrecz: false }), Infinity, "strzał i rzut");
+  assert.equal(limitAtakowBronia(null, wrecz), Infinity, "bez broni");
+  assert.equal(limitAtakowBronia({ bezBroni: true }, wrecz), Infinity, "Pięści");
+  assert.equal(limitAtakowBronia({ naturalna: true }, wrecz), Infinity, "Kły");
+  assert.equal(limitAtakowBronia({ rzut: { rodzaj: "oliwa" } }, wrecz), Infinity, "Podpalenie Oliwą");
+  assert.equal(limitAtakowBronia({ atakiNaTure: 1 }, { wrecz: true, bestia: true }), Infinity);
+  const lapka = dokument("bron/artefakty/prawa-lapka.md", rozbierz(czytaj("bron/artefakty/prawa-lapka.md")));
+  assert.equal(limitAtakowBronia(lapka.system, wrecz), 2);
+});
+
+test("limit Ataków Okazyjnych jedną bronią znoszą Mam cię!, Prawo Róży i przycisk Szkoły Sowy", () => {
+  const efekty = plik => efektyAtutow([{ name: rozbierz(czytaj(plik)).dane?.nazwa ?? "Prawo Róży", ...dokument(plik, rozbierz(czytaj(plik))) }]);
+  assert.equal(bezLimituOkazji({}), false);
+  assert.equal(bezLimituOkazji({ skrypty: [{ skrypt: "mamCie" }] }), true);
+  assert.equal(bezLimituOkazji({ efekty: efekty("atuty/szkoly-fechtunku/prawo-rozy.md") }), true);
+  const sowa = efekty("atuty/szkoly-fechtunku/szkola-sowy.md");
+  assert.equal(bezLimituOkazji({ efekty: sowa }), false, "zwykły Atak Okazyjny");
+  assert.equal(bezLimituOkazji({ efekty: sowa, zdolnosc: sowa[0].nazwa }), true, "drugi z przycisku");
+});
+
+test("ataki jedną bronią liczą się w turze, a nowa tura zaczyna od zera", () => {
+  const p = zapisz(["atak", zdarzenieAtakuBroni("miecz")], ["atak", zdarzenieAtakuBroni("noz")]);
+  assert.equal(ileZdarzen(p, zdarzenieAtakuBroni("miecz"), "tura", klucze), 1);
+  assert.equal(ileZdarzen(p, zdarzenieAtakuBroni("miecz"), "tura", { ...klucze, tura: "t2", wlasna: "t2" }), 0);
 });
 
 test("kluczDzialania: reakcja, potem działanie, potem użycie pozycji", () => {
