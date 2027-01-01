@@ -401,6 +401,8 @@ export const RODZAJE_CECH = {
  * Klucz = najniższy Intelekt, od którego obowiązuje opis. Tylko informacja na karcie, niczego nie blokuje.
  */
 export const DZIALANIA_BESTII = { 1: "EL.Bestia.dzialania1", 2: "EL.Bestia.dzialania2", 3: "EL.Bestia.dzialania3" };
+/** Podstawowe akcje (nazwy z content/akcje/) dostępne dla bestii z Intelektem 1 i 2; od 3 wszystkie. */
+export const AKCJE_BESTII = { 1: ["Atak", "Ruch", "Atak Okazyjny"], 2: ["Atak", "Ruch", "Atak Okazyjny", "Zasłona", "Unik"] };
 
 /** Ile miejsc na broń i na przedmioty użytkowe ma postać i ile mieści Plecak (zasady: „Noszenie Przedmiotów”, „Plecak”). */
 export const MIEJSCA_NA_RZECZY = { uzbrojenie: 3, uzytkowe: 3, plecak: 3 };

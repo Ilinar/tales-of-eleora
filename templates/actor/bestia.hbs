@@ -129,7 +129,22 @@
         <span class="duza">{{s.bestia.poziomUmiejetnosci}}</span>
       </div>
     </div>
+  </section>
+
+  {{!-- Podstawowe akcje i reakcje według Intelektu, te same przyciski co na zakładce Bitwa postaci --}}
+  <section class="ramka zdolnosci akcje-bestii">
+    <h3>{{localize "EL.Bestia.akcjeIReakcje"}}</h3>
     <p class="wskazowka"><strong>{{localize "EL.Bestia.dzialania"}}:</strong> {{dzialania}}</p>
+    <div class="trzy-kolumny">
+      {{#each akcjePodstawowe}}{{> "systems/tales-of-eleora/templates/actor/czesci/zdolnosci.hbs"}}{{/each}}
+    </div>
+    {{#if akcjePonadIntelekt.length}}
+    <details data-id="akcje-ponad-intelekt"><summary data-tooltip="EL.Bestia.ponadIntelektOpis">{{localize "EL.Bestia.ponadIntelekt"}}</summary>
+      <div class="trzy-kolumny">
+        {{#each akcjePonadIntelekt}}{{> "systems/tales-of-eleora/templates/actor/czesci/zdolnosci.hbs"}}{{/each}}
+      </div>
+    </details>
+    {{/if}}
   </section>
 
   {{> "systems/tales-of-eleora/templates/actor/czesci/celowanie.hbs"}}

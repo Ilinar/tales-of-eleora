@@ -5,6 +5,7 @@
  */
 import { SYSTEM_ID, ATRYBUTY, DZIALANIA_BESTII, STATYSTYKI_TESTU } from "../config.mjs";
 import { ArkuszPostaci } from "./arkusz-postaci.mjs";
+import { grupujZdolnosci, podzielAkcjeBestii } from "../rules/zdolnosci.mjs";
 import { wlascicieleTowarzysza, uuidSwiata, aktorSwiata } from "../rules/towarzysze.mjs";
 
 const T = `systems/${SYSTEM_ID}/templates/actor`;
@@ -44,6 +45,10 @@ export class ArkuszBestii extends ArkuszPostaci {
     const podstawowe = [...ctx.zdolnosciUlubione, ...ctx.zdolnosciPodstawowe].flatMap(k => k.lista).filter(z => z.grupa === "podstawowe");
     const brudneSztuczki = podstawowe.find(z => z.nazwa === BRUDNE_SZTUCZKI) ?? null;
     const wyzwolenie = podstawowe.find(z => z.wywolanie === "wyzwolenie") ?? null;
+    // Ramka „Akcje i reakcje”: podstawowe akcje według Intelektu; przypięte stoją pierwsze w swojej kolumnie.
+    const zWlasnymPrzyciskiem = [brudneSztuczki, wyzwolenie].filter(Boolean).map(z => z.indeks);
+    const podzial = podzielAkcjeBestii([...new Map(podstawowe.map(z => [z.indeks, z])).values()].filter(z => !zWlasnymPrzyciskiem.includes(z.indeks)), s.bestia.dzialaniaPoziom);
+    const kolumny = lista => Object.entries(grupujZdolnosci(lista)).filter(([, l]) => l.length).map(([klucz, l]) => ({ klucz, nazwa: L(`EL.Zdolnosc.grupa.${klucz}`), lista: l }));
     const wszystkieCechy = ctx.cechy.flatMap(c => c.lista).map(i => ({
       ...i, zdolnosci: (pozycje.get(i.id) ?? []).map(z => ({ ...z, wlasnaNazwa: z.nazwa !== i.name }))
     }));
@@ -63,6 +68,7 @@ export class ArkuszBestii extends ArkuszPostaci {
       cechyBestii: wszystkieCechy.filter(i => i.system.rodzaj !== "akcja"),
       akcjeBestii: wszystkieCechy.filter(i => i.system.rodzaj === "akcja"),
       brudneSztuczki, wyzwolenie,
+      akcjePodstawowe: kolumny(podzial.dostepne), akcjePonadIntelekt: kolumny(podzial.ponad),
       dzialania: L(DZIALANIA_BESTII[s.bestia.dzialaniaPoziom]),
       wzorAtaku: `${L(ATRYBUTY.sila.etykieta)} + ${L(ATRYBUTY.zrecznosc.etykieta)}`
     });

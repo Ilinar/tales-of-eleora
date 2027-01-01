@@ -348,3 +348,14 @@ test("atut z polem „okrzyk” wskazuje okrzyk, który jest w content/okrzyki/"
   assert.ok(zOkrzykiem.length >= 7, "atuty Okrzyków: Tam!, Pomoc, Przewodzenie…");
   for (const n of zOkrzykiem) assert.ok(okrzyki.has(n.okrzyk), `${n.plik}: nie ma okrzyku „${n.okrzyk}”`);
 });
+
+test("akcje bestii według Intelektu: 1, 2 i od 3 wszystkie; nazwy zgadzają się z plikami akcji", async () => {
+  const { podzielAkcjeBestii } = await import("../module/rules/zdolnosci.mjs");
+  const { readdirSync, readFileSync } = await import("node:fs");
+  const akcje = readdirSync("content/akcje").map(p => ({ nazwa: /^nazwa: (.+)$/m.exec(readFileSync(`content/akcje/${p}`, "utf8"))[1].trim() }));
+  const nazwy = poziom => podzielAkcjeBestii(akcje, poziom).dostepne.map(z => z.nazwa).sort((a, b) => a.localeCompare(b, "pl"));
+  assert.deepEqual(nazwy(1), ["Atak", "Atak Okazyjny", "Ruch"]);
+  assert.deepEqual(nazwy(2), ["Atak", "Atak Okazyjny", "Ruch", "Unik", "Zasłona"]);
+  assert.equal(nazwy(3).length, akcje.length);
+  for (const p of [1, 2, 3]) { const { dostepne, ponad } = podzielAkcjeBestii(akcje, p); assert.equal(dostepne.length + ponad.length, akcje.length); }
+});

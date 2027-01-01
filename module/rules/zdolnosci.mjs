@@ -9,7 +9,7 @@
  * Bez globali Foundry (testy w Node).
  */
 import { dzialaPrzedmiot } from "./atuty.mjs";
-import { DARMOWE_DZIALANIA, PREPARATY_ATUTOW, ZASOBY, KOMENDY, KOSZTY_KOMENDY, UMIEJETNOSCI, SKRYPTY_ATUTOW, WARUNKI_GDY } from "../config.mjs";
+import { DARMOWE_DZIALANIA, PREPARATY_ATUTOW, ZASOBY, KOMENDY, KOSZTY_KOMENDY, UMIEJETNOSCI, SKRYPTY_ATUTOW, WARUNKI_GDY, AKCJE_BESTII } from "../config.mjs";
 
 /**
  * Koszt z nawiasu: „akcja Ruchu”, „reakcja”, „reakcja Ataku Okazyjnego”, „akcja lub reakcja Ataku”, „darmowa akcja”.
@@ -386,4 +386,15 @@ export function rozdzielUlubione(lista, klucze = []) {
   const ulubione = klucze.map(k => lista.find(z => z.klucz === k)).filter(Boolean)
     .filter((z, i, t) => t.indexOf(z) === i);
   return { ulubione, reszta: lista.filter(z => !zbior.has(z.klucz)) };
+}
+
+/**
+ * Podstawowe akcje bestii według Intelektu: te, które ma, i pozostałe („Ponad Intelekt”: MG może ich użyć mimo to).
+ * @param {object[]} lista  podstawowe akcje z polem `nazwa`
+ * @param {number} poziom   system.bestia.dzialaniaPoziom (1, 2 albo 3)
+ * @returns {{dostepne: object[], ponad: object[]}}
+ */
+export function podzielAkcjeBestii(lista, poziom) {
+  const nazwy = AKCJE_BESTII[poziom];
+  return { dostepne: lista.filter(z => !nazwy || nazwy.includes(z.nazwa)), ponad: lista.filter(z => !!nazwy && !nazwy.includes(z.nazwa)) };
 }
