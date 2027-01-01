@@ -12,6 +12,17 @@ const TRESC = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "con
 /** Wpis z pliku treści, tak jak trafia do kompendium. */
 const tresc = sciezka => dokument(sciezka, rozbierz(fs.readFileSync(path.join(TRESC, sciezka), "utf8")));
 
+test("dodatkowe obrażenia z jednego źródła to jedna pozycja okna ataku", () => {
+  const o = (wartosc, dane = {}) => ({ rodzaj: "bron", cel: "obrazenia", wartosc, zrodlo: "Grzmot", ...dane });
+  const sumy = (efekty, atak = { okazyjny: true }) => wierszeBroniZAtutow(efekty, atak).map(w => [w.etykieta, w.premiaObrazen, w.aktywne]);
+  assert.deepEqual(sumy([o(1, { atak: "okazyjny" }), o(4, { atak: "okazyjny" })]), [["Grzmot", 5, true]], "Grzmot z 2 Wzmocnieniami");
+  assert.deepEqual(sumy([o(1, { atak: "okazyjny" }), o(4)], { wrecz: true }), [["Grzmot", 4, true]], "tylko pasujące do ataku");
+  assert.deepEqual(sumy([o(2), o(2, { zrodlo: "Święty Młot" })]), [["Grzmot", 2, true], ["Święty Młot", 2, true]]);
+  assert.equal(sumy([o(1), o(1, { zawsze: false })]).length, 2, "pozycja do zaznaczenia zostaje osobno");
+  assert.equal(sumy([o(1), o(1, { zaKazde: "Maść" })]).length, 2, "pozycja z liczbą zostaje osobno");
+  assert.equal(wierszeBroniZAtutow([o(1), o(1, { cel: "penetracja" })], {}).length, 2, "przebicie to osobna pozycja");
+});
+
 test("Szpony: +1 obrażenie przy pięściach, Kłach, Szczypcach i Niedźwiedziej Łapie, ale nie przy broni białej", () => {
   for (const b of ["kly", "szczypce", "niedzwiedzia-lapa"]) assert.equal(tresc(`bron/${b}.md`).system.naturalna, true, b);
   assert.equal(tresc("bron/szabla.md").system.naturalna, undefined);

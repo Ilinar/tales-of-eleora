@@ -478,7 +478,7 @@ export const karaHartu = wiersze => wiersze.filter(w => w.aktywne && w.hartPrzec
  * @param {{bezBroni?:boolean, wrecz?:boolean}} [atak]  rodzaj ataku; bez niego pomija tylko efekty z warunkiem
  */
 export function wierszeBroniZAtutow(efekty, atak = null, pule = {}) {
-  return efekty.filter(e => e.rodzaj === "bron" && n(e.wartosc))
+  return zlaczObrazenia(efekty.filter(e => e.rodzaj === "bron" && n(e.wartosc))
     .filter(e => !e.atak || (atak && pasujeDoAtaku(e.atak, atak)))
     // `rodzajBroni`: tylko przy ataku bronią tego rodzaju (Akademia Techniczna w Krygu: palna).
     .filter(e => !e.rodzajBroni || (atak?.rodzaje ?? []).includes(e.rodzajBroni))
@@ -501,7 +501,22 @@ export function wierszeBroniZAtutow(efekty, atak = null, pule = {}) {
       return wierszZaLiczbe(w, e);
     })
     .filter(w => w.liczba || w.premiaPenetracji || w.penetracjaPrzebic || w.nadwyzka || w.premiaObrazen || w.ulgaZaciecia || w.bezOchrony
-      || Object.values(w.poziomStanu ?? {}).some(Boolean));
+      || Object.values(w.poziomStanu ?? {}).some(Boolean)));
+}
+
+/**
+ * Dodatkowe obrażenia z tego samego źródła to jedna pozycja z sumą: stała część i część rosnąca z Wzmocnień efektu
+ * nakładanego (Grzmot, Święty Młot). Pozycje do zaznaczenia i z polem liczby zostają osobno, bo gracz wybiera każdą z nich.
+ */
+function zlaczObrazenia(wiersze) {
+  const same = w => w.premiaObrazen && !w.liczba && w.aktywne;
+  const wynik = [];
+  for (const w of wiersze) {
+    const i = same(w) ? wynik.findIndex(x => same(x) && x.etykieta === w.etykieta) : -1;
+    if (i >= 0) wynik[i] = { ...wynik[i], premiaObrazen: wynik[i].premiaObrazen + w.premiaObrazen };
+    else wynik.push(w);
+  }
+  return wynik.filter(w => !same(w) || w.premiaObrazen);
 }
 
 /** Suma pola liczbowego z zaznaczonych wierszy okna. */
