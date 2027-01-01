@@ -84,7 +84,7 @@ async function wybierzWariant(item, przedrostek, opcje) {
   if (!wariant) return false;
   const dane = game.items.fromCompendium(wariant);
   item.updateSource({
-    name: dane.name, img: dane.img, system: dane.system, effects: dane.effects ?? [], flags: dane.flags ?? {},
+    name: dane.name, img: dane.img, system: { ...dane.system, notatkaMG: dane.system.notatkaMG || item.system.notatkaMG }, effects: dane.effects ?? [], flags: dane.flags ?? {},
     _stats: { compendiumSource: dane._stats?.compendiumSource ?? null, duplicateSource: dane._stats?.duplicateSource ?? null }
   });
   wybrane.push(dane.name);

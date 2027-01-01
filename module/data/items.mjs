@@ -15,6 +15,8 @@ const liczba = (initial = 0, opcje = {}) => new f.NumberField({ required: true, 
 const ulamek = (initial = 0) => new f.NumberField({ required: true, nullable: false, initial, min: 0 });
 const tekst = (initial = "") => new f.StringField({ required: true, blank: true, initial });
 const html = () => new f.HTMLField({ required: true, blank: true, initial: "" });
+/** Opis rzeczy i notatki MG: okno rzeczy pokazuje notatki tylko Mistrzowi Gry, a pliki treści i „Odśwież z kompendium” je pomijają. */
+const opisRzeczy = () => ({ opis: html(), notatkaMG: html() });
 
 /**
  * Efekty (punkty zaczepienia, rules/atuty.mjs, config.EFEKTY_ATUTOW): wspólne dla atutu, zdolności i plemienia.
@@ -144,7 +146,7 @@ const czasowy = (typ = "") => new f.SchemaField({
 });
 
 /** Wspólne pola ekwipunku. */
-const ekwipunek = () => ({ opis: html(), cena: tekst(), ciezar: ulamek(0) });
+const ekwipunek = () => ({ ...opisRzeczy(), cena: tekst(), ciezar: ulamek(0) });
 
 export class BronData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
@@ -300,7 +302,7 @@ const poczatek = () => new f.SchemaField({
 export class CechaData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
-      opis: html(), rodzaj: tekst("pozytywna"),
+      ...opisRzeczy(), rodzaj: tekst("pozytywna"),
       // `skrypt`: klucz z config.SKRYPTY_ATUTOW („” = bez skryptu), rules/skrypty.mjs.
       koszt: liczba(0), kosztAkcji: tekst(), wymagania: tekst(), warunek: tekst(), skrypt: tekst(),
       warianty: tekst(), doNazwy: tekst(),
@@ -343,7 +345,7 @@ export class CechaData extends foundry.abstract.TypeDataModel {
 export class ZaklecieData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
-      opis: html(), typMagii: tekst(),
+      ...opisRzeczy(), typMagii: tekst(),
       poziom: liczba(1, { min: 0 }), trudnosc: liczba(1, { min: 0 }),
       wzmocnienia: liczba(0, { min: 0 }), mod: liczba(), czasowy: czasowy(), obszar: obszarZaklecia(), skutkiObszaru: skutkiObszaru()
     };
@@ -361,7 +363,7 @@ export class ZaklecieData extends foundry.abstract.TypeDataModel {
 export class SlowoData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
-      opis: html(), grupa: tekst(), rodzajZaklecia: tekst(), wymagania: tekst(),
+      ...opisRzeczy(), grupa: tekst(), rodzajZaklecia: tekst(), wymagania: tekst(),
       poziom: liczba(1, { min: 0 }), trudnosc: liczba(0, { min: 0 }), spor: tekst(),
       odchylenie: new f.BooleanField({ initial: false }), pozaFormula: new f.BooleanField({ initial: false }),
       // Słowo, które pada tylko zaraz po jednym z tych (Wodne Oko po Spojrzeniu albo Wizji): okno Inkantacji ostrzega.
@@ -393,7 +395,7 @@ export class SlowoData extends foundry.abstract.TypeDataModel {
 export class FormulaData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
-      opis: html(), wymagania: tekst(), budowa: tekst(), wyzwala: tekst(),
+      ...opisRzeczy(), wymagania: tekst(), budowa: tekst(), wyzwala: tekst(),
       przerwanie: new f.BooleanField({ initial: false }),
       bezPowtorzen: new f.ArrayField(new f.StringField({ required: true, blank: true })),
       projekcje: new f.ArrayField(new f.StringField({ required: true, blank: true })),
@@ -417,7 +419,7 @@ export class FormulaData extends foundry.abstract.TypeDataModel {
 export class ModlitwaData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
-      opis: html(), rodzajModlitwy: tekst(), rodzajZaklecia: tekst(), wymagania: tekst(),
+      ...opisRzeczy(), rodzajModlitwy: tekst(), rodzajZaklecia: tekst(), wymagania: tekst(),
       poziom: liczba(1, { min: 0 }), trudnosc: liczba(0, { min: 0 }),
       // Inwokacja, która zmienia Wezwania w swojej Litanii (Inwokacja Bojowa, walka/wiara.mjs): Wezwania działają tylko
       // na rzucającego, nie prowokują Ataku Okazyjnego, a każde Wzmocnienie Inwokacji daje im darmowe Wzmocnienie.
@@ -436,7 +438,7 @@ export class ModlitwaData extends foundry.abstract.TypeDataModel {
 export class LitaniaData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
-      opis: html(), rodzajLitanii: tekst(), poziom: liczba(1, { min: 0 }),
+      ...opisRzeczy(), rodzajLitanii: tekst(), poziom: liczba(1, { min: 0 }),
       wezwania: new f.ArrayField(new f.StringField({ required: true, blank: true })),
       czasowy: czasowy("litania"), obszar: obszarZaklecia(), skutkiObszaru: skutkiObszaru()
     };
@@ -453,7 +455,7 @@ export class LitaniaData extends foundry.abstract.TypeDataModel {
 export class EmanacjaData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
-      opis: html(), emocja: tekst(), rodzajZaklecia: tekst(), wymagania: tekst(),
+      ...opisRzeczy(), emocja: tekst(), rodzajZaklecia: tekst(), wymagania: tekst(),
       wymaganaMoc: new f.SchemaField({
         gniew: liczba(0, { min: 0 }), smutek: liczba(0, { min: 0 }),
         strach: liczba(0, { min: 0 }), radosc: liczba(0, { min: 0 })
@@ -479,7 +481,7 @@ const punktyEmocji = () => new f.SchemaField({
 export class PiesnData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
-      opis: html(), wymagania: tekst(), trudnosc: liczba(1, { min: 0 }),
+      ...opisRzeczy(), wymagania: tekst(), trudnosc: liczba(1, { min: 0 }),
       skupia: punktyEmocji(), zaWzmocnienie: punktyEmocji(),
       czasowy: czasowy("piesn"), obszar: obszarZaklecia(), skutkiObszaru: skutkiObszaru()
     };
@@ -490,7 +492,7 @@ export class PiesnData extends foundry.abstract.TypeDataModel {
 export class RecepturaData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
-      opis: html(), cena: tekst(), rodzaj: tekst("mikstura"),
+      ...opisRzeczy(), cena: tekst(), rodzaj: tekst("mikstura"),
       poziom: liczba(1, { min: 0 }), zatrucie: liczba(0, { min: 0 }), ilosc: liczba(0, { min: 0 }), czasowy: czasowy(),
       // Ile gotowych sztuk leży w Plecaku, w Pasie Alchemika i w schowku; reszta jest pod ręką (rules/miejsca.mjs → podzialSztuk).
       wPlecaku: liczba(0, { min: 0 }), wPasie: liczba(0, { min: 0 }), wSchowku: liczba(0, { min: 0 }),
@@ -518,7 +520,7 @@ export class RecepturaData extends foundry.abstract.TypeDataModel {
 export class OkrzykData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
-      opis: html(), atrybut: tekst("charyzma"), umiejetnosc: tekst("perswazja"),
+      ...opisRzeczy(), atrybut: tekst("charyzma"), umiejetnosc: tekst("perswazja"),
       wymagane: liczba(3, { min: 0 }), auto: liczba(0, { min: 0 }), przeciw: tekst(""),
       przebicia: new f.BooleanField({ initial: false }), koszt: tekst(""), zrodlo: tekst(""), czasowy: czasowy("okrzyk")
     };
@@ -531,7 +533,7 @@ export class OkrzykData extends foundry.abstract.TypeDataModel {
  */
 export class AkcjaData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
-    return { opis: html(), koszt: tekst("akcja"), wywolanie: tekst() };
+    return { ...opisRzeczy(), koszt: tekst("akcja"), wywolanie: tekst() };
   }
 }
 
@@ -544,7 +546,7 @@ export class AkcjaData extends foundry.abstract.TypeDataModel {
 export class ZdolnoscData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
-      opis: html(), aktywna: new f.BooleanField({ initial: true }), efekty: efekty(), czasowy: czasowy(), skrypt: tekst(),
+      ...opisRzeczy(), aktywna: new f.BooleanField({ initial: true }), efekty: efekty(), czasowy: czasowy(), skrypt: tekst(),
       warunek: tekst(), sytuacja: new f.BooleanField({ initial: false }),
       zrodlo: tekst(), poziom: liczba(0, { min: 0, max: 10 }),
       // Darmowe poziomy umiejętności podniesione przyciskiem „Podnieś” (Trening Bojowy, Wzrost Mocy; rules/rozwoj.mjs →
@@ -564,7 +566,7 @@ export class ZdolnoscData extends foundry.abstract.TypeDataModel {
 export class EfektData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
-      opis: html(), aktywna: new f.BooleanField({ initial: true }), efekty: efekty(),
+      ...opisRzeczy(), aktywna: new f.BooleanField({ initial: true }), efekty: efekty(),
       // `sila`: Siła Unieruchomienia tego źródła (0 = nieznana; rules/wyzwolenie.mjs), a przy Przerażeniu
       // i Szale Trudność Hartu (0 = zwykła). `sprawca`: uuid świata tego, kto nałożył stan (`uzywajacy` bywa kimś innym:
       // postacią, której tura odlicza efekt).
@@ -595,7 +597,7 @@ export class EfektData extends foundry.abstract.TypeDataModel {
 export class CiaglyData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
-      opis: html(), test: tekst("u:wiedza"), cel: liczba(10, { min: 1 }), suma: liczba(0, { min: 0 }),
+      ...opisRzeczy(), test: tekst("u:wiedza"), cel: liczba(10, { min: 1 }), suma: liczba(0, { min: 0 }),
       proby: liczba(0, { min: 0 }), okres: tekst("")
     };
   }
@@ -622,7 +624,7 @@ const poziomy = () => {
  */
 export class ArchetypData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
-    return { opis: html(), wymagania: tekst(), poziomy: poziomy() };
+    return { ...opisRzeczy(), wymagania: tekst(), poziomy: poziomy() };
   }
 }
 
@@ -633,7 +635,7 @@ export class ArchetypData extends foundry.abstract.TypeDataModel {
 export class TypData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
-      opis: html(), archetyp: tekst(), wymagania: tekst(),
+      ...opisRzeczy(), archetyp: tekst(), wymagania: tekst(),
       poziom: liczba(1, { min: 1, max: 10 }),
       poziomy: poziomy(),
       droga: tekst(),
@@ -661,7 +663,7 @@ const opcjaWyboru = () => new f.SchemaField({ nazwa: tekst(), opis: tekst(), efe
 export class PlemieData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
-      opis: html(), jezyki: tekst(),
+      ...opisRzeczy(), jezyki: tekst(),
       umiejetnosci: umiejetnosciStartowe(),
       premie: new f.ArrayField(new f.SchemaField({ umiejetnosc: tekst("atletyka"), nazwa: tekst(), wartosc: liczba(1) })),
       efekty: efekty(),
@@ -684,7 +686,7 @@ export class PlemieData extends foundry.abstract.TypeDataModel {
 export class StanData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
-      opis: html(), koszt: liczba(0, { min: 0 }),
+      ...opisRzeczy(), koszt: liczba(0, { min: 0 }),
       gryfy: liczba(0, { min: 0 }), grosze: liczba(0, { min: 0 }), limitGryfow: liczba(0, { min: 0 }),
       umiejetnosci: umiejetnosciStartowe(), wyborPoziom: liczba(0, { min: 0 }),
       wyborUmiejetnosci: new f.ArrayField(new f.StringField({ required: true, blank: false })),

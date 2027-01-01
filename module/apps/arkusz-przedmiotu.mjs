@@ -304,7 +304,12 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       wyboryPlemienia: (item.system.wybory ?? []).map(w => ({ nazwa: w.nazwa, opis: czysty(w.opis), opcje: w.opcje.map(o => ({ nazwa: o.nazwa, opis: czysty(o.opis) })) })),
       opcjeDrog: item.type === "typ" && item.system.drogi.length
         ? { "": game.i18n.localize("EL.Brak"), ...Object.fromEntries(item.system.drogi.map(d => [d.nazwa, d.nazwa])) } : null,
-      opisHTML: await foundry.applications.ux.TextEditor.implementation.enrichHTML(item.system.opis, { relativeTo: item, secrets: item.isOwner })
+      opisHTML: await foundry.applications.ux.TextEditor.implementation.enrichHTML(item.system.opis, { relativeTo: item, secrets: item.isOwner }),
+      // Notatki MG: gracz nie dostaje w oknie ani treści, ani śladu, że są.
+      notatkiMG: game.user.isGM ? {
+        tekst: item.system.notatkaMG,
+        html: await foundry.applications.ux.TextEditor.implementation.enrichHTML(item.system.notatkaMG, { relativeTo: item, secrets: true })
+      } : null
     });
   }
 

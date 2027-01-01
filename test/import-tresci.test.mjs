@@ -63,6 +63,13 @@ test("broń i przedmiot z podfolderu: import poprawia plik w jego podfolderze, a
   assert.deepEqual(r2.zapisane, ["bron/krwiopijca-druga.md"]);
 });
 
+test("plik dla Podręcznika nie ma notatek MG, także w cechach bestii", () => {
+  const rzecz = { name: "Miecz", type: "bron", img: "", system: { opis: "Ostry", notatkaMG: "Przeklęty" } };
+  const { wpisy } = eksport(rzecz, { name: "Wilk", type: "bestia", img: "", system: {}, items: [{ ...rzecz, type: "cecha" }] });
+  assert.ok(!JSON.stringify(wpisy).includes("Przeklęty"));
+  assert.equal(wpisy[0].system.opis, "Ostry");
+});
+
 test("POLA_ZAWSZE zgadza się z wartościami domyślnymi modeli danych", async () => {
   class Pole { constructor(a = {}) { this.o = a; } }
   class Schemat {

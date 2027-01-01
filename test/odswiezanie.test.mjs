@@ -32,6 +32,16 @@ const por = (karta, wzor) => porownaj(karta, wzor, schemat(wzor.type));
 const zeSkrotami = w => { const k = kopia(w); k.flags = { "tales-of-eleora": { [FLAGA_SKROTY]: por(k, w).skroty } }; return k; };
 const PROPORZEC = "atuty/szkoly-fechtunku/szkola-proporca.md";
 
+test("notatki MG: ma je każda rzecz, a odświeżanie ich nie rusza", () => {
+  for (const typ of Object.keys(MODELE)) {
+    assert.ok("notatkaMG" in schemat(typ).fields, typ);
+    assert.ok(!polaTresci({ type: typ }, schemat(typ)).includes("notatkaMG"), typ);
+  }
+  const w = wpis(PROPORZEC), k = kopia(w);
+  k.system.notatkaMG = "<p>Przeklęty</p>";
+  assert.deepEqual(pola(por(k, w)), []);
+});
+
 test("pola gracza istnieją w modelach", () => {
   for (const [typ, lista] of Object.entries(STAN_GRACZA)) for (const p of lista) assert.ok(schemat(typ).fields[p], `${typ}.${p}`);
 });

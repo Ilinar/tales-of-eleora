@@ -5,7 +5,9 @@ export const WERSJA_EKSPORTU = 1;
 
 /** Rozmiar i obraz żetonu bestii: pliki treści ich nie mają, ale import o nich ostrzega. */
 const zeton = t => ({ width: t?.width ?? 1, height: t?.height ?? 1, img: t?.texture?.src ?? "" });
-const wpis = ({ name, type, img, system }) => ({ name, type, img, system });
+/** Notatki MG nie trafiają do pliku: pliki treści są publiczne. */
+const bezNotatek = ({ notatkaMG, ...system } = {}) => system;
+const wpis = ({ name, type, img, system }) => ({ name, type, img, system: bezNotatek(system) });
 
 /**
  * Dokumenty kompendium → zawartość pliku. Bez identyfikatorów, uprawnień, flag i danych świata.

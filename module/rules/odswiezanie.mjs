@@ -36,9 +36,9 @@ export const POLE_POCZATKU = { cecha: "poczatek", stan: "atuty" };
 const BEZ_WPISU = ["efekt", "ciagly", "zdolnosc"];
 export const maWpis = rzecz => !BEZ_WPISU.includes(rzecz.type);
 
-/** Pola `system`, które można odświeżyć w tej rzeczy, bez pola początku gry. Koszt darmowego atutu zostaje. */
+/** Pola `system`, które można odświeżyć w tej rzeczy, bez pola początku gry i notatek MG. Koszt darmowego atutu zostaje. */
 export function polaTresci(rzecz, schemat) {
-  const pomin = [...(STAN_GRACZA[rzecz.type] ?? []), POLE_POCZATKU[rzecz.type]];
+  const pomin = [...(STAN_GRACZA[rzecz.type] ?? []), POLE_POCZATKU[rzecz.type], "notatkaMG"];
   if (rzecz.type === "cecha" && znacznikPoczatku(rzecz)) pomin.push("koszt");
   return Object.keys(schemat.fields).filter(k => !pomin.includes(k));
 }

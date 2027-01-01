@@ -413,5 +413,14 @@
     <h4>{{localize "EL.Arkusz.opis"}}</h4>
     <prose-mirror toggled name="system.opis" data-document-uuid="{{item.uuid}}" value="{{s.opis}}" {{#unless edytowalny}}disabled{{/unless}}>{{{opisHTML}}}</prose-mirror>
     <button type="button" class="zapisz-opis" data-action="zapiszOpis"><i class="fa-solid fa-floppy-disk"></i> {{localize "EL.Arkusz.zapiszOpis"}}</button>
+
+    {{#if notatkiMG}}
+    <section class="notatki-mg">
+      <h4><i class="fa-solid fa-eye-slash"></i> {{localize "EL.Arkusz.notatkiMG"}}</h4>
+      <p class="wskazowka">{{localize "EL.Arkusz.notatkiMGOpis"}}</p>
+      <prose-mirror toggled name="system.notatkaMG" data-document-uuid="{{item.uuid}}" value="{{notatkiMG.tekst}}" {{#unless edytowalny}}disabled{{/unless}}>{{{notatkiMG.html}}}</prose-mirror>
+      <button type="button" class="zapisz-opis" data-action="zapiszOpis"><i class="fa-solid fa-floppy-disk"></i> {{localize "EL.Arkusz.zapiszNotatki"}}</button>
+    </section>
+    {{/if}}
   </div>
 </div>
