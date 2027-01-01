@@ -65,7 +65,7 @@ Zasady:
 ## Co sprawdza który zestaw
 
 Zestawy od 110 w dół powstały na starszych wersjach systemu. Gdy taki zestaw zgłosi błąd, najpierw sprawdź, czy nie
-zmieniło się działanie, którego oczekuje.
+zmieniło się działanie, którego oczekuje. Zestawu `328` nikt jeszcze nie uruchomił.
 
 Na świeżym świecie uruchomiono: `00`, `40`, `60`, `90`, `91`, `110-warianty`, `250` i `253`. Na świecie z postaciami innych
 zestawów przechodzą też: `70`, `72`, `73`, `77`, `108`, `120`, `140`, `170`, `280`, `310`, `320`–`323`, oba `324`, `325`,
@@ -126,6 +126,7 @@ pierwszym użyciu. Gdy uruchomisz kolejny, dopisz go tutaj.
 | `325-ekwipunek` | zakładka Ekwipunek: limit miejsc i „Ponad limit”, plecak, Pas Stalomiota i Pas Alchemika, Dobycie za Reakcję i z Shiftem, strzał z Kołczanu i oddanie pocisku, „Rozpakuj”, wygląd zakładki | MG, Gracz |
 | `326-rzucona-bron` | rzut i „utkwiła w”, „Podnieś” z obrażeniami i Krwawieniem, cofanie, pudło, cios, Kość Heroizmu, Odruch Obronny, Odebranie, wybór broni z listy akcji, Skrzydła, „Zwróć” przy pełnych miejscach, broń z kilkoma sztukami, podwójny klik, wygląd; z `BEZMAPY=1` tylko rzut bez mapy | MG, Gracz |
 | `327-uwagi-017` | „Liczba Wzmocnień” ze strzałkami w oknie rzutu, koszt i powód wykupionego poziomu, akcje bestii według Intelektu, notatki MG, własny pakiet, wygląd | MG, Gracz |
+| `328-zasady-walki` | ostrzeżenie o drugim ataku tą samą bronią, Paraliż, Szał i Przerażenie, suma obrażeń w jednej pozycji, ikony bestii | MG, Gracz |
 | `297-obszary-ksztalty` | Trójząb, Gwiazda, Błyskawica, Dłoń Bryzara, obszary iluzji, Emanacje z kilku części (Szpony Śmierci, Pęknięcie, Odpady, Moczary), kształty na heksach i bez siatki, pola obszaru w oknie przedmiotu; cały trwa ponad 15 minut, więc uruchamiaj po kilka kroków i na końcu „sprzątanie” | MG, Gracz |
 
 Pomocniki: `lib.mjs` (logowanie, kości, czat), `pom.mjs` (menu prawego przycisku, czekanie na stan), `pomoc-*.mjs`

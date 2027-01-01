@@ -8,7 +8,7 @@ Przed większą pracą dopisz tu wiersz, a po jej skończeniu usuń go. Inni zob
 
 | Kto | Co robi | Których plików to dotyczy |
 |---|---|---|
-| Ilinar | Ostrzeżenie o drugim ataku tą samą bronią, Paraliż, Szał, ikony bestii | `module/walka/atak.mjs`, `module/documents/actor.mjs`, `content/bestiariusz/` |
+| | | |
 
 ## Co jest gotowe
 
@@ -60,10 +60,7 @@ przejmie: `docs/LICZENIE-STAN.md`.
 - Kto stawia serwer Foundry dla grupy.
 
 **Do zrobienia**
-- Własne ikony bestii, które mają domyślny portret: Puchacz, Puszczyk, Sokół Turiański, Orzeł, Orzeł Biały – Srebrzyc,
-  Kruk, Krugar, Bazyliszek, Strzyga, Płanetnik.
-- Święty Młot i Grzmot pokazują w oknie ataku po trzy wiersze o wartości 0. Liczą dobrze, ale może to mylić. Trzeba
-  zdecydować, czy łączyć je w jeden.
+- Próba w Foundry zasad walki i ikon bestii: zestaw `328-zasady-walki` z `e2e/`.
 - Sprawdzenie przy stole: lista w `docs/POSTEPY.md`. Tam jest też to, czego nie sprawdził automat.
 
 ## Gdzie co jest

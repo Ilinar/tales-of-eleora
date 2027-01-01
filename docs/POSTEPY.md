@@ -427,8 +427,7 @@ dopisek „W Foundry: …” w opisie cechy. Cechy, które dają Obronę (łuski
 karcie bestii przełącznik „Obrona z …”: Pancerz z cechy liczy się zawsze, a Obrona dopiero po zaznaczeniu, bo
 podręcznik podaje Obronę bez tej premii. Okno ataku samo zaznacza premie bestii, gdy cel Krwawi, jest Zaskoczony,
 jest bestią albo bestia ma na nim znacznik Celowania. Nocny Łowca zdejmuje karę za Ciemność. Wszystkie ikony bestii
-istnieją w Foundry. Dziesięć bestii nie ma własnej ikony i pokazuje domyślny portret: Puchacz, Puszczyk, Sokół
-Turiański, Orzeł, Orzeł Biały – Srebrzyc, Kruk, Krugar, Bazyliszek, Strzyga i Płanetnik.
+istnieją w Foundry. Podobne bestie mają tę samą ikonę, np. wszystkie sowy.
 
 **Okrzyki bestii** (sprawdzone automatem w Foundry). Karta bestii ma ramkę „Okrzyki”. Kliknijcie „+”,
 wybierzcie okrzyk, zaznaczcie cel i kliknijcie A (za Akcję) albo R (za Reakcję). Bestia rzuca tyloma kośćmi, ile ma Ataku,
@@ -1274,6 +1273,16 @@ Poprawki walki po waszych uwagach (sprawdzone automatem w Foundry):
       R zmniejsza Reakcje.
 - [ ] Okrzyk z „Kości do puli → Hart”: po okrzyku rzut Hartu (przycisk na karcie albo Wyzwolenie) ma pozycję
       okrzyku z kośćmi, zaznaczoną, do odznaczenia.
+
+**Zasady walki, których pilnuje system** (jeszcze niesprawdzone w Foundry)
+
+- [ ] W walce zaatakujcie dwa razy w turze tą samą bronią białą: przy drugim ataku okno ostrzega, ale pozwala rzucić. Inna broń,
+      strzał, rzut i atak bez broni: bez ostrzeżenia. Prawa Łapka ostrzega dopiero przy trzecim ataku.
+- [ ] Nałóżcie postaci Paraliż. Użycie Akcji albo Reakcji ostrzega, a następna tura zaczyna się bez Akcji i Reakcji. Wyzwolenie
+      przy Paraliżu nie ostrzega i nie zużywa Reakcji.
+- [ ] Postać w Szale: „Nałóż” z Przerażeniem nic nie nakłada, a czat pisze dlaczego. Z menu żetonu Przerażenie nadal wchodzi.
+- [ ] Święty Młot albo Grzmot z 2 Wzmocnieniami: okno ataku ma jedną pozycję z sumą obrażeń i drugą z Oszołomieniem.
+- [ ] Ptaki, Strzyga i Bazyliszek w Bestiariuszu mają własne ikony. Bestia, która już jest w świecie, zostaje przy starej.
 
 **Zgłaszając błąd, napiszcie:** co klikaliście, czego się spodziewaliście i co się stało. Dołączcie zrzut ekranu.
 Jeśli pojawił się czerwony komunikat albo coś się nie otwiera, naciśnijcie F12, wybierzcie zakładkę „Console”
