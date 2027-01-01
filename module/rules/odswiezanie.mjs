@@ -20,7 +20,8 @@ const RECZNE = "!", NIEZNANE = "?";
 export const STAN_GRACZA = {
   bron: ["naladowanie", "zacieta", "miejsce", "zalozona", "ataki", "amunicja", "trucizna", "rzut"],
   pancerz: ["zalozony"], tarcza: ["miejsce", "uzywana"],
-  przedmiot: ["miejsce", "ilosc", "aktywna", "stale", "pociski"],
+  // Pliki treści nie mają pola `pakiet`, więc odświeżenie wyrzuciłoby z przedmiotu wszystko, co ktoś do niego włożył.
+  przedmiot: ["miejsce", "ilosc", "aktywna", "stale", "pociski", "pakiet"],
   cecha: ["aktywna", "sytuacja", "doNazwy"],
   receptura: ["ilosc", "wPlecaku", "wPasie", "wSchowku"], emanacja: ["przypisanyPoziom"], zaklecie: ["wzmocnienia", "mod"], okrzyk: ["zrodlo"],
   typ: ["poziom", "droga", "archetyp"],

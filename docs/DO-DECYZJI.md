@@ -2012,6 +2012,7 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Notatki MG** ma w oknie każda rzecz, a gracz nie widzi ich w oknie, na karcie ani w czacie. Foundry wysyła jednak całą
   rzecz do przeglądarki jej właściciela, więc gracz, który umie używać narzędzi programisty albo eksportuje postać do pliku,
   może notatkę odczytać. Inna możliwość: trzymać notatki w osobnym dzienniku MG, ale wtedy nie idą razem z rzeczą.
+  Przy zdolności z poziomu archetypu notatka znika, gdy postać straci ten poziom, bo znika cała zdolność.
   Zmiana: `opisRzeczy` w `module/data/items.mjs`, `notatkiMG` w `module/apps/arkusz-przedmiotu.mjs`.
 - **Własny pakiet dostaje kopię rzeczy**, a oryginał zostaje na karcie albo na liście. Inna możliwość: rzecz przeciągnięta
   z karty z niej znika. Zmiana: `#doPakietu` w `module/apps/arkusz-przedmiotu.mjs`.

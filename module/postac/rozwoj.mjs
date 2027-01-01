@@ -40,7 +40,7 @@ import {
 import { bezCzesci, roznicaPoczatku } from "../rules/odswiezanie.mjs";
 import { darmoweAtuty, darmowyAtut, czekajaceDarmowe, czekajaceZaklecia, zbedneZaklecia, zaNiskiAtrybut, ZNAK_ATUTU, ZNAK_SLOWA, ZNAK_ZAKLECIA } from "../rules/darmowe.mjs";
 import { formatCeny } from "../rules/zakupy.mjs";
-import { nazwaZrodlowa, czyZestaw, kopiePakietu, nazwyZrodlowe, rozlozZestaw, rzeczZPakietu, zawartoscZestawu } from "../rules/miejsca.mjs";
+import { nazwaZrodlowa, czyZestaw, kopiePakietu, nazwyZrodlowe, rozlozZestaw, rzeczZPakietu, sztukiZestawu, zawartoscZestawu } from "../rules/miejsca.mjs";
 import { brawuraPoZmianieLimitu } from "../rules/heroizm.mjs";
 import { ukryjWarianty, wariantyPustego, kosztGrupy, czyPusty } from "../rules/warianty.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
@@ -477,12 +477,12 @@ const oznaczNaliczone = (item, wartosc = true, kupione = null) => item.update({
   [`flags.${SYSTEM_ID}.${FLAGA_NALICZONE}`]: wartosc, ...(kupione && { [`flags.${SYSTEM_ID}.${FLAGA_KUPIONE}`]: kupione })
 }, { ...synchronizacja(), render: false });
 
-/** Usuń po jednej sztuce każdej z tych rzeczy. Sztuki ponad pierwszą gracz kupił, więc zostają, już bez znacznika. */
+/** Usuń po jednej sztuce każdej z tych rzeczy (z zestawu tyle, ile w nim było). Sztuki ponad to gracz kupił, więc zostają, już bez znacznika. */
 async function usunDarmowe(aktor, rzeczy) {
-  const zDokupionymi = rzeczy.filter(i => i.system.ilosc > 1);
+  const zDokupionymi = rzeczy.filter(i => i.system.ilosc > sztukiZestawu(i));
   if (zDokupionymi.length) {
     await aktor.updateEmbeddedDocuments("Item", zDokupionymi.map(i => ({
-      _id: i.id, "system.ilosc": i.system.ilosc - 1, [`flags.${SYSTEM_ID}.odPoczatku`]: null, [`flags.${SYSTEM_ID}.zestaw`]: null
+      _id: i.id, "system.ilosc": i.system.ilosc - sztukiZestawu(i), [`flags.${SYSTEM_ID}.odPoczatku`]: null, [`flags.${SYSTEM_ID}.zestaw`]: null
     })));
   }
   const reszta = rzeczy.filter(i => !zDokupionymi.includes(i));

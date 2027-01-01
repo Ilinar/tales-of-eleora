@@ -5,7 +5,7 @@
  */
 import { znacznikPoczatku } from "./plemie.mjs";
 import { limitZakupow, naliczone } from "./poczatek.mjs";
-import { zestawRzeczy } from "./miejsca.mjs";
+import { sztukiZestawu, zestawRzeczy } from "./miejsca.mjs";
 
 const GROSZE_W_GRYFIE = 100;
 const TYPY = ["bron", "pancerz", "tarcza", "przedmiot", "receptura"];
@@ -56,9 +56,10 @@ export function zakupy(przedmioty) {
         pozycje.push({ id: i.id, nazwa: zestaw.nazwa, img: zestaw.img || i.img, ilosc: 1, darmowa: darmowy, koszt: darmowy ? 0 : cena ?? 0,
           bezCeny: !darmowy && cena === 0, nieczytelna: !darmowy && cena === null, cena: zestaw.cena, zestaw: zestaw.id });
       }
-      if (ilosc < 2) continue;
+      const dokupione = ilosc - sztukiZestawu(i);
+      if (dokupione < 1) continue;
       const cena = parsujCene(i.system.cena);
-      pozycje.push({ id: i.id, nazwa: i.name, img: i.img, ilosc: ilosc - 1, darmowa: false, koszt: (cena ?? 0) * (ilosc - 1),
+      pozycje.push({ id: i.id, nazwa: i.name, img: i.img, ilosc: dokupione, darmowa: false, koszt: (cena ?? 0) * dokupione,
         bezCeny: cena === 0, nieczytelna: cena === null, cena: i.system.cena });
       continue;
     }

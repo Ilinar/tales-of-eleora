@@ -13,7 +13,7 @@ import { czekajaceWybory, znacznikPoczatku } from "../rules/plemie.mjs";
 import { czekajaceDarmowe } from "../rules/darmowe.mjs";
 import { ukryjWarianty, wariantyPustego, kosztGrupy, czyPusty } from "../rules/warianty.mjs";
 import { zakupy, parsujCene, formatCeny } from "../rules/zakupy.mjs";
-import { zestawRzeczy } from "../rules/miejsca.mjs";
+import { sztukiZestawu, zestawRzeczy } from "../rules/miejsca.mjs";
 
 const { HandlebarsApplicationMixin, DocumentSheetV2 } = foundry.applications.api;
 const T = `systems/${SYSTEM_ID}/templates/kreator`;
@@ -524,7 +524,7 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
       // Zestaw to jedna pozycja zakupów, więc znika w całości; dokupiona sztuka rzeczy z zestawu znika sama.
       const zestaw = el.dataset.zestaw;
       if (zestaw) ids.push(...this.document.items.filter(i => i !== item && zestawRzeczy(i)?.id === zestaw).map(i => i.id));
-      else if (zestawRzeczy(item)) return item.update({ "system.ilosc": 1 });
+      else if (zestawRzeczy(item)) return item.update({ "system.ilosc": sztukiZestawu(item) });
       if (item.type === "typ") {
         const archetyp = archetypyPostaci(this.document).find(w => w.typ === item)?.archetyp;
         if (archetyp) ids.push(archetyp.id);

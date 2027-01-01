@@ -1895,7 +1895,8 @@ Postać, która kupiła te atuty wcześniej, potrzebuje najpierw przycisku „Od
 ### Wzmocnienia, koszt poziomów, bestie, notatki MG i pakiety (do sprawdzenia przy stole)
 
 - [ ] Rzućcie zaklęcie, które rośnie ze Wzmocnieniami. W oknie i w czacie jest „Liczba Wzmocnień” ze strzałkami. Strzałka
-      zmienia liczbę o 1, a w oknie od razu zmienia się Trudność. Przy Emanacji jest „Liczba Przesyceń”.
+      zmienia liczbę o 1, a w oknie od razu zmienia się Trudność. Przy Emanacji jest „Liczba Przesyceń”. Postać, która ma już Słowo Walnięcie, Smagnięcie,
+      Trzaśnięcie, Przyciśnięcie albo Żywe Drzewa, musi je „Odświeżyć z kompendium”, żeby zobaczyć „Liczbę metrów”.
 - [ ] Zakładka Doświadczenie, „Wykupione poziomy”: zmieńcie koszt i wpiszcie powód. Wolne PD od razu się zmieniają.
       Po cofnięciu zakupu poprawka znika razem z nim.
 - [ ] Otwórzcie kartę bestii z Intelektem 1, 2 i 3. Ramka „Akcje i reakcje” pokazuje tyle działań, na ile pozwala Intelekt.

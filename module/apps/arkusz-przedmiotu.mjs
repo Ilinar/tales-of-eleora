@@ -390,7 +390,8 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
 
   static async #usunNazweZestawu(ev, el) {
     await this.submit();
-    await this.document.update({ "system.zawartosc": zawartoscZestawu(this.document).toSpliced(Number(el.dataset.indeks), 1) });
+    await this.document.update({ "system.zawartosc": zawartoscZestawu(this.document).toSpliced(Number(el.dataset.indeks), 1),
+      [`flags.${SYSTEM_ID}.wlasnaZawartosc`]: true });
   }
 
   /**
@@ -407,6 +408,8 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       delete dane.wezwaniaTekst;
     }
     const s = dane.system ?? {};
+    // Liczba sztuk w pakiecie: puste pole znaczy jedną.
+    for (const r of Array.isArray(s.pakiet) ? s.pakiet : []) if (maSztuki(r)) r.system.ilosc = Math.max(1, Math.floor(Number(r.system.ilosc) || 1));
     // Poziom archetypu i typu: przedmioty dodawane po osiągnięciu poziomu, wpisane w jednym polu po przecinku.
     for (const p of Array.isArray(s.poziomy) ? s.poziomy : []) if (p && "przedmiotyTekst" in p) {
       p.przedmioty = String(p.przedmiotyTekst ?? "").split(",").map(t => t.trim()).filter(Boolean);

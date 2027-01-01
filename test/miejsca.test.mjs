@@ -173,6 +173,21 @@ test("własny pakiet: nazwy i kopie razem, a ze schowka wszystko trafia do schow
   assert.deepEqual([schowek[1].miejsce, schowek[2].miejsce, schowek[3].wSchowku, "miejsce" in schowek[4]], ["schowek", "schowek", 2, false]);
 });
 
+test("własny pakiet: sztuki z pakietu nie są dokupione, a ta sama receptura to jeden wpis", () => {
+  const torba = przedmiot("Torba", { cena: "1 G" }), pochodnia = przedmiot("Pochodnia", { ilosc: 5, cena: "10 g" });
+  const mikstura = { name: "Mikstura", type: "receptura", system: { ilosc: 2, cena: "5 g" } };
+  const r = rozlozZestaw(torba, [pochodnia, mikstura, mikstura], "t1").map((x, i) => ({ ...x, id: `t${i}` }));
+  assert.deepEqual(r.map(x => x.system.ilosc), [5, 4]);
+  assert.equal(zakupy(r).suma, 100);
+  r[0].system.ilosc = 7;
+  assert.equal(zakupy(r).suma, 120);
+});
+
+test("nazwy usunięte z zestawu w oknie nie wracają z jego nazwy", () => {
+  const pusty = { ...przedmiot("Zestaw Podróżny", { zawartosc: [] }), flags: { "tales-of-eleora": { wlasnaZawartosc: true } } };
+  assert.ok(!czyZestaw(pusty));
+});
+
 test("Zestaw Podróżny: trzy rzeczy z jego znacznikiem, za cenę zestawu", () => {
   const F = "tales-of-eleora";
   const zestaw = przedmiot("Zestaw Podróżny", { cena: "1 G" }, {});

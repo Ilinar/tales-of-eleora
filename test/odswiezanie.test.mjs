@@ -43,6 +43,12 @@ test("notatki MG: ma je każda rzecz, a odświeżanie ich nie rusza", () => {
   assert.deepEqual(pola(por(k, w)), []);
 });
 
+test("odświeżanie nie opróżnia własnego pakietu", () => {
+  const w = wpis("przedmioty/plecak.md"), k = kopia(w);
+  k.system.pakiet = [{ name: "Lina", type: "przedmiot", img: "", system: {}, zrodlo: "" }];
+  assert.deepEqual(pola(por(k, w)), []);
+});
+
 test("pola gracza istnieją w modelach", () => {
   for (const [typ, lista] of Object.entries(STAN_GRACZA)) for (const p of lista) assert.ok(schemat(typ).fields[p], `${typ}.${p}`);
 });

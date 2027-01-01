@@ -19,9 +19,12 @@ const MEDYCZNE_Z_NAZWY = ["bandaż", "opatrunek", "apteczka"];
 
 /** Rodzaj pojemnika (klucz z config.POJEMNIKI) albo „”. */
 export const rodzajPojemnika = item => item?.type !== "przedmiot" ? "" : item.system?.pojemnik || POJEMNIKI_Z_NAZWY[klucz(item.name)] || "";
-/** Nazwy rzeczy, na które rozkłada się zestaw; pusta lista, gdy to nie zestaw. Kopie z własnego pakietu są osobno (kopiePakietu). */
+/**
+ * Nazwy rzeczy, na które rozkłada się zestaw; pusta lista, gdy to nie zestaw. Kopie z własnego pakietu są osobno (kopiePakietu).
+ * Flaga `wlasnaZawartosc`: ktoś zmienił listę w oknie, więc pusta zostaje pusta i nie wraca z nazwy.
+ */
 export const zawartoscZestawu = item => item?.type !== "przedmiot" ? []
-  : item.system?.zawartosc?.length ? [...item.system.zawartosc] : ZESTAWY_Z_NAZWY[klucz(item.name)] ?? [];
+  : item.system?.zawartosc?.length || item.flags?.[SYSTEM_ID]?.wlasnaZawartosc ? [...item.system?.zawartosc ?? []] : ZESTAWY_Z_NAZWY[klucz(item.name)] ?? [];
 /** Rzeczy z własnego pakietu (pole `pakiet`): całe kopie, a nie nazwy. */
 export const kopiePakietu = item => item?.type === "przedmiot" ? item.system?.pakiet ?? [] : [];
 /** Czy przedmiot da się rozpakować. */
@@ -236,10 +239,12 @@ export const zmianaReki = (item, wReku, gdzie) => ({ _id: item.id, [`system.${it
 /* ---------- Zestaw (Zestaw Podróżny) ---------- */
 
 /**
- * Rzeczy z rozpakowanego zestawu pamiętają go we fladze `zestaw`: { id, nazwa, cena, img }. Dzięki temu atut, który zabiera
+ * Rzeczy z rozpakowanego zestawu pamiętają go we fladze `zestaw`: { id, nazwa, cena, img, sztuki }. Dzięki temu atut, który zabiera
  * „Zestaw Podróżny”, znajdzie je na karcie, a zakupy w kreatorze liczą cenę zestawu, a nie trzech rzeczy osobno.
  */
 export const zestawRzeczy = item => item?.flags?.[SYSTEM_ID]?.zestaw ?? null;
+/** Ile sztuk tej rzeczy było w zestawie; sztuki ponad tę liczbę gracz dokupił. */
+export const sztukiZestawu = item => zestawRzeczy(item)?.sztuki ?? 1;
 /** Nazwa, pod którą stan, plemię albo atut zna rzecz: dla części zestawu nazwa zestawu. */
 export const nazwaZrodlowa = item => zestawRzeczy(item)?.nazwa ?? item.name;
 
@@ -287,6 +292,17 @@ export function kopiaDoPakietu({ name, type, img, system = {} }, zrodlo = "") {
 export const rzeczZPakietu = ({ name, type, img, system, zrodlo }) => ({ name, type, ...(img ? { img } : {}), system: structuredClone(system ?? {}),
   ...(zrodlo ? { _stats: { compendiumSource: zrodlo } } : {}) });
 
+/** Ta sama receptura włożona do pakietu dwa razy to na karcie jeden wpis z sumą sztuk. */
+function polaczReceptury(rzeczy) {
+  const wynik = [];
+  for (const r of rzeczy) {
+    const nr = r.type === "receptura" ? wynik.findIndex(w => w.type === "receptura" && w.name === r.name) : -1;
+    if (nr < 0) wynik.push(r);
+    else wynik[nr] = { ...wynik[nr], system: { ...wynik[nr].system, ilosc: calk(wynik[nr].system.ilosc) + calk(r.system.ilosc) } };
+  }
+  return wynik;
+}
+
 /** Rzecz, która trafia prosto do schowka: nie jest w ręku ani na postaci, a preparaty leżą w nim wszystkie. */
 const doSchowka = r => r.type === "receptura" ? { wSchowku: calk(r.system?.ilosc) }
   : { miejsce: "schowek", ...(r.type === "bron" ? { zalozona: false } : r.type === "tarcza" ? { uzywana: false } : {}) };
@@ -302,12 +318,12 @@ export function rozlozZestaw(dane, rzeczy, id) {
   const flagi = dane.flags?.[SYSTEM_ID] ?? {};
   const zPlecakiem = rzeczy.some(r => rodzajPojemnika(r) === "plecak");
   const wSchowku = dane.system?.miejsce === "schowek";
-  return rzeczy.map(r => {
+  return polaczReceptury(rzeczy).map(r => {
     const doPlecaka = zPlecakiem && r.type === "przedmiot" && miejscePoUpuszczeniu(r, "plecak") === "plecak";
     return { ...r,
       system: { ...r.system, ...(wSchowku && r.type !== "pancerz" ? doSchowka(r) : doPlecaka ? { miejsce: "plecak" } : {}) },
       flags: { ...r.flags, [SYSTEM_ID]: { ...r.flags?.[SYSTEM_ID], ...(flagi.odPoczatku ? { odPoczatku: flagi.odPoczatku } : {}),
-        zestaw: { id, nazwa: dane.name, cena: dane.system?.cena ?? "", img: dane.img ?? "" } } }
+        zestaw: { id, nazwa: dane.name, cena: dane.system?.cena ?? "", img: dane.img ?? "", ...(maSztuki(r) && r.system?.ilosc > 1 ? { sztuki: r.system.ilosc } : {}) } } }
     };
   });
 }
