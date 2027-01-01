@@ -126,8 +126,8 @@ await krok("f wybór z listy akcji", async () => {
 });
 
 await krok("g Skrzydła", async () => {
-  // Zdolność Mazari z 10. poziomu, tu jako zwykły atut z tym samym skryptem.
-  await przygotuj([["bron", "Nóż"], ["bron", "Sztylet"], ["bron", "Oszczep", { amunicja: 3 }], ["bron", "Szabla"], [ODEBRANIE[0], ODEBRANIE[1], { skrypt: "skrzydla" }, "Skrzydła"]], { zrecznosc: 12 });
+  // Mazari z Drogą Sokoła na 10. poziomie.
+  await przygotuj([["bron", "Nóż"], ["bron", "Sztylet"], ["bron", "Oszczep", { amunicja: 3 }], ["bron", "Szabla"], ["archetypy", "Alchemik", { poziom: 10 }], ["archetypy", "Mazari", { poziom: 10, droga: "Sokół" }]], { zrecznosc: 12 });
   await celuj(gr, CEL); const o = await oknoAtaku(gr, N, "Nóż");
   R.ok("g1 okno ma niezaznaczony Sztylet i Oszczep, a Szabli nie ma", wiersz(o, "Sztylet")?.on === false && wiersz(o, "Oszczep")?.on === false && !wiersz(o, "Szabla"), o.wiersze);
   let roznica = null;

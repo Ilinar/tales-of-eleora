@@ -1014,6 +1014,10 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Skrzydła a stany i trucizna:** karta ataku liczy je tylko z broni, którą postać atakuje. Trucizna na pozostałych rzuconych
   broniach zostaje na nich. Inna możliwość: każda broń daje swoje stany i swoją truciznę.
   Zmiana: `wynikCelu` w `module/czat/karty.mjs` i `rzutAtaku` w `module/walka/atak.mjs`.
+- **Skrzydła a „Oburącz”:** premia do obrażeń za trzymanie broni oburącz liczy się tylko przy broni, którą postać atakuje.
+  Pozostałe rzucone bronie zadają swoje zwykłe obrażenia. Inna możliwość: premia dla każdej broni. Zmiana: `wynikCelu` w `module/czat/karty.mjs`.
+- **Białe ikony Foundry** (zaklęcia, część atutów) są na listach ciemne, żeby było je widać na jasnym tle. Inna możliwość: białe na
+  ciemnym kwadracie. Zmiana: `icons/svg` w `styles/eleora.css`.
 - **Nowa i przeniesiona rzecz staje na końcu**, więc to ona trafia ponad limit. Kolejność zmienia się, upuszczając rzecz na inną.
   Inna możliwość: ponad limit trafia najlżejsza. Zmiana: `naKoncu` w `module/postac/ekwipunek.mjs`.
 - **Zdjęty pas** leży w „Na sobie”, a rzeczy z niego wracają na zwykłe miejsca. Pas odłożony do schowka zabiera je ze sobą.

@@ -165,11 +165,12 @@ export function wierszeZamianyAtrybutu(efekty, test) {
  * @param {Item} [o.ciagly]          próba tego testu ciągłego (rzut z ramki „Testy ciągłe”)
  * @param {boolean} [o.doliczCiagly] zwykły test z karty: okno ma pole „Dolicz do testu ciągłego”, gdy postać ma test
  *   ciągły na ten test (`dodatki.test`)
+ * @param {() => object} [o.flagi]   dodatkowe flagi systemu na wiadomości z kartą, liczone po zamknięciu okna
  * @returns {Promise<{message: ChatMessage, karta: object, ocena: object, wybor: object}|null>}
  */
 export async function przeprowadzTest(aktor, { tytul, podtytul = "", wiersze, szybki = false, rodzaj = "test", prog = 4,
   trudnosc = true, domyslnaTrudnosc = 0, wzmocnienia = null, minimum = 0, dodatki = {}, przedRzutem = null,
-  dodatkoweRzuty = [], uwaga = "", uwagiRzutu = null, spor = null, umiejetnosc = null, gotowyWybor = null, ciagly = null, doliczCiagly = false, dzialanie = null }) {
+  dodatkoweRzuty = [], uwaga = "", uwagiRzutu = null, spor = null, umiejetnosc = null, gotowyWybor = null, ciagly = null, doliczCiagly = false, dzialanie = null, flagi = null }) {
   // Nadpobudliwość: to samo działanie co ostatnio zaznacza karę z atutu (walka/zdarzenia-akcji.mjs).
   if (dzialanie && !gotowyWybor) {
     const n = nadpobudliwosc(aktor, wiersze, dzialanie);
@@ -261,7 +262,7 @@ export async function przeprowadzTest(aktor, { tytul, podtytul = "", wiersze, sz
     const okazje = okazjePorazki(aktor);
     if (okazje) karta.okazjePorazki = okazje;
   }
-  const message = await utworzKarte(karta, { aktor, rolls: [roll, ...dodatkoweRzuty] });
+  const message = await utworzKarte(karta, { aktor, rolls: [roll, ...dodatkoweRzuty], flagi: flagi?.() });
   if (testCiagly) await testCiagly.update({ "system.suma": karta.ciagly.sumaPrzed + karta.ciagly.doliczone, "system.proby": karta.ciagly.proba });
   const zostale = zuzyteZnaczniki.filter(i => aktor.items.get(i.id)).map(i => i.id);
   if (zostale.length) await aktor.deleteEmbeddedDocuments("Item", zostale);

@@ -45,7 +45,7 @@ const mierz = l => l.evaluate(root => {
 const ikony = (l, sel) => l.evaluate((root, sel) => {
   const ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true }); const rgb = c => { ctx.clearRect(0, 0, 1, 1); ctx.fillStyle = c; ctx.fillRect(0, 0, 1, 1); const d = ctx.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
   const nad = (a, b) => a.slice(0, 3).map((v, i) => v * a[3] + b[i] * (1 - a[3])); const lum = c => { const [r, g, b] = c.map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
-  const tlo = e => { const w = []; for (let x = e; x; x = x.parentElement) { const c = rgb(getComputedStyle(x).backgroundColor); if (c[3]) w.push(c); if (c[3] > .99) break; } return w.reverse().reduce((a, c) => nad(c, a), [20, 20, 25]); };
+  const tlo = e => { const w = []; for (let x = e; x; x = x.parentElement) { const st = getComputedStyle(x), g = st.backgroundImage.match(/rgba?\([^)]*\)|color\([^)]*\)/)?.[0], c = rgb(g ?? st.backgroundColor); if (c[3]) w.push(c); if (c[3] > .99) break; } return w.reverse().reduce((a, c) => nad(c, a), [20, 20, 25]); };
   return [...root.querySelectorAll(sel)].filter(e => e.checkVisibility()).map(e => { const b = tlo(e), f = nad(rgb(getComputedStyle(e).color), b), [x, y] = [lum(f), lum(b)].sort((a, b) => b - a); return +((x + .05) / (y + .05)).toFixed(1); });
 }, sel);
 
@@ -109,9 +109,11 @@ await krok("kompendia: foldery i podfoldery", async () => {
     [wFolderze(prz, "Koń Panorski"), wFolderze(prz, "Bryczka"), wFolderze(prz, "Trupi Dech")]);
   const atu = await dane("atuty");
   const oczekiwane = [...Object.values(FOLDER_RODZAJU), "Szkoły Fechtunku"].sort();
-  R.ok("atuty: foldery według rodzaju (z „Zdolności ogólne” i „Zdolności magiczne”) i „Szkoły Fechtunku”", eq([...new Set(atu.foldery.map(f => f.n))].sort(), oczekiwane), atu.foldery.map(f => f.n));
+  // Atut z wariantami (Rzemiosło, Kalectwo…) ma podfolder w folderze swojego rodzaju.
+  const rodzicA = Object.fromEntries(atu.foldery.map(f => [f.n, f.rodzic]));
+  R.ok("atuty: foldery według rodzaju (z „Zdolności ogólne” i „Zdolności magiczne”) i „Szkoły Fechtunku”", eq([...new Set(atu.foldery.filter(f => !f.rodzic).map(f => f.n))].sort(), oczekiwane), atu.foldery);
   R.ok("atuty: każdy atut leży w folderze", ile(atu, null) === 0, atu.docs.filter(x => !x.f).map(x => x.n).slice(0, 10));
-  const zle = atu.docs.filter(x => x.f && x.f !== "Szkoły Fechtunku" && x.f !== FOLDER_RODZAJU[x.r ?? "pozytywna"]);
+  const zle = atu.docs.filter(x => x.f && x.f !== "Szkoły Fechtunku" && (rodzicA[x.f] ?? x.f) !== FOLDER_RODZAJU[x.r ?? "pozytywna"]);
   R.ok("atuty: folder zgadza się z rodzajem atutu", !zle.length, zle.slice(0, 10));
   R.info(`atuty w folderach: ${JSON.stringify(Object.fromEntries(oczekiwane.map(f => [f, ile(atu, f)])))}`);
   const rec = await dane("receptury");
@@ -413,15 +415,15 @@ for (const M of ["dark", "light"]) await krok(`wygląd: kontrast (${M})`, async 
   R.ok(`${M}: ikona „Rzuć” w Alchemii odróżnia się od tła (co najmniej 3:1)`, ik.length > 0 && ik.every(x => x >= 3), ik);
   await k.locator("[data-action=panelWalki][data-panel=ataki]").click(); await czekaj(200);
   await k.locator("[data-action=close]").first().click();
-  // Okno testu i karty czatu mają tło motywu Foundry (nie pergamin).
+  // Okno testu i karty czatu mają pergamin także przy ciemnym motywie Foundry.
   await mg.evaluate(n => { game.eleora.testy.testUmiejetnosci(game.actors.getName(n), "ukrywanie"); }, MAG);
   const o = mg.locator(".eleora-okno-testu").last(); await o.waitFor(); const wo = await ocen("okno testu", o);
-  if (M === "dark") R.ok("dark: okno testu ma ciemne tło (bez pergaminu)", wo.jasnoscTla < 0.2, wo.jasnoscTla);
+  if (M === "dark") R.ok("dark: okno testu ma jasne tło pergaminu", wo.jasnoscTla > 0.5, wo.jasnoscTla);
   await o.locator("[data-action=close]").first().click(); await czekaj(300);
   await czyscEfekty(MAG); await kosci(mg, [6]); const kz = await zaklecie("T8K Rosnąca Moc", 1);
   await az(async () => await naSiebie(kz.id).count() === 1); await li(mg, kz.id).locator("details").evaluateAll(l => l.forEach(d => { d.open = true; }));
   const wc = await ocen("karta czatu z przyciskami „Nałóż”", li(mg, kz.id));
-  if (M === "dark") R.ok("dark: karta czatu ma ciemne tło (bez pergaminu)", wc.jasnoscTla < 0.2, wc.jasnoscTla);
+  if (M === "dark") R.ok("dark: karta czatu ma jasne tło pergaminu", wc.jasnoscTla > 0.5, wc.jasnoscTla);
   // „Na linii strzału”: atak bez celu, potem karta z dopisanymi celami (jeden na linii strzału), bez żetonów na scenie.
   await kosci(mg, [6, 5, 1]);
   const ka = await rzut(mg, MAG, () => mg.evaluate(n => { const a = game.actors.getName(n); game.eleora.atak.atakuj(a, a.items.getName("Miecz")); }, MAG));

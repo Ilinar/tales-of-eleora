@@ -49,6 +49,7 @@ const zrzut = async nazwa => {
 
 await krok("a limit miejsc", async () => {
   await postac([["bron", "Szabla"], ["bron", "Łuk Krótki"], ["przedmioty", "Kołczan"], ["przedmioty", "Plecak"], ["przedmioty", "Lina z kotwiczką"]]);
+  await mg.evaluate(n => game.actors.getName(n).items.getName("Lina z kotwiczką").update({ img: "icons/svg/item-bag.svg" }), N); await czekaj(400);
   const w = await widok(), c0 = await ciezar();
   R.ok("a1 broń i Kołczan zajmują 3 miejsca", w.uzbrojenie.licznik === "3 / 3" && w.uzbrojenie.kafelki.length === 3 && !w.uzbrojenie.ponad.length, w.uzbrojenie);
   R.ok("a2 Plecak zajmuje miejsce użytkowe i ma 3 wolne w środku", w.podreczny.licznik === "2 / 3" && w.podreczny.wolne === 1 && w.plecak?.wolne === 3, [w.podreczny, w.plecak]);
@@ -123,6 +124,13 @@ await krok("f strzał z Kołczanu", async () => {
   R.ok("f3 karta ataku pisze, ile zostało", /19/.test(await napis.innerText()), await napis.innerText());
   await li(gr, id).screenshot({ path: `${OUT}325-karta.png` });
   await napis.dispatchEvent("contextmenu"); R.ok("f4 prawy klik oddaje pocisk", await az(async () => await pociski() === 20), await pociski());
+  // MG dopisuje swój znacznik zaraz po strzale, tak jak „System nakłada sam”: znacznik pocisku ma przetrwać.
+  await mg.evaluate(() => Hooks.once("createChatMessage", m => m.setFlag("tales-of-eleora", "zastosowania", [...(m.getFlag("tales-of-eleora", "zastosowania") ?? []), { klucz: "proba", rodzaj: "proba" }])));
+  await celuj(gr, CEL); const drugi = await oknoAtaku(gr, N, "Łuk Krótki", { wyslij: true, kosc: ile(3) });
+  await az(async () => await pociski() === 19); await czekaj(800);
+  const klucze = await gr.evaluate(id => (game.messages.get(id).getFlag("tales-of-eleora", "zastosowania") ?? []).map(w => w.klucz).sort(), drugi.id);
+  R.ok("f7 zapis MG w tej samej chwili nie gubi znacznika pocisku ani swojego", eq(klucze, ["pocisk", "proba"]), klucze);
+  await li(gr, drugi.id).locator("[data-cofnij=pocisk]").dispatchEvent("contextmenu"); R.ok("f8 ten pocisk też można oddać", await az(async () => await pociski() === 20), await pociski());
   await mg.evaluate(n => game.actors.getName(n).items.getName("Kołczan").update({ "system.pociski": 0 }), N); await czekaj(500);
   await celuj(gr, CEL); let o = await oknoAtaku(gr, N, "Łuk Krótki");
   R.ok("f5 bez pocisków okno ostrzega", JSON.stringify(o).includes("brakuje Kołczanu"), o);

@@ -397,7 +397,7 @@ await krok("Odpoczynek: Wylecz N Fizycznych", async () => {
   const s = await czekajNaStan(CEL, s => s.fiz === Math.max(0, 6 - ile));
   R.ok(`gracz klika „Wylecz ${ile} Fizycznych”: napis „Wyleczono”, Fizyczne 6 → ${Math.max(0, 6 - ile)}`, ile > 0 && !!s
     && /^Wyleczono/.test((await napisKlucz(gr, k.id, "wylecz").first().innerText()).trim()), { ile, s: await stan(mg, CEL) });
-  const c = await cofnij(gr, napisKlucz(gr, k.id, "wylecz"), GRACZ, `Wyleczono ${ile} Fizycznych`, CEL);
+  const c = await cofnij(gr, napisKlucz(gr, k.id, "wylecz"), GRACZ, `Wyleczono: Fizyczne ${ile}, Wyleczone magicznie 0, Zatrucie 0`, CEL);
   const po = await czekajNaStan(CEL, s => s.fiz === 6);
   R.ok("cofnięte: Fizyczne znowu 6, przycisk wraca, wpis w czacie", !!po && !!c.wpis
     && await az(async () => await li(gr, k.id).locator("[data-akcja=wylecz]").count() === 1, 8000), { s: await stan(mg, CEL), wpis: c.wpis });

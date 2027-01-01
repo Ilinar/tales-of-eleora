@@ -67,9 +67,11 @@ Zasady:
 Zestawy od 110 w dół powstały na starszych wersjach systemu. Gdy taki zestaw zgłosi błąd, najpierw sprawdź, czy nie
 zmieniło się działanie, którego oczekuje.
 
-Po przeniesieniu do tego folderu uruchomiono na świeżym świecie: `00`, `40`, `60`, `90`, `91`, `110-warianty`,
-`250`, `253`, `323`, `324` i `325`. Zestawy `73`, `108` i `320` uruchomiono, ale nie przechodzą w całości. W `190` krok „a” (Opieka Medyczna) trzeba przerobić: pacjent musi mieć żeton na oglądanej scenie, a zestaw
-go nie stawia. Pozostałe mogą wymagać drobnych poprawek przy pierwszym użyciu. Gdy uruchomisz kolejny, dopisz go tutaj.
+Na świeżym świecie uruchomiono: `00`, `40`, `60`, `90`, `91`, `110-warianty`, `250` i `253`. Na świecie z postaciami innych
+zestawów przechodzą też: `70`, `72`, `73`, `77`, `108`, `120`, `140`, `170`, `280`, `310`, `320`–`323`, oba `324`, `325`
+i `326`, a `131` poza znanym błędem Foundry w konsoli (opis na końcu tego pliku). W `190` krok „a” (Opieka Medyczna) trzeba
+przerobić: pacjent musi mieć żeton na oglądanej scenie, a zestaw go nie stawia. Pozostałe mogą wymagać drobnych poprawek przy
+pierwszym użyciu. Gdy uruchomisz kolejny, dopisz go tutaj.
 
 | Zestaw | Co sprawdza | Konta |
 |---|---|---|

@@ -41,18 +41,24 @@ export const wpisyZastosowan = message => message?.getFlag(SYSTEM_ID, FLAGA) ?? 
 /** Zapisy zmian na postaci. */
 const zapisyPostaci = aktor => aktor?.getFlag(SYSTEM_ID, ZAPISY) ?? [];
 
+/** Znacznik zastosowania na wiadomość (flaga `zastosowania`). */
+export const znacznikZastosowania = ({ klucz, rodzaj, kto, aktor, opis, dane = {} }) =>
+  ({ klucz, rodzaj, kto: kto ?? "", aktor: aktor.uuid, nazwa: aktor.name ?? "", opis, dane });
+
 /**
  * Zapisz, co zmieniło kliknięcie (wykonuje ten, kto zastosował przycisk): zapis zmian na postaci i znacznik na
  * wiadomości. Bez prawa do zmiany postaci zapis przepada i napisu nie da się cofnąć.
+ * `naKarcie`: wiadomość powstała już ze znacznikiem. Gracz nie zapisuje wtedy listy po raz drugi, bo MG może ją właśnie
+ * zmieniać („System nakłada sam”) i jeden zapis skasowałby drugi.
  * @param {ChatMessage} message
- * @param {{klucz: string, rodzaj: string, kto: string, aktor?: Actor|null, opis: string, zmiany?: object, dane?: object}} w
+ * @param {{klucz: string, rodzaj: string, kto: string, aktor?: Actor|null, opis: string, zmiany?: object, dane?: object, naKarcie?: boolean}} w
  */
-export async function zapiszZastosowanie(message, { klucz, rodzaj, kto, aktor = null, opis, zmiany = {}, dane = {} }) {
+export async function zapiszZastosowanie(message, { klucz, rodzaj, kto, aktor = null, opis, zmiany = {}, dane = {}, naKarcie = false }) {
   if (!message || !aktor?.isOwner) return;
-  const znacznik = { klucz, rodzaj, kto: kto ?? "", aktor: aktor.uuid, nazwa: aktor.name ?? "", opis, dane };
+  const znacznik = znacznikZastosowania({ klucz, rodzaj, kto, aktor, opis, dane });
   const zapis = { ...znacznik, klucz: kluczZapisu(message.id, klucz), wiadomosc: message.id, przycisk: klucz, zmiany: zmiany ?? {}, dane };
   await aktor.setFlag(SYSTEM_ID, ZAPISY, dopiszZapis(zapisyPostaci(aktor), zapis, id => game.messages.has(id)));
-  if (message.isOwner) await message.setFlag(SYSTEM_ID, FLAGA, dopiszWpis(wpisyZastosowan(message), znacznik));
+  if (message.isOwner && !naKarcie) await message.setFlag(SYSTEM_ID, FLAGA, dopiszWpis(wpisyZastosowan(message), znacznik));
 }
 
 /** Czy bieżący użytkownik może cofnąć wpis o kluczu `klucz` na tej wiadomości (do podpowiedzi; sprawdza wykonujący). */
@@ -163,6 +169,7 @@ export async function cofnijZastosowanie({ wiadomosc, klucz }, nadawca) {
   const zapis = zapisDoCofniecia(lista, { wiadomosc, klucz, uzytkownik: uzytkownik.id, mg: uzytkownik.isGM });
   if (!zapis) {
     if (nadawca === game.user.id) ui.notifications.warn(L("EL.Cofanie.brakZapisu"));
+    else await naCzat(e(L("EL.Cofanie.brakZapisu")), { whisper: [uzytkownik.id] });
     return;
   }
   // Przeszkodę sprawdzamy, zanim zniknie zapis: po jej usunięciu prawy klik nadal działa.

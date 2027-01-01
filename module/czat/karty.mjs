@@ -143,10 +143,10 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
   // Akademia Wojenna w Żagwi: wybuch preparatu zadaje trafionemu osobne Obrażenie Fizyczne bez Pancerza.
   if (e.rzut?.akademia > 0) obrazenia.push({ ...policzObrazenia({ typ: "fizyczne", bazowe: e.rzut.akademia, odpornosc: o.odpornosc, minusOdpornosci, oszolomiony: o.oszolomiony, ochrona: o.ochrona }), zrodlo: "akademia" });
   // Skrzydła: każda broń rzucona razem z główną zadaje swoje podstawowe obrażenia, osobno przez Pancerz i ze swoim
-  // Przebiciem Pancerza (Przebicia ataku tylko w głównej pozycji).
+  // Przebiciem Pancerza (Przebicia ataku tylko w głównej pozycji). Premia Oburącz dotyczy tylko broni, którą postać atakuje.
   if (!zerujBron) for (const x of e.kolejneBronie ?? []) {
     const swoje = { ...wspolne, penetracja: wspolne.penetracja - (b.penetracja ?? 0) + (x.penetracja ?? 0) };
-    const pozycje = [policzObrazenia({ ...swoje, nadwyzka: (x.nadwyzka ?? 0) + (e.nadwyzka ?? 0), typ: e.plaz ? "obuchowe" : e.typ || x.typ, bazowe: x.obrazenia + (e.premiaBroni ?? 0) }),
+    const pozycje = [policzObrazenia({ ...swoje, nadwyzka: (x.nadwyzka ?? 0) + (e.nadwyzka ?? 0), typ: e.plaz ? "obuchowe" : e.typ || x.typ, bazowe: x.obrazenia }),
       ...(x.drugiTyp && x.drugieObrazenia > 0 ? [policzObrazenia({ ...swoje, nadwyzka: 0, typ: x.drugiTyp, bazowe: x.drugieObrazenia })] : [])];
     for (let k = 0; k < x.ile; k++) obrazenia.push(...pozycje.map(p => ({ ...p, zrodlo: "skrzydla", bron: x.nazwa })));
   }
@@ -482,13 +482,13 @@ export async function renderujKarte(karta) {
   return foundry.applications.handlebars.renderTemplate(SZABLON, kontekst(karta));
 }
 
-/** Utwórz wiadomość z kartą. */
-export async function utworzKarte(karta, { aktor, rolls = [], rollMode } = {}) {
+/** Utwórz wiadomość z kartą; `flagi`: dodatkowe flagi systemu na tej wiadomości (np. znacznik pocisku do cofnięcia). */
+export async function utworzKarte(karta, { aktor, rolls = [], rollMode, flagi = {} } = {}) {
   const dane = {
     speaker: ChatMessage.implementation.getSpeaker({ actor: aktor }),
     content: await renderujKarte(karta),
     rolls: rolls.filter(Boolean),
-    flags: { [SYSTEM_ID]: { karta } }
+    flags: { [SYSTEM_ID]: { ...flagi, karta } }
   };
   if (dane.rolls.length) dane.sound = CONFIG.sounds.dice;
   // v14: applyMode (applyRollMode jest przestarzałe i zniknie w v16); v13 ma tylko applyRollMode.

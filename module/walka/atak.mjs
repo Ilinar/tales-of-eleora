@@ -42,7 +42,7 @@ import { bronPrzewagi, warunkiZMetrow } from "./zdarzenia-akcji.mjs";
 import { nalozylKtos, seriaPoAtaku, celPozaUraza } from "../rules/sprawcy.mjs";
 import { zrodlaStanu } from "./sprawcy.mjs";
 import { atakUstami, zuzyjZUst } from "../rules/tatuaze.mjs";
-import { kolczanAtaku, pociskNaKarte, zabierzPocisk } from "./kolczan.mjs";
+import { kolczanAtaku, pociskNaKarte, zabierzPocisk, znacznikPocisku } from "./kolczan.mjs";
 import { zmianaPoRzucie, odswiezRzucona } from "./podnoszenie.mjs";
 import { zuzywaSztuke, poZuzyciuSztuk } from "../rules/rzucona.mjs";
 import { poUzyciuPreparatu, nakladaniePoTrafieniu, atakDoObrony } from "../rules/skrypty.mjs";
@@ -1014,7 +1014,7 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   const dane = { aktor, item, bron, cele, zdolnosc, okazyjny, pozaLimitem, osobno, ksztalt, bezPocisku: zPociskiem && !kolczan };
   const warianty = { cios: mozeRzucic === "zawsze" ? null : wariantAtaku(dane, false), rzut: mozeRzucic ? wariantAtaku(dane, true) : null };
   const wymagany = zasieg || (WRECZ_NA_WIELU.includes(zdolnosc?.skrypt) ? "wrecz" : "");
-  const wspolne = { aktor, item, bron, zdolnosc, okazyjny, koszt, ulgi, wiersze, wszystkieCele: cele, pocisk: pociskNaKarte(kolczan),
+  const wspolne = { aktor, item, bron, zdolnosc, okazyjny, koszt, ulgi, wiersze, wszystkieCele: cele, pocisk: pociskNaKarte(kolczan), kolczan,
     warianty, domyslnieRzut: domyslnyRzut({ wymagany, wZasiegu: warianty.cios?.wZasiegu ?? null }) };
 
   const pierwszy = await rzutAtaku(wspolne, osobno ? [cele[0]] : cele, {
@@ -1213,6 +1213,9 @@ async function rzutAtaku(wspolne, cele, { szybki = false, podtytul = "", gotowyW
       : wierszeWariantu(jedyny, rzut),
     szybki, rodzaj: "atak", trudnosc: false, gotowyWybor, uwaga: jedyny?.uwaga ?? "",
     uwagiRzutu: doWyboru ? { cios: warianty.cios.uwaga, rzut: warianty.rzut.uwaga } : null,
+    // Pocisk oddaje karta pierwszego rzutu, tak jak go zabiera (`gotowyWybor`: kolejne rzuty Nacięcia).
+    // Kołczan mógł zniknąć z karty, gdy okno było otwarte.
+    flagi: () => wspolne.kolczan && !gotowyWybor && aktor.items.has(wspolne.kolczan.id) ? { zastosowania: [znacznikPocisku(aktor, wspolne.kolczan)] } : {},
     dzialanie: koszt === "reakcja" ? zdarzenieReakcjiAtaku(okazyjny, zdolnosc?.nazwa) : "atak",
     przedRzutem: wybor => {
       if (doWyboru) rzut = wybranoRzut(wybor.wiersze);

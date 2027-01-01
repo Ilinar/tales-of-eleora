@@ -529,6 +529,8 @@ i.eleora-oddanie { margin-left: 0.3em; color: var(--el-uwaga); font-size: 0.85em
 .eleora.arkusz-postaci.widok-wszystko .window-content .tytul-zakladki::after { transform: scaleX(-1); }
 
 /* ---------- Odśwież z kompendium ---------- */
+/* Białe ikony Foundry (icons/svg) na jasnych listach: przyciemnione tak jak przy stanach, bo giną na pergaminie. */
+:is(.eleora, .eleora-wybor, .eleora-odswiez) :is(li, label, td, .eq-miejsce) > img[src*="icons/svg/"] { filter: brightness(0) opacity(0.75); }
 .eleora-odswiez .odswiez-zaznacz { display: flex; gap: 0.4rem; }
 .eleora-odswiez .odswiez-lista { max-height: 60vh; overflow-y: auto; }
 .eleora-odswiez .odswiez-pozycja { padding: 0.35rem 0; border-bottom: 1px solid var(--el-linia); }
@@ -568,6 +570,8 @@ i.eleora-oddanie { margin-left: 0.3em; color: var(--el-uwaga); font-size: 0.85em
 .eleora .eq-miejsce .info { font-size: 13px; line-height: 1.15; text-wrap: balance; color: var(--el-szary); }
 .eleora .eq-miejsce .stopka { margin-top: auto; padding-top: 5px; }
 .eleora .eq-miejsce.reka { border-color: var(--el-akcent); box-shadow: inset 0 0 0 2px var(--el-obwodka-akcent); background: var(--el-pole); }
+/* Przyciemnienie białej ikony obejmuje też jej tło i ramkę, więc kafelek ich wtedy nie ma. */
+.eleora .eq-miejsce > img[src*="icons/svg/"] { background: none; border-color: transparent; }
 .eleora .eq-miejsce.nieaktywny > :is(img, .nazwa, .info) { opacity: 0.5; }
 .eleora .eq-miejsce.puste { justify-content: center; background: var(--el-puste); border-style: dashed; box-shadow: none; color: var(--el-szary); }
 .eleora .eq-miejsce.puste i { font-size: 26px; opacity: 0.5; margin-bottom: 6px; }

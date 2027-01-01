@@ -7,8 +7,8 @@
  */
 import { mozliwyRzut } from "../rules/bron.mjs";
 import { kolczanDoStrzalu, pociski, pojemnoscKolczanu } from "../rules/miejsca.mjs";
-import { zapiszZastosowanie, zarejestrujRodzajCofania } from "../czat/cofanie.mjs";
-import { kartaZWiadomosci, zapiszKarte } from "../czat/karty.mjs";
+import { zapiszZastosowanie, zarejestrujRodzajCofania, znacznikZastosowania } from "../czat/cofanie.mjs";
+import { kartaZWiadomosci, wKolejceKart, zapiszKarte } from "../czat/karty.mjs";
 
 const KLUCZ = "pocisk";
 
@@ -23,13 +23,19 @@ export function kolczanAtaku(aktor, item) {
 /** Dane na kartę ataku: nazwa Kołczanu i ile pocisków zostanie po tym strzale. */
 export const pociskNaKarte = kolczan => kolczan ? { nazwa: kolczan.name, zostalo: pociski(kolczan) - 1, miesci: pojemnoscKolczanu(kolczan) } : null;
 
+/** Zapis strzału: komu i do którego Kołczanu oddać pocisk. */
+const strzalZKolczanu = (aktor, kolczan) => ({ klucz: KLUCZ, rodzaj: KLUCZ, kto: game.user.id, aktor,
+  opis: game.i18n.localize("EL.Kolczan.strzal"), dane: { kolczan: kolczan.id } });
+
+/** Znacznik strzału, z którym od razu powstaje karta ataku. */
+export const znacznikPocisku = (aktor, kolczan) => znacznikZastosowania(strzalZKolczanu(aktor, kolczan));
+
 /** Po ataku: pocisk znika z Kołczanu, a karta pamięta, komu i do którego Kołczanu go oddać. */
 export async function zabierzPocisk(aktor, kolczan, message) {
   // Kołczan mógł zniknąć z karty, gdy okno ataku było otwarte.
   if (!aktor.items.has(kolczan.id)) return;
   await kolczan.update({ "system.pociski": Math.max(0, pociski(kolczan) - 1) });
-  if (message) await zapiszZastosowanie(message, { klucz: KLUCZ, rodzaj: KLUCZ, kto: game.user.id, aktor,
-    opis: game.i18n.localize("EL.Kolczan.strzal"), dane: { kolczan: kolczan.id } });
+  if (message) await zapiszZastosowanie(message, { ...strzalZKolczanu(aktor, kolczan), naKarcie: true });
 }
 
 export function zarejestrujKolczan() {
@@ -37,11 +43,12 @@ export function zarejestrujKolczan() {
     const kolczan = aktor?.items?.get(dane?.kolczan);
     if (!kolczan) return game.i18n.localize("EL.Kolczan.brakKolczanu");
     await kolczan.update({ "system.pociski": Math.min(pojemnoscKolczanu(kolczan), pociski(kolczan) + 1) });
-    const karta = kartaZWiadomosci(message);
-    if (karta?.atak?.pocisk && message.isOwner) {
+    await wKolejceKart(async () => {
+      const karta = kartaZWiadomosci(message);
+      if (!karta?.atak?.pocisk || !message.isOwner) return;
       karta.atak.pocisk.oddany = true;
       await zapiszKarte(message, karta);
-    }
+    });
     return game.i18n.format("EL.Kolczan.oddany", { nazwa: kolczan.name, ile: pociski(kolczan) });
   });
 }

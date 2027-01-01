@@ -593,7 +593,7 @@ await krok("5.1 Treser: Odsłonienie z flanki sumuje się", async () => {
   R.ok("5.1 po drugim ataku wilk ma 2 kości mniej", o2.suma === o0.suma - 2, { przed: o0.suma, po: o2.suma, efekty: (await stan(mg, WA)).efekty, przycisk: a2.przycisk });
   await reset([PIES, WA]);
 });
-await krok("5.2 śmierć towarzysza: 5 Ogłuszających i test Woli", async () => {
+await krok("5.2 śmierć towarzysza: cecha Osowiały", async () => {
   await reset([PIES, WB]);
   const n = await ileWiadomosci(mg);
   const max = (await stan(mg, PIES)).max;
@@ -601,37 +601,30 @@ await krok("5.2 śmierć towarzysza: 5 Ogłuszających i test Woli", async () =>
   let m = await az(() => mg.evaluate(([n, T]) => { const m = game.messages.contents.slice(n).find(m => m.getFlag(T, "wiez")?.smierc); return m?.id; }, [n, T]), 5000);
   const poObrazeniach = await stan(mg, PIES);
   R.info("po obrażeniach (−10 Zdrowia): " + JSON.stringify({ hp: poObrazeniach.hp, umiera: poObrazeniach.umiera, wiezSmierc: !!m, czat: await wiadomosciOd(mg, n) }));
-  // System: postać poniżej 0 krwawi i umiera; śmierć daje dopiero karta rany (wiersz 6) po zatamowaniu Krwawienia.
+  // System: postać poniżej 0 krwawi i umiera. Po zatamowaniu Krwawienia karta rany pokazuje wiersz 6, a śmierć oznacza MG przyciskiem.
   let rana = null;
   if (!m) {
     await mg.evaluate(n => game.actors.getName(n).ustawStan("krwawienie", 0), PIES);
     rana = await az(() => mg.evaluate(([n, T]) => game.messages.contents.slice(n).findLast(m => m.getFlag(T, "rana"))?.getFlag(T, "rana"), [n, T]), 8000);
+    R.ok("5.2 przed kliknięciem MG pies nie jest oznaczony jako martwy", !await mg.evaluate(n => game.actors.getName(n).statuses.has("martwy"), PIES));
+    const kartaRany = await mg.evaluate(([n, T]) => game.messages.contents.slice(n).findLast(m => m.getFlag(T, "rana"))?.id, [n, T]);
+    await li(mg, kartaRany).locator("button.oznacz-smierc").first().click();
     m = await az(() => mg.evaluate(([n, T]) => { const m = game.messages.contents.slice(n).find(m => m.getFlag(T, "wiez")?.smierc); return m?.id; }, [n, T]), 8000);
   }
   const martwy = await mg.evaluate(n => game.actors.getName(n).statuses.has("martwy"), PIES);
   R.ok("5.2 Pies ginie (−10 Zdrowia, karta rany: wiersz 6, Śmierć) i czat ogłasza śmierć z Więzią", !!m && martwy, { martwy, rana, wiad: await wiadomosciOd(mg, n) });
   if (!m) return;
-  const b5 = li(gr, m).locator(".eleora-nakladanie button", { hasText: `Zadaj 5 obrażeń Ogłuszających (więź): ${WB}` });
-  const bw = li(gr, m).locator(".eleora-nakladanie button", { hasText: `Test Woli, trudność 3: ${WB}` });
-  await az(async () => await b5.count() === 1 && await bw.count() === 1, 8000);
-  const przyciski = await li(gr, m).locator(".eleora-nakladanie button").allInnerTexts();
-  R.ok("5.2 przyciski: „Zadaj 5 obrażeń Ogłuszających (więź)” i „Test Woli, trudność 3”", await b5.count() === 1 && await bw.count() === 1, przyciski);
-  // Nieuniknione: Władca dostaje Pancerz 3 na chwilę (premia), a i tak traci 5.
-  await mg.evaluate(n => game.actors.getName(n).update({ "system.pancerz.mod": 3 }), WB);
-  const s0 = await stan(mg, WB);
-  if (await b5.count()) await b5.first().click();
-  const s1 = await az(async () => { const x = await stan(mg, WB); return x.obu === s0.obu + 5 && x; }, 8000);
-  R.ok("5.2 przycisk zadaje Władcy 5 nieuniknionych obrażeń Ogłuszających (mimo Pancerza 3)", !!s1 && s1.fiz === s0.fiz && s0.pancerz >= 3, { przed: s0, po: await stan(mg, WB) });
-  let tr = null;
-  if (await bw.count()) {
-    await bw.first().click();
-    const o = okno(gr); await o.waitFor(); tr = await o.locator("input[name=trudnosc]").inputValue();
-    await zamknijOkno(gr);
-  }
-  R.ok("5.2 drugi przycisk otwiera test Woli o Trudności 3", tr === "3", { tr });
+  // Według obecnej strony właściciel dostaje cechę Osowiały (docs/DO-DECYZJI.md), a nie obrażenia.
+  const osowialy = () => mg.evaluate(n => game.actors.getName(n).items.filter(i => i.name === "Osowiały").map(i => i.id), WB);
+  const usun = async () => mg.evaluate(([n, ids]) => game.actors.getName(n).deleteEmbeddedDocuments("Item", ids), [WB, await osowialy()]);
+  await usun();
+  const bo = li(gr, m).locator(".eleora-nakladanie button", { hasText: `Dodaj cechę Osowiały: ${WB}` });
+  R.ok("5.2 właściciel ma przycisk „Dodaj cechę Osowiały”", await az(async () => await bo.count() === 1, 8000));
+  await bo.first().click();
+  R.ok("5.2 przycisk dodaje Władcy cechę Osowiały", await az(async () => (await osowialy()).length === 1, 8000), await osowialy());
+  await usun();
   await li(gr, m).screenshot({ path: OUT + "140-5-smierc.png" }).catch(() => {});
   await mg.evaluate(async n => { const a = game.actors.getName(n); await a.update({ "system.zdrowie.fizyczne": 0 }); if (a.statuses.has("martwy")) await a.toggleStatusEffect("martwy", { active: false }); }, PIES);
-  await mg.evaluate(n => game.actors.getName(n).update({ "system.pancerz.mod": 0 }), WB);
   await reset([PIES, WB]);
 });
 await krok("5.3 Stado Nastrok w oknie obrony", async () => {

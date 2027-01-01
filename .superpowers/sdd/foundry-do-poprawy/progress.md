@@ -1,22 +1,13 @@
 # Postęp: uwagi „Foundry do poprawy”
 
-Zrobione wszystkie etapy: 1–7. Nowe zestawy `e2e/320`–`326` przechodzą w Foundry, tak samo `72-bron`. Zostały pełna próba przed wydaniem i przejrzenie różnic między stroną a systemem (`docs/ROZNICE-WALKA.md`).
+Zrobione wszystkie etapy: 1–7 i pełna próba w Foundry. Wszystkie zestawy z listy przechodzą (spis w `e2e/README.md`).
+Zostało przejrzenie przez Ilinara różnic między stroną a systemem (`docs/ROZNICE-WALKA.md`), a potem wysyłka i wydanie na jego prośbę.
 
-**Do sprawdzenia przed wydaniem:**
-- Po etapie 7 uruchomiono `320`, `325`, `326` i `72-bron`, a `321` i `322` tuż przed poprawkami po przeglądzie. Zostają `323`, oba `324`,
-  `60-kreator`, `73-rozwoj`, `77-atuty`, `91-poczatek`, `120-okrzyki`, `140-odpowiedzi`, `170-zdolnosci-410`, `280-okrzyki-bestii`, `310-okno-wykup`.
-- Skrzydła sprawdzono atutem z tym samym skryptem, nie na Mazari z Drogą Sokoła na 10. poziomie.
-- Do Foundry kopiować tylko przy wyłączonym serwerze: inaczej system skopiuje się w części.
-- Skrzydła doliczają premię do obrażeń broni (np. Oburącz przy Toporku) także do każdej dodatkowej broni (`wynikCelu` w
-  `module/czat/karty.mjs`). Tak było już wcześniej.
-- W opisie wydania napisać: na starych postaciach cechy przy podnoszeniu broni działają dopiero po „Odśwież z kompendium”.
-- `108-kompendia` nie dochodzi do końca (nie pobiera pliku) i zgłasza 2 błędy w folderach atutów. Przyczyny nikt nie szukał.
-- `73-rozwoj`: krok „poprawka −20” raz przechodzi, raz nie. `91-poczatek`: komunikat „does not exist” w konsoli, gdy rzecz zniknie
-  z karty tuż po dodaniu (`module/postac/odswiezanie.mjs`).
-- Przy ustawieniu „System nakłada sam” jednoczesny zapis gracza i MG na karcie ataku może zgubić znacznik oddania pocisku albo
-  „Nałożono” (`module/walka/kolczan.mjs`, `module/walka/atak.mjs`).
+**Przed wydaniem:**
 - Przeciąganie rzeczy prawdziwą myszą sprawdza człowiek.
+- W opisie wydania napisać: na starych postaciach cechy przy podnoszeniu broni działają dopiero po „Odśwież z kompendium”.
 - W opisie wydania napisać: na starych kartach z wieloma rzeczami albo dużą ilością (np. Strzały ×20) wzrośnie Ciężar.
+- Do Foundry kopiować tylko przy wyłączonym serwerze: inaczej system skopiuje się w części.
 
 Decyzje Ilinara i zakres każdego etapu są niżej.
 

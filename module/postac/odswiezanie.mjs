@@ -120,6 +120,19 @@ const CZEKANIE = 300;
 /** Czy postać nadal istnieje: ktoś mógł ją usunąć zaraz po dodaniu rzeczy. */
 const istnieje = aktor => aktor.isToken ? !!aktor.token?.parent?.tokens.has(aktor.token.id) : game.actors.has(aktor.id);
 
+/**
+ * Gdy ktoś usunie rzecz w trakcie zapisu, serwer odrzuca zapis wszystkich rzeczy naraz. Wtedy zapisujemy jeszcze raz te,
+ * które zostały na karcie.
+ */
+async function zapiszSkrotySwiezych(aktor, wpisy, ids) {
+  const naKarcie = () => [...ids].filter(id => aktor.items.has(id)).length;
+  while (istnieje(aktor)) {
+    const ile = naKarcie();
+    try { return await zapiszSkroty(aktor, wpisy, { ids, swieza: true }); }
+    catch (e) { if (naKarcie() === ile) throw e; }
+  }
+}
+
 function zapamietajSwieza(aktor, id) {
   if (!swieze.has(aktor)) {
     swieze.set(aktor, new Set());
@@ -129,7 +142,7 @@ function zapamietajSwieza(aktor, id) {
       try {
         if (!istnieje(aktor)) return;
         const wpisy = await wczytajWpisy([aktor]);
-        if (istnieje(aktor)) await zapiszSkroty(aktor, wpisy, { ids, swieza: true });
+        await zapiszSkrotySwiezych(aktor, wpisy, ids);
       } catch (e) { if (istnieje(aktor)) console.error(`${SYSTEM_ID} | skróty z kompendium`, e); }
     }, CZEKANIE);
   }

@@ -256,8 +256,8 @@ test("Skrzydła: dwie różne bronie liczą się osobno, każda ze swoimi danymi
   // Główna: 4 + 3 Przebicia − (2 − 2) = 7; Oszczep: 3 − (2 − 1) = 2; Bola: 2 − 1 Odporności i 3 − 2 Pancerza, dwie sztuki.
   assert.deepEqual(trafienie({ kolejneBronie: kolejne }, { penetracja: 2 }), [["", "fizyczne", 7], ["Oszczep", "fizyczne", 2],
     ["Bola", "obuchowe", 1], ["Bola", "fizyczne", 1], ["Bola", "obuchowe", 1], ["Bola", "fizyczne", 1]]);
-  // Premie okna do obrażeń i przebicia broni działają na każdą broń, a atak bez obrażeń broni nie daje żadnej.
-  assert.deepEqual(trafienie({ kolejneBronie: kolejne.slice(0, 1), premiaBroni: 1, premiaPenetracji: 1 })[1], ["Oszczep", "fizyczne", 4]);
+  // Premia do przebicia Pancerza działa na każdą broń, a Oburącz tylko na główną. Atak bez obrażeń broni nie daje żadnej.
+  assert.deepEqual(trafienie({ kolejneBronie: kolejne.slice(0, 1), premiaBroni: 1, premiaPenetracji: 1 }), [["", "fizyczne", 7], ["Oszczep", "fizyczne", 3]]);
   assert.equal(trafienie({ kolejneBronie: kolejne, zerujBron: true }).length, 1);
 });
 
