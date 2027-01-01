@@ -1276,3 +1276,6 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
 303. **Rohatyna**: „Po wykonaniu ataku otrzymujesz premię 1 kostki do następnego ataku w tej turze”. Czy można nią zaatakować drugi raz
      w tej samej turze, czy premia dotyczy ataku inną bronią? Przyjęte: limit jednej akcji Ataku każdą bronią zostaje, a okno ataku
      przy drugim ataku Rohatyną ostrzega.
+304. **Wyzwolenie przy Paraliżu**: stan mówi „nie może wykonać żadnych akcji ani reakcji”, a Zaciśnięcie i Paraliżujący Ryk Bazyliszka
+     pozwalają na Wyzwolenie. Czy przy każdym Paraliżu można próbować Wyzwolenia i ile razy w rundzie? Przyjęte: można przy każdym,
+     Wyzwolenie nie zużywa Reakcji, a liczby prób pilnuje MG.

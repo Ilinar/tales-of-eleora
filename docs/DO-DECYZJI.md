@@ -1185,9 +1185,6 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   jeszcze Reakcję. Zasięg to najdłuższa założona broń biała z premiami `zasiegWrecz`; bestia ma 1 m. Mapa z heksami nie
   daje kart. Inne możliwości: sprawdzać tylko pierwszy krok drogi albo pytać MG. Zmiana: `prowokacjeRuchu`
   w `module/walka/zdarzenia-akcji.mjs`.
-- **Limit jednego Ataku Okazyjnego każdą bronią** liczy się w rundzie (pytanie 144) i tylko u postaci, które prowadzą
-  pamięć walki (mają atut albo zdolność, która jej używa). Ostrzega okno ataku; nic nie blokuje. Zmiana:
-  `uwagaDrugiejOkazji` w `module/walka/atak.mjs`.
 - **Mocne uderzenia**: darmowa Reakcja Bojowa to tylko Brudne Sztuczki z listy reakcji (raz po „W drzazgi!” w tej
   turze). Reakcje broni (Precyzja, Potężny Atak, Zamach) nie są objęte, bo ulga „zdolnosc” działa tylko na zdolności
   archetypów (pytanie 145). Zmiana: efekt `ulga: akcja` w `content/archetypy/lotr/awanturnik.md`.
@@ -2024,14 +2021,21 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 ## Zasady walki, których pilnuje system
 
 - **Drugi atak tą samą bronią w turze:** okno ataku ostrzega, ale atakować można. Liczą się tylko ciosy za Akcję, także te ze
-  zdolności. Bez ostrzeżenia są strzały i rzuty (strona ogranicza je liczbą pocisków), atak bez broni, części ciała z mutacji,
-  ataki za Reakcję i darmowe oraz bestie. Kilka sztuk w jednym wpisie (pole „Amunicja”) to kilka broni. Inna możliwość:
+  zdolności. Bez ostrzeżenia są strzały i rzuty (strona ogranicza je liczbą pocisków), atak bez broni, części ciała z mutacji
+  oznaczone jako naturalne (Rogi mają limit jak zwykła broń), ataki za Reakcję i darmowe oraz bestie. Kilka sztuk w jednym wpisie (pole „Amunicja”) to kilka broni. Inna możliwość:
   ostrzegać też bestie i przy rzutach. Zmiana: `limitAtakowBronia` w `module/rules/zdarzenia-akcji.mjs`.
-- **Drugi Atak Okazyjny tą samą bronią w rundzie:** okno ostrzega każdą postać. Nie ostrzega przy Mam cię!, Prawie Róży i drugim
-  ataku ze Szkoły Sowy. Zmiana: `bezLimituOkazji` w `module/rules/zdarzenia-akcji.mjs`.
+- **Drugi Atak Okazyjny tą samą bronią w rundzie** (pytanie 144): okno ostrzega każdą postać poza bestiami. Nie ostrzega przy
+  Mam cię!, Prawie Róży, drugim ataku ze Szkoły Sowy i darmowych atakach z Litanii Walki z Olbrzymami. Zmiana:
+  `bezLimituOkazji` i `darmowaOkazjaPozaLimitem` w `module/rules/zdarzenia-akcji.mjs`.
 - **Paraliż w środku rundy** nie zeruje liczników: użycie Akcji albo Reakcji tylko ostrzega, a dopiero początek tury daje 0 i 0.
   Po zdjęciu Paraliżu w trakcie tury postać czeka do następnej. Inna możliwość: zerować od razu, ale wtedy cofnięcie Paraliżu
   musi oddać Akcje. Zmiana: `pulaTury` w `module/rules/pochodne.mjs`, `_preUpdate` w `module/documents/actor.mjs`.
+- **Wyzwolenie przy Paraliżu** jest dozwolone i nie zużywa Reakcji (pytanie 304), bo inaczej nikt nie uwolniłby się z Zaciśnięcia
+  ani z ryku Bazyliszka. System nie liczy, ile razy postać próbowała w rundzie. Inna możliwość: jedna próba na rundę.
+  Zmiana: `uzyjReakcji` w `module/documents/actor.mjs`.
+- **Cofnięcie trafienia nie usuwa ataku z pamięci**, gdy trafiony zdążył już sam zaatakować. Ostrzeżenie o drugim ataku może się
+  wtedy pokazać niesłusznie i można je pominąć.
+- **Szybki atak (z klawiszem Shift)** nie otwiera okna, więc ostrzeżeń o limitach ataku nie pokazuje.
 - **Szał zatrzymuje tylko nowe Przerażenie.** To, które postać miała wcześniej, zostaje, jak przy innych odpornościach. Ręcznie
   (karta, menu żetonu) Przerażenie nadal można dodać. Inna możliwość: Szał zdejmuje Przerażenie. Zmiana: `odpornosc` w `STANY`
   (`module/config.mjs`), `zrodlaOdpornosci` w `module/documents/actor.mjs`.

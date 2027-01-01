@@ -665,7 +665,9 @@ export class EleoraActor extends Actor {
     return this.update({ "system.akcje.wartosc": this.system.akcje.wartosc - ile });
   }
 
-  async uzyjReakcji(ile = 1) {
+  /** `wyzwolenie`: reakcja Wyzwolenia, którą postać z Paraliżem może wykonać mimo licznika 0, więc niczego nie zużywa. */
+  async uzyjReakcji(ile = 1, { wyzwolenie = false } = {}) {
+    if (wyzwolenie && this.maStan("paraliz")) return this;
     return this.update({ "system.reakcje.wartosc": this.system.reakcje.wartosc - ile });
   }
 

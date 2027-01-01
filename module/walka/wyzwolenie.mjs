@@ -92,7 +92,7 @@ export async function wyzwolenie(aktor, wariant, { szybki = false, reakcja = tru
     dodatki: { test: { atrybut, umiejetnosc: "percepcja" }, nakladanie }, dzialanie: reakcja ? zdarzenieReakcji("wyzwolenie") : null
   });
   if (wynik && reakcja) {
-    await aktor.uzyjReakcji();
+    await aktor.uzyjReakcji(1, { wyzwolenie: true });
     await zapiszDzialanie(aktor, [], [zdarzenieReakcji("wyzwolenie")]);
   }
   return wynik ? { ...wynik, spod } : null;

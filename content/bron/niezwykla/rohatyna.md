@@ -17,4 +17,4 @@ modyfikatory:
 - Rohatyna jest włócznią ze wszystkimi jej zasadami.
 - Po wykonaniu ataku otrzymujesz premię 1 kostki do następnego ataku w tej turze.
 
-*W Foundry: Rohatyna liczy się jak Włócznia. Okno ataku Rohatyną ma pozycję „Kolejny atak Rohatyną w tej turze” z 1 kością: zaznacz ją przy ataku po wcześniejszym ataku w tej samej turze.*
+*W Foundry: Rohatyna liczy się jak Włócznia. Okno ataku Rohatyną ma pozycję „Kolejny atak Rohatyną w tej turze” z 1 kością: zaznacz ją przy ataku po wcześniejszym ataku w tej samej turze. Przy drugim ataku za Akcję okno ostrzega, że zasady pozwalają na jedną akcję Ataku każdą bronią; atakować można mimo to.*

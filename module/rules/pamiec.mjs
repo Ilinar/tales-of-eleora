@@ -209,7 +209,8 @@ export const dodajLiczby = (efekty = [], liczby = {}) =>
 
 /**
  * Czy postać potrzebuje zapisu własnych zdarzeń: ma ulgę kosztu, warunek albo liczbę z pamięci albo skrypt, który
- * z niej korzysta. Inne postacie nie zapisują nic (mniej zapisów w świecie).
+ * z niej korzysta. Inne postacie zapisują tylko ataki, bo limity ataków jedną
+ * bronią dotyczą wszystkich (mniej zapisów w świecie).
  */
 export function potrzebujePamieci(efekty = [], skrypty = []) {
   return efekty.some(e => e?.rodzaj === "ulga" || WARUNKI_GDY[e?.gdy]?.pamiec || LICZNIKI_ZDARZEN[e?.zaKazde]?.pamiec || (LICZNIKI_ZDARZEN[e?.zaKazde] && !LICZNIKI_ZDARZEN[e.zaKazde].postac && !LICZNIKI_ZDARZEN[e.zaKazde].polozenie && !LICZNIKI_ZDARZEN[e.zaKazde].okno))

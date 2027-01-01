@@ -20,7 +20,7 @@ nazwa: Stany (Przypadłości)
 
 **Paraliż**: Postać nie może wykonać żadnych akcji ani reakcji.
 
-*W Foundry: postać z Paraliżem zaczyna turę bez Akcji i Reakcji. Gdy dostanie go później, liczniki się nie zmieniają, ale każde użycie Akcji albo Reakcji pokazuje ostrzeżenie. Po zdjęciu Paraliżu Akcje i Reakcje wracają na początku następnej tury.*
+*W Foundry: postać z Paraliżem zaczyna turę bez Akcji i Reakcji. Gdy dostanie go później, liczniki się nie zmieniają, ale każde użycie Akcji albo Reakcji pokazuje ostrzeżenie. Wyjątkiem jest Wyzwolenie: postać z Paraliżem może go próbować, a system nie odejmuje za nie Reakcji. Po zdjęciu Paraliżu Akcje i Reakcje wracają na początku następnej tury.*
 
 **Podpalenie**: Na końcu tury nieuniknione obrażenia Fizyczne równe poziomowi Podpalenia; poziom rośnie o 1 co turę, akcja Interakcji zmniejsza go o 3.
 

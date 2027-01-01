@@ -25,7 +25,7 @@ import { maRany } from "../rules/rany.mjs";
 import { dopiszSkladniki } from "../rules/obrazenia.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
-import { wierszeUlg, zapiszDzialanie } from "./ulgi.mjs";
+import { kosztDomyslny, wierszeUlg, zapiszDzialanie } from "./ulgi.mjs";
 import { kosztZWierszy } from "../rules/ulgi.mjs";
 import { znajdzWpis, premiaAtaku, poAtaku, kosciPrecyzji, kosciCelowaniaPuli, wierszeDlaCelu } from "../rules/celowanie.mjs";
 import { wlascicieleTowarzysza, uuidSwiata, aktorSwiata, pozycjePrzeczucia, efektyRzutu } from "../rules/towarzysze.mjs";
@@ -36,7 +36,7 @@ import { tatuazePostaci, liczbaAktywnychTatuazy } from "../rules/tatuaze.mjs";
 import { postacWPyle } from "./obszary-zdolnosci.mjs";
 import { zrodlaZPrzebiegu, skryptyPrzebiegu, pozycjaZaskoczenia, zdarzeniaAtakuNaCele, oznaczenieZKrwawienia, kluczCelu } from "../rules/zaskoczenie.mjs";
 import { zaslonaPrzeciwWObronie, zaslaniaSie } from "../rules/pochodne.mjs";
-import { zdarzenieReakcji, zdarzenieReakcjiAtaku, zdarzenieOkazjiBroni, zdarzenieAtakuBroni, limitAtakowBronia, bezLimituOkazji, prowokacjaPrzeladowania } from "../rules/zdarzenia-akcji.mjs";
+import { zdarzenieReakcji, zdarzenieReakcjiAtaku, zdarzenieOkazjiBroni, zdarzenieAtakuBroni, limitAtakowBronia, bezLimituOkazji, darmowaOkazjaPozaLimitem, prowokacjaPrzeladowania } from "../rules/zdarzenia-akcji.mjs";
 import { przyciskiOkazji } from "./zdarzenia-magii.mjs";
 import { bronPrzewagi, warunkiZMetrow } from "./zdarzenia-akcji.mjs";
 import { nalozylKtos, seriaPoAtaku, celPozaUraza } from "../rules/sprawcy.mjs";
@@ -830,10 +830,10 @@ function uwagaIdealnegoMomentu(aktor, zdolnosc, cele) {
 
 /**
  * Limit jednego Ataku Okazyjnego każdą bronią w rundzie (zasady walki): ostrzeżenie, gdy ta broń już go wykonała
- * (zapis w pamięci walki). Mam cię!, Prawo Róży i Szkoła Sowy znoszą limit.
+ * (zapis w pamięci walki). Mam cię!, Prawo Róży i Szkoła Sowy znoszą limit, a bestie go nie mają.
  */
 function uwagaDrugiejOkazji(aktor, item, zdolnosc) {
-  if (!aktor.pamiec || bezLimituOkazji({ skrypty: aktor.system.skrypty, efekty: aktor.system.atuty, zdolnosc: zdolnosc?.nazwa })) return "";
+  if (!aktor.pamiec || aktor.type === "bestia" || bezLimituOkazji({ skrypty: aktor.system.skrypty, efekty: aktor.system.atuty, zdolnosc: zdolnosc?.nazwa })) return "";
   return aktor.licznikZdarzen()(zdarzenieOkazjiBroni(item?.id), "runda") > 0
     ? game.i18n.format("EL.ZdarzeniaAkcji.drugaOkazja", { bron: item?.name ?? game.i18n.localize("EL.Bron.bezBroni") }) : "";
 }
@@ -996,9 +996,11 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   const ksztalt = ksztaltAtaku(item, zdolnosc, aktor);
   const bron = ksztalt?.obrazenia !== undefined ? { ...daneBroni(item, aktor), obrazenia: ksztalt.obrazenia } : daneBroni(item, aktor);
   const cele = zaznaczoneCele(aktor);
-  // Rzeźnia (Oprawca): pierwsze Pognębienie w turze nie wlicza się do limitu Ataków Okazyjnych.
-  const pozaLimitem = !!zdolnosc?.nazwa && (aktor.system.skrypty ?? []).some(x => x.skrypt === "rzeznia" && x.zrodlo === zdolnosc.nazwa)
-    && !aktor.licznikZdarzen()(zdarzenieUzycia(zdolnosc.nazwa), "tura");
+  // Do limitu Ataków Okazyjnych nie wlicza się pierwsze Pognębienie w turze (Rzeźnia, Oprawca) ani darmowy Atak Okazyjny
+  // z Litanii Walki z Olbrzymami.
+  const pozaLimitem = darmowaOkazjaPozaLimitem({ skrypty: aktor.system.skrypty ?? [], koszt, okazyjny })
+    || (!!zdolnosc?.nazwa && (aktor.system.skrypty ?? []).some(x => x.skrypt === "rzeznia" && x.zrodlo === zdolnosc.nazwa)
+      && !aktor.licznikZdarzen()(zdarzenieUzycia(zdolnosc.nazwa), "tura"));
   // Broń, która leży na ziemi albo utkwiła w przeciwniku: tylko ostrzeżenie.
   if (item?.system.miejsce === "rzucona" && aktor.type !== "bestia") ui.notifications.warn(game.i18n.format("EL.Rzucona.atak", { bron: item.name }));
   // Zakaz ataku po zdolności w tej turze (Turacka Zasłona): śledzi, nie blokuje, więc samo ostrzeżenie.
@@ -1023,7 +1025,8 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   // Broń miotana: rzut albo cios. Oba ataki są policzone przed oknem, a pozycja „Rzut” przełącza między nimi pozycje
   // i ostrzeżenia (rules/pule.mjs → scalWariantyRzutu). Rzutów bestii system nie rozróżnia.
   const mozeRzucic = aktor.type === "bestia" ? "" : mozliwyRzut(item?.system);
-  const dane = { aktor, item, bron, cele, zdolnosc, okazyjny, koszt, pozaLimitem, osobno, ksztalt, bezPocisku: zPociskiem && !kolczan };
+  // Ostrzeżenie o limicie akcji Ataku liczy koszt z ulgą, którą okno zaznaczy samo (Krwawy Zew: trzeci skok za Reakcję).
+  const dane = { aktor, item, bron, cele, zdolnosc, okazyjny, koszt: kosztDomyslny(aktor, ulgi, koszt), pozaLimitem, osobno, ksztalt, bezPocisku: zPociskiem && !kolczan };
   const warianty = { cios: mozeRzucic === "zawsze" ? null : wariantAtaku(dane, false), rzut: mozeRzucic ? wariantAtaku(dane, true) : null };
   const wymagany = zasieg || (WRECZ_NA_WIELU.includes(zdolnosc?.skrypt) ? "wrecz" : "");
   const wspolne = { aktor, item, bron, zdolnosc, okazyjny, koszt, ulgi, wiersze, wszystkieCele: cele, pocisk: pociskNaKarte(kolczan), kolczan,

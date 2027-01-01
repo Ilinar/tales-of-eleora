@@ -32,6 +32,13 @@ const DRUGA_OKAZJA = [PRAWO_ROZY, "szkoła sowy: drugi atak okazyjny"];
 export const bezLimituOkazji = ({ skrypty = [], efekty = [], zdolnosc = "" } = {}) => skrypty.some(s => s.skrypt === "mamCie")
   || efekty.some(e => e.rodzaj === "reakcja" && norm(e.zrodlo) === PRAWO_ROZY) || DRUGA_OKAZJA.includes(norm(zdolnosc));
 
+/**
+ * Czy darmowy Atak Okazyjny nie wlicza się do limitu: Litania Walki z Olbrzymami daje go po każdym chybieniu.
+ * @param {{skrypty?: object[], koszt?: string, okazyjny?: boolean}} o
+ */
+export const darmowaOkazjaPozaLimitem = ({ skrypty = [], koszt = "", okazyjny = false } = {}) =>
+  okazyjny && koszt === "darmowa" && skrypty.some(s => s.skrypt === "okazjaPoChybieniu");
+
 /** Zdarzenie akcji Ataku tą bronią białą (limit jednej akcji Ataku każdą bronią w turze). */
 export const zdarzenieAtakuBroni = id => `akcjaAtaku@${id}`;
 

@@ -13,6 +13,9 @@ const e = s => foundry.utils.escapeHTML(String(s ?? ""));
 /** Ulgi kosztu postaci dla działania (licznik z pamięci walki). */
 export const ulgiAktora = (aktor, co, koszt) => ulgiKosztu(aktor.system.atuty ?? [], co, koszt, aktor.licznikZdarzen(), aktor.warunekZdarzen());
 
+/** Koszt działania z ulgą, którą okno zaznacza samo; gracz może go jeszcze zmienić. */
+export const kosztDomyslny = (aktor, co, koszt) => (co?.length ? ulgiAktora(aktor, co, koszt).find(u => u.auto)?.koszt : null) ?? koszt;
+
 /** Opis pozycji ulgi: warunek z efektu i informacja, że w tej turze, rundzie albo walce już jej nie ma. */
 const opisUlgi = u => [u.opis, u.wykorzystana && L(u.okres === "walka" ? "EL.Ulga.wykorzystanaWalka" : "EL.Ulga.wykorzystana")]
   .filter(Boolean).join(" · ");

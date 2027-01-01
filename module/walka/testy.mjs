@@ -374,7 +374,7 @@ export async function testStatystyki(aktor, klucz, { szybki = false, reakcja = n
   });
   if (wynik && naReakcje) {
     const { koszt } = kosztZWierszy(wynik.wybor?.wiersze ?? [], "reakcja");
-    if (koszt === "reakcja") await aktor.uzyjReakcji();
+    if (koszt === "reakcja") await aktor.uzyjReakcji(1, { wyzwolenie: reakcjaStatystyki(klucz) === "wyzwolenie" });
   }
   if (wynik && def.akcja) await aktor.uzyjAkcji();
   // Reakcja w pamięci walki (Sowia Strategia, Nadpobudliwość): „reakcja:odskok”, „reakcja:wyzwolenie”.

@@ -68,7 +68,7 @@ cechy:
     opis: |-
       **Akcja Ataku.** Wykonaj Atak przeciwko Odporności przeciwników w obszarze stożka o długości 5 metrów. Każdy trafiony przeciwnik zostaje Sparaliżowany – jedyną reakcją, którą może wykonać, jest reakcja Wyzwolenia. Przebicia w tym ataku potraktuj jako Trudność Wyzwolenia.
 
-      *W Foundry: przycisk otwiera okno ataku. Kto stoi w stożku i czy atak idzie przeciw Odporności zamiast zwykłej obrony, rozstrzyga MG. Trafionych zaznacz i kliknij w czacie „Nałóż”: dostają Paraliż, który zdejmuje się z karty po udanym Wyzwoleniu (Trudność równa przebiciom).*
+      *W Foundry: przycisk otwiera okno ataku. Kto stoi w stożku i czy atak idzie przeciw Odporności zamiast zwykłej obrony, rozstrzyga MG. Trafionych zaznacz i kliknij w czacie „Nałóż”: dostają Paraliż, który zdejmuje się z karty po udanym Wyzwoleniu (Trudność równa przebiciom). Wyzwolenie przy Paraliżu nie zużywa Reakcji z licznika.*
     czasowy:
       nazwa: Paraliżujący Ryk
       tury: 0

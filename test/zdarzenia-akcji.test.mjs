@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { dokument, rozbierz } from "../tools/pola.mjs";
 import {
-  zdarzenieReakcji, zdarzenieReakcjiAtaku, zdarzenieOkazjiBroni, zdarzenieAtakuBroni, limitAtakowBronia, bezLimituOkazji, kluczDzialania, warunekWyboru, prowokacjaRuchu, prowokacjaPrzeladowania, polaDrogi,
+  zdarzenieReakcji, zdarzenieReakcjiAtaku, zdarzenieOkazjiBroni, zdarzenieAtakuBroni, limitAtakowBronia, bezLimituOkazji, darmowaOkazjaPozaLimitem, kluczDzialania, warunekWyboru, prowokacjaRuchu, prowokacjaPrzeladowania, polaDrogi,
   metryWRundzie, dodajMetry, przedmiotyDobycia, limitDobycia, ruchJakoDzialanie, DZIALANIE_RUCHU
 } from "../module/rules/zdarzenia-akcji.mjs";
 import { ileZdarzen, warunekPamieci, zapiszZdarzenia, stanPamieci, potrzebujePamieci, zdarzenieUzycia } from "../module/rules/pamiec.mjs";
@@ -50,6 +50,16 @@ test("limit Ataków Okazyjnych jedną bronią znoszą Mam cię!, Prawo Róży i 
   const sowa = efekty("atuty/szkoly-fechtunku/szkola-sowy.md");
   assert.equal(bezLimituOkazji({ efekty: sowa }), false, "zwykły Atak Okazyjny");
   assert.equal(bezLimituOkazji({ efekty: sowa, zdolnosc: sowa[0].nazwa }), true, "drugi z przycisku");
+});
+
+test("darmowy Atak Okazyjny z Litanii Walki z Olbrzymami nie wlicza się do limitu", () => {
+  const plik = "wiara/litanie-uswiecenia/litania-walki-z-olbrzymami.md";
+  const { skrypty } = dokument(plik, rozbierz(czytaj(plik))).system.czasowy;
+  const o = { skrypty: skrypty.map(skrypt => ({ skrypt })), koszt: "darmowa", okazyjny: true };
+  assert.equal(darmowaOkazjaPozaLimitem(o), true);
+  assert.equal(darmowaOkazjaPozaLimitem({ ...o, koszt: "reakcja" }), false, "zwykły Atak Okazyjny ma limit");
+  assert.equal(darmowaOkazjaPozaLimitem({ ...o, skrypty: [] }), false, "darmowy z innego źródła ma limit");
+  assert.equal(darmowaOkazjaPozaLimitem({ ...o, okazyjny: false }), false);
 });
 
 test("ataki jedną bronią liczą się w turze, a nowa tura zaczyna od zera", () => {
