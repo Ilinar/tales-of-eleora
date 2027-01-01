@@ -8,7 +8,7 @@ Przed większą pracą dopisz tu wiersz, a po jej skończeniu usuń go. Inni zob
 
 | Kto | Co robi | Których plików to dotyczy |
 |---|---|---|
-| | | |
+| Ilinar (Claude) | uwagi po 0.17.0: pole Wzmocnień, koszt wykupionych poziomów, akcje bestii, notatki MG, własny pakiet | `efekty-czasowe.mjs`, `wykup.mjs`, `arkusz-*.mjs`, `items.mjs`, `miejsca.mjs`, `pl.json` |
 
 ## Co jest gotowe
 
