@@ -8,7 +8,7 @@ Przed większą pracą dopisz tu wiersz, a po jej skończeniu usuń go. Inni zob
 
 | Kto | Co robi | Których plików to dotyczy |
 |---|---|---|
-| Ilinar (Claude) | uwagi z testów 0.16 i zmiany zasad, 7 etapów: `.superpowers/sdd/foundry-do-poprawy/progress.md` | karta postaci i bestii, okno testu, atak, okrzyki, kreator, ekwipunek, `content/` |
+| | | |
 
 ## Co jest gotowe
 
@@ -56,6 +56,7 @@ przejmie: `docs/LICZENIE-STAN.md`.
 
 **Czeka na Ilinara**
 - Wybory z `docs/DO-DECYZJI.md`.
+- Przejrzenie różnic między stroną zasad a systemem: `docs/ROZNICE-WALKA.md`.
 - Kto stawia serwer Foundry dla grupy.
 
 **Do zrobienia**

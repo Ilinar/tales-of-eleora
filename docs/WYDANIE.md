@@ -1,35 +1,49 @@
 **Przed aktualizacją zrób kopię świata.**
 
-Ta wersja odpowiada na Wasze uwagi z testów wersji 0.14. Karta zapisuje teraz akcje Okna razem z wynikami, a poziomy
-kupujecie za PD jednym przyciskiem.
+Ta wersja odpowiada na Wasze uwagi z testów wersji 0.16 i wprowadza zmiany zasad ze strony. Ekwipunek ma teraz miejsca na
+rzeczy, rzucona broń wychodzi z ręki, a stare karty poprawicie przyciskiem „Odśwież z kompendium”.
 
-**Czas wolny (Okno):**
-- **Lista akcji z wynikami:** ramka „Czas wolny (Okno)” na zakładce Postać pokazuje, co postać robiła i co wyrzuciła, np.
-  „Trening: Atletyka 3 → 4: 5 sukcesów, zniżka −5 PD”. Po „Nowym Oknie” akcje zostają w części „Poprzednie Okna”. Karta
-  trzyma zapis z trzech tygodni.
-- **„Powtórz”** przy akcji od razu otwiera okno testu z tym samym wyborem.
-- **Zebrane zniżki** z Treningu są na liście razem z ceną poziomu po zniżce.
+**Stare karty:**
+- **„Odśwież z kompendium”** na zakładce Ustawienia pokazuje, czym rzeczy na karcie różnią się od nowej wersji, np. „koszt PD:
+  20 → 30”. Zmienia tylko to, co zaznaczycie. Karta bestii ma ten przycisk na dole.
+- **„Odśwież karty”** na liście aktorów robi to samo dla wszystkich kart naraz. Widzi go MG.
 
-**Wydawanie PD:**
-- **Wykup po rzucie:** karta udanego Treningu w czacie ma przycisk, np. „Wykup poziom 4 za 13 PD”. Zapisuje zniżkę i podnosi poziom.
-- **„Wykup za PD”** na zakładce Doświadczenie podnosi umiejętność, atrybut albo typ. Przed zakupem widać cenę i wolne PD.
-- **Wykupione poziomy** są zapisane w „Wydane doświadczenie”. Strzałka przy wpisie cofa zakup.
+**Ekwipunek:**
+- **Miejsca na rzeczy:** 3 na uzbrojenie i 3 na przedmioty użytkowe. Każda rzecz ponad limit dodaje 1 Ciężaru.
+- **Plecak, Pas Stalomiota i Pas Alchemika** mają własne ramki. Rzeczy przeciągacie między nimi myszą. Schowek nie ma limitu
+  ani Ciężaru.
+- **Kołczan** mieści 20 pocisków, a każdy strzał zabiera jeden.
+- **„Dobądź”** przy broni zużywa Reakcję. Pomyłkę poprawicie bez Reakcji, klikając z Shiftem.
+
+**Broń miotana:**
+- **Rzut albo cios:** wybieracie w oknie ataku. Gdy cel na mapie stoi za daleko na cios, „Rzut” zaznacza się sam.
+- **Po rzucie** broń trafia na listę „Rzucone” z napisem, gdzie jest, np. „broń utkwiła w: Wilk”. „Podnieś” zużywa Reakcję
+  i wkłada broń do ręki.
+- **Specjalizacja w Broni Miotanej, Krwawe Wyrwanie, Odruch Obronny i Odebranie** działają przy podnoszeniu broni.
+- **Skrzydła:** zaznaczacie, którymi broniami rzucacie, a karta liczy obrażenia każdej osobno.
 
 **W walce:**
-- **Akcje i Reakcje:** lewy klik na liczbie odejmuje, prawy dodaje. Bieg zabiera Akcję po rzucie.
-- **Kto ma jeszcze Reakcję:** podczas walki pokazuje to tarcza na żetonie i na liście walki. MG może ją ukryć przed graczami
-  w ustawieniach świata („Gracze widzą reakcje wszystkich”).
-- **Poprawianie rzutu:** prawy klik na karcie w czacie pozwala wpisać wynik ręcznie albo zmienić cel na wskazany, bez nowego rzutu.
-- **„Zaskoczony”** jest przy celu od razu po ataku.
-- **Kilka takich samych bestii** na scenie dostaje kolejne numery, np. Wilk (1), Wilk (2).
+- **„Skąd te obrażenia”** na karcie ataku pokazuje broń, Przebicia, każdą premię i to, co odjął Pancerz.
+- **Brudne Sztuczki** pytają, co ma zrobić następny atak: odepchnąć, schwytać, powalić czy oślepić.
+- **Zaskoczony** dostaje dodatkowe obrażenie tylko wtedy, gdy nie ma wolnej Reakcji.
+- **Wyzwolenie:** po udanym teście stan zdejmujecie przyciskiem, a po nieudanym następna próba jest łatwiejsza.
+- **Zmrożenie i Powalenie** zmniejszają Ruch na karcie.
+- **Bestie** mają Celowanie, tak jak postacie.
 
-**Atuty i zaklęcia:**
-- **Taniec Ostrzy, Szkoła Dębu i podobne atuty:** okno testu od razu pokazuje umiejętność, którą naprawdę rzucacie.
-- **Pocisk:** okno Alokacji samo dodaje kość za każde Wzmocnienie Pocisku.
-- **Wymagania atutów** można kliknąć, żeby przeczytać opis.
+**Zmiany zasad ze strony:**
+- **Obelga** daje Urazę zamiast Szału, a **Groźba** zmniejsza Ruch przeciwnika.
+- **Inspiracja i Osłabienie:** każdy znacznik to 1 kość zamiast 2. Niewykorzystane znikają na końcu tury postaci.
+- **Oprawca i Chorąży** mają nowe zdolności.
+- **Specjalizacja w Broni Uniwersalnej** dodaje Siłę do ataku Bronią Lekką, a Zręczność do ataku Bronią Ciężką.
 
-**Co sprawdzić najpierw:** zróbcie Trening, kupcie poziom przyciskiem na karcie w czacie i zobaczcie, czy wydane PD wzrosły
-dokładnie o podaną cenę. Potem cofnijcie zakup.
+**Tworzenie postaci:**
+- **Szlachta** dostaje za darmo Czytanie i Pisanie oraz Specjalizację w wybranej broni, a **Mieszczanin** wybrane Rzemiosło.
+- **Trening Magiczny** pyta o trzy zaklęcia i daje Specjalizację Magiczną zamiast Specjalizacji w broni.
+- **Limity atutów i cech negatywnych** ustawiacie w PD albo w liczbie sztuk. Można je też wyłączyć.
+- **Plemię** nie daje już broni: Khar nie dostaje Czekoty, a Luborianin łuku. Gotowe postacie swoją broń zachowują.
+
+**Co sprawdzić najpierw:** odświeżcie jedną starą postać i porównajcie jej Ciężar z poprzednim. Potem przeciągnijcie kilka
+rzeczy między ramkami ekwipunku, rzućcie Sztyletem w przeciwnika i podnieście broń.
 
 Pełny opis, lista do odhaczania i sposób zgłaszania błędów:
 [docs/POSTEPY.md](https://github.com/Ilinar/tales-of-eleora/blob/main/docs/POSTEPY.md).
@@ -38,7 +52,14 @@ Pełny opis, lista do odhaczania i sposób zgłaszania błędów:
 1. Ekran startowy Foundry → **Systemy gry** → przy Tales of Eleora kliknij **Aktualizuj**.
 2. Na zakładce z modułami zaktualizuj też **Tales of Eleora: Podręcznik**. Jeśli go jeszcze nie masz (wersja 0.3.1
    i starsze), zainstaluj go i włącz w świecie (kroki 4 i 5 niżej).
-3. Jeśli masz wersję 0.15.0, to wszystko: postaci i bestii nie trzeba odświeżać.
+3. Wejdź do świata jako MG i na liście aktorów kliknij **Odśwież karty**. Przejrzyj listę i zatwierdź zmiany. Dopiero wtedy
+   zadziałają na starych postaciach nowe zasady okrzyków i atutów, także atuty przy podnoszeniu broni. Żeton bestii, który nie jest
+   połączony z kartą, odśwież osobno: otwórz jego kartę z mapy i kliknij przycisk na dole.
+4. Sprawdź Ciężar starych postaci, bo może wzrosnąć. Każda sztuka zajmuje osobne miejsce, więc 20 Strzał w Ekwipunku mocno
+   obciąży postać. Dodaj jej Kołczan na pociski, a zapas przeciągnij do Schowka.
+5. Przy Zestawie Podróżnym kliknij **Rozpakuj**. Zamieni się w Plecak, Koce i Skóry i Zestaw Obozowy.
+
+Jeśli masz wersję 0.15.0 albo 0.16.0, to wszystko.
 
 Jeśli aktualizujesz z wersji 0.14.0 albo starszej, odśwież postacie i bestie. To, co już leży na kartach i scenach, zostaje
 w starej wersji. Z kompendium przeciągnij jeszcze raz:

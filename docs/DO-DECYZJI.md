@@ -1088,6 +1088,8 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Rzecz bez zapisanego pochodzenia**, która nazywa się jak wpis w kompendium, jest odznaczona z dopiskiem „ktoś mógł dodać to
   ręcznie”. Inna możliwość: zaznaczona. Zmiana: `znanePochodzenie`.
 - **Żeton niepowiązany z kartą** odświeża się z jego własnej karty, otwartej z mapy. „Odśwież karty” go nie obejmuje.
+- **Okrzyk przeniesiony w kompendium na wyższy poziom typu** zniknie po odświeżeniu z karty bez uprzedzenia na liście. Takiej
+  zmiany w treści jeszcze nie ma. Zmiana: `module/postac/odswiezanie.mjs`.
 
 ## Liczenie: zdarzenia magii
 
