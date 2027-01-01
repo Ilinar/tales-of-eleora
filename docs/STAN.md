@@ -8,7 +8,7 @@ Przed większą pracą dopisz tu wiersz, a po jej skończeniu usuń go. Inni zob
 
 | Kto | Co robi | Których plików to dotyczy |
 |---|---|---|
-| | | |
+| Ilinar | Ostrzeżenie o drugim ataku tą samą bronią, Paraliż, Szał, ikony bestii | `module/walka/atak.mjs`, `module/documents/actor.mjs`, `content/bestiariusz/` |
 
 ## Co jest gotowe
 
