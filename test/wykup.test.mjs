@@ -1,7 +1,7 @@
 // Wykup poziomu za PD: cena zgodna z wydanymi PD na karcie, zniżka z Treningu, ostrzeżenia i cofanie.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { opcjeWykupu, zebraneZnizki, wpisZakupu, cofniecieZakupu, poprawZakup } from "../module/rules/wykup.mjs";
+import { opcjeWykupu, zebraneZnizki, wpisZakupu, cofniecieZakupu, poprawZakup, kosztZakupu, zmienKoszt, sumaKorekt } from "../module/rules/wykup.mjs";
 import { kosztPostaci } from "../module/rules/rozwoj.mjs";
 
 const postac = () => ({
@@ -63,4 +63,25 @@ test("zniżka zapisana albo cofnięta po zakupie zmienia cenę tylko tego poziom
   assert.deepEqual(po.map(z => [z.cena, z.znizka]), [[15, 5], [25, 0]]);
   assert.deepEqual(poprawZakup(po, cel, -5), zakupy);
   assert.equal(poprawZakup(zakupy, { ...cel, klucz: "blef" }, 5), null);
+});
+
+test("ręcznie zmieniony koszt: do wydanych PD dochodzi tylko różnica, dopóki postać ma ten poziom", () => {
+  const w = { id: "z1", rodzaj: "umiejetnosc", klucz: "atletyka", poziom: 4, cena: 20, znizka: 0 };
+  assert.equal(kosztZakupu(w), 20, "stary wpis bez korekty");
+  const taniej = zmienKoszt(w, 12), drozej = zmienKoszt(w, 25);
+  assert.deepEqual([taniej.korekta, kosztZakupu(taniej), drozej.korekta, kosztZakupu(drozej)], [-8, 12, 5, 25]);
+  assert.equal(sumaKorekt([taniej], () => 4), -8);
+  assert.equal(sumaKorekt([taniej], () => 6), -8, "wyższy poziom zawiera ten kupiony");
+  assert.equal(sumaKorekt([taniej], () => 3), 0, "poziom stracony");
+  assert.equal(sumaKorekt([taniej], () => undefined), 0, "typu już nie ma");
+  assert.equal(sumaKorekt([taniej, drozej], () => 4), 5, "ten sam poziom kupiony drugi raz: ostatni wpis");
+  assert.equal(sumaKorekt(undefined, () => 4), 0);
+});
+
+test("zniżka z Treningu po ręcznej zmianie kosztu zostawia korektę, a koszt nie schodzi poniżej 0", () => {
+  const darmo = zmienKoszt({ id: "z1", rodzaj: "umiejetnosc", klucz: "atletyka", poziom: 4, cena: 20, znizka: 0 }, 0);
+  const [po] = poprawZakup([darmo], darmo, 5);
+  assert.equal(po.korekta, -20);
+  assert.equal(kosztZakupu(po), 0);
+  assert.equal(sumaKorekt([po], () => 4), -15, "wyliczone 15 PD mniej 15 daje 0");
 });

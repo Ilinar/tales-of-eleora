@@ -4,7 +4,7 @@
  * ostrzega o braku PD i o limicie z atrybutu, ale pozwala kupić.
  */
 import { SYSTEM_ID, UMIEJETNOSCI, ATRYBUTY } from "../config.mjs";
-import { opcjeWykupu, wpisZakupu, cofniecieZakupu, poprawZakup } from "../rules/wykup.mjs";
+import { opcjeWykupu, wpisZakupu, cofniecieZakupu, poprawZakup, zmienKoszt } from "../rules/wykup.mjs";
 import { poziomyStartowe, FLAGA_TRENINGI, MNOZNIK_TYPU, darmowePoziomy, cofnijDarmowy } from "../rules/rozwoj.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
@@ -52,6 +52,12 @@ export async function kupPoziom(aktor, opcja, { wiadomosc = "" } = {}) {
 export async function poprawCeneZakupu(aktor, cel, ile) {
   const zakupy = poprawZakup(zakupyPostaci(aktor), cel, ile);
   if (zakupy) await aktor.update({ "system.pd.zakupy": zakupy });
+}
+
+/** Ręczna zmiana kosztu albo powodu na liście „Wykupione poziomy”. Puste pole kosztu przywraca koszt wyliczony. */
+export function zmienZakup(aktor, id, { koszt, powod }) {
+  const zmien = z => ({ ...(koszt === undefined ? z : koszt === "" ? { ...z, korekta: 0 } : zmienKoszt(z, koszt)), ...(powod === undefined ? {} : { powod }) });
+  return aktor.update({ "system.pd.zakupy": zakupyPostaci(aktor).map(z => z.id === id ? zmien(z) : z) });
 }
 
 /** Wpis zakupu, którego nie można jeszcze cofnąć, bo postać ma wyższy poziom; inaczej null. */

@@ -762,7 +762,10 @@
       "znizkiOpis": "Zniżki z Treningu, których postać jeszcze nie wykorzystała.",
       "znizka": "{nazwa} {obecny} → {poziom}: zniżka {znizka} z najwyżej {limit}, cena {cena} PD",
       "lista": "Wykupione poziomy",
-      "listaOpis": "Co i za ile postać kupiła przyciskiem „Wykup”. Te PD są już policzone wyżej, w grupach.",
+      "listaOpis": "Co i za ile postać kupiła przyciskiem „Wykup”. Koszt z cennika jest już policzony wyżej, w grupach. Liczba w nawiasie to suma zmian, które wpisano ręcznie.",
+      "listaWskazowka": "Koszt możesz zmienić, np. gdy MG dał zniżkę, i dopisać powód. Wolne PD przeliczą się same.",
+      "koszt": "Koszt w PD", "kosztOpis": "Ile PD naprawdę kosztował ten poziom. Puste pole przywraca koszt z cennika.",
+      "powod": "Powód zmiany (np. nauka u mistrza)", "wyliczony": "z cennika {cena} PD",
       "cofnijOpis": "Cofnij zakup: poziom spada o 1, a PD wracają. Przy typie znikają też zdolności z tego poziomu i darmowe poziomy umiejętności, które dały."
     },
     "Trening": {

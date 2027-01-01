@@ -21,8 +21,8 @@ import { stanKartyCiaglego } from "../rules/ciagly.mjs";
 import { podroz } from "../walka/podroz.mjs";
 import { relacje, poszukiwania, opieka, praca, trening, nowyTydzienOkna, noweOknoPostaci, powtorzAkcje } from "../walka/okno.mjs";
 import { dziennikNaKarte } from "../rules/dziennik-okna.mjs";
-import { zebraneZnizki } from "../rules/wykup.mjs";
-import { opcjePostaci, wykupZKartyPostaci } from "../postac/wykup.mjs";
+import { zebraneZnizki, kosztZakupu } from "../rules/wykup.mjs";
+import { opcjePostaci, wykupZKartyPostaci, zmienZakup } from "../postac/wykup.mjs";
 import { atakuj, rzutObrony, przeladuj } from "../walka/atak.mjs";
 import { PIESCI, bronieDoAtaku, poPrzeladowaniu } from "../rules/bron.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
@@ -344,7 +344,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       pdKoszty: this.#kosztyPd(),
       // Zniżki z Treningu, które czekają na wykup, i poziomy kupione przyciskiem „Wykup” od najnowszych (postac/wykup.mjs).
       znizki: aktor.type === "bestia" ? [] : zebraneZnizki(opcjePostaci(aktor)),
-      zakupy: [...(s.pd?.zakupy ?? [])].reverse(),
+      zakupy: [...(s.pd?.zakupy ?? [])].reverse().map(z => ({ ...z, koszt: kosztZakupu(z), zmieniony: kosztZakupu(z) !== z.cena })),
       pdKlasa: aktor.type === "postac" && s.pd.wartosc < 0 ? "przekroczone" : "",
       aktor, s, system: s, zrodlo: aktor._source.system, zakladka: this.zakladka, zakladki: ZAKLADKI,
       bn: aktor.type === "bn",
@@ -563,6 +563,13 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
         const min = Number(el.dataset.min ?? 1), max = Number(el.dataset.max ?? 10);
         const wartosc = el.type === "number" ? Math.max(min, Math.min(max, Number(el.value) || min)) : el.value;
         item?.update({ [el.dataset.poleItemu]: wartosc });
+      });
+    }
+    // Koszt i powód wykupionego poziomu: zapis po id wpisu, bo lista na karcie jest odwrócona.
+    for (const el of this.element.querySelectorAll("[data-zakup]")) {
+      el.addEventListener("change", ev => {
+        ev.stopPropagation();
+        return zmienZakup(this.document, el.dataset.zakup, { [el.dataset.pole]: el.value.trim() });
       });
     }
     // Pociski w Kołczanie: liczba na kafelku zapisuje się w przedmiocie.

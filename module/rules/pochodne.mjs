@@ -94,6 +94,7 @@ export function bazaZdrowia(sposob, pule) {
  *                     liczonych do obciążenia), splendor (suma z ubioru i ozdób), atuty (efekty aktywnych
  *                     atutów z rules/atuty.efektyAtutow), rozwoj (wynik rules/rozwoj.kosztPostaci), lzy (liczba Łez Svara,
  *                     rules/heroizm.liczbaLez), instrument (premia Instrumentu Barda, rules/bard.premiaInstrumentu),
+ *                     korektyPd (ręcznie zmienione koszty zakupów, rules/wykup.sumaKorekt),
  *                     stany (stan → poziom: Zmrożenie i Powalenie zmniejszają Ruch)
  * @returns {object}   ten sam `s` z dopisanymi wartościami
  */
@@ -243,7 +244,9 @@ export function policzPochodne(s, p = {}) {
   pd.zdobyte = suma(pd.przychody);
   pd.koszty = p.rozwoj?.grupy ?? [];
   pd.poprawki = suma(pd.rozchody);
-  pd.wydane = n(p.rozwoj?.razem) + pd.poprawki;
+  // Ręcznie zmienione koszty wykupionych poziomów (rules/wykup.mjs → sumaKorekt).
+  pd.korekty = n(p.korektyPd);
+  pd.wydane = n(p.rozwoj?.razem) + pd.poprawki + pd.korekty;
   pd.negatywne = n(p.rozwoj?.negatywne);
   // Bez limitu: do ostrzeżeń w kreatorze i na zakładce Doświadczenie (rules/tworzenie.mjs → sumaNegatywnych).
   for (const k of ["negatywneRazem", "negatywneSztuk", "przepada"]) pd[k] = n(p.rozwoj?.[k]);

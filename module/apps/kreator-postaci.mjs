@@ -177,7 +177,7 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
           nazwa: L(`EL.Kreator.suma.${x.klucz}`), suma: this.#sumaZLimitem(x), przekroczony: x.przekroczony, wspolny: x.klucz === "atuty"
         })),
         ...["atrybuty", "umiejetnosci"].map(grupa),
-        ...(pd.poprawki ? [{ nazwa: L("EL.PD.poprawki"), suma: pd.poprawki }] : [])
+        ...(pd.poprawki || pd.korekty ? [{ nazwa: L("EL.PD.poprawki"), suma: pd.poprawki + pd.korekty }] : [])
       ],
       dostepne: pd.max, wydane: pd.wydane, zostalo: pd.wartosc, brakuje: pd.wartosc < 0
     };

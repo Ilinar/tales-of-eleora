@@ -39,9 +39,12 @@
       </details>
       {{/each}}
       {{#if zakupy.length}}
-      <h4 data-tooltip="EL.Wykup.listaOpis">{{localize "EL.Wykup.lista"}}</h4>
-      <ul class="lista-okna">{{#each zakupy}}
-        <li><span class="nazwa">{{nazwa}} {{poziom}}: <strong>{{cena}} PD</strong>{{#if znizka}} <small>({{localize "EL.PD.zTreningu" ile=znizka}})</small>{{/if}}</span>
+      <h4 data-tooltip="EL.Wykup.listaOpis">{{localize "EL.Wykup.lista"}}{{#if s.pd.korekty}} ({{s.pd.korekty}}){{/if}}</h4>
+      <p class="wskazowka">{{localize "EL.Wykup.listaWskazowka"}}</p>
+      <ul class="lista-okna wykupione">{{#each zakupy}}
+        <li><span class="nazwa">{{nazwa}} {{poziom}}{{#if zmieniony}} <small>({{localize "EL.Wykup.wyliczony" cena=cena}})</small>{{/if}}{{#if znizka}} <small>({{localize "EL.PD.zTreningu" ile=znizka}})</small>{{/if}}</span>
+          <label><input type="number" data-zakup="{{id}}" data-pole="koszt" value="{{koszt}}" min="0" step="1" data-tooltip="EL.Wykup.kosztOpis" aria-label="{{localize 'EL.Wykup.koszt'}}"> PD</label>
+          <input type="text" data-zakup="{{id}}" data-pole="powod" value="{{powod}}" placeholder="{{localize 'EL.Wykup.powod'}}" aria-label="{{localize 'EL.Wykup.powod'}}">
           {{#if @root.edytowalny}}<a data-action="cofnijZakup" data-wpis="{{id}}" data-tooltip="EL.Wykup.cofnijOpis"><i class="fa-solid fa-rotate-left"></i></a>{{/if}}</li>
       {{/each}}</ul>
       {{/if}}

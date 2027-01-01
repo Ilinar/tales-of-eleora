@@ -11,6 +11,7 @@ import { skryptyAtutow } from "../rules/skrypty.mjs";
 import { stanPamieci, dodajLiczby, zPamieci } from "../rules/pamiec.mjs";
 import { metryWRundzie } from "../rules/zdarzenia-akcji.mjs";
 import { kosztPostaci, MNOZNIK_TYPU, FLAGA_TRENINGI } from "../rules/rozwoj.mjs";
+import { sumaKorekt } from "../rules/wykup.mjs";
 import { TWORZENIE_DOMYSLNE, TRYBY_LIMITU } from "../rules/tworzenie.mjs";
 import { migrujCelowanie } from "../rules/celowanie.mjs";
 import { obrazeniaImprowizowanej } from "../rules/bron.mjs";
@@ -77,11 +78,13 @@ export class PostacData extends foundry.abstract.TypeDataModel {
         // PD z cech negatywnych i wydane PD liczą się z karty; `rozchody` to ręczne poprawki wydanych PD.
         start: liczba(TWORZENIE_DOMYSLNE.pdStart), bonus: liczba(),
         przychody: wpisyPd(), rozchody: wpisyPd(),
-        // Poziomy kupione przyciskiem „Wykup” (rules/wykup.mjs): sam zapis, nie dolicza się do wydanych PD.
+        // Poziomy kupione przyciskiem „Wykup” (rules/wykup.mjs). Do wydanych PD dolicza się tylko `korekta`:
+        // różnica między kosztem wpisanym ręcznie a wyliczonym (`cena`); `powod`: dopisek człowieka.
         // `klucz`: atrybut, umiejętność albo id przedmiotu typu; `wiadomosc`: karta Treningu, z której był zakup.
         zakupy: new f.ArrayField(new f.SchemaField({
           id: tekst(), rodzaj: tekst("umiejetnosc"), klucz: tekst(), nazwa: tekst(), poziom: liczba(1, { min: 0 }),
-          cena: liczba(0, { min: 0 }), znizka: liczba(0, { min: 0 }), wiadomosc: tekst()
+          cena: liczba(0, { min: 0 }), znizka: liczba(0, { min: 0 }), wiadomosc: tekst(),
+          korekta: liczba(), powod: tekst()
         }))
       }),
       // Limity na atuty w kreatorze: liczba PD albo sztuk, zależnie od trybu; nowa postać bierze je (i PD na start) z ustawień świata (documents/actor.mjs).
@@ -325,7 +328,9 @@ export class PostacData extends foundry.abstract.TypeDataModel {
       mnoznik: Number(game.settings.get(SYSTEM_ID, "kosztPoziomuTypu")) || MNOZNIK_TYPU,
       limitNegatywnych: this.tworzenie.limitNegatywnych, trybNegatywnych: this.tworzenie.trybNegatywnych
     });
-    policzPochodne(this, { ...przedmioty, rozwoj });
+    const korektyPd = sumaKorekt(this.pd.zakupy, z => z.rodzaj === "typ" ? this.parent?.items.get(z.klucz)?.system.poziom
+      : z.rodzaj === "atrybut" ? this.atrybuty[z.klucz]?.wartosc : this.umiejetnosci[z.klucz]?.poziom);
+    policzPochodne(this, { ...przedmioty, rozwoj, korektyPd });
   }
 }
 

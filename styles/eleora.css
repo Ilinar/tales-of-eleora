@@ -260,6 +260,9 @@
 .eleora ul.lista-okna { list-style: none; margin: 0 0 0.3rem; padding: 0; font-size: 0.95em; }
 .eleora .lista-okna li { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; padding: 0.15rem 0; border-bottom: 1px dotted var(--el-ramka); }
 .eleora .lista-okna .nazwa { flex: 1; }
+.eleora .wykupione li { flex-wrap: wrap; align-items: center; }
+.eleora .wykupione input[type="number"] { width: 4em; }
+.eleora .wykupione input[type="text"] { flex: 1 1 100%; order: 1; }
 .eleora .lista-okna a { white-space: nowrap; color: var(--el-akcent); }
 /* Okno wyboru plemienia, stanu i zdolności. */
 .eleora-wybor { display: flex; flex-direction: column; gap: 0.2rem; max-height: 60vh; overflow-y: auto; }
