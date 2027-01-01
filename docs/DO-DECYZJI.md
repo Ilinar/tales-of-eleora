@@ -1997,3 +1997,25 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   żetonu nie cofa. Na mapie z heksami przypomnienia po ruchu nie ma. Zmiana: `module/walka/polozenie-tury.mjs` i `polozenie-ruchu.mjs`.
 - **Wyzwolenie Hartem** ma w oknie od razu Trudność stanu: 2 przy Przerażeniu, 3 przy Szale albo tę, którą podaje zaklęcie.
   Gracz może ją zmienić. Zmiana: `wyzwolenie` przy stanach w `module/config.mjs`, `sila` w pliku zaklęcia.
+
+## Uwagi testera po wersji 0.17.0
+
+- **„Liczba Wzmocnień” zamiast „Ile razy”** przy zaklęciach, a przy Emanacji „Liczba Przesyceń”. Tester proponował „ilość”,
+  ale Wzmocnienia się liczy, więc poprawniej jest „liczba”. Broń, okrzyki i atuty zostają przy „Ile razy”.
+  Zmiana: `EL.Efekt.licznik` w `lang/pl.json`.
+- **Koszt wykupionego poziomu** można zmienić na dowolny. Karta zapisuje różnicę względem kosztu z zasad i dolicza ją do
+  wydanych PD tylko wtedy, gdy postać nadal ma ten poziom. Inna możliwość: pole samego dopisku, bez zmiany PD.
+  Zmiana: `module/rules/wykup.mjs`.
+- **Akcje i reakcje na karcie bestii** są widoczne według Intelektu: 1 to Atak, Ruch i Atak Okazyjny, 2 także Zasłona i Unik,
+  3 i więcej wszystkie. Pozostałe są w zwiniętej części „Ponad Intelekt tej bestii” i MG może ich użyć. Inna
+  możliwość: nie pokazywać ich wcale. Zmiana: `AKCJE_BESTII` w `module/config.mjs`.
+- **Notatki MG** ma w oknie każda rzecz, a gracz nie widzi ich w oknie, na karcie ani w czacie. Foundry wysyła jednak całą
+  rzecz do przeglądarki jej właściciela, więc gracz, który umie używać narzędzi programisty albo eksportuje postać do pliku,
+  może notatkę odczytać. Inna możliwość: trzymać notatki w osobnym dzienniku MG, ale wtedy nie idą razem z rzeczą.
+  Zmiana: `opisRzeczy` w `module/data/items.mjs`, `notatkiMG` w `module/apps/arkusz-przedmiotu.mjs`.
+- **Własny pakiet dostaje kopię rzeczy**, a oryginał zostaje na karcie albo na liście. Inna możliwość: rzecz przeciągnięta
+  z karty z niej znika. Zmiana: `#doPakietu` w `module/apps/arkusz-przedmiotu.mjs`.
+- **Ciężar i cena własnego pakietu** nie liczą się z zawartości: wpisuje się je ręcznie. Inna możliwość: suma rzeczy
+  z pakietu. Zmiana: `module/apps/arkusz-przedmiotu.mjs`.
+- **Broń, tarcza i pancerz z rozpakowanego pakietu** nie są w ręku ani założone, a preparat dolicza się do receptury, którą
+  postać już ma. Zmiana: `kopiaDoPakietu` w `module/rules/miejsca.mjs`, `rozpakuj` w `module/postac/ekwipunek.mjs`.

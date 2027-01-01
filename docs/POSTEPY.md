@@ -1892,6 +1892,20 @@ Postać, która kupiła te atuty wcześniej, potrzebuje najpierw przycisku „Od
 - [ ] Broń z liczbą w polu „Amunicja”: w oknie wpisuje się, ile sztuk leci. Tyle ubywa z tej liczby. Zwykły cios
   nic nie zabiera, a po rzucie ostatniej sztuki broń wychodzi z ręki.
 
+### Wzmocnienia, koszt poziomów, bestie, notatki MG i pakiety (do sprawdzenia przy stole)
+
+- [ ] Rzućcie zaklęcie, które rośnie ze Wzmocnieniami. W oknie i w czacie jest „Liczba Wzmocnień” ze strzałkami. Strzałka
+      zmienia liczbę o 1, a w oknie od razu zmienia się Trudność. Przy Emanacji jest „Liczba Przesyceń”.
+- [ ] Zakładka Doświadczenie, „Wykupione poziomy”: zmieńcie koszt i wpiszcie powód. Wolne PD od razu się zmieniają.
+      Po cofnięciu zakupu poprawka znika razem z nim.
+- [ ] Otwórzcie kartę bestii z Intelektem 1, 2 i 3. Ramka „Akcje i reakcje” pokazuje tyle działań, na ile pozwala Intelekt.
+      Resztę MG znajdzie w „Ponad Intelekt tej bestii”.
+- [ ] W walce użyjcie z tej ramki Uniku, Zasłony i Oddania inicjatywy.
+- [ ] MG wpisuje „Notatki MG” w oknie przedmiotu i daje go graczowi. Gracz nie widzi notatek ani w oknie, ani w czacie.
+- [ ] Zróbcie własny pakiet: w oknie przedmiotu otwórzcie „Zawartość pakietu”, przeciągnijcie tam rzeczy i ustawcie liczbę sztuk.
+      Dajcie pakiet graczowi. Na karcie jest „Rozpakuj”, a po kliknięciu rzeczy z pakietu.
+- [ ] Włóżcie do pakietu rzecz, którą sami zmieniliście. Po rozpakowaniu ma Wasze zmiany.
+
 ### Czego automat nie sprawdził (do sprawdzenia przy stole)
 
 - [ ] Przeciąganie zaklęć i słów myszą z kompendium na kartę.
